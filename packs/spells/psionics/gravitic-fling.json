@@ -1,0 +1,287 @@
+{
+	"name": "Gravitic Fling",
+	"type": "spell",
+	"img": "icons/magic/air/air-smoke-casting.webp",
+	"folder": null,
+	"system": {
+		"description": "<p>You grab your target with the power of your mind and repeatedly smash it into the ground, the ceiling, walls, or nearby objects. The target makes a Strength saving throw. On a failure the target takes 10d8 bludgeoning, piercing, or slashing (your choice) damage and is knocked prone. On a successful saving throw, the target takes half damage and is not knocked prone.</p><p><strong>Surge.</strong> You can spend +1 psionic point per creature to affect up to 4 targets; +2 psionic points to affect all creatures of your choice within a 30-foot diameter area [requires power rating V].</p>",
+		"source": "voidrunnersCodex",
+		"level": 4,
+		"classes": [],
+		"components": {
+			"vocalized": false,
+			"seen": false,
+			"material": false
+		},
+		"schools": {
+			"primary": "",
+			"secondary": []
+		},
+		"disciplines": [
+			"telekinetic"
+		],
+		"concentration": false,
+		"ritual": false,
+		"actions": {
+			"ozV4dHtVkESmjprv": {
+				"name": "Gravitic Fling",
+				"consumers": {
+					"d7yU78lOputH0BGT": {
+						"type": "spell",
+						"default": true,
+						"mode": "pointsOnly",
+						"charges": 4,
+						"spellLevel": 4,
+						"points": 4,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "instantaneous",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"VuoZMjrtzQYItPOr"
+				],
+				"macro": "",
+				"prompts": {
+					"ZPmd7RFAnPdiIcdT": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "str",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "Half damage, not prone",
+						"label": ""
+					}
+				},
+				"ranges": {
+					"ilJKfnVI1lrCRUVu": {
+						"range": "medium",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"rolls": {
+					"bqJgXOt6DbqZXMjh": {
+						"type": "damage",
+						"default": false,
+						"canCrit": false,
+						"critBonus": "",
+						"damageType": "bludgeoning",
+						"die": {
+							"modifiers": [],
+							"number": 10,
+							"denom": 8
+						},
+						"formula": "",
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": "Bludgeoning"
+					},
+					"qV4HpXxYKDb8fb45": {
+						"type": "damage",
+						"default": false,
+						"canCrit": false,
+						"critBonus": "",
+						"damageType": "piercing",
+						"die": {
+							"modifiers": [],
+							"number": 10,
+							"denom": 8
+						},
+						"formula": "",
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": "Piercing"
+					},
+					"Ujp8VJXgQL2HKTgr": {
+						"type": "damage",
+						"default": false,
+						"canCrit": false,
+						"critBonus": "",
+						"damageType": "slashing",
+						"die": {
+							"modifiers": [],
+							"number": 10,
+							"denom": 8
+						},
+						"formula": "",
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": "Slashing"
+					}
+				},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": "creatureObject"
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"secretDescription": "",
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"materials": "",
+		"materialsConsumed": false,
+		"prepared": 0,
+		"prerequisite": "",
+		"rare": false,
+		"spellBook": "",
+		"slug": "",
+		"tags": []
+	},
+	"effects": [
+		{
+			"name": "Prone",
+			"img": "icons/magic/air/air-smoke-casting.webp",
+			"origin": "Item.tWR1WuClpTWX9PRA",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [
+					{
+						"key": "flags.a5e.effects.statusConditions",
+						"type": "custom",
+						"value": [
+							"prone"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "VuoZMjrtzQYItPOr",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<ul><li><p>A prone creature's only movement option is to crawl (every 1 foot of movement while crawling costs 1 extra foot) until it stands up.</p></li><li><p>Standing up requires half a creature’s movement.</p></li><li><p>A prone creature makes melee attack rolls with disadvantage.</p></li><li><p>An attack roll against a prone creature is made with advantage if the attacker is within 5 feet. Otherwise, the attack roll is made with disadvantage.</p></li></ul>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.0",
+				"createdTime": 1795885655807,
+				"modifiedTime": 1795885671925,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.0",
+		"createdTime": 1794877493574,
+		"modifiedTime": 1795885693769,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "X0SUS9hRNFOVlZHO"
+}
