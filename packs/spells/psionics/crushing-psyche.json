@@ -1,0 +1,164 @@
+{
+	"name": "Crushing Psyche",
+	"type": "spell",
+	"img": "icons/skills/wounds/injury-eyes-blood-red.webp",
+	"folder": null,
+	"system": {
+		"description": "<p>You drop the full weight of your psychic consciousness upon a creature, erasing its identity from its own mind. The target makes a Charisma saving throw or immediately loses all memory of who they are (creatures with a CR higher than your level gain advantage on this save). They retain all skills and abilities but cannot recall how they got them. Roll a [[/r 1d20]] on the Table: New Identity to determine its new self-identity. This power only affects creatures with an Intelligence of 6 or higher. If your power rating is VII or higher, the memory loss is permanent and does not require concentration. At the Narrator’s discretion, the creature may gradually regain its memories by investigating its original life history for 1 year.</p><p></p><p><strong>Table: New Identity</strong></p><table><thead><tr><th style=\"text-align: center;\"><p>d20</p></th><th style=\"text-align: left;\"><p>Identity</p></th></tr></thead><tbody><tr><td style=\"text-align: center;\"><p>1–16</p></td><td style=\"text-align: left;\"><p>General amnesiac (no identity).</p></td></tr><tr><td style=\"text-align: center;\"><p>17–19</p></td><td style=\"text-align: left;\"><p>A famous public figure.</p></td></tr><tr><td style=\"text-align: center;\"><p>20</p></td><td style=\"text-align: left;\"><p>You; they gain a copy of all your memories, and though they do not look like you nor have your skills and abilities, they see themselves as you and cannot be convinced otherwise. They are genuinely confused about any missing skills and abilities.</p></td></tr></tbody></table>",
+		"source": "voidrunnersCodex",
+		"level": 5,
+		"classes": [],
+		"components": {
+			"vocalized": false,
+			"seen": false,
+			"material": false
+		},
+		"schools": {
+			"primary": "",
+			"secondary": []
+		},
+		"disciplines": [
+			"telepathic"
+		],
+		"concentration": true,
+		"ritual": false,
+		"actions": {
+			"5650be83dffce575": {
+				"name": "Crushing Psyche",
+				"default": true,
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"value": "1",
+					"unit": "hour",
+					"concentration": true
+				},
+				"ranges": {
+					"38a6ac77d545ede2": {
+						"range": "medium",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"target": {
+					"type": "other",
+					"quantity": 1,
+					"otherText": "1 living creature",
+					"heard": false,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"effects": [
+					"46476a40099d0d7d"
+				],
+				"rolls": {},
+				"prompts": {
+					"c4b3f4e359c65dad": {
+						"type": "savingThrow",
+						"ability": "cha",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "",
+						"label": "",
+						"default": true
+					}
+				},
+				"consumers": {
+					"b02baf16ded04d25": {
+						"type": "spell",
+						"mode": "pointsOnly",
+						"points": 5,
+						"spellLevel": 5,
+						"default": true,
+						"label": "Psionic points",
+						"charges": 0
+					}
+				},
+				"id": "",
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"secretDescription": "",
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"materials": "",
+		"materialsConsumed": false,
+		"prepared": 0,
+		"prerequisite": "",
+		"rare": false,
+		"spellBook": "",
+		"slug": "",
+		"tags": []
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.0",
+		"createdTime": 1794877493547,
+		"modifiedTime": 1796058666714,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "ldYs2gRa9z8L5BLr"
+}
