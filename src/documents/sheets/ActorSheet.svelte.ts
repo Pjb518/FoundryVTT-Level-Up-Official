@@ -44,7 +44,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		);
 
 		this.root = root;
-		this.actor = actor.document.isToken ? actor.document.parent?.actor : actor.document;
+		// this.actor = actor.document.isToken ? actor.document.parent?.actor : actor.document;
 
 		actorSheetTempSettings[this.actor.uuid] ??= {} as ActorSheetTempSetting;
 

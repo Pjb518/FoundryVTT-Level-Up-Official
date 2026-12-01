@@ -571,7 +571,10 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** Prepares base data for objects */
 	prepareObjectBaseData(this: Item.OfType<'object'>) {
 		if (this.system.objectType === 'container') {
-			this.containerItems = new ContainerManager(this);
+			if (!this.actor) this.containerItems = new ContainerManager(this);
+
+			// Prevent infinite loop
+			if (this.system.containerId === this.id) this.system.containerId = '';
 		}
 	}
 
@@ -712,6 +715,25 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		foundry.utils.setProperty(this, 'system.ac.formula', formula);
 	}
+
+	/** ================================================================= */
+	// Prepare Sibling Data
+	/** ================================================================= */
+
+	/** Prepare data once all items have been prepared */
+	prepareSiblingData() {
+		if (this.isType('object')) {
+			if (this.system.objectType === 'container') {
+				this.containerItems = new ContainerManager(this);
+			}
+		}
+	}
+
+	/** ================================================================= */
+	// Prepare Actor Data
+	/** ================================================================= */
+	/** Prepares data that affects the actor */
+	prepareActorData() {}
 
 	/** ================================================================= */
 	// Prepare Duplicate Data

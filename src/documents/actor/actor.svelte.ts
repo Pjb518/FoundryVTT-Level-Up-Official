@@ -593,6 +593,19 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		const objects = this.itemTypes.object;
 		this.inventory = new ActorInventory(this, objects);
+
+		this.prepareDataFromItems();
+	}
+
+	/** Prepare data from items */
+	protected prepareDataFromItems() {
+		for (const item of this.items) {
+			item.prepareSiblingData?.();
+		}
+
+		for (const item of this.items) {
+			item.prepareActorData?.();
+		}
 	}
 
 	/** ================================================================= */
