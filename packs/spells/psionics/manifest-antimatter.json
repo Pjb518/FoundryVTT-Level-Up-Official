@@ -1,0 +1,229 @@
+{
+	"name": "Manifest Antimatter",
+	"type": "spell",
+	"img": "icons/magic/unholy/hands-cloud-light-pink.webp",
+	"folder": null,
+	"system": {
+		"description": "<p>You target one creature or object within 30 feet and create antimatter in the same space. A targeted creature makes a Dexterity saving throw or takes 10d8 force damage and until it receives healing equal to the initial damage, it cannot benefit from rest as the antimatter continues to interact with the creature’s matter over time. A creature reduced to 0 hit points is obliterated, leaving behind nothing but atomic particles, along with anything it was wearing or carrying (except indestructible items). The antimatter automatically atomizes targeted objects that are Large-sized or smaller. Larger objects and creations have a 10-foot cube portion atomized instead. Items with the indestructible property are unaffected.</p>",
+		"source": "voidrunnersCodex",
+		"level": 4,
+		"classes": [],
+		"components": {
+			"vocalized": false,
+			"seen": false,
+			"material": false
+		},
+		"schools": {
+			"primary": "",
+			"secondary": []
+		},
+		"disciplines": [
+			"dynakinetic"
+		],
+		"concentration": false,
+		"ritual": false,
+		"actions": {
+			"5650be83dffce575": {
+				"name": "Manifest Antimatter",
+				"default": true,
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"value": "0",
+					"unit": "instantaneous",
+					"concentration": false
+				},
+				"ranges": {
+					"38a6ac77d545ede2": {
+						"range": "short",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"target": {
+					"type": "creatureObject",
+					"quantity": 1,
+					"otherText": "Special",
+					"heard": false,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"effects": [
+					"nY1R4ZeTHTtJdPLb"
+				],
+				"rolls": {
+					"2ce31627e7074d82": {
+						"type": "damage",
+						"default": true,
+						"label": "",
+						"formula": "10d8",
+						"damageType": "force",
+						"canCrit": false,
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						}
+					}
+				},
+				"prompts": {
+					"dc02e37055a12873": {
+						"type": "savingThrow",
+						"ability": "dex",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "",
+						"label": "",
+						"default": true
+					}
+				},
+				"consumers": {
+					"b02baf16ded04d25": {
+						"type": "spell",
+						"mode": "pointsOnly",
+						"points": 4,
+						"spellLevel": 4,
+						"default": true,
+						"label": "Psionic points",
+						"charges": 0
+					}
+				},
+				"id": "",
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"secretDescription": "",
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"materials": "",
+		"materialsConsumed": false,
+		"prepared": 0,
+		"prerequisite": "",
+		"rare": false,
+		"spellBook": "",
+		"slug": "",
+		"tags": []
+	},
+	"effects": [
+		{
+			"name": "Manifest Antimatter",
+			"img": "icons/magic/unholy/hands-cloud-light-pink.webp",
+			"origin": "Item.A4ztsJO5I3j2Iwbq",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "nY1R4ZeTHTtJdPLb",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<p>Until it receives healing equal to the initial damage, it cannot benefit from rest as the antimatter continues to interact with the creature’s matter over time.</p>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.0",
+				"createdTime": 1795979053534,
+				"modifiedTime": 1795979072810,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.0",
+		"createdTime": 1794877493600,
+		"modifiedTime": 1795979092208,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "MvGOKlN5HIEHOmLr"
+}

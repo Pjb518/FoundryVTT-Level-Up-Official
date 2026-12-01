@@ -1381,6 +1381,7 @@ const spellSchools = {
 		psionic: 'A5E.spells.secondarySchools.psionic',
 		psychic: 'A5E.spells.secondarySchools.psychic',
 		radiant: 'A5E.spells.secondarySchools.radiant',
+		ritual: 'A5E.spells.secondarySchools.ritual',
 		scrying: 'A5E.spells.secondarySchools.scrying',
 		senses: 'A5E.spells.secondarySchools.senses',
 		shadow: 'A5E.spells.secondarySchools.shadow',

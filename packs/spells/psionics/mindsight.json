@@ -1,0 +1,164 @@
+{
+	"name": "Mindsight",
+	"type": "spell",
+	"img": "icons/magic/perception/eye-ringed-green.webp",
+	"folder": null,
+	"system": {
+		"description": "<p>You can see and hear a specific creature in your mind’s eye as if you were near it. Your point of view can be anywhere within 10 feet of the target and automatically follows the target as it moves. On a successful Wisdom saving throw, an unwilling target avoids your detection and you see nothing. If you know the target well or have in hand an object that has personal meaning to it, the target has disadvantage on its save. If you have never talked to or seen the target in person and only have vague descriptions of it, the target has advantage on its save.</p><p><strong>Surge.</strong> You can spend +1 psionic point to increase the duration to 1 hour [requires power rating V].</p>",
+		"source": "voidrunnersCodex",
+		"level": 4,
+		"classes": [],
+		"components": {
+			"vocalized": false,
+			"seen": false,
+			"material": false
+		},
+		"schools": {
+			"primary": "",
+			"secondary": []
+		},
+		"disciplines": [
+			"clairsentient"
+		],
+		"concentration": true,
+		"ritual": false,
+		"actions": {
+			"5650be83dffce575": {
+				"name": "Mindsight",
+				"default": true,
+				"activation": {
+					"cost": 10,
+					"type": "minute",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"value": "10",
+					"unit": "minute",
+					"concentration": true
+				},
+				"ranges": {
+					"38a6ac77d545ede2": {
+						"range": "Unlimited",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"target": {
+					"type": "other",
+					"quantity": 1,
+					"otherText": "One creature you think of",
+					"heard": false,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"effects": [
+					"b70d02b74ea7e390"
+				],
+				"rolls": {},
+				"prompts": {
+					"b89fff2c08f480c4": {
+						"type": "savingThrow",
+						"ability": "wis",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "",
+						"label": "",
+						"default": true
+					}
+				},
+				"consumers": {
+					"b02baf16ded04d25": {
+						"type": "spell",
+						"mode": "pointsOnly",
+						"points": 4,
+						"spellLevel": 4,
+						"default": true,
+						"label": "",
+						"charges": 0
+					}
+				},
+				"id": "",
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"secretDescription": "",
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"materials": "",
+		"materialsConsumed": false,
+		"prepared": 0,
+		"prerequisite": "",
+		"rare": false,
+		"spellBook": "",
+		"slug": "",
+		"tags": []
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.0",
+		"createdTime": 1794877493610,
+		"modifiedTime": 1795979716884,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "HazfoTooKQM6RhYP"
+}

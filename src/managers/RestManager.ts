@@ -202,7 +202,13 @@ class RestManager {
 			if (r.type === 'item') return;
 			if (!r.type) return;
 
-			const { data, restored } = r.resetResource(false);
+			let { data, restored } = r.resetResource(false);
+
+			// Update resource with value if it doesn't exist
+			if (!this.#actor._source.system?.resources?.[slug]?.type) {
+				const updates = { [`system.resources.${slug}`]: foundry.utils.deepClone(r) };
+				data = foundry.utils.mergeObject(updates, data);
+			}
 
 			if (restored) {
 				if (r.type === 'counter') this.#summary.push(`Reset ${r.name} counter to 0.`);
