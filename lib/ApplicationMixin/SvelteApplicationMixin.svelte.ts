@@ -1,4 +1,4 @@
-import type { FixedInstanceType, Mixin } from 'fvtt-types/utils';
+import type { FixedInstanceType } from 'fvtt-types/utils';
 import * as svelte from 'svelte';
 
 import ApplicationV2 = foundry.applications.api.ApplicationV2;
@@ -22,7 +22,8 @@ function SvelteApplicationMixin<BaseClass extends SvelteApplicationMixin.BaseCla
 			classes: ['a5e'],
 		};
 
-		protected abstract root: svelte.Component<any>;
+		/** The root component. */
+		protected abstract root: svelte.Component<never>;
 
 		protected $state = $state({});
 
@@ -45,16 +46,22 @@ function SvelteApplicationMixin<BaseClass extends SvelteApplicationMixin.BaseCla
 		protected override _replaceHTML(
 			result: SvelteApplicationRenderContext,
 			content: HTMLElement,
-			options: any,
-		) {
-			Object.assign(this.$state, result.state ?? {});
+			options: ApplicationV2.RenderOptions,
+		): void {
+			const { state, ...context } = result;
+			Object.assign(this.$state, state ?? {});
 
 			if (options.isFirstRender) {
+				const props = { ...context, state: this.$state };
+
 				this.#mount = svelte.mount(this.root, {
 					target: content,
-					props: { ...result, state: this.$state },
+					props: props as never,
 				});
 			}
+
+			// Ensure dom is settled before _onRender
+			svelte.flushSync();
 		}
 
 		protected override _onClose(options: any) {

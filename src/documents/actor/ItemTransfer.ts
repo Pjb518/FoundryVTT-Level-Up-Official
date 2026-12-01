@@ -35,9 +35,15 @@ class ItemTransfer implements ItemTransferData {
 		if (!gm) {
 			const source = this.#getSource();
 			const target = this.#getTarget();
+			const loot = [source, target].find((a) => a?.isLootableBy(game.user) && !a.isOwner);
 
-			// TODO:
+			if (!loot) throw new Error('No lootable actor found for item transfer.');
+			ui.notifications.warn('No GM found. Attempting to enact item transfer locally.');
+			return;
 		}
+
+		console.debug(`A5E | Requesting item transfer from GM ${gm.name}`);
+		await game.socket.emit('system.a5e', { request: 'itemTransfer', data: this });
 	}
 
 	/** Transfer an item from one actor to another. Only a GM can call this method */
