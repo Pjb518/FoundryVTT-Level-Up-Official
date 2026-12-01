@@ -8,6 +8,7 @@ export async function editDocumentImage(document: any, options = {} as DocumentI
 	// Add support for tokenizer
 	if (game.modules.get('vtta-tokenizer')?.active && !options.shiftKey) {
 		if (['character', 'npc', 'follower', 'vehicle'].includes(document.type)) {
+			// @ts-expect-error
 			Tokenizer?.tokenizeActor(document);
 
 			return null;

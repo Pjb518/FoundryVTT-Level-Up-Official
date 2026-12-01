@@ -10,8 +10,6 @@ import ActorSheetComponent from '#view/sheets/ActorSheet.svelte';
 export default class ActorSheet extends SvelteApplicationMixin(
 	foundry.applications.sheets.ActorSheetV2,
 ) {
-	public actor: any;
-
 	public declare options: any;
 
 	public tempSettings: any;
@@ -52,24 +50,91 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		this.tempSettings = actorSheetTempSettings[this.actor.uuid];
 	}
 
+	/** ---------------------------------- */
+	// Sheet Override Methods
+	/** ---------------------------------- */
+
+	/** @inheritdoc */
 	static override DEFAULT_OPTIONS = {
 		baseApplication: 'ActorSheet',
-		classes: ['a5e-sheet', 'a5e-sheet--actor'],
+		classes: ['actor', 'a5e-sheet', 'a5e-sheet--actor'],
 		position: { width: 795, height: 706 },
 		actions: {
 			openSourceLink: ActorSheet.#onSourceLinkClick,
+			editImage: ActorSheet.#onEditImage,
 		},
-		window: {
-			resizable: true,
-			minimizable: true,
-		},
+		window: { resizable: true },
 	};
 
-	protected override async _prepareContext() {
-		return {
-			actor: this.actor,
-			sheet: this,
+	// @ts-expect-error
+	protected override async _prepareContext(
+		options: foundry.applications.api.DocumentSheetV2.RenderOptions,
+	) {
+		const context = await super._prepareContext(options);
+		const actor = this.actor;
+
+		const permissions: SheetPermissions = {
+			editable: this.isEditable,
+			owner: actor.isOwner,
+			limited: actor.limited,
+			lootable: this.isLootSheet,
+			observer: actor.testUserPermission(game.user, 'OBSERVER'),
 		};
+
+		return {
+			...context,
+			sheet: this,
+			actor: this.actor,
+			state: { permissions },
+		};
+	}
+
+	/** ---------------------------------- */
+	// Getters
+	/** ---------------------------------- */
+	override get title(): string {
+		const title = super.title;
+		return this.actor.isToken
+			? `[${_loc(foundry.documents.TokenDocument.metadata.label)}] ${title}`
+			: title;
+	}
+
+	protected get isLootSheet(): boolean {
+		return !this.actor.isOwner && this.actor.isLootableBy(game.user);
+	}
+
+	/** ---------------------------------- */
+	// Core Overrides
+	/** ---------------------------------- */
+
+	/** Writes go through sheet methods, a submit does nothing */
+	protected override async _onSubmitForm(_, event: Event) {
+		event.preventDefault();
+	}
+
+	/** Remove sheet wide core disable */
+	protected override _toggleDisabled(): void {}
+
+	/** @inheritdoc */
+	protected override _canDragDrop(selector: string): boolean {
+		return this.isLootSheet || super._canDragDrop(selector);
+	}
+
+	/** ---------------------------------- */
+	// Write Helpers
+	/** ---------------------------------- */
+
+	/** Update an actor field and return its stored value */
+	async updateField(path: string, value: unknown): Promise<unknown> {
+		try {
+			if (this.isEditable) await this.actor.update({ [path]: value });
+		} catch (error) {
+			ui.notifications.error(error instanceof Error ? error.message : String(error), {
+				console: true,
+			});
+		}
+
+		return foundry.utils.getProperty(this.actor._source, path);
 	}
 
 	_sortEmbeddedAlphabetically(docs: any[], documentName: 'Item' | 'ActiveEffect', reverse = false) {
@@ -394,7 +459,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		return options;
 	}
 
-	async _renderFrame(options) {
+	override async _renderFrame(options) {
 		const frame = await super._renderFrame(options);
 		if (!this.hasFrame) return frame;
 
@@ -412,13 +477,35 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			sourceLink.dataset.url = docSource.url;
 			sourceLink.innerHTML = `<i class="fa-solid fa-book-open"></i> ${docSource?.abbreviation}`;
 
-			this.window.title.insertAdjacentElement('afterend', sourceLink);
+			this.window.title!.insertAdjacentElement('afterend', sourceLink);
 		}
 
 		return frame;
 	}
 
-	static #onSourceLinkClick(event, target) {
+	/** ---------------------------------- */
+	// Click Actions
+	/** ---------------------------------- */
+
+	static async #onEditImage(this: ActorSheet) {
+		if (!this.isEditable) return;
+
+		const actor = this.actor;
+		// @ts-expect-error
+		const defaultImg: string = actor.constructor.getDefaultToken(actor._source).img;
+
+		await new foundry.applications.apps.FilePicker.implementation({
+			type: 'image',
+			current: actor._source.img,
+			redirectToRoot: defaultImg ? [defaultImg] : [],
+			callback: async (path: string) => actor.update({ img: path }),
+			position: { top: this.position.top + 40, left: this.position.left + 10 },
+			document: actor,
+		}).browse();
+	}
+
+	/** Open link to document source */
+	static #onSourceLinkClick(this: ActorSheet, event: Event, target) {
 		const url = target.dataset.url;
 		if (!url) return;
 		window.open(url, '_blank')?.focus();
@@ -430,4 +517,39 @@ interface DragDropOptions {
 	spellBookId?: string;
 	containerUuid?: string;
 	isMovingOut?: boolean;
+}
+
+interface SheetPermissions {
+	/** The sheet allows edits (core `isEditable`: owner, not in a locked compendium) */
+	editable: boolean;
+	/** Has Owner Permissions */
+	owner: boolean;
+	/** Limited perms */
+	limited: boolean;
+	/** Not an owner, but may take and deposit items */
+	lootable: boolean;
+	/** Can only observe */
+	observer: boolean;
+}
+
+interface ActorSheetState {
+	permissions: SheetPermissions;
+	name: string;
+	img: string;
+}
+
+interface SheetDropContext {
+	/** An action is being dragged. */
+	actionId?: string;
+	/** Drop landed on a spell book. Add to it. */
+	spellBookId?: string;
+	/** A container to place the item into. */
+	containerUuid?: string;
+	/**
+	 * Moving out of a container?
+	 * @deprecated
+	 */
+	isMovingOut?: boolean;
+	/** Drop Landed on inventory tab. Convert spells to scrolls. */
+	inventory?: boolean;
 }
