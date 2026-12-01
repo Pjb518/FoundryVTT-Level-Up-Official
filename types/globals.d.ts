@@ -47,6 +47,11 @@ declare global {
 
 	/** Alias for Grant Data */
 	type Grant = GrantData;
+
+	// Other
+
+	/** A JSON-compatible value */
+	type JSONValue = string | number | boolean | object | null | undefined;
 }
 
 declare module 'fvtt-types/configuration' {
