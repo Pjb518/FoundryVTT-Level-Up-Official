@@ -1,3 +1,4 @@
+import * as R from 'remeda';
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 import { ContainerManager } from '#managers/ContainerManager.ts';
 import {
@@ -137,6 +138,107 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		return foundry.utils.getProperty(this.actor._source, path);
 	}
 
+	/** ---------------------------------- */
+	// Drop Helpers
+	/** ---------------------------------- */
+
+	/** Core reads the drop data too late for uncached compendium items and doesn't pass drop zone context */
+	protected override async _onDrop(event: DragEvent): Promise<void> {
+		const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+		await this.handleDrop(R.isPlainObject(data) ? data : {}, event);
+	}
+
+	/** Handle drop data, from the root drop target or a zone inside the sheet */
+	async handleDrop(
+		data: Record<string, unknown>,
+		event: DragEvent,
+		context: SheetDropContext = {},
+	) {
+		const actor = this.actor;
+		// @ts-expect-error
+		if (Hooks.call('dropActorSheetData', actor, this, data) === false) return;
+
+		// @ts-expect-error
+		const documentClass = foundry.utils.getDocumentClass(data.type);
+		if (documentClass) {
+			// @ts-expect-error
+			const document = (await documentClass.fromDropData(data)) as foundry.abstract.Document.Any;
+			await this._onDropDocument(event, document, data, context);
+		}
+	}
+
+	/** @inheritdoc */
+	// @ts-expect-error
+	override async _onDropDocument(
+		event: DragEvent,
+		document: foundry.abstract.Document.Any,
+		data: Record<string, unknown>,
+		context: SheetDropContext = {},
+	) {
+		switch (document.documentName) {
+			case 'ActiveEffect':
+				// @ts-expect-error
+				return (await this._onDropActiveEffect(event, document)) ?? null;
+			case 'Actor':
+				// @ts-expect-error
+				return (await this._onDropActor(event, document, data, context)) ?? null;
+			case 'Item':
+				// @ts-expect-error
+				return (await this._onDropItem(event, document, data, context)) ?? null;
+			case 'Folder':
+				// @ts-expect-error
+				return (await this._onDropFolder(event, document)) ?? null;
+			default:
+				return null;
+		}
+	}
+
+	/** @inheritdoc */
+	// @ts-expect-error
+	override async _onDropActor(
+		event: DragEvent,
+		actor: Actor.Implementation,
+		data: Record<string, unknown>,
+		context: SheetDropContext,
+	) {
+		if (this.actor.type !== 'vehicle') return super._onDropActor?.(event, actor);
+		if (!this.actor.isOwner) return null;
+
+		if (!actor?.isCreature?.()) {
+			ui.notifications.warn('Only a player character or NPC can be assigned as a driver.');
+			return null;
+		}
+
+		// @ts-expect-error
+		return this.actor.update({ 'system.driver': actor.uuid });
+	}
+
+	/** @inheritdoc */
+	// @ts-expect-error
+	override async _onDropItem(
+		event: DragEvent,
+		item: Item.Implementation,
+		data: Record<string, unknown>,
+		context: SheetDropContext,
+	) {
+		const options = await this.#getDragOptions(event, item);
+
+		if (!this.actor.isOwner) return;
+		if (this.actor.uuid === item.parent?.uuid && !options.containerUuid && !options.isMovingOut) {
+			return this._onSortItem(event, item);
+		}
+
+		if (item.type === 'destiny') return this.#onDropDestiny(item);
+		if (item.type === 'object') return this.#onDropObject(item, options);
+		if (item.type === 'spell') return this.#onDropSpell(item, options);
+
+		const keepId = !this.actor.items.has(item.id);
+		await Item.implementation.create(item.toObject(), {
+			parent: this.actor,
+			keepId,
+		});
+	}
+
 	_sortEmbeddedAlphabetically(docs: any[], documentName: 'Item' | 'ActiveEffect', reverse = false) {
 		const entities = [...docs];
 		entities.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
@@ -207,37 +309,6 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		// Set data transfer
 		if (!dragData) return;
 		return event.dataTransfer?.setData('text/plain', JSON.stringify(dragData));
-	}
-
-	override async _onDropActor(event: DragEvent, actor: any) {
-		if (this.actor.type !== 'vehicle') return super._onDropActor?.(event, actor);
-		if (!this.actor.isOwner) return null;
-
-		if (!actor?.isCreature?.()) {
-			ui.notifications.warn('Only a player character or NPC can be assigned as a driver.');
-			return null;
-		}
-
-		return this.actor.update({ 'system.driver': actor.uuid });
-	}
-
-	override async _onDropItem(event: DragEvent, item: Item) {
-		const options = await this.#getDragOptions(event, item);
-
-		if (!this.actor.isOwner) return;
-		if (this.actor.uuid === item.parent?.uuid && !options.containerUuid && !options.isMovingOut) {
-			return this._onSortItem(event, item);
-		}
-
-		if (item.type === 'destiny') return this.#onDropDestiny(item);
-		if (item.type === 'object') return this.#onDropObject(item, options);
-		if (item.type === 'spell') return this.#onDropSpell(item, options);
-
-		const keepId = !this.actor.items.has(item.id);
-		await Item.implementation.create(item.toObject(), {
-			parent: this.actor,
-			keepId,
-		});
 	}
 
 	async #onDropDestiny(item: Item) {
@@ -496,7 +567,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 		await new foundry.applications.apps.FilePicker.implementation({
 			type: 'image',
-			current: actor._source.img,
+			current: actor._source.img as unknown as string,
 			redirectToRoot: defaultImg ? [defaultImg] : [],
 			callback: async (path: string) => actor.update({ img: path }),
 			position: { top: this.position.top + 40, left: this.position.left + 10 },
