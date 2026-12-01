@@ -1445,6 +1445,9 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	isStackableWith(this: Item.OfType<'object'>, item: Item.OfType<'object'>) {
 		if (this.type !== 'object') return false;
 
+		// For containers
+		if (this.system.objectType === 'container') return false;
+
 		const preCheck =
 			this !== item &&
 			this.type === item.type &&

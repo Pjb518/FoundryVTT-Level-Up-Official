@@ -116,6 +116,7 @@ declare module 'fvtt-types/configuration' {
 				criticalHitThresholdWeapon: number;
 				criticalHitThresholdSpell: number;
 				deathSaveThreshold: number;
+				destinyFulfilled: boolean;
 				halflingLuck: boolean;
 				jackOfAllTrades: boolean;
 				showHackingTab: boolean;

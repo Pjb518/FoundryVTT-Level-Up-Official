@@ -221,22 +221,213 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		data: Record<string, unknown>,
 		context: SheetDropContext,
 	) {
-		const options = await this.#getDragOptions(event, item);
+		if (!this.actor.isOwner) return null;
+		if (!this.isEditable) return null;
 
-		if (!this.actor.isOwner) return;
-		if (this.actor.uuid === item.parent?.uuid && !options.containerUuid && !options.isMovingOut) {
-			return this._onSortItem(event, item);
+		const isContainerAction = !!context.containerUuid || !!context.isMovingOut;
+
+		if (this.actor.uuid === item.parent?.uuid && !isContainerAction) {
+			const result = await this._onSortItem(event, item);
+			return result?.length ? item : null;
 		}
 
-		if (item.type === 'destiny') return this.#onDropDestiny(item);
-		if (item.type === 'object') return this.#onDropObject(item, options);
-		if (item.type === 'spell') return this.#onDropSpell(item, options);
+		if (item.isType('destiny')) return this.#onDropDestiny(item);
+		if (item.isType('object')) return this.#onDropObject(event, item, data, context);
+		if (item.isType('spell')) return this.#onDropSpell(item, context);
 
-		const keepId = !this.actor.items.has(item.id);
-		await Item.implementation.create(item.toObject(), {
-			parent: this.actor,
-			keepId,
-		});
+		const keepId = !this.actor.items.has(item.id!);
+		const source = item.inCompendium
+			? game.items.fromCompendium(item, { clearFolder: true, keepId })
+			: item.toObject();
+
+		return (await Item.implementation.create(source, { parent: this.actor, keepId })) ?? null;
+	}
+
+	/** Handle dropping of a destiny Item */
+	async #onDropDestiny(item: Item.OfType<'destiny'>) {
+		if (item.type !== 'destiny') return;
+
+		if (this.actor.type !== 'character') {
+			ui.notifications.warn('Destiny documents can only be added to Characters.');
+			return;
+		}
+
+		await this.actor.setFlag('a5e', 'destinyFulfilled', false);
+		const uuids = [item.system.sourceOfInspiration, item.system.inspirationFeature];
+		const features = (await Promise.all(uuids.map((uuid) => fromUuid(uuid)))).filter(
+			(f) => f,
+		) as unknown as Item.OfType<'feature'>[];
+		await this.actor.createEmbeddedDocuments('Item', [item, ...features]);
+	}
+
+	// TODO: Fix this
+	/** Handle dropping of objects */
+	async #onDropObject(item: Item, context: SheetDropContext) {
+		if (item?.parent?.id === this.actor.id) {
+			ContainerManager.updateContainer(item, context.containerUuid ?? '');
+			return;
+		}
+
+		const i = item.toObject() as unknown as Item.OfType<'object'>;
+		i.system.containerId = context.containerUuid ?? '';
+
+		const equippedStates = {
+			notCarried: CONFIG.A5E.EQUIPPED_STATES.NOT_CARRIED,
+			carried: CONFIG.A5E.EQUIPPED_STATES.CARRIED,
+			equipped: CONFIG.A5E.EQUIPPED_STATES.EQUIPPED,
+		};
+
+		const droppedState = game.settings.get('a5e', 'droppedObjectEquippedState') as string;
+		if (droppedState in equippedStates) {
+			i.system.equippedState = equippedStates[droppedState as keyof typeof equippedStates];
+		}
+
+		const { EQUIPPED, CARRIED } = CONFIG.A5E.EQUIPPED_STATES;
+		if (i.system.equippedState === EQUIPPED) {
+			const equippedOfType = (type: string) =>
+				this.actor.items.filter(
+					(o: Item) => o.system.equippedState === EQUIPPED && o.system.objectType === type,
+				);
+
+			if (i.system.objectType === 'armor') {
+				const isUnderarmor = i.system.materialProperties?.includes('underarmor');
+				const slotTaken = equippedOfType('armor').some(
+					(o: Item) => !!o.system.materialProperties?.includes('underarmor') === !!isUnderarmor,
+				);
+				if (slotTaken) i.system.equippedState = CARRIED;
+			} else if (i.system.objectType === 'shield') {
+				if (equippedOfType('shield').length >= 2) i.system.equippedState = CARRIED;
+			}
+		}
+
+		const created = (await this.actor.createEmbeddedDocuments('Item', [i]))?.[0];
+		// Contents-only containers delete themselves on creation
+		if (!created) return;
+		if (created?.system?.contentsOnly) return;
+
+		await ContainerManager.updateContainer(created, context.containerUuid ?? '');
+	}
+
+	/** Handle dropping of a spell item */
+	async #onDropSpell(item: Item.OfType<'spell'>, context: SheetDropContext) {
+		const currentTab = this.tempSettings?.currentTab;
+
+		// Create Spell Scroll
+		if (currentTab === 'inventory') {
+			const spellLevel = item.system.level;
+
+			const { attackBonus, cost, craftingComponent, saveDC, rarity } =
+				CONFIG.A5E.scrollData[spellLevel];
+
+			const scroll = {
+				name: `Spell Scroll (${item.name})`,
+				img: 'icons/sundries/scrolls/scroll-writing-brown-gold.webp',
+				type: 'object',
+				system: {
+					actions: {},
+					craftingComponents: craftingComponent,
+					description: item.system.description,
+					price: { value: cost.value, denomination: cost.denomination, special: '' },
+					objectType: 'consumable',
+					rarity,
+				},
+			};
+
+			const scrollEffects: any[] = [];
+
+			scroll.system.actions = [...item.actions.values()].reduce((actions, _action) => {
+				const action = { ..._action };
+
+				// @ts-expect-error
+				action.effects = [...(_action.effects ?? [])].flatMap((id: string) => {
+					const effect = item.effects.get(id)?.toObject();
+					if (!effect) return [];
+
+					effect._id = foundry.utils.randomID();
+					scrollEffects.push(effect);
+					return [effect._id];
+				});
+
+				action.prompts = Object.entries(action?.prompts ?? {}).reduce(
+					(prompts, [key, _prompt]: [string, any]): object => {
+						const prompt = { ..._prompt };
+
+						if (prompt.type === 'savingThrow') {
+							prompt.saveDC.type = 'custom';
+							prompt.saveDC.bonus = saveDC;
+						}
+
+						prompts[key] = prompt;
+
+						return prompts;
+					},
+					{},
+				);
+
+				action.rolls = Object.entries(action?.rolls ?? {}).reduce(
+					(rolls, [key, _roll]: [string, any]): object => {
+						const roll = { ..._roll };
+
+						if (roll.type === 'attack') {
+							roll.ability = 'none';
+							roll.bonus = attackBonus.toString(10);
+						}
+
+						if (roll.scaling) {
+							delete roll.scaling;
+						}
+
+						rolls[key] = roll;
+
+						return rolls;
+					},
+					{},
+				);
+
+				// @ts-expect-error
+				action.consumers = {
+					[foundry.utils.randomID()]: {
+						itemId: '',
+						quantity: 1,
+						type: 'quantity',
+					},
+				};
+
+				actions[foundry.utils.randomID()] = action;
+				return actions;
+			}, {});
+
+			// @ts-expect-error
+			scroll.effects = scrollEffects;
+
+			// @ts-expect-error
+			const createdItem = (await this.actor.createEmbeddedDocuments('Item', [scroll]))?.[0];
+			if (!createdItem) return;
+
+			// Set itemId on consumer
+			const updateData = {};
+			// @ts-expect-error
+			Object.entries(createdItem.system.actions).forEach(([actionId, action]: [string, any]) => {
+				Object.entries(action.consumers ?? {}).forEach(([consumerId]) => {
+					updateData[`system.actions.${actionId}.consumers.${consumerId}.itemId`] = createdItem.id;
+				});
+			});
+
+			createdItem.update(updateData);
+			return;
+		}
+
+		// Update SpellBook Id
+		const { spellBookId } = context;
+
+		if (spellBookId) {
+			const spellBook = this.actor.spellBooks.get(spellBookId);
+			spellBook?.addSpell(item);
+		} else {
+			ui.notifications.warn('No Spell Book selected.');
+		}
+
+		return;
 	}
 
 	_sortEmbeddedAlphabetically(docs: any[], documentName: 'Item' | 'ActiveEffect', reverse = false) {
@@ -253,7 +444,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		this.document.updateEmbeddedDocuments(documentName, updateData);
 	}
 
-	_onSortItem(event, item) {
+	override _onSortItem(event, item) {
 		const items = this.actor.items;
 		const source = items.get(item.id);
 
@@ -309,186 +500,6 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		// Set data transfer
 		if (!dragData) return;
 		return event.dataTransfer?.setData('text/plain', JSON.stringify(dragData));
-	}
-
-	async #onDropDestiny(item: Item) {
-		if (item.type !== 'destiny') return;
-		if (this.actor.type !== 'character') {
-			ui.notifications.warn('Destiny documents can only be added to Characters.');
-			return;
-		}
-
-		await this.actor.setFlag('a5e', 'destinyFulfilled', false);
-
-		const uuids = [item.system.sourceOfInspiration, item.system.inspirationFeature];
-
-		const features = (await Promise.all(uuids.map((uuid) => fromUuid(uuid)))).filter((f) => f);
-
-		await this.actor.createEmbeddedDocuments('Item', [item, ...features]);
-	}
-
-	// TODO: Fix this
-	async #onDropObject(item: Item, options: DragDropOptions) {
-		console.log('Here');
-		if (item?.parent?.id === this.actor.id) {
-			ContainerManager.updateContainer(item, options.containerUuid ?? '');
-			return;
-		}
-
-		const i = item.toObject() as unknown as Item.OfType<'object'>;
-		i.system.containerId = options.containerUuid ?? '';
-
-		const equippedStates = {
-			notCarried: CONFIG.A5E.EQUIPPED_STATES.NOT_CARRIED,
-			carried: CONFIG.A5E.EQUIPPED_STATES.CARRIED,
-			equipped: CONFIG.A5E.EQUIPPED_STATES.EQUIPPED,
-		};
-
-		const droppedState = game.settings.get('a5e', 'droppedObjectEquippedState') as string;
-		if (droppedState in equippedStates) {
-			i.system.equippedState = equippedStates[droppedState as keyof typeof equippedStates];
-		}
-
-		const { EQUIPPED, CARRIED } = CONFIG.A5E.EQUIPPED_STATES;
-		if (i.system.equippedState === EQUIPPED) {
-			const equippedOfType = (type: string) =>
-				this.actor.items.filter(
-					(o: Item) => o.system.equippedState === EQUIPPED && o.system.objectType === type,
-				);
-
-			if (i.system.objectType === 'armor') {
-				const isUnderarmor = i.system.materialProperties?.includes('underarmor');
-				const slotTaken = equippedOfType('armor').some(
-					(o: Item) => !!o.system.materialProperties?.includes('underarmor') === !!isUnderarmor,
-				);
-				if (slotTaken) i.system.equippedState = CARRIED;
-			} else if (i.system.objectType === 'shield') {
-				if (equippedOfType('shield').length >= 2) i.system.equippedState = CARRIED;
-			}
-		}
-
-		const created = (await this.actor.createEmbeddedDocuments('Item', [i]))?.[0];
-		// Contents-only containers delete themselves on creation
-		if (!created) return;
-		if (created?.system?.contentsOnly) return;
-
-		await ContainerManager.updateContainer(created, options.containerUuid ?? '');
-	}
-
-	async #onDropSpell(item: Item, options: DragDropOptions) {
-		const currentTab = this.tempSettings?.currentTab;
-
-		// Create Spell Scroll
-		if (currentTab === 'inventory') {
-			const spellLevel = item.system.level;
-
-			const { attackBonus, cost, craftingComponent, saveDC, rarity } =
-				CONFIG.A5E.scrollData[spellLevel];
-
-			const scroll = {
-				name: `Spell Scroll (${item.name})`,
-				img: 'icons/sundries/scrolls/scroll-writing-brown-gold.webp',
-				type: 'object',
-				system: {
-					actions: {},
-					craftingComponents: craftingComponent,
-					description: item.system.description,
-					price: { value: cost.value, denomination: cost.denomination, special: '' },
-					objectType: 'consumable',
-					rarity,
-				},
-			};
-
-			const scrollEffects: any[] = [];
-
-			scroll.system.actions = [...item.actions.values()].reduce((actions, _action) => {
-				const action = { ..._action };
-
-				action.effects = [...(_action.effects ?? [])].flatMap((id: string) => {
-					const effect = item.effects.get(id)?.toObject();
-					if (!effect) return [];
-
-					effect._id = foundry.utils.randomID();
-					scrollEffects.push(effect);
-					return [effect._id];
-				});
-
-				action.prompts = Object.entries(action?.prompts ?? {}).reduce(
-					(prompts, [key, _prompt]: [string, any]): object => {
-						const prompt = { ..._prompt };
-
-						if (prompt.type === 'savingThrow') {
-							prompt.saveDC.type = 'custom';
-							prompt.saveDC.bonus = saveDC;
-						}
-
-						prompts[key] = prompt;
-
-						return prompts;
-					},
-					{},
-				);
-
-				action.rolls = Object.entries(action?.rolls ?? {}).reduce(
-					(rolls, [key, _roll]: [string, any]): object => {
-						const roll = { ..._roll };
-
-						if (roll.type === 'attack') {
-							roll.ability = 'none';
-							roll.bonus = attackBonus.toString(10);
-						}
-
-						if (roll.scaling) {
-							delete roll.scaling;
-						}
-
-						rolls[key] = roll;
-
-						return rolls;
-					},
-					{},
-				);
-
-				action.consumers = {
-					[foundry.utils.randomID()]: {
-						itemId: '',
-						quantity: 1,
-						type: 'quantity',
-					},
-				};
-
-				actions[foundry.utils.randomID()] = action;
-				return actions;
-			}, {});
-
-			scroll.effects = scrollEffects;
-
-			const createdItem = (await this.actor.createEmbeddedDocuments('Item', [scroll]))?.[0];
-			if (!createdItem) return;
-
-			// Set itemId on consumer
-			const updateData = {};
-			Object.entries(createdItem.system.actions).forEach(([actionId, action]: [string, any]) => {
-				Object.entries(action.consumers ?? {}).forEach(([consumerId]) => {
-					updateData[`system.actions.${actionId}.consumers.${consumerId}.itemId`] = createdItem.id;
-				});
-			});
-
-			createdItem.update(updateData);
-			return;
-		}
-
-		// Update SpellBook Id
-		const { spellBookId } = options;
-
-		if (spellBookId) {
-			const spellBook = this.actor.spellBooks.get(spellBookId);
-			spellBook?.addSpell(item);
-		} else {
-			ui.notifications.warn('No Spell Book selected.');
-		}
-
-		return;
 	}
 
 	async #getDragOptions(event: DragEvent, item?: Item) {
