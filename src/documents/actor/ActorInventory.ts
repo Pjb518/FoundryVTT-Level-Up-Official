@@ -70,7 +70,7 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 	findStackableItem(
 		item: Item.OfType<'object'>,
 		{ containerId = null }: { containerId?: string | null } = {},
-	) {
+	): Item.OfType<'object'> | null {
 		const testItem = item.clone();
 		if (!testItem.isType('object')) return null;
 
@@ -86,8 +86,63 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 			return notEquipped.length > 0 ? notEquipped[0] : candidates[0];
 		}
 
-		return candidates.at(0) ?? 0;
+		return candidates.at(0) ?? null;
+	}
+
+	/** Add items to the inventory */
+	async add(
+		itemOrItems: Item.OfType<'object'> | Item.OfType<'object'>[],
+		{ stack = true, render = true, container, keepId }: AddItemOptions = {},
+	) {
+		const items = Array.isArray(itemOrItems) ? itemOrItems : [itemOrItems];
+		const itemCreates: any[] = [];
+		const newQuantities: Record<string, number> = {};
+		const containerId = container?.id ?? null;
+		const resultIds: string[] = [];
+
+		for (const item of items) {
+			if (!item.isType('object')) continue;
+
+			if (stack) {
+				// @ts-expect-error
+				const source = ('_source' in item ? item._source : item) as Item.OfType<'object'>;
+				const stackableItem = this.findStackableItem(source, { containerId });
+				if (stackableItem) {
+					resultIds.push(stackableItem.id!);
+					newQuantities[stackableItem.id!] ??= stackableItem.system.quantity;
+					newQuantities[stackableItem.id!] ??= stackableItem.system.quantity;
+					continue;
+				}
+			}
+
+			const source = (item?.toObject() ??
+				foundry.utils.deepClone(item)) as unknown as Item.OfType<'object'>;
+
+			// Update id
+			source._id = keepId ? (source._id ?? foundry.utils.randomID()) : foundry.utils.randomID();
+
+			// Container Check?
+
+			itemCreates.push(source);
+			resultIds.push(source._id);
+		}
+
+		const itemUpdates = Object.entries(newQuantities).map(([id, quantity]) => ({
+			_id: id,
+			'system.quantity': quantity,
+		}));
+
+		await this.actor.applyGroupUpdate({ itemCreates, itemUpdates }, { render, keepId: true });
+
+		return resultIds.map((id) => this.actor.inventory.get(id, { strict: true }));
 	}
 }
+
+type AddItemOptions = {
+	stack?: boolean;
+	render?: boolean;
+	container?: Item.OfType<'object'>;
+	keepId?: boolean;
+};
 
 export { ActorInventory };

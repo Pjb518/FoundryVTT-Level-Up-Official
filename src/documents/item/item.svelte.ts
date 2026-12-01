@@ -1468,7 +1468,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		}
 
 		const thisData = this.toObject().system;
-		const otherData = this.toObject().system;
+		const otherData = item.toObject().system;
 
 		thisData.quantity = otherData.quantity;
 		thisData.equippedState = otherData.equippedState;
