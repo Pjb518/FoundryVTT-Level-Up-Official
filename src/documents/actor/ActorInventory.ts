@@ -1,4 +1,9 @@
-import { Currency, type CurrencyDenomination } from '#documents/item/Currency.ts';
+import * as R from 'remeda';
+import {
+	CURRENCY_DENOMINATIONS,
+	Currency,
+	type CurrencyDenomination,
+} from '#documents/item/Currency.ts';
 
 class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 	/** Reference to parent actor */
@@ -12,7 +17,7 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 		super(entries?.map((entry) => [entry.id, entry]));
 
 		this.actor = actor;
-		//
+
 		// @ts-expect-error
 		this.currency = new Currency(this.actor.system.currency);
 	}
@@ -58,10 +63,75 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 	}
 
 	/** Remove currency for actor and containers */
-	async removeCurrency(currency: Partial<Record<CurrencyDenomination, number>>) {
+	async removeCurrency(
+		currency: Partial<Record<CurrencyDenomination, number>>,
+		{ byValue = false }: { byValue?: boolean } = {},
+	) {
 		const availableCoins = this.allCurrency;
 		const toRemove = new Currency(currency).copperValue;
 		if (toRemove > availableCoins.copperValue) return false;
+
+		const { denominationRates } = CONFIG.A5E;
+
+		const addResult = R.mapToObj(CURRENCY_DENOMINATIONS, (d) => [d, 0]);
+		const removeResult = R.mapToObj(CURRENCY_DENOMINATIONS, (d) => [d, 0]);
+
+		// Step 1: Remove exact without conversion
+		for (const type of CURRENCY_DENOMINATIONS) {
+			const toRemove = Math.min(currency[type] ?? 0, availableCoins[type]);
+			removeResult[type] = toRemove;
+			availableCoins[type] -= toRemove;
+		}
+
+		let valueToRemove = new Currency(removeResult).copperValue;
+		if (valueToRemove && !byValue) return false;
+
+		if (byValue && valueToRemove) {
+			// Step 2: Remove by Conversion but not breaking
+			for (const [type, rate] of R.entries(denominationRates).toReversed()) {
+				const toRemove = Math.min(availableCoins[type], Math.floor(valueToRemove / rate));
+				if (!toRemove) continue;
+
+				removeResult[type] += toRemove;
+				availableCoins[type] -= toRemove;
+				valueToRemove -= toRemove * rate;
+			}
+
+			// Step 3: Select coins to remove from smallest to largest so we don't break a coin that is already removed
+			for (const [type, rate] of R.entries(R.pick(denominationRates, ['cp', 'sp', 'ep', 'gp']))) {
+				if (type !== 'ep' && (valueToRemove / rate) % 10 > availableCoins[type]) {
+					const toRemove = (valueToRemove / rate) % 10;
+					valueToRemove += (10 - toRemove) * rate;
+					addResult[type] += 10;
+					removeResult[type] += toRemove;
+				} else if (type === 'ep') {
+				} else {
+					const toRemove = (valueToRemove / rate) % 10;
+					valueToRemove -= toRemove * rate;
+					const newValue = availableCoins[type] - toRemove;
+					const extra = Math.min(valueToRemove / rate, Math.trunc(newValue / 10)) * 10;
+					removeResult[type] += toRemove + extra;
+					valueToRemove -= extra * rate;
+				}
+			}
+
+			removeResult.pp += valueToRemove / 1000;
+
+			// Step 4: Simplify
+			for (const type of CURRENCY_DENOMINATIONS) {
+				const min = Math.min(addResult[type], removeResult[type]);
+				addResult[type] -= min;
+				removeResult[type] -= min;
+			}
+		}
+
+		await this.addCurrency(addResult);
+
+		// Step 5: Resolve
+		const updates = this.actor.createGroupUpdate();
+
+		// Remove from actor first, then containers
+		// TODO:
 
 		return true;
 	}
