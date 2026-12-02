@@ -225,9 +225,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		if (!this.actor.isOwner) return null;
 		if (!this.isEditable) return null;
 
-		const isContainerAction = !!context.containerUuid || !!context.isMovingOut;
-
-		if (this.actor.uuid === item.parent?.uuid && !isContainerAction) {
+		if (this.actor.uuid === item.parent?.uuid) {
 			const result = await this._onSortItem(event, item);
 			return result?.length ? item : null;
 		}
@@ -448,13 +446,42 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 	override _onSortItem(event, item) {
 		const items = this.actor.items;
-		const source = items.get(item.id);
+		const source = items.get(item.id) as unknown as Item.Implementation;
 
 		// Confirm the drop target
 		const dropTarget = event.target.closest('[data-item-id]');
 		if (!dropTarget) return;
-		const target = items.get(dropTarget.dataset.itemId);
+		const target = items.get(dropTarget.dataset.itemId) as unknown as Item.Implementation;
+		if (!target) return;
 		if (source.id === target.id) return;
+
+		// Update container information
+		const isMovingOut = !!source.system.containerId && !target.system.containerId;
+		let isContainerAction = !!target.containerItems || !!target.system.containerId;
+
+		const isSameContainer =
+			source.system.containerId &&
+			target.system.containerId &&
+			source.system.containerId === target.system.containerId;
+
+		isContainerAction = isContainerAction && !isSameContainer;
+
+		if ((isContainerAction || isMovingOut) && source.type === 'object') {
+			if (isMovingOut) {
+				// @ts-expect-error
+				source.update({ 'system.containerId': '' });
+				return;
+			}
+
+			let containerId: string;
+			if (target.system.objectType === 'container') containerId = target.uuid!;
+			else if (target.system.containerId) containerId = target.system.containerId;
+			else containerId = '';
+
+			// @ts-expect-error
+			source.update({ 'system.containerId': containerId });
+			return;
+		}
 
 		// Identify sibling items based on adjacent HTML elements
 		// Note: Bypassing svelte css wrapper

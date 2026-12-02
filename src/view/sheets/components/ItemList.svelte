@@ -26,9 +26,7 @@
     if (actor.isParty()) return false;
     if (!item.reactive.actions) return false;
 
-    // @ts-expect-error
     if (item.reactive.actions?.count < 2) {
-      // @ts-expect-error
       return [...(item.actions?.values() ?? [])]?.some(
         (action) => action.uses?.value || action.uses?.max,
       );
@@ -51,12 +49,10 @@
 
   async function onConfigure() {
     if (actionId) {
-      // @ts-expect-error
       item.actions?.configure(actionId);
       return;
     }
 
-    // @ts-expect-error
     item.configureItem();
   }
 
@@ -123,6 +119,8 @@
         return 0;
 
       default:
+        // if (a.sort < b.sort) return -1;
+        // if (a.sort > b.sort) return 1;
         return 0;
     }
   }
@@ -130,7 +128,6 @@
   let actor: any = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
   let actorStore = $derived(actor.reactive.system);
-  // @ts-expect-error
   let itemStore = $derived(item.reactive.system);
 
   const { A5E } = CONFIG;
@@ -140,7 +137,6 @@
   let isGM = game.user?.isGM;
 
   let description = $derived.by(() =>
-    // @ts-expect-error
     getDescription(item.reactive)
       .then((data) => (description = data))
       .catch((err) => (description = err)),
@@ -163,8 +159,9 @@
     // @ts-expect-error
     item.reactive.flags.a5e?.showContainer ?? containerItems.length > 0,
   );
-  // @ts-expect-error
   let summaryData = $derived(getSummaryData(item.reactive, action));
+
+  let itemTypes = $derived(itemStore?.objectType === "container" ? ["container"] : []);
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -180,6 +177,7 @@
   draggable="true"
   data-document-uuid={item.uuid}
   data-item-id={item.id}
+  data-item-types={itemTypes}
   ondragstart={onDragStart}
   onclick={() => {
     showDescription = !showDescription;
