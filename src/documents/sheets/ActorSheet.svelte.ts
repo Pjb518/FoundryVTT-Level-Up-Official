@@ -263,7 +263,16 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	}
 
 	/** Handle dropping of objects */
-	async #onDropObject(event: DragEvent, item: Item, data: any, context: SheetDropContext) {
+	async #onDropObject(
+		event: DragEvent,
+		item: Item.OfType<'object'>,
+		data: any,
+		context: SheetDropContext,
+	) {
+		if (item.actor && item.actor?.uuid !== this.actor.uuid) {
+			return this.moveItemBetweenActors(event, item, this.actor, context);
+		}
+
 		const i = item.toObject() as unknown as Item.OfType<'object'>;
 		i.system.containerId = context.containerId ?? '';
 
@@ -296,7 +305,35 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			}
 		}
 
-		return (await this.actor.createEmbeddedDocuments('Item', [i]))?.[0];
+		return (
+			// @ts-expect-error
+			(
+				await this.actor.inventory.add(new Item.implementation(i), {
+					containerId: context.containerId,
+				})
+			)?.at(0)
+		);
+		// return (await this.actor.createEmbeddedDocuments('Item', [i]))?.[0];
+	}
+
+	/** Move an object from another actor */
+	protected async moveItemBetweenActors(
+		event: DragEvent,
+		item: Item.OfType<'object'>,
+		recipient: Actor.Implementation,
+		context: SheetDropContext = {},
+	) {
+		const sourceActor = item.actor;
+		if (!sourceActor) throw Error('Missing Actor');
+
+		// TODO: Trading via purchase
+
+		const containerId = context.containerId ?? '';
+		const stackable = !!recipient.inventory.findStackableItem(item._source, { containerId });
+		const mode = 'move';
+
+		const result = null;
+		// TODO:
 	}
 
 	/** Handle dropping of a spell item */

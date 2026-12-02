@@ -63,7 +63,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 	// *****************************************************************************************
 
-	constructor(data, context) {
+	constructor(data, context = {}) {
 		super(data, context);
 
 		this.dialogs ??= {
@@ -1494,7 +1494,11 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		}
 
 		const thisData = this.toObject().system;
-		const otherData = item.toObject().system;
+		const otherData =
+			item instanceof Item.implementation
+				? item.toObject().system
+				: // @ts-expect-error
+					foundry.utils.deepClone(item).system;
 
 		thisData.quantity = otherData.quantity;
 		thisData.equippedState = otherData.equippedState;

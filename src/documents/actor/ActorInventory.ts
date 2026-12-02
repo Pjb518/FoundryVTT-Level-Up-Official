@@ -141,7 +141,10 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 		item: Item.OfType<'object'>,
 		{ containerId = null }: { containerId?: string | null } = {},
 	): Item.OfType<'object'> | null {
-		const testItem = item.clone();
+		const testItem =
+			item instanceof Item.implementation
+				? item.clone()
+				: (new Item.implementation(foundry.utils.deepClone(item)) as Item.OfType<'object'>);
 		if (!testItem.isType('object')) return null;
 
 		const candidates = this.filter(
@@ -162,12 +165,12 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 	/** Add items to the inventory */
 	async add(
 		itemOrItems: Item.OfType<'object'> | Item.OfType<'object'>[],
-		{ stack = true, render = true, container, keepId }: AddItemOptions = {},
+		{ stack = true, render = true, container, keepId, ...options }: AddItemOptions = {},
 	) {
 		const items = Array.isArray(itemOrItems) ? itemOrItems : [itemOrItems];
 		const itemCreates: any[] = [];
 		const newQuantities: Record<string, number> = {};
-		const containerId = container?.id ?? null;
+		const containerId = container?.id ?? options.containerId ?? '';
 		const resultIds: string[] = [];
 
 		for (const item of items) {
@@ -180,7 +183,7 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 				if (stackableItem) {
 					resultIds.push(stackableItem.id!);
 					newQuantities[stackableItem.id!] ??= stackableItem.system.quantity;
-					newQuantities[stackableItem.id!] ??= stackableItem.system.quantity;
+					newQuantities[stackableItem.id!] += stackableItem.system.quantity;
 					continue;
 				}
 			}
@@ -212,6 +215,7 @@ type AddItemOptions = {
 	stack?: boolean;
 	render?: boolean;
 	container?: Item.OfType<'object'>;
+	containerId?: string;
 	keepId?: boolean;
 };
 
