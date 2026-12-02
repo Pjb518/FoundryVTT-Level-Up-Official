@@ -83,6 +83,9 @@
 
   let grant = $derived(item.reactive.system.grants[grantId]);
   let selectProperty = $derived(configObject[grantType]?.selectProperty);
+  let selectedValue = $derived(
+    selectProperty ? foundry.utils.getProperty(grant, selectProperty) : undefined,
+  );
 
   setContext("item", item);
   setContext("grantId", grantId);
@@ -140,23 +143,19 @@
         <select
           class="a5e-input a5e-input--slim a5e-input--fit"
           onchange={({ currentTarget }) =>
-            onUpdateValue(
-              `config.${configObject[grantType]?.selectProperty}`,
-              currentTarget.value,
-            )}
+            onUpdateValue(selectProperty, currentTarget.value)}
         >
           {#if selectProperty === "damageType"}
             <option
               value={null}
-              selected={grant[selectProperty] === "null" ||
-                grant[selectProperty] === null}
+              selected={selectedValue === "null" || selectedValue === null}
             >
               {localize("A5E.None")}
             </option>
           {/if}
 
           {#each Object.entries(configObject[grantType].selectTypes) as [key, name] (key)}
-            <option value={key} selected={grant[selectProperty] === key}>
+            <option value={key} selected={selectedValue === key}>
               {localize(name as string)}
             </option>
           {/each}

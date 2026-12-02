@@ -2036,30 +2036,38 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	async recoverExertionUsingHitDice(this: Actor.OfType<'character'>) {
 		const { current, max } = this.system.attributes.exertion;
 
-		// @ts-expect-error
-		const [lowestAvailableHitDie] = Object.entries(this.system.attributes.hitDice ?? {}).find(
+		const dieData = Object.entries(this.system.attributes.hitDice ?? {}).find(
 			// @ts-expect-error
 			([, { current: c, total: t }]) => c > 0 && t > 0,
 		);
 
-		if (!lowestAvailableHitDie) {
+		if (!dieData) {
 			ui.notifications.warn(`${this.name} has no hit dice remaining.`);
 			return;
 		}
 
-		const roll = new Roll('1d4');
+		const [lowestAvailableHitDie] = dieData;
+
+		// Apply hit dice bonuses that target exertion recovery
+		const bonusesManager = this.BonusesManager;
+		const override = bonusesManager?.getHitDiceOverrideFormula('exertion');
+		const modifiers = bonusesManager?.getHitDiceModifiers('exertion') ?? '';
+		const bonus = bonusesManager?.getHitDiceBonusFormula('exertion', 1) ?? '';
+		const formula = [override ? `(${override})` : `1d4${modifiers}`, bonus]
+			.filter(Boolean)
+			.join(' + ');
+
+		const size = Number.parseInt(lowestAvailableHitDie.slice(1), 10);
+		const roll = await new Roll(formula, { ...this.getRollData(), size }).evaluate();
 
 		// TODO: Chat Cards - Make the message prettier
-		await roll.toMessage();
+		await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this }) });
 		const newExertion = Math.min((current ?? 0) + (roll.total ?? 0), max);
-		const newHitDieCount = this.system.attributes.hitDice[lowestAvailableHitDie].current - 1;
 
+		await this.HitDiceManager.consumeHitDice({ [lowestAvailableHitDie]: 1 });
 		await this.update({
 			// @ts-expect-error
-			'system.attributes': {
-				'exertion.current': newExertion,
-				[`hitDice.${lowestAvailableHitDie}.current`]: newHitDieCount,
-			},
+			'system.attributes.exertion.current': newExertion,
 		});
 	}
 
