@@ -291,7 +291,9 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	get container(): Item.OfType<'object'> | null {
 		if (this.isType('object')) {
 			if (!this.system.containerId) return null;
+			// @ts-expect-error
 			if (this.actor) return this.actor.items.get(this.system.containerId) ?? null;
+			// @ts-expect-error
 			if (this.pack) return game.packs.get(this.pack)?.getDocument(this.system.containerId) ?? null;
 			return (game.items.get(this.system.containerId) as Item.OfType<'object'>) ?? null;
 		}

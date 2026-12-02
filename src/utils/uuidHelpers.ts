@@ -66,7 +66,9 @@ async function fromUuids<
 		)
 	).flat();
 
+	// @ts-expect-error
 	return R.sortBy([...packEmbeddedDocs, ...worldDocsAndCacheHits, ...packDocs], (d) =>
+		// @ts-expect-error
 		uuids.indexOf(d.uuid ?? ''),
 	);
 }

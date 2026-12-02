@@ -7,13 +7,11 @@
 
   async function deleteEquipment(uuid: string) {
     const child = await fromUuid(uuid);
-    await item.containerItems.remove(uuid);
-
-    const actor = item?.parent?.documentName === "Actor" ? item.parent : null;
-
-    if (!actor || !child) return;
-    if (actor.uuid !== item.parent?.uuid) return;
-    await child.update({ "system.containerId": "" });
+    if (item.actor) {
+      await child?.update({ "system.containerId": "" });
+      docs = getDocs();
+    }
+    else await item.containerItems?.removeRef(string);
   }
 
   function updateCurrency(denom: string, v: string) {
@@ -23,7 +21,7 @@
     updateDocumentDataFromField(item, `system.currency.${denom}`, updated);
   }
 
-  async function updateEquipment({ uuid }: { uuid: string }) {
+  async function add({ uuid }: { uuid: string }) {
     let child: any;
 
     try {
@@ -34,29 +32,45 @@
         return;
       }
 
-      if (item.isEmbedded) {
-        const d = doc.toObject() as unknown as Item.OfType<"object">;
-        d.system.containerId = item.uuid;
-        child = (await item.actor.createEmbeddedDocuments("Item", [d]))?.[0];
-      } else {
-        child = doc;
-      }
+      if (item.actor) {
+        if (doc.actor?.uuid === item.actor.uuid) {
+          // @ts-expect-error
+          await doc.update({ "system.containerId": item.uuid });
+        } else {
+          const d = doc.toObject() as unknown as Item.OfType<"object">;
+          d.system.containerId = item.uuid ?? "";
+          await item.actor.createEmbeddedDocuments("Item", [d]);
+        }
+
+      docs = getDocs();
+      } else item.containerItems?.addRef(uuid);
     } catch (err) {
-      console.error(err);
+      ui.notifications.error(String(err), { console: true });
       return;
     }
+  }
 
-    await item.containerItems.add(child.uuid);
+  function getDocs() {
+    itemStore;
+    if (item.actor) {
+      return [...(item.reactive.containerItems ?? [])].map((i) => [
+        i.id,
+        i,
+        i.system.quantity,
+      ]);
+    }
+
+    return (
+      item.reactive.containerItems?.rawEntries
+        .map(([id, e]) => [id, fromUuidSync(e.uuid), e.quantity])
+        .filter(([, d]) => !!d) ?? []
+    );
   }
 
   let item: Item.OfType<"object"> = getContext("item");
   let itemStore = $derived(item.reactive.system);
 
-  let docs = $derived(
-    Object.entries(itemStore.items ?? {})
-      .map(([id, e]: any) => [id, fromUuidSync(e.uuid), e.quantity])
-      .filter(([, d]: any) => !!d),
-  );
+  let docs = $derived(getDocs(itemStore));
 
   let coins = $derived(Object.entries(itemStore.currency ?? {}));
 </script>
@@ -94,11 +108,7 @@
   <hr />
 
   <section class="section-wrapper">
-    <DropArea
-      type="uuid"
-      documentType="Item"
-      onDocumentDropped={(value) => updateEquipment(value)}
-    />
+    <DropArea type="uuid" documentType="Item" onDocumentDropped={(value) => add(value)} />
 
     <ul class="a5e-document-list">
       {#each docs as [docId, doc, quantity]}
@@ -107,12 +117,12 @@
 
           <h3>{doc?.name}</h3>
 
-          {#if doc.isEmbedded}
+          {#if doc.actor}
             <div class="a5e-quantity-wrapper">
               <input
                 class="a5e-input a5e-input--slim a5e-input--small"
                 type="number"
-                id="{doc.uuid}-quantityOverride"
+                id="{doc.uuid}-quantity"
                 value={doc.system.quantity || 1}
                 min="1"
                 onchange={({ currentTarget }) => {
@@ -129,7 +139,7 @@
               <input
                 class="a5e-input a5e-input--slim a5e-input--small"
                 type="number"
-                id="{doc.uuid}-quantityOverride"
+                id="{doc.uuid}-quantity"
                 value={quantity || doc.system.quantity || 1}
                 min="1"
                 onchange={({ currentTarget }) => {
