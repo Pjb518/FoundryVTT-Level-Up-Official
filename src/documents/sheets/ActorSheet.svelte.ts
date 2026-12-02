@@ -145,6 +145,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	/** Core reads the drop data too late for uncached compendium items and doesn't pass drop zone context */
 	protected override async _onDrop(event: DragEvent): Promise<void> {
 		const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+		console.log('Here');
 		await this.handleDrop(R.isPlainObject(data) ? data : {}, event);
 	}
 
@@ -262,7 +263,8 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 	// TODO: Fix this
 	/** Handle dropping of objects */
-	async #onDropObject(item: Item, context: SheetDropContext) {
+	async #onDropObject(event: DragEvent, item: Item, data: any, context: SheetDropContext) {
+		console.log(item);
 		if (item?.parent?.id === this.actor.id) {
 			ContainerManager.updateContainer(item, context.containerUuid ?? '');
 			return;
@@ -305,7 +307,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		if (!created) return;
 		if (created?.system?.contentsOnly) return;
 
-		await ContainerManager.updateContainer(created, context.containerUuid ?? '');
+		// await ContainerManager.updateContainer(created, context.containerUuid ?? '');
 	}
 
 	/** Handle dropping of a spell item */

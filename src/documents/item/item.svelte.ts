@@ -2003,15 +2003,12 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		if (this.system.objectType === 'container') {
 			if (this.parent?.documentName === 'Actor') {
 				if (this.system.contentsOnly) {
-					await ContainerManager.unpackContainerOnActor(this.parent, this);
+					await ContainerManager.unpackOnActor(this.parent, this);
 					return;
 				} else {
-					await ContainerManager.createContainerOnActor(this.parent, this);
+					// await ContainerManager.createContainerOnActor(this.parent, this);
+					await ContainerManager.createOnActor(this.parent, this);
 				}
-			} else if (this.pack) {
-				// Do Nothing
-			} else {
-				await ContainerManager.createContainerOnSidebar(this);
 			}
 		}
 

@@ -1,3 +1,5 @@
+import { fromUuids } from '#utils/uuidHelpers.ts';
+
 type ObjectA5E = Item.OfType<'object'>;
 type ContainerItemData = ObjectA5E['system']['items'][string];
 
@@ -64,7 +66,11 @@ class ContainerManager extends Collection<ObjectA5E> {
 		return docs.filter(Boolean) as ObjectA5E[];
 	}
 
-	/** Gets all the items of the container including sub containers.  */
+	/**
+	 * Gets all the items of the container including sub containers.
+	 *
+	 * @deprecated
+	 */
 	get allItems(): ObjectA5E[] {
 		const item = this.#item;
 		const parent = item.parent;
@@ -100,6 +106,11 @@ class ContainerManager extends Collection<ObjectA5E> {
 		const contents = this.allItems as ObjectA5E[];
 
 		return contents.reduce((acc, i) => acc + i.system.quantity, 0);
+	}
+
+	/** Get raw data if any of items */
+	get rawEntries() {
+		return Object.entries(this.#item.system.items ?? {});
 	}
 
 	/** Gets the total weight of the container. Can be a promise if in pack  */
@@ -165,7 +176,7 @@ class ContainerManager extends Collection<ObjectA5E> {
 	/** ---------------------------------- */
 
 	/** Add a reference to this container to import on create */
-	async addRef(uuid: string, data: ContainerItemData = {}) {
+	async addRef(uuid: string, data = {} as ContainerItemData) {
 		const obj = await fromUuid<ObjectA5E>(uuid);
 		if (!obj) {
 			ui.notifications.error(`Could not find object with uuid: ${uuid}`);
@@ -219,43 +230,63 @@ class ContainerManager extends Collection<ObjectA5E> {
 	//  Static Methods
 	/** ---------------------------------- */
 
-	/** Create a container on an actor */
-	static async createContainerOnActor(actor: Actor, item: Item.OfType<'object'>): Promise<any> {
-		await item.containerItems?.clean();
+	/** Create a container with its items on an actor */
+	static async createOnActor(
+		actor: Actor.Implementation,
+		item: ObjectA5E,
+		options: { containerId?: string } = {},
+	) {
+		if (item.system.objectType !== 'container') {
+			ui.notifications.error('Unpacking item is not a container');
+			return;
+		}
 
-		const containerData = foundry.utils.duplicate(Object.values(item.system.items));
-
-		// Empty container
-		await item.containerItems?.removeAll();
-
-		const items: ObjectA5E[] = [];
-
-		await Promise.all(
-			containerData.map(async ({ quantity, uuid }) => {
-				const d = await fromUuid<Item.OfType<'object'>>(uuid);
-				if (!d) return;
-
-				const doc = d.toObject() as unknown as ObjectA5E;
-				// @ts-expect-error
-				delete doc._id;
-
-				doc.system.containerId = item.uuid!;
-				doc.system.quantity = quantity || doc.system.quantity;
-
-				// Update compendium source
-				if (uuid.startsWith('Compendium')) doc._stats.compendiumSource = uuid;
-
-				items.push(doc);
-			}),
+		const entries = Object.values(item.system.items ?? {});
+		const uuids = entries.map((e) => e.uuid);
+		const items = (await fromUuids<ObjectA5E>(uuids)).filter(
+			(i) => i.documentName === 'Item' && i.type === 'object',
 		);
 
-		const newItemUuids =
-			items.length > 0
-				? (await actor.createEmbeddedDocuments('Item', items)).map((i: any) => i.uuid)
-				: [];
+		if (entries.length !== items.length) {
+			ui.notifications.warn(`A5E | Some items from ${item.name} were not found`);
+		}
 
-		await item.containerItems?.addMulti(newItemUuids);
-		return item;
+		// @ts-expect-error
+		const createData: ObjectA5E[] = await items.reduce(async (promise: Promise<any[]>, i, idx) => {
+			const prepared = await promise;
+			const clone = i.toObject();
+			const entry = entries[idx];
+
+			clone.system.containerId = options.containerId ?? item.uuid ?? '';
+			if (clone.system.objectType !== 'container') {
+				clone.system.quantity = entry.quantity || entry.quantityOverride || 1;
+			}
+
+			prepared.push(clone);
+			return prepared;
+		}, []);
+
+		return actor.createEmbeddedDocuments('Item', createData);
+	}
+
+	/** Adds a container to an actor with only its contents. */
+	static async unpackOnActor(actor: Creature, item: ObjectA5E) {
+		if (item.system.objectType !== 'container') {
+			ui.notifications.error('Unpacking item is not a container.');
+			return;
+		}
+
+		await this.createOnActor(actor, item, { containerId: '' });
+
+		// Unpack Currency
+		if (actor.isCreature()) {
+			const currency = item.system.currency ?? {};
+			const updatedCurrency = actor.inventory.currency.plus(currency);
+
+			await actor.update({ system: { currency: updatedCurrency.toObject() } });
+		}
+
+		await item.delete();
 	}
 
 	/** Creates items from a container onto an Actor */
