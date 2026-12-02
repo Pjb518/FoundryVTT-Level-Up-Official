@@ -61,15 +61,7 @@
       currentTarget: EventTarget & HTMLLIElement;
     },
   ) {
-    const dragData = item.toDragData();
-    if (!dragData) return;
-
-    // @ts-expect-error
-    dragData.actorId = item?.parent.id;
-    // @ts-expect-error
-    if (actionId) dragData.actionId = actionId;
-
-    return event.dataTransfer?.setData("text/plain", JSON.stringify(dragData));
+    return sheet._onDragStart(event);
   }
 
   async function getDescription(item: Item) {
@@ -127,6 +119,7 @@
 
   let actor: any = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let sheet: any = getContext("sheet");
   let actorStore = $derived(actor.reactive.system);
   let itemStore = $derived(item.reactive.system);
 
@@ -160,8 +153,6 @@
     item.reactive.flags.a5e?.showContainer ?? containerItems.length > 0,
   );
   let summaryData = $derived(getSummaryData(item.reactive, action));
-
-  let itemTypes = $derived(itemStore?.objectType === "container" ? ["container"] : []);
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -177,7 +168,10 @@
   draggable="true"
   data-document-uuid={item.uuid}
   data-item-id={item.id}
-  data-item-types={itemTypes}
+  data-action-id={actionId}
+  data-container-id={item.system.objectType === "container"
+    ? item.uuid
+    : item.system.containerId || ""}
   ondragstart={onDragStart}
   onclick={() => {
     showDescription = !showDescription;

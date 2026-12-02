@@ -145,7 +145,6 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	/** Core reads the drop data too late for uncached compendium items and doesn't pass drop zone context */
 	protected override async _onDrop(event: DragEvent): Promise<void> {
 		const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
-		console.log('Here');
 		await this.handleDrop(R.isPlainObject(data) ? data : {}, event);
 	}
 
@@ -182,7 +181,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 				return (await this._onDropActiveEffect(event, document)) ?? null;
 			case 'Actor':
 				// @ts-expect-error
-				return (await this._onDropActor(event, document, data, context)) ?? null;
+				return (await this._onDropActor(event, document)) ?? null;
 			case 'Item':
 				// @ts-expect-error
 				return (await this._onDropItem(event, document, data, context)) ?? null;
@@ -196,12 +195,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 	/** @inheritdoc */
 	// @ts-expect-error
-	override async _onDropActor(
-		event: DragEvent,
-		actor: Actor.Implementation,
-		data: Record<string, unknown>,
-		context: SheetDropContext,
-	) {
+	override async _onDropActor(event: DragEvent, actor: Actor.Implementation) {
 		if (this.actor.type !== 'vehicle') return super._onDropActor?.(event, actor);
 		if (!this.actor.isOwner) return null;
 
@@ -262,11 +256,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	// TODO: Fix this
 	/** Handle dropping of objects */
 	async #onDropObject(event: DragEvent, item: Item, data: any, context: SheetDropContext) {
-		console.log(item);
-		if (item?.parent?.id === this.actor.id) {
-			ContainerManager.updateContainer(item, context.containerUuid ?? '');
-			return;
-		}
+		console.log(context);
 
 		const i = item.toObject() as unknown as Item.OfType<'object'>;
 		i.system.containerId = context.containerUuid ?? '';
@@ -277,7 +267,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			equipped: CONFIG.A5E.EQUIPPED_STATES.EQUIPPED,
 		};
 
-		const droppedState = game.settings.get('a5e', 'droppedObjectEquippedState') as string;
+		const droppedState = game.settings.get('a5e', 'droppedObjectEquippedState');
 		if (droppedState in equippedStates) {
 			i.system.equippedState = equippedStates[droppedState as keyof typeof equippedStates];
 		}
@@ -418,7 +408,11 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		}
 
 		// Update SpellBook Id
-		const { spellBookId } = context;
+		const spellBookId =
+			context.spellBookId ??
+			this.tempSettings?.currentSpellBook ??
+			this.actor?.spellBooks?.default?._id ??
+			'';
 
 		if (spellBookId) {
 			const spellBook = this.actor.spellBooks.get(spellBookId);
@@ -491,6 +485,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		const siblings = [];
 		for (const element of children) {
 			const siblingId = element.dataset.itemId;
+			// @ts-expect-error
 			if (siblingId && siblingId !== source.id) siblings.push(items.get(element.dataset.itemId));
 		}
 
@@ -501,6 +496,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		});
 		const updateData = sortUpdates.map((u) => {
 			const update = u.update;
+			// @ts-expect-error
 			update._id = u.target._id;
 			return update;
 		});
@@ -510,70 +506,48 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	}
 
 	override async _onDragStart(event: DragEvent) {
-		const target = event.currentTarget!;
-		if ('link' in event.target?.dataset) return;
-		let dragData;
+		const target = event.currentTarget! as HTMLElement;
+		if ('link' in (target?.dataset ?? {})) return;
+		let dragData: any;
 
 		// Owned Items
 		if (target.dataset.itemId) {
 			const item = this.actor.items.get(target.dataset.itemId);
-			dragData = item.toDragData();
+			dragData = item?.toDragData();
+			dragData.actorId = item?.actor?.id;
 		}
 
 		// Active Effect
 		if (target.dataset.effectId) {
 			const effect = this.actor.effects.get(target.dataset.effectId);
-			dragData = effect.toDragData();
+			dragData = effect?.toDragData();
 		}
+
+		// Action Id
+		if (target.dataset.actionId) {
+			dragData ??= {};
+			dragData.actionId = target.dataset.actionId;
+		}
+
+		// Exiting here because we don't really have an item to move
+		if (!dragData) return;
+
+		// Container Id
+		if (target.dataset.containerId) dragData.containerId = target.dataset.containerId;
+
+		// Current spellbook
+		dragData.spellBookId =
+			this.tempSettings?.currentSpellBook ?? this.actor?.spellBooks?.default?._id ?? '';
 
 		// Set data transfer
-		if (!dragData) return;
 		return event.dataTransfer?.setData('text/plain', JSON.stringify(dragData));
-	}
-
-	async #getDragOptions(event: DragEvent, item?: Item) {
-		const transferData = event.dataTransfer?.getData('text/plain');
-		let dragData;
-
-		if (transferData) {
-			try {
-				dragData = JSON.parse(transferData);
-			} catch (e) {
-				console.warn('Failed to parse drag data:', e);
-			}
-		}
-
-		if (!dragData && item) {
-			dragData = item.toDragData?.() || { uuid: item.uuid };
-		}
-
-		const options = {} as DragDropOptions;
-
-		const currentSpellBook: string =
-			this.tempSettings?.currentSpellBook ?? this.actor?.spellBooks?.default?._id;
-
-		const target = event.target?.closest('.a5e-item');
-		const targetUUID = target?.getAttribute('data-document-uuid');
-		const targetItem = await fromUuid(targetUUID);
-
-		const isContainer = targetItem?.system?.objectType === 'container';
-		const containerId = isContainer ? targetUUID : targetItem?.system?.containerId;
-		const isMovingOut = item.system?.containerId && !containerId;
-
-		if (containerId || isMovingOut) {
-			options.isMovingOut = isMovingOut;
-			options.containerUuid = containerId ?? '';
-		}
-
-		options.spellBookId = currentSpellBook;
-		options.actionId = dragData.actionId;
-		return options;
 	}
 
 	override async _renderFrame(options) {
 		const frame = await super._renderFrame(options);
 		if (!this.hasFrame) return frame;
 
+		// @ts-expect-error
 		const docSource = CONFIG.A5E.products?.[this.actor?.system.source];
 		if (docSource) {
 			const sourceLink = document.createElement('button');
@@ -623,13 +597,6 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	}
 }
 
-interface DragDropOptions {
-	actionId?: string;
-	spellBookId?: string;
-	containerUuid?: string;
-	isMovingOut?: boolean;
-}
-
 interface SheetPermissions {
 	/** The sheet allows edits (core `isEditable`: owner, not in a locked compendium) */
 	editable: boolean;
@@ -643,12 +610,6 @@ interface SheetPermissions {
 	observer: boolean;
 }
 
-interface ActorSheetState {
-	permissions: SheetPermissions;
-	name: string;
-	img: string;
-}
-
 interface SheetDropContext {
 	/** An action is being dragged. */
 	actionId?: string;
@@ -656,11 +617,4 @@ interface SheetDropContext {
 	spellBookId?: string;
 	/** A container to place the item into. */
 	containerUuid?: string;
-	/**
-	 * Moving out of a container?
-	 * @deprecated
-	 */
-	isMovingOut?: boolean;
-	/** Drop Landed on inventory tab. Convert spells to scrolls. */
-	inventory?: boolean;
 }
