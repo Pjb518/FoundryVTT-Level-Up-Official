@@ -6,8 +6,6 @@ type ContainerItemData = ObjectA5E['system']['items'][string];
 class ContainerManager extends Collection<ObjectA5E> {
 	#item: ObjectA5E;
 
-	// rawData: Record<string, ObjectA5E['system']['items'][string]>
-
 	constructor(item: ObjectA5E) {
 		if (!item) {
 			throw Error('Item is required to create a ContainerManager');
@@ -46,7 +44,6 @@ class ContainerManager extends Collection<ObjectA5E> {
 
 	/**
 	 * Gets the items of the container.
-	 * @deprecated
 	 */
 	get items(): ObjectA5E[] {
 		const item = this.#item;
@@ -55,21 +52,11 @@ class ContainerManager extends Collection<ObjectA5E> {
 		if (!parent) return [];
 		if (parent.pack) return [];
 
-		const docUuids = [...this.values()].map((e) => e.uuid);
-
-		if (parent.isEmbedded) {
-			const docs = docUuids.map((uuid) => fromUuidSync<ObjectA5E>(uuid));
-			return docs.filter(Boolean) as ObjectA5E[];
-		}
-
-		const docs = docUuids.map((uuid) => fromUuidSync<ObjectA5E>(uuid));
-		return docs.filter(Boolean) as ObjectA5E[];
+		return [...this];
 	}
 
 	/**
 	 * Gets all the items of the container including sub containers.
-	 *
-	 * @deprecated
 	 */
 	get allItems(): ObjectA5E[] {
 		const item = this.#item;
@@ -270,7 +257,7 @@ class ContainerManager extends Collection<ObjectA5E> {
 	}
 
 	/** Adds a container to an actor with only its contents. */
-	static async unpackOnActor(actor: Creature, item: ObjectA5E) {
+	static async unpackOnActor(actor: Actor.Implementation, item: ObjectA5E) {
 		if (item.system.objectType !== 'container') {
 			ui.notifications.error('Unpacking item is not a container.');
 			return;
@@ -287,132 +274,6 @@ class ContainerManager extends Collection<ObjectA5E> {
 		}
 
 		await item.delete();
-	}
-
-	/** Creates items from a container onto an Actor */
-	static async unpackContainerOnActor(actor: Creature, item: ObjectA5E): Promise<void> {
-		const containerData: ContainerItemData[] = Object.values(item.system.items ?? {});
-
-		const items: ObjectA5E[] = [];
-
-		await Promise.all(
-			containerData.map(async ({ quantity, uuid }) => {
-				const d = await fromUuid<Item.OfType<'object'>>(uuid);
-				if (!d) return;
-
-				const doc = d.toObject() as unknown as ObjectA5E;
-				// @ts-expect-error
-				delete doc._id;
-
-				doc.system.containerId = '';
-				doc.system.quantity = quantity || doc.system.quantity;
-
-				// Update compendium source
-				if (uuid.startsWith('Compendium')) doc._stats.compendiumSource = uuid;
-
-				items.push(doc);
-			}),
-		);
-
-		if (items.length > 0) await actor.createEmbeddedDocuments('Item', items);
-
-		// Unpack any currency
-		if (actor.isCreature()) {
-			const currency = item.system.currency ?? {};
-			const actorCurrency = actor.system.currency ?? {};
-			const updatedCurrency: Record<string, any> = {};
-
-			Object.keys(CONFIG.A5E.currencyDenominations).forEach((key) => {
-				if (!currency[key]) return;
-				updatedCurrency[key] = (actorCurrency[key] ?? 0) + currency[key];
-			});
-
-			// @ts-expect-error
-			actor.update({ 'system.currency': updatedCurrency });
-		}
-
-		await item.delete();
-	}
-
-	/** Creates a container on the sidebar */
-	static async createContainerOnSidebar(
-		item: ObjectA5E,
-		folderId: string | null = null,
-	): Promise<any> {
-		folderId = folderId || item.folder?._id || null;
-
-		await item.containerItems?.clean();
-		const containerData: ContainerItemData[] = foundry.utils.duplicate(
-			Object.values(item.system.items),
-		);
-
-		// Empty container
-		await item.containerItems?.removeAll();
-
-		const items: ObjectA5E[] = [];
-
-		await Promise.all(
-			containerData.map(async ({ quantity, uuid }) => {
-				const d = await fromUuid<Item.OfType<'object'>>(uuid);
-				if (!d) return;
-
-				const doc = d.toObject() as unknown as ObjectA5E;
-				// @ts-expect-error
-				delete doc._id;
-
-				doc.system.containerId = item.uuid!;
-				doc.system.quantity = quantity || doc.system.quantity;
-
-				// Update compendium source
-				if (uuid.startsWith('Compendium')) doc._stats.compendiumSource = uuid;
-
-				// @ts-expect-error
-				if (folderId) doc.folder = folderId;
-
-				items.push(doc);
-			}),
-		);
-
-		const ids = (await Item.createDocuments(items)).map((i: any) => i.uuid);
-		await item.containerItems?.addMulti(ids);
-
-		if (folderId) await item.update({ folder: folderId });
-		return item;
-	}
-
-	/** A helper to help with updating container items */
-	static async updateContainer(item: ObjectA5E, containerUuid: string) {
-		if (containerUuid === item.uuid) return;
-
-		// Clear out container
-		if (!containerUuid) {
-			const container = await fromUuid<ObjectA5E>(item.system.containerId);
-			// @ts-expect-error
-			await item.update({ 'system.containerId': '' });
-
-			if (!container) return;
-			await container.containerItems?.remove(item.uuid!);
-			return;
-		}
-
-		// Remove from old container
-		const old = await fromUuid<ObjectA5E>(item.system.containerId);
-		if (old) await old.containerItems?.remove(item.uuid!);
-
-		const container = await fromUuid<ObjectA5E>(containerUuid);
-
-		if (
-			container?.system?.objectType !== 'container' ||
-			container?.parent?.id !== item.parent?.id
-		) {
-			// @ts-expect-error
-			await item.update({ 'system.containerId': '' });
-			return;
-		}
-
-		// @ts-expect-error
-		await item.update({ 'system.containerId': containerUuid });
-		await container.containerItems?.add(item.uuid!);
 	}
 }
 

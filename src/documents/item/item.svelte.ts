@@ -303,7 +303,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	get containerItemNames() {
 		if (!this.containerItems) return '';
 
-		const names = this.containerItems.allItems.map((i) => i.name);
+		const names = this.containerItems.map((i) => i.name);
 		return names.join(', ');
 	}
 
@@ -312,7 +312,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		if (this.isType('object')) {
 			if (this.system.objectType !== 'container') return [] as Item.OfType<'object'>[];
 
-			return (this.containerItems?.items ?? []) as Item.OfType<'object'>[];
+			return [...(this.containerItems ?? [])] as Item.OfType<'object'>[];
 		}
 
 		return [] as Item.OfType<'object'>[];
@@ -749,6 +749,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		const newItem = foundry.utils.deepClone(this);
 		newItem.name = `${newItem.name} (Copy)`;
 
+		// @ts-expect-error
 		if (this.isType('object')) create = await this.duplicateObject(newItem);
 
 		if (create === false) return;
@@ -766,9 +767,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		// This is done here because we don't want to call super
 		if (this.system.objectType === 'container') {
-			if (!this.actor) return true;
-
-			await ContainerManager.createContainerOnActor(this.actor, newItem);
+			// We don't duplicate containers
 			return false;
 		}
 	}
@@ -2006,7 +2005,6 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 					await ContainerManager.unpackOnActor(this.parent, this);
 					return;
 				} else {
-					// await ContainerManager.createContainerOnActor(this.parent, this);
 					await ContainerManager.createOnActor(this.parent, this);
 				}
 			}
@@ -2097,22 +2095,8 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		// Clean up items if container is deleted
 		if (this.parent?.documentName === 'Actor' && this.system.objectType === 'container') {
-			const items = Object.values(this.system.items ?? {}).map(({ uuid }) =>
-				fromUuidSync<Item.OfType<'object'>>(uuid),
-			);
-
-			const updates = items
-				.filter((i) => !!i && i.parent?.id === this.parent.id)
-				.map((i) => ({ _id: i?.id, 'system.containerId': '' }));
-
-			if (updates.length > 0) {
-				await this.parent?.updateEmbeddedDocuments('Item', updates);
-			}
+			this.containerItems?.ejectContents();
 		}
-
-		// Clean up container if item is deleted
-		const container = await fromUuid<Item.OfType<'object'>>(this.system.containerId);
-		if (container) await container?.containerItems?.delete(this.uuid!);
 	}
 
 	/** ---------------------------------- */
