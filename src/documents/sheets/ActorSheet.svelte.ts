@@ -1,6 +1,5 @@
 import * as R from 'remeda';
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
-import { ContainerManager } from '#managers/ContainerManager.ts';
 import {
 	type ActorSheetTempSetting,
 	actorSheetTempSettings,
@@ -46,9 +45,9 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		this.root = root;
 		// this.actor = actor.document.isToken ? actor.document.parent?.actor : actor.document;
 
-		actorSheetTempSettings[this.actor.uuid] ??= {} as ActorSheetTempSetting;
+		actorSheetTempSettings[this.actor.uuid!] ??= {} as ActorSheetTempSetting;
 
-		this.tempSettings = actorSheetTempSettings[this.actor.uuid];
+		this.tempSettings = actorSheetTempSettings[this.actor.uuid!];
 	}
 
 	/** ---------------------------------- */
@@ -158,6 +157,16 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		// @ts-expect-error
 		if (Hooks.call('dropActorSheetData', actor, this, data) === false) return;
 
+		// Add spell book and container id to context
+		console.log('here');
+		// @ts-expect-error
+		const target = event.target?.closest('.a5e-item') as HTMLElement;
+		if (target) {
+			context.containerId = target.dataset?.containerId;
+			context.spellBookId =
+				this.tempSettings?.currentSpellBook ?? this.actor?.spellBooks?.default?._id ?? undefined;
+		}
+
 		// @ts-expect-error
 		const documentClass = foundry.utils.getDocumentClass(data.type);
 		if (documentClass) {
@@ -253,13 +262,10 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		await this.actor.createEmbeddedDocuments('Item', [item, ...features]);
 	}
 
-	// TODO: Fix this
 	/** Handle dropping of objects */
 	async #onDropObject(event: DragEvent, item: Item, data: any, context: SheetDropContext) {
-		console.log(context);
-
 		const i = item.toObject() as unknown as Item.OfType<'object'>;
-		i.system.containerId = context.containerUuid ?? '';
+		i.system.containerId = context.containerId ?? '';
 
 		const equippedStates = {
 			notCarried: CONFIG.A5E.EQUIPPED_STATES.NOT_CARRIED,
@@ -290,12 +296,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			}
 		}
 
-		const created = (await this.actor.createEmbeddedDocuments('Item', [i]))?.[0];
-		// Contents-only containers delete themselves on creation
-		if (!created) return;
-		if (created?.system?.contentsOnly) return;
-
-		// await ContainerManager.updateContainer(created, context.containerUuid ?? '');
+		return (await this.actor.createEmbeddedDocuments('Item', [i]))?.[0];
 	}
 
 	/** Handle dropping of a spell item */
@@ -616,5 +617,5 @@ interface SheetDropContext {
 	/** Drop landed on a spell book. Add to it. */
 	spellBookId?: string;
 	/** A container to place the item into. */
-	containerUuid?: string;
+	containerId?: string;
 }
