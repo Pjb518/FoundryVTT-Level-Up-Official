@@ -9,15 +9,30 @@ export function registerKeybindings() {
 		name: 'Open/Close Party Sheet',
 		editable: [{ key: 'KeyP' }],
 		onDown: () => {
-			if (
-				!game.user.isGM &&
-				//@ts-expect-error
-				!game.settings.get('a5e', 'playersCanAccessPartyViewer')
-			) {
-				return;
+			// if (
+			// 	!game.user.isGM &&
+			// 	//@ts-expect-error
+			// 	!game.settings.get('a5e', 'playersCanAccessPartyViewer')
+			// ) {
+			// 	return;
+			// }
+
+			// renderPartyViewer(true);
+
+			const parties = game.actors.filter((a) => a.type === 'party');
+			if (!parties.length) return;
+
+			if (game.user.isGM) {
+				parties.at(0)?.sheet?.render({ force: true });
 			}
 
-			renderPartyViewer(true);
+			// Find party sheet
+			const char = game.user.character;
+			if (!char) return;
+
+			const party = parties.find((p) => p.system.details.members.has(char.uuid));
+			if (!party) return;
+			party.sheet?.render({ force: true });
 		},
 	});
 

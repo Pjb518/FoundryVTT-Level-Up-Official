@@ -104,6 +104,7 @@ const characterSchema = () => ({
 		ideals: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		goals: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		notes: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
+		party: new fields.StringField({ required: true, nullable: false, initial: '' }),
 		prestige: new fields.NumberField({ required: true, initial: 1, integer: true }),
 		skinColor: new fields.StringField({ required: true, initial: '' }),
 		weight: new fields.StringField({ required: true, initial: '' }),
