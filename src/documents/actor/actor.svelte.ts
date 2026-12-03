@@ -2431,6 +2431,19 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	// Helpers
 	/** ================================================================= */
 
+	/** Modify based on actor type. */
+	override canUserModify(...[user, action, data]: Parameters<Actor['canUserModify']>): boolean {
+		const result = super.canUserModify(user, action, data);
+
+		if (this.isParty()) {
+			return (
+				result || (action === 'update' && this.members.some((m) => m.canUserModify(user, action)))
+			);
+		}
+
+		return result;
+	}
+
 	/** Can a user loot this actor? Same as update modification permission but overridable by subclasses */
 	isLootableBy(user: User): boolean {
 		return this.canUserModify(user, 'update');
@@ -2443,7 +2456,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		targetActor: Actor.Implementation,
 		sourceItem: Item.Implementation,
 		quantity: number,
-		containerId: string,
+		containerId: string | undefined = undefined,
 		newStack = false,
 		isPurchase: boolean = false,
 	) {

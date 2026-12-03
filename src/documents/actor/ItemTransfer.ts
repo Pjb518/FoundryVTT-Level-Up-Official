@@ -72,7 +72,7 @@ class ItemTransfer implements ItemTransferData {
 			this.mode === 'purchase',
 		);
 
-		// this.#sendMessage(requester, sourceActor, targetActor, targetItem);
+		this.#sendMessage(requester, sourceActor, targetActor, targetItem);
 	}
 
 	#getActor(tokenId: string | undefined, actorId: string): Actor.Implementation | null {
@@ -92,6 +92,24 @@ class ItemTransfer implements ItemTransferData {
 	/** Get target actor */
 	#getTarget(): Actor.Implementation | null {
 		return this.#getActor(this.target.tokenId, this.target.actorId);
+	}
+
+	async #sendMessage(
+		requester: User,
+		sourceActor: Creature,
+		targetActor: Creature,
+		item: Item.OfType<'object'>,
+	) {
+		const content = `${item.name} has been transferred from ${sourceActor.name} to ${targetActor.name}`;
+
+		const chatData = {
+			author: requester.id,
+			speaker: { alias: sourceActor.name },
+			style: CONST.CHAT_MESSAGE_STYLES.EMOTE,
+			content,
+		};
+
+		await ChatMessage.implementation.create(chatData);
 	}
 }
 

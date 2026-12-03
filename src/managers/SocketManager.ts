@@ -1,3 +1,5 @@
+import { ItemTransfer, type ItemTransferData } from '#documents/actor/ItemTransfer.ts';
+
 class SocketManager {
 	#identifier = 'system.a5e';
 
@@ -16,6 +18,13 @@ class SocketManager {
 			const sender = game.users.get(userId, { strict: true });
 
 			switch (message.request) {
+				case 'itemTransfer':
+					if (game.user.isActiveGM) {
+						console.debug(`A5E | Received item transfer request from ${sender.name}`);
+						const transfer = new ItemTransfer(message.data);
+						transfer.enact(sender);
+					}
+					break;
 				case 'placeBehaviorRegion':
 					return this.#placeBehaviorRegion(message);
 				default:
@@ -41,6 +50,11 @@ class SocketManager {
 }
 
 declare namespace SocketManager {
+	type ItemTransferCallback = {
+		request: 'itemTransfer';
+		data: ItemTransferData;
+	};
+
 	type PlaceBehaviorRegion = {
 		request: 'placeBehaviorRegion';
 		data: {
@@ -49,7 +63,7 @@ declare namespace SocketManager {
 		};
 	};
 
-	type SocketMessage = PlaceBehaviorRegion | { request?: never };
+	type SocketMessage = ItemTransferCallback | PlaceBehaviorRegion | { request?: never };
 
 	type EventParams = [message: SocketMessage, userId: string];
 }

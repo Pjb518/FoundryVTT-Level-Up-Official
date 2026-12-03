@@ -69,6 +69,7 @@
   // We add these for inventory
   setContext("actor", party);
   setContext("sheetIsLocked", () => !game.user.isGM);
+  setContext('sheet', sheet);
 </script>
 
 <main class="a5e-party">
