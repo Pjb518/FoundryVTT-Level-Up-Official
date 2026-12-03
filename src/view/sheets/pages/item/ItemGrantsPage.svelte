@@ -85,7 +85,7 @@
   <div class="sticky-add-button">
     <Menu
       {menuItems}
-      menuPosition={{ x: -235, y: -320 }}
+      menuPosition={{ x: -235, y: -390 }}
       --a5e-context-menu-width="auto"
       --a5e-context-menu-button-padding-inline="1rem"
     />
