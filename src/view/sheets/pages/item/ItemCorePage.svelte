@@ -22,9 +22,8 @@
       },
       {
         name: "unidentifiedDescription",
-        label: "A5E.objects.unidentifiedDescriptionTab",
-        display:
-          item.type === "object" && (itemStore.unidentified || game.user?.isGM),
+        label: "Unidentified",
+        display: item.type === "object" && (itemStore.unidentified || game.user?.isGM),
       },
       {
         name: "gmNotes",
@@ -48,35 +47,44 @@
   let currentTab = $derived.by(() => {
     const name =
       selectedTabName ??
-      (itemStore?.unidentified && !game.user?.isGM
-        ? tabs[1]?.name
-        : tabs[0]?.name);
+      (itemStore?.unidentified && !game.user?.isGM ? tabs[1]?.name : tabs[0]?.name);
     return tabs.find((tab) => tab.name === name) ?? tabs[0];
   });
 
   let property = $derived(getProperty());
 </script>
 
-<SecondaryNavigationBar
-  currentTab={currentTab.name}
-  {tabs}
-  onTabChange={updateCurrentTab}
-/>
+<div class="a5e-item-sheet__core-wrapper">
+  <SecondaryNavigationBar
+    currentTab={currentTab.name}
+    {tabs}
+    onTabChange={updateCurrentTab}
+  />
 
-<section class="a5e-page-wrapper a5e-page-wrapper--scrollable">
-  {#if currentTab.name === "description" && Object.values(summaryData ?? {}).some(Boolean)}
-    <ItemSummary {summaryData} --inline-padding="0.25rem" />
+  <section class="a5e-page-wrapper a5e-page-wrapper--scrollable">
+    {#if Object.values(summaryData ?? {}).some(Boolean)}
+      <ItemSummary {summaryData} --inline-padding="0.25rem" />
 
-    <hr class="a5e-rule a5e-rule--card" />
-  {/if}
+      <hr class="a5e-rule a5e-rule--card" />
+    {/if}
 
-  {#key `${property}::${itemStore[property]}`}
-    <Editor
-      content={itemStore[property]}
-      document={item}
-      documentUuid={item.uuid}
-      field="system.{property}"
-      manageSecrets={item.isOwner}
-    />
-  {/key}
-</section>
+    {#key `${property}::${itemStore[property]}`}
+      <Editor
+        content={itemStore[property]}
+        document={item}
+        documentUuid={item.uuid}
+        field="system.{property}"
+        manageSecrets={item.isOwner}
+      />
+    {/key}
+  </section>
+</div>
+
+<style lang="scss">
+  .a5e-item-sheet__core-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+</style>

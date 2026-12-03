@@ -2,21 +2,25 @@ import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationM
 
 import CompendiumBrowserComponent from '../compendium-browser/CompendiumBrowser.svelte';
 
-export type CompendiumBrowserTab =
-	| 'archetype'
-	| 'background'
-	| 'class'
-	| 'culture'
-	| 'destiny'
-	| 'feature'
-	| 'hacking'
-	| 'heritage'
-	| 'interaction'
-	| 'maneuver'
-	| 'npc'
-	| 'monsterFeature'
-	| 'object'
-	| 'spell';
+export const COMPENDIUM_BROWSER_TABS = [
+	'archetype',
+	'background',
+	'class',
+	'culture',
+	'destiny',
+	'feature',
+	'hacking',
+	'heritage',
+	'interaction',
+	'maneuver',
+	'npc',
+	'monsterFeature',
+	'object',
+	'spell',
+	'vehicle',
+] as const;
+
+export type CompendiumBrowserTab = (typeof COMPENDIUM_BROWSER_TABS)[number];
 
 export interface CompendiumBrowserFilters {
 	searchTerm?: string;
@@ -55,7 +59,7 @@ export class CompendiumBrowser extends SvelteApplicationMixin(
 
 	static override DEFAULT_OPTIONS = {
 		classes: ['a5e-sheet', 'a5e-sheet--compendium-browser'],
-		position: { width: 700, height: 'auto' },
+		position: { width: 760, height: 'auto' },
 	};
 
 	override async _prepareContext() {
@@ -79,7 +83,19 @@ export class CompendiumBrowser extends SvelteApplicationMixin(
 		tab: CompendiumBrowserTab,
 		filters: CompendiumBrowserFilters,
 	): CompendiumBrowser {
-		const browser = new CompendiumBrowser({ tab, filters });
+		const selections = Object.fromEntries(
+			Object.entries(filters.selections ?? {}).map(([key, value]) => [
+				key,
+				{
+					inclusive: [],
+					inclusiveMode: 0,
+					exclusive: [],
+					exclusiveMode: 0,
+					...value,
+				},
+			]),
+		);
+		const browser = new CompendiumBrowser({ tab, filters: { ...filters, selections } });
 		browser.render(true);
 		return browser;
 	}

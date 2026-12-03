@@ -199,13 +199,13 @@
   form {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.75rem;
+    gap: var(--a5e-spacing-sm);
+    padding: var(--a5e-spacing-md);
   }
 
   .roll-formula-preview {
-    padding: 0.5rem;
-    font-size: var(--a5e-sm-text);
+    padding: var(--a5e-spacing-sm);
+    font-size: var(--a5e-text-sm);
     border: 1px solid vat(--a5e-border-color);
     border-radius: 4px;
   }

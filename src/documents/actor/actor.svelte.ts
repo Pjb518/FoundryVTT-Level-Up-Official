@@ -1,6 +1,8 @@
 // *****************************************************************************************
 
 import { createSubscriber } from 'svelte/reactivity';
+import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
+import type { RollModeData } from '#data/fields/RollModeField.ts';
 import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
 import HitDiceManager from '#managers/HitDiceManager.ts';
@@ -24,16 +26,17 @@ import SkillBonusConfigDialog from '#view/components/bonuses/SkillBonusConfigDia
 import AbilityCheckRollDialog from '#view/dialogs/actor/AbilityCheckRollDialog.svelte';
 import AbilityConfigDialog from '#view/dialogs/actor/AbilityConfigDialog.svelte';
 import ArmorClassConfigDialog from '#view/dialogs/actor/ArmorClassConfigDialog.svelte';
+import ConditionResistanceConfigDialog from '#view/dialogs/actor/ConditionResistanceConfigDialog.svelte';
 import DetailsConfigDialog from '#view/dialogs/actor/DetailsConfigDialog.svelte';
 import HitPointsConfigDialog from '#view/dialogs/actor/HitPointsConfigDialog.svelte';
 import InitiativeConfigDialog from '#view/dialogs/actor/InitiativeConfigDialog.svelte';
-import ConditionResistanceConfigDialog from '#view/dialogs/actor/ConditionResistanceConfigDialog.svelte';
 import MovementConfigDialog from '#view/dialogs/actor/MovementConfigDialog.svelte';
 import RestDialog from '#view/dialogs/actor/RestDialog.svelte';
 import SavingThrowRollDialog from '#view/dialogs/actor/SavingThrowRollDialog.svelte';
 import SensesConfigDialog from '#view/dialogs/actor/SensesConfigDialog.svelte';
 import SkillCheckRollDialog from '#view/dialogs/actor/SkillCheckRollDialog.svelte';
 import SkillConfigDialog from '#view/dialogs/actor/SkillConfigDialog.svelte';
+import VehicleCollisionConfigDialog from '#view/dialogs/actor/VehicleCollisionConfigDialog.svelte';
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
 import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import type { D20Roll } from '../../dice/rolls/D20Roll.ts';
@@ -44,7 +47,7 @@ import { ActiveEffectA5E } from '../activeEffect/ae.svelte.ts';
 import automateHpConditions from '../activeEffect/utils/automateHpConditions.js';
 import automateMultiLevelConditions from '../activeEffect/utils/automateMultiLevelConditions.js';
 import { generateExpandedChanges } from '../activeEffect/utils/generateExpandedChanges.ts';
-import type { BaseItemA5e } from '../item/base.svelte.ts';
+import { ActorInventory } from './ActorInventory.ts';
 import type {
 	AbilityCheckRollOptions,
 	ActorDialogs,
@@ -52,10 +55,9 @@ import type {
 	SavingThrowRollOptions,
 	SkillCheckRollOptions,
 } from './data.ts';
+import { ItemTransfer } from './ItemTransfer.ts';
 
 import FDoc = foundry.abstract.Document;
-
-import type { RollModeData } from '#data/fields/RollModeField.ts';
 
 // *****************************************************************************************
 
@@ -105,6 +107,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		terrain: DetailsConfigDialog,
 		tools: DetailsConfigDialog,
 		types: DetailsConfigDialog,
+		vehicleCollision: VehicleCollisionConfigDialog,
+		vehicleProperties: DetailsConfigDialog,
 		weapons: DetailsConfigDialog,
 	};
 
@@ -114,6 +118,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	declare BonusesManager: BonusesManager;
 
 	declare HitDiceManager: HitDiceManager;
+
+	declare inventory: ActorInventory;
 
 	declare grants: ActorGrantsManager;
 
@@ -228,8 +234,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		return this.type === 'npc';
 	}
 
+	isFollower(): this is Actor.OfType<'follower'> {
+		return this.type === 'follower';
+	}
+
 	isParty(): this is Actor.OfType<'party'> {
 		return this.type === 'party';
+	}
+
+	isVehicle(): this is Actor.OfType<'vehicle'> {
+		return this.type === 'vehicle';
 	}
 
 	/** ================================================================= */
@@ -256,10 +270,17 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 	/** Check if an actor is bloodied */
 	get isBloodied(): boolean {
-		if (!this.isCreature()) return false;
+		if (!this.isCreature() && !this.isVehicle()) return false;
 
 		const { max, value } = this.system.attributes.hp;
 		return (value / max) * 100 <= 50;
+	}
+
+	get driver(): Actor.Implementation | null {
+		if (!this.isVehicle() || !this.system.driver) return null;
+
+		const driver = fromUuidSync(this.system.driver as any) as Actor.Implementation | null;
+		return driver instanceof ActorA5E && driver.isCreature() ? driver : null;
 	}
 
 	/** Get current schema version of the actor */
@@ -375,6 +396,55 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		return heritages[0] as Item.OfType<'heritage'>;
 	}
 
+	get heightWeightFormulas() {
+		const details = (this.system as any).details ?? {};
+		const heritage = this.heritage?.system as any;
+
+		return {
+			height: (details.heightFormula || heritage?.heightFormula || '').trim() as string,
+			weight: (details.weightFormula || heritage?.weightFormula || '').trim() as string,
+		};
+	}
+
+	async rollHeightAndWeight() {
+		const { height: heightFormula, weight: weightFormula } = this.heightWeightFormulas;
+		if (!heightFormula || !weightFormula) return;
+
+		const speaker = ChatMessage.getSpeaker({ actor: this as any });
+		const rollData = this.getRollData();
+
+		const heightRoll = await new Roll(heightFormula, rollData).evaluate();
+		const diceTotal = heightRoll.terms
+			.filter((term: any) => term instanceof foundry.dice.terms.DiceTerm)
+			.reduce((sum: number, term: any) => sum + (term.total ?? 0), 0);
+
+		const weightRoll = await new Roll(weightFormula, {
+			...rollData,
+			heightRoll: diceTotal,
+		}).evaluate();
+
+		const inches = Math.round(heightRoll.total ?? 0);
+		const pounds = Math.round(weightRoll.total ?? 0);
+
+		await heightRoll.toMessage({
+			speaker,
+			flavor: localize('A5E.details.heightWeightSpecific', {
+				type: localize('A5E.details.height'),
+			}),
+		});
+		await weightRoll.toMessage({
+			speaker,
+			flavor: localize('A5E.details.heightWeightSpecific', {
+				type: localize('A5E.details.weight'),
+			}),
+		});
+
+		await this.update({
+			'system.details.height': `${Math.floor(inches / 12)}' ${inches % 12}"`,
+			'system.details.weight': `${pounds} lbs.`,
+		} as any);
+	}
+
 	/** Gets the total supply from items and supply field */
 	get totalSupply() {
 		if (!this.isChar()) return 0;
@@ -443,7 +513,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	/** ================================================================= */
-	// Data Preperation Methods
+	// Data Preparation Methods
 	/** ================================================================= */
 
 	/**
@@ -484,7 +554,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (isTypeData) this.system?.prepareBaseData();
 		this.prepareBaseData();
 
-		super.prepareEmbeddedDocuments();
+		this.prepareEmbeddedDocuments();
 
 		// Initialize Grants
 		if (this.isChar()) this.grants = new ActorGrantsManager(this);
@@ -520,6 +590,26 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		}
 	}
 
+	override prepareEmbeddedDocuments() {
+		super.prepareEmbeddedDocuments();
+
+		const objects = this.itemTypes.object;
+		this.inventory = new ActorInventory(this, objects);
+
+		this.prepareDataFromItems();
+	}
+
+	/** Prepare data from items */
+	protected prepareDataFromItems() {
+		for (const item of this.items) {
+			item.prepareSiblingData?.();
+		}
+
+		for (const item of this.items) {
+			item.prepareActorData?.();
+		}
+	}
+
 	/** ================================================================= */
 	// Base Data Prep Methods
 	/** ================================================================= */
@@ -533,7 +623,19 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		// Call Sub Methods
 		if (this.isCreature()) this.prepareCreatureBaseData();
+		if (this.isFollower()) this.prepareFollowerBaseData();
+		if (this.isVehicle()) this.prepareVehicleBaseData();
 		if (this.isParty()) this.preparePartyBaseData();
+	}
+
+	/** Prepares base data for vehicles */
+	prepareVehicleBaseData(this: Actor.OfType<'vehicle'>) {
+		this.BonusesManager = new BonusesManager(this as unknown as Creature);
+	}
+
+	/** Prepares base data for followers */
+	prepareFollowerBaseData(this: Actor.OfType<'follower'>) {
+		this.BonusesManager = new BonusesManager(this as unknown as Creature);
 	}
 
 	/** Prepares common base data for creatures */
@@ -626,6 +728,152 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		super.prepareDerivedData();
 
 		if (this.isCreature()) this.prepareCreatureDerivedData();
+		if (this.isVehicle()) this.prepareVehicleDerivedData();
+	}
+
+	/** Prepares derived data for vehicles */
+	prepareVehicleDerivedData(this: Actor.OfType<'vehicle'>) {
+		const { abilities, attributes, details } = this.system;
+		const isSpace = details.terrain === 'space';
+
+		const driverAbilities = this.driver?.system?.abilities as Record<string, any> | undefined;
+		const driverScore = (key: string) => driverAbilities?.[key]?.value ?? 0;
+
+		abilities.dex.value = driverScore('dex');
+
+		if (isSpace) {
+			abilities.str.value = driverScore('str');
+			abilities.con.value = driverScore('con');
+			abilities.wis.value = 10;
+		}
+
+		Object.values(abilities).forEach((ability: any) => {
+			const mod = Math.floor((ability.value - 10) / 2);
+
+			ability.mod = mod;
+			ability.check.mod = mod;
+			ability.check.deterministicBonus = mod;
+			ability.save.mod = mod;
+			ability.save.deterministicBonus = mod;
+		});
+
+		// Hit points
+		attributes.hp.max = attributes.hp.baseMax + attributes.hp.bonus;
+
+		// Armor class
+		const baseAC = getDeterministicBonus(
+			`${attributes.ac.baseFormula}` || '10',
+			this.getRollData(),
+		);
+		const driverDexMod =
+			attributes.ac.addDriverDex && isSpace ? Math.floor((driverScore('dex') - 10) / 2) : 0;
+
+		attributes.ac.value = Number.parseInt(String((baseAC ?? 10) + driverDexMod), 10) || 10;
+	}
+
+	static readonly COLLISION_FORMULAS: Record<string, string> = {
+		sm: '1d6',
+		med: '2d6',
+		lg: '4d6',
+		huge: '8d6',
+		grg: '12d6',
+		titan: '16d6',
+	};
+
+	static readonly VEHICLE_SIZE_DEFAULT_PATHS: Record<string, 'str' | 'con' | 'passengers'> = {
+		'system.abilities.str.value': 'str',
+		'system.abilities.con.value': 'con',
+		'system.passengers.max': 'passengers',
+	};
+
+	static getVehicleSizeDefaults(size: string) {
+		return CONFIG.A5E.vehicleSizeDefaults[size as 'lg'] ?? CONFIG.A5E.vehicleSizeDefaults.lg;
+	}
+
+	get sizeCollisionFormula(): string {
+		if (!this.isVehicle()) return '';
+		return ActorA5E.COLLISION_FORMULAS[this.system.traits.size] ?? ActorA5E.COLLISION_FORMULAS.lg;
+	}
+
+	get defaultCollisionFormula(): string {
+		if (!this.isVehicle()) return '';
+		return this.system.collisionFormula?.trim() || this.sizeCollisionFormula;
+	}
+
+	async rollCollision(this: Actor.OfType<'vehicle'>, formula?: string) {
+		if (!this.isOwner) return null;
+
+		let rollFormula = formula;
+
+		if (!rollFormula) {
+			const result = await foundry.applications.api.DialogV2.prompt({
+				window: { title: localize('A5E.vehicle.collision.title', { name: this.name }) },
+				content: `
+					<div class="form-group">
+						<label>${localize('A5E.vehicle.collision.damage')}</label>
+						<div class="form-fields">
+							<input type="text" name="formula" value="${this.defaultCollisionFormula}" autofocus>
+						</div>
+					</div>`,
+				ok: {
+					label: localize('A5E.vehicle.collision.roll'),
+					icon: '',
+					callback: (_event: Event, button: HTMLButtonElement) =>
+						((button.form as HTMLFormElement).elements as any).formula.value as string,
+				},
+				rejectClose: false,
+			} as any);
+
+			rollFormula = (result as string | null)?.trim();
+		}
+
+		if (!rollFormula) return null;
+
+		if (!Roll.validate(rollFormula)) {
+			ui.notifications.warn(localize('A5E.vehicle.collision.invalidFormula'));
+			return null;
+		}
+
+		const damageType = 'bludgeoning';
+		const roll = await new CONFIG.Dice.DamageRoll(rollFormula, this.getRollData()).evaluate({
+			allowInteractive: false,
+		});
+
+		const label = localize('A5E.damage.labels.specific', {
+			damageType: localize(CONFIG.A5E.damageTypes[damageType]),
+		});
+
+		const chatData = {
+			author: game.user?.id,
+			speaker: ChatMessage.getSpeaker({ actor: this as any }),
+			sound: CONFIG.sounds.dice,
+			rolls: [roll],
+			system: {
+				actorId: this.uuid,
+				actorName: this.name,
+				img: this.token?.texture.src ?? this.img,
+				rollData: [
+					{
+						canCrit: false,
+						critRoll: roll,
+						damageType,
+						label,
+						userLabel: localize('A5E.vehicle.collision.label'),
+						type: 'damage',
+					},
+				],
+				rollType: 'damage',
+			},
+			type: 'roll',
+		};
+
+		// @ts-expect-error
+		ChatMessage.applyMode(chatData, game.settings.get('core', 'messageMode'));
+		// @ts-expect-error
+		await ChatMessage.create(chatData);
+
+		await (this as any).applyDamage(roll.total ?? 0, damageType);
+		return roll;
 	}
 
 	/** Prepares derived data for creatures */
@@ -968,7 +1216,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		Object.entries(actorData.skills).forEach(([key, skill]) => {
 			const baseDie = skill.expertiseDice ?? 0;
-			const expertiseDice = grants?.reduce((acc, grant) => {
+			const expertiseDice = (grants ?? []).reduce((acc, grant) => {
 				const { expertiseCount, selected } = grant.applied;
 				if (!selected.includes(key)) return acc;
 
@@ -1308,44 +1556,80 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 	/** Prepare Resources for a char */
 	prepareResources(this: Actor.OfType<'character'>) {
-		const source = this._source.system.resources as any;
+		const grants = this.grants?.byType('resource') ?? [];
 
-		const genericResources = foundry.utils.deepClone(source);
-		delete genericResources.classResources;
+		const PRIORITY = {
+			class: 0,
+			archetype: 1,
+			feature: 2,
+		};
 
-		const classResourceData = source.classResources;
+		// Sort these based on priority
+		grants.sort((a, b) => {
+			return (PRIORITY[a.item?.type] ?? 0) - (PRIORITY[b.item?.type] ?? 0);
+		});
 
-		const classResources = this.items.reduce((acc, i) => {
-			if (!['class', 'archetype'].includes(i.type)) return acc;
+		const resources = this._source.system.resources;
 
-			const resources = foundry.utils
-				// @ts-expect-error
-				.deepClone(i.resources.consumableResources)
-				.filter((r) => r.displayOnCore);
+		grants.forEach((grant) => {
+			const slug = grant.config.slug || grant.name.slugify({ strict: true });
 
-			// @ts-expect-error
-			const clsLevel = i.resources.level;
+			const item = grant.item!;
+			let levelType = 'class';
+			if (item.type === 'feature') levelType = 'character';
+			else levelType = 'class';
 
-			resources.forEach((r) => {
-				acc[r.slug] = {
-					label: r.name,
-					value: classResourceData[r.slug] ?? r.reference[clsLevel] ?? 0,
-					max: r.reference[clsLevel] ?? 0,
-					per: r.recovery,
-					hideMax: false,
-					recharge: {
-						formula: '1d6',
-						threshold: 6,
+			const level =
+				levelType === 'character' ? this.levels.character : (this.levels.classes[item.slug] ?? 1);
+
+			let config: Record<string, any> = {};
+
+			if (grant.config.type === 'dice') {
+				const reference = grant.config.reference
+					.filter((l) => l.level <= level)
+					.sort((a, b) => a.level - b.level)
+					.at(-1);
+
+				config = {
+					defaultDie: {
+						size: reference?.size ?? 1,
+						denom: reference?.denom ?? 4,
 					},
+					max: reference?.max ?? '',
+					per: reference?.per ?? 'longRest',
+					consumeType: grant.config.consumeType || 'none',
+					useType: grant.config.useType ?? 'decrement',
 				};
+
+				if (grant.config.consumeType === 'none') {
+					config.size = reference?.size ?? 1;
+					config.denom = reference?.denom ?? 4;
+				}
+			} else if (grant.config.type === 'uses') {
+				const reference = grant.config.reference
+					.filter((l) => l.level <= level)
+					.sort((a, b) => a.level - b.level)
+					.at(-1);
+
+				config = {
+					per: reference?.per ?? 'longRest',
+					max: reference?.max ?? '',
+				};
+			}
+
+			const resource = foundry.utils.mergeObject(resources[slug] ?? {}, {
+				name: grant.name,
+				slug,
+				type: grant.config.type,
+				...config,
 			});
 
-			return acc;
-		}, {});
+			this.system.resources[slug] = new RESOURCE_DATA_TYPES[resource.type](resource, {
+				parent: this,
+			});
 
-		const resources = { ...genericResources, ...classResources };
-
-		this.system.resources = resources;
+			this.system.resources[slug].grantedBy = grant.item?.uuid;
+		});
 	}
 
 	/** Prepares data for roll mode and expertise dice that are not skills */
@@ -1816,11 +2100,12 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ================================================================= */
 
 	/** @inheritdoc */
-	override getRollData(item: BaseItemA5e | null = null) {
+	override getRollData(item: Item.Implementation | null = null) {
 		const data = { ...super.getRollData() };
 
 		// Call Sub Modules
 		if (this.isCreature()) this.getCreatureRollData(data, item);
+		if (this.isVehicle()) this.getVehicleRollData(data);
 
 		return data;
 	}
@@ -1830,7 +2115,11 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ---------------------------------- */
 
 	/** Get Creature Roll Data */
-	getCreatureRollData(this: Creature, data: Record<string, any>, item: BaseItemA5e | null = null) {
+	getCreatureRollData(
+		this: Creature,
+		data: Record<string, any>,
+		item: Item.Implementation | null = null,
+	) {
 		const { abilities, skills } = this.system;
 
 		data.prof = this.system.attributes.prof || 0;
@@ -1882,7 +2171,13 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			data.spellDC = this.system.attributes.spellDC;
 		}
 
-		// Call Sub Modules Here becuase target needs to go last
+		// Inject Resources
+		Object.entries(this.system.resources ?? {}).forEach(([slug, resource]) => {
+			data.resource ??= {};
+			data.resource[slug] = resource?.getRollData?.() ?? '0';
+		});
+
+		// Call Sub Modules Here because target needs to go last
 		if (this.type === 'character') this.getCharRollData(data, item);
 
 		// Inject target data
@@ -1911,22 +2206,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	getCharRollData(
 		this: Actor.OfType<'character'>,
 		data: Record<string, any>,
-		_item: BaseItemA5e | null = null,
+		_item: Item.Implementation | null = null,
 	) {
 		data.level = this.levels?.character ?? data.level ?? this.system.details.level;
-
-		const resources = {};
 
 		data.classes = Object.entries(this.classes ?? {}).reduce((acc, [slug, cls]) => {
 			const classData = cls.getRollData()?.actorTransfer ?? {};
 			acc[slug] = classData;
 
-			Object.assign(resources, classData.resources);
-
 			return acc;
 		}, {});
-
-		data.classResources = resources;
 
 		return data;
 	}
@@ -1938,6 +2227,25 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ---------------------------------- */
 	//  Roll Data (Party)
 	/** ---------------------------------- */
+
+	/** ---------------------------------- */
+	//  Roll Data (Vehicle)
+	/** ---------------------------------- */
+
+	/** Gets roll data for vehicles */
+	getVehicleRollData(this: Actor.OfType<'vehicle'>, data: Record<string, any>) {
+		data.prof = 0;
+
+		Object.entries(this.system.abilities).reduce((acc, [key, ability]) => {
+			acc.abilities ??= {};
+			acc.abilities[key] = { ...ability, mod: ability.check.mod };
+			acc[key] = { ...ability, mod: ability.check.mod };
+
+			return acc;
+		}, data);
+
+		return data;
+	}
 
 	/** ================================================================= */
 	// Resources Reset Handlers
@@ -2127,6 +2435,123 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				a.triggerRest(restData);
 			}),
 		);
+	}
+
+	/** ================================================================= */
+	// Helpers
+	/** ================================================================= */
+
+	/** Modify based on actor type. */
+	override canUserModify(...[user, action, data]: Parameters<Actor['canUserModify']>): boolean {
+		const result = super.canUserModify(user, action, data);
+
+		if (this.isParty()) {
+			return (
+				result || (action === 'update' && this.members.some((m) => m.canUserModify(user, action)))
+			);
+		}
+
+		return result;
+	}
+
+	/** Can a user loot this actor? Same as update modification permission but overridable by subclasses */
+	isLootableBy(user: User): boolean {
+		return this.canUserModify(user, 'update');
+	}
+
+	/**
+	 * Moves an item to another actor's inventory
+	 */
+	async transferItemToActor(
+		targetActor: Actor.Implementation,
+		sourceItem: Item.Implementation,
+		quantity: number,
+		containerId: string | undefined = undefined,
+		newStack = false,
+		isPurchase: boolean = false,
+	) {
+		if (!sourceItem.isType('object')) {
+			ui.notifications.error('Only object type items can be transferred between actors.');
+			return;
+		}
+
+		const item = sourceItem as Item.OfType<'object'>;
+
+		const container = targetActor.items.get(containerId ?? '');
+		if (container && !(container.isType('object') && container.system.objectType === 'container')) {
+			ui.notifications.error('Selected Container Id is referring to a non-container Item.');
+			return;
+		}
+
+		// Limit quantity to available quantity
+		quantity = Math.min(quantity, item.system.quantity);
+
+		const gmMustTransfer = (
+			source: Actor.Implementation,
+			target: Actor.Implementation,
+		): boolean => {
+			const bothAreOwned = source.isOwner && target.isOwner;
+			const sourceIsOwned = source.isLootableBy(game.user);
+			const targetIsOwned = target.isLootableBy(game.user);
+
+			return !bothAreOwned && sourceIsOwned && targetIsOwned;
+		};
+
+		if (gmMustTransfer(this, targetActor)) {
+			const source = { tokenId: this.token?.id, actorId: this.id, itemId: item.id };
+			const target = { tokenId: targetActor.token?.id, actorId: targetActor.id };
+			const mode = isPurchase ? 'purchase' : 'move';
+			await new ItemTransfer({
+				source,
+				target,
+				quantity,
+				containerId: container?.id,
+				mode,
+			}).request();
+			return null;
+		}
+
+		if (!this.canUserModify(game.user, 'update')) {
+			ui.notifications.error('Source actor cannot be modified by user.');
+			return null;
+		}
+
+		if (!targetActor.canUserModify(game.user, 'update')) {
+			ui.notifications.error('Target actor cannot be modified by user.');
+			return null;
+		}
+
+		// If Transaction update coins
+		if (isPurchase) {
+		}
+
+		// Update source actor item quantity
+		const newQuantity = item.system.quantity - quantity;
+		const removeFromSource = newQuantity < 1;
+
+		const update = this.createGroupUpdate();
+
+		if (removeFromSource) update.itemDeletes.push(item.id!);
+		else update.itemUpdates.push({ _id: item.id!, 'system.quantity': newQuantity });
+
+		const newItemData = item.toObject();
+		newItemData._id = foundry.utils.randomID();
+		newItemData.system.quantity = quantity;
+		newItemData.system.equipped = CONFIG.A5E.EQUIPPED_STATES.CARRIED;
+		newItemData.system.containerId = containerId;
+
+		const itemTransfer = [newItemData];
+
+		await this.applyGroupUpdate(update);
+
+		// @ts-expect-error
+		const results = await targetActor.inventory.add(itemTransfer, {
+			container,
+			stack: itemTransfer.length < 2 && !newStack,
+			keepId: true,
+		});
+
+		return results[0];
 	}
 
 	/** ================================================================= */
@@ -2907,6 +3332,22 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		this.#configure('size', title, data, options);
 	}
 
+	configureCollision(this: Creature, data: Record<string, any> = {}, options = {}) {
+		const title = localize('A5E.vehicle.collision.configurePrompt', { name: this.name });
+		this.#configure('vehicleCollision', title, data, options);
+	}
+
+	configureVehicleProperties(this: Creature, data: Record<string, any> = {}, options = {}) {
+		const title = localize('A5E.vehicle.propertiesConfigurationPrompt', { name: this.name });
+
+		data.heading ??= 'A5E.vehicle.specialProperties';
+		data.propertyKey ??= 'system.details.specialProperties';
+		data.configObject ??= CONFIG.A5E.vehicleProperties;
+		data.type ??= 'vehicleProperties';
+
+		this.#configure('vehicleProperties', title, data, options);
+	}
+
 	configureSkill(this: Creature, data: Record<string, any> = {}, options = { width: 440 }) {
 		const title = localize('A5E.bonuses.labels.skillConfigurationPrompt', {
 			name: this.name,
@@ -3100,8 +3541,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		remaining += remainder;
 
-		console.log(share, remaining);
-
 		// Update actors
 		const partyUpdates = Object.entries(this.system.currency ?? {}).reduce(
 			(acc, [denom, _val]) => {
@@ -3161,8 +3600,9 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	async distributeXP(this: Actor.OfType<'party'>, xp: number) {
 		if (!this.isParty()) return;
 
-		const members = this.members;
+		const members = this.members.filter((m) => !m.isFollower());
 		const count = members.length;
+		if (count === 0) return;
 
 		const awarded = Math.floor(xp / count);
 
@@ -3246,7 +3686,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// Handle multi-leveled effects
 		if (['corruption', 'fatigue', 'exhaustion', 'inebriated', 'strife'].includes(statusId)) {
 			const delta = active ? 1 : -1;
-			const currLevel = this.system.attributes[statusId];
+			const currLevel = (this.system as any).attributes[statusId];
 			const maxLevel = CONFIG.A5E.multiLevelConditionsMaxLevel[statusId] ?? 7;
 			if (delta === 1 && currLevel >= maxLevel) return undefined;
 			if (delta === -1 && currLevel <= 0) return undefined;
@@ -3326,6 +3766,88 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	/** ================================================================= */
+	// Document Update Helpers
+	/** ================================================================= */
+
+	/** Creates an empty actor group update */
+	createGroupUpdate(): ActorGroupUpdate {
+		return {
+			actorUpdates: {},
+			itemCreates: [],
+			itemUpdates: [],
+			itemDeletes: [],
+		};
+	}
+
+	/** Applies multiple batched updates to the actor, delaying rendering till the end */
+	async applyGroupUpdate(
+		data: Partial<ActorGroupUpdate>,
+		{ render = true, keepId }: { render?: boolean; keepId?: boolean } = {},
+	) {
+		const { isEmpty } = foundry.utils;
+		const actorUpdates =
+			data.actorUpdates && !isEmpty(data.actorUpdates) ? data.actorUpdates : null;
+		const itemCreates = data.itemCreates ?? [];
+		const itemUpdates = data.itemUpdates ?? [];
+		const itemDeletes = data.itemDeletes ?? [];
+
+		const lastRender = !render
+			? null
+			: itemDeletes.length
+				? 'delete'
+				: itemUpdates.length
+					? 'update'
+					: itemCreates.length
+						? 'create'
+						: 'actorUpdate';
+
+		const operations = [] as any[];
+
+		if (actorUpdates) {
+			operations.push({
+				action: 'create',
+				documentName: 'Actor',
+				updates: [{ ...actorUpdates, _id: this.id }],
+				parent: this.parent,
+				render: lastRender === 'actorUpdate',
+			});
+		}
+
+		if (itemCreates.length > 0) {
+			operations.push({
+				action: 'create',
+				data: itemCreates,
+				documentName: 'Item',
+				keepId,
+				parent: this,
+				render: lastRender === 'create',
+			});
+		}
+
+		if (itemUpdates.length > 0) {
+			operations.push({
+				action: 'update',
+				documentName: 'Item',
+				updates: itemUpdates,
+				parent: this,
+				render: lastRender === 'update',
+			});
+		}
+
+		if (itemDeletes.length > 0) {
+			operations.push({
+				action: 'delete',
+				documentName: 'Item',
+				ids: itemDeletes,
+				parent: this,
+				render: lastRender === 'delete',
+			});
+		}
+
+		await foundry.documents.modifyBatch(operations);
+	}
+
+	/** ================================================================= */
 	// Document Update Hooks
 	/** ================================================================= */
 
@@ -3357,6 +3879,57 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// Call Sub Methods
 		if (this.isCreature()) this._preCreateCreature(data, options, user);
 		if (this.isParty()) this._preCreateParty(data, options, user);
+		if (this.isVehicle()) this._preCreateVehicle(data, options, user);
+	}
+
+	/** ---------------------------------- */
+	// Pre Create (Vehicle)
+	/** ---------------------------------- */
+	async _preCreateVehicle(
+		this: Actor.OfType<'vehicle'>,
+		...[data, _options, _user]: Parameters<Actor['_preCreate']>
+	) {
+		const size = (data as any)?.system?.traits?.size ?? 'lg';
+		const dimension = CONFIG.A5E.tokenDimensions[size] ?? 1;
+
+		const traits = (data as any)?.system?.traits ?? {};
+
+		const sizeDefaults = ActorA5E.getVehicleSizeDefaults(size);
+		const sizeUpdates = Object.fromEntries(
+			Object.entries(ActorA5E.VEHICLE_SIZE_DEFAULT_PATHS)
+				.filter(([path]) => !foundry.utils.hasProperty(data as object, path))
+				.map(([path, key]) => [path, sizeDefaults[key]]),
+		);
+
+		(this as any).updateSource({
+			...sizeUpdates,
+			'system.traits.size': size,
+			prototypeToken: { actorLink: true, width: dimension, height: dimension },
+			...(traits.damageImmunities
+				? {}
+				: { 'system.traits.damageImmunities': ['poison', 'psychic'] }),
+			...(traits.conditionImmunities
+				? {}
+				: {
+						'system.traits.conditionImmunities': [
+							'blinded',
+							'charmed',
+							'confused',
+							'deafened',
+							'fatigue',
+							'frightened',
+							'incapacitated',
+							'paralyzed',
+							'petrified',
+							'poisoned',
+							'prone',
+							'slowed',
+							'strife',
+							'stunned',
+							'unconscious',
+						],
+					}),
+		});
 	}
 
 	/** ---------------------------------- */
@@ -3429,6 +4002,43 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// Call Sub Modules
 		if (this.isCreature()) this._preUpdateCreature(changed, options, user);
 		if (this.isParty()) this._preUpdateParty(changed, options, user);
+		if (this.isVehicle()) this._preUpdateVehicle(changed, options, user);
+	}
+
+	/** ---------------------------------- */
+	// Pre Update (Vehicle)
+	/** ---------------------------------- */
+	_preUpdateVehicle(
+		this: Actor.OfType<'vehicle'>,
+		...[changed, _options, _user]: Parameters<Actor['_preUpdate']>
+	) {
+		if ((foundry.utils.getProperty(changed, 'system.attributes.hp.value') as number) < 0) {
+			foundry.utils.setProperty(changed, 'system.attributes.hp.value', 0);
+		}
+
+		const newSize = foundry.utils.getProperty(changed, 'system.traits.size') as string | undefined;
+		const automateTokenSize =
+			this.flags?.a5e?.automatePrototypeTokenSize ??
+			game.settings.get('a5e', 'automatePrototypeTokenSize') ??
+			true;
+
+		if (newSize && automateTokenSize) {
+			const dimension = CONFIG.A5E.tokenDimensions[newSize];
+			foundry.utils.setProperty(changed, 'prototypeToken.height', dimension);
+			foundry.utils.setProperty(changed, 'prototypeToken.width', dimension);
+		}
+
+		if (newSize) {
+			const oldDefaults = ActorA5E.getVehicleSizeDefaults(this._source.system.traits.size);
+			const newDefaults = ActorA5E.getVehicleSizeDefaults(newSize);
+
+			for (const [path, key] of Object.entries(ActorA5E.VEHICLE_SIZE_DEFAULT_PATHS)) {
+				if (foundry.utils.hasProperty(changed, path)) continue;
+				if (foundry.utils.getProperty(this._source, path) !== oldDefaults[key]) continue;
+
+				foundry.utils.setProperty(changed, path, newDefaults[key]);
+			}
+		}
 	}
 
 	/** ---------------------------------- */
@@ -3577,6 +4187,33 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// Call Sub Modules
 		if (this.isCreature()) this._onUpdateCreature(changed, options, userId);
 		if (this.isParty()) this._onUpdateParty(changed, options, userId);
+		if (this.isVehicle()) this._onUpdateVehicle(changed, options, userId);
+
+		if (this.isCreature() && foundry.utils.hasProperty(changed, 'system.abilities')) {
+			this._refreshDrivenVehicles();
+		}
+	}
+
+	/** ---------------------------------- */
+	// On Update (Vehicle)
+	/** ---------------------------------- */
+	_onUpdateVehicle(
+		this: Actor.OfType<'vehicle'>,
+		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
+	) {
+		const applyBloodied = game.settings.get('a5e', 'automateBloodiedApplication') ?? true;
+		if (applyBloodied) automateHpConditions(this, changed, userId, 'bloodied');
+	}
+
+	_refreshDrivenVehicles() {
+		for (const actor of game.actors ?? []) {
+			if (!(actor instanceof ActorA5E) || !actor.isVehicle()) continue;
+			if ((actor as any).system.driver !== this.uuid) continue;
+
+			actor.reset();
+
+			(Hooks as any).callAll('updateActor', actor, {}, { diff: true }, game.user?.id);
+		}
 	}
 
 	/** ---------------------------------- */
@@ -3621,5 +4258,12 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 export type A5EChar = ActorA5E<'character'>;
 export type A5ENPC = ActorA5E<'npc'>;
 export type A5EParty = ActorA5E<'party'>;
+
+export type ActorGroupUpdate = {
+	actorUpdates: Record<string, unknown>;
+	itemCreates: ({ _id: string } & Record<string, unknown>)[];
+	itemUpdates: ({ _id: string } & Record<string, unknown>)[];
+	itemDeletes: string[];
+};
 
 export { ActorA5E };

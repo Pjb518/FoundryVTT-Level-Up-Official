@@ -1,0 +1,181 @@
+{
+	"name": "Drain Power",
+	"type": "spell",
+	"img": "icons/magic/control/energy-stream-link-large-white.webp",
+	"folder": null,
+	"system": {
+		"description": "<p>Make a melee psionic attack against an adjacent creature. On a success you reduce that creature’s current psionic points total by 1d4+1 psionic points. If the target has no psionic points, this power has no effect.</p>",
+		"source": "voidrunnersCodex",
+		"level": 4,
+		"classes": [],
+		"components": {
+			"vocalized": false,
+			"seen": false,
+			"material": false
+		},
+		"schools": {
+			"primary": "",
+			"secondary": []
+		},
+		"disciplines": [
+			"general"
+		],
+		"concentration": false,
+		"ritual": false,
+		"actions": {
+			"5650be83dffce575": {
+				"name": "Drain Power",
+				"default": true,
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"value": "0",
+					"unit": "instantaneous",
+					"concentration": false
+				},
+				"ranges": {
+					"38a6ac77d545ede2": {
+						"range": 5,
+						"unit": "feet",
+						"value": 0
+					}
+				},
+				"target": {
+					"type": "creature",
+					"quantity": 1,
+					"otherText": "One creature",
+					"heard": false,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"effects": [],
+				"rolls": {
+					"ab1900ab517d0260": {
+						"type": "attack",
+						"default": true,
+						"label": "",
+						"ability": "default",
+						"attackType": "meleeSpellAttack",
+						"bonus": "0",
+						"proficient": true,
+						"critThreshold": 20
+					},
+					"e55cee5c5f659820": {
+						"type": "generic",
+						"default": true,
+						"label": "",
+						"formula": "1",
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"die": {
+							"modifiers": [],
+							"number": 1,
+							"denom": 4
+						}
+					}
+				},
+				"prompts": {},
+				"consumers": {
+					"b02baf16ded04d25": {
+						"type": "spell",
+						"mode": "pointsOnly",
+						"points": 4,
+						"spellLevel": 4,
+						"default": true,
+						"label": "",
+						"charges": 0
+					}
+				},
+				"id": "",
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"secretDescription": "",
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"materials": "",
+		"materialsConsumed": false,
+		"prepared": 0,
+		"prerequisite": "",
+		"rare": false,
+		"spellBook": "",
+		"slug": "",
+		"tags": []
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.0",
+		"createdTime": 1794877493555,
+		"modifiedTime": 1795885341074,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "1qPGX9Tj5MiAiISu"
+}

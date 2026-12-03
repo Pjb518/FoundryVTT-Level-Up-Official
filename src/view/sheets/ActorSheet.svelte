@@ -4,28 +4,31 @@
 
   import type { Tab } from "../navigation/data.ts";
 
-  import ActorSidebar from "./components/actor/ActorSidebar.svelte";
-  import ActorSheetHeader from "./components/ActorSheetHeader.svelte";
   import NavigationBar from "../navigation/NavigationBar.svelte";
-
-  import ActorCorePage from "./pages/ActorCorePage.svelte";
-  import ActorSkillsPage from "./pages/ActorSkillsPage.svelte";
-  import ActorInteractionsPage from "./pages/ActorInteractionsPage.svelte";
-  import ActorInventoryPage from "./pages/ActorInventoryPage.svelte";
-  import ActorFeaturesPage from "./pages/ActorFeaturesPage.svelte";
-  import ActorHackingPage from "./pages/ActorHackingPage.svelte";
-  import ActorManeuversPage from "./pages/ActorManeuversPage.svelte";
-  import ActorSpellsPage from "./pages/ActorSpellsPage.svelte";
-  import ActorNotesPage from "./pages/ActorNotesPage.svelte";
-  import ActorEffectsPage from "./pages/ActorEffectsPage.svelte";
-  import ActorBonusesPage from "./pages/ActorBonusesPage.svelte";
-  import ActorSettingsPage from "./pages/ActorSettingsPage.svelte";
-
+  import ActorSheetHeader from "./components/ActorSheetHeader.svelte";
+  import ActorFeaturesFooter from "./components/actor/ActorFeaturesFooter.svelte";
   import ActorInteractionFooter from "./components/actor/ActorInteractionFooter.svelte";
   import ActorInventoryFooter from "./components/actor/ActorInventoryFooter.svelte";
-  import ActorFeaturesFooter from "./components/actor/ActorFeaturesFooter.svelte";
   import ActorManeuverFooter from "./components/actor/ActorManueverFooter.svelte";
+  import ActorSidebar from "./components/actor/ActorSidebar.svelte";
   import ActorSpellsFooter from "./components/actor/ActorSpellsFooter.svelte";
+  import VehicleHeader from "./components/vehicle/VehicleHeader.svelte";
+  import VehicleInventoryFooter from "./components/vehicle/VehicleInventoryFooter.svelte";
+  import VehicleSidebar from "./components/vehicle/VehicleSidebar.svelte";
+  import ActorBonusesPage from "./pages/ActorBonusesPage.svelte";
+  import ActorCorePage from "./pages/ActorCorePage.svelte";
+  import ActorEffectsPage from "./pages/ActorEffectsPage.svelte";
+  import ActorFeaturesPage from "./pages/ActorFeaturesPage.svelte";
+  import ActorHackingPage from "./pages/ActorHackingPage.svelte";
+  import ActorInteractionsPage from "./pages/ActorInteractionsPage.svelte";
+  import ActorInventoryPage from "./pages/ActorInventoryPage.svelte";
+  import ActorManeuversPage from "./pages/ActorManeuversPage.svelte";
+  import ActorNotesPage from "./pages/ActorNotesPage.svelte";
+  import ActorSettingsPage from "./pages/ActorSettingsPage.svelte";
+  import ActorSkillsPage from "./pages/ActorSkillsPage.svelte";
+  import ActorSpellsPage from "./pages/ActorSpellsPage.svelte";
+  import VehicleFeaturesPage from "./pages/VehicleFeaturesPage.svelte";
+  import VehicleSettingsPage from "./pages/VehicleSettingsPage.svelte";
 
   let { actor, sheet } = $props();
 
@@ -33,8 +36,7 @@
 
   let currentInteractionTab = $derived(
     interactionTabs.find(
-      (name) =>
-        name === actorSheetTempSettings[actor.uuid]?.currentInteractionTab,
+      (name) => name === actorSheetTempSettings[actor.uuid]?.currentInteractionTab,
     ) ?? "journey",
   );
 
@@ -45,7 +47,41 @@
     actorSheetTempSettings[uuid].currentTab = name ?? "core";
   }
 
+  function getVehicleTabs(): Tab[] {
+    return [
+      {
+        name: "features",
+        label: "A5E.tabs.features",
+        icon: "fa-solid fa-table-list",
+        component: VehicleFeaturesPage,
+      },
+      {
+        name: "inventory",
+        label: "A5E.tabs.inventory",
+        icon: "fa-solid fa-box-open",
+        component: ActorInventoryPage,
+        footerComponent: VehicleInventoryFooter,
+      },
+      {
+        name: "effects",
+        label: "A5E.tabs.effects",
+        icon: "fa-solid fa-person-rays",
+        component: ActorEffectsPage,
+      },
+      {
+        name: "settings",
+        label: "A5E.tabs.settings",
+        icon: "fas fa-cog",
+        component: VehicleSettingsPage,
+        display:
+          !actor.pack && actor.permission !== CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER,
+      },
+    ];
+  }
+
   function getTabs(flags: any): Tab[] {
+    if (isVehicle) return getVehicleTabs();
+
     return [
       {
         name: "core",
@@ -131,24 +167,22 @@
         component: ActorSettingsPage,
         hasSubNavigation: true,
         display:
-          !actor.pack &&
-          actor.permission !== CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER,
+          !actor.pack && actor.permission !== CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER,
       },
     ];
   }
+
+  const isVehicle = actor.type === "vehicle";
 
   let flags = $derived(actor.reactive.flags?.a5e ?? {});
 
   let tabs = $derived(getTabs(actor.reactive.flags));
   let currentTab = $derived(
-    tabs.find(
-      (tab) => tab.name === actorSheetTempSettings[actor.uuid]?.currentTab,
-    ) ?? tabs[0],
+    tabs.find((tab) => tab.name === actorSheetTempSettings[actor.uuid]?.currentTab) ??
+      tabs[0],
   );
 
-  let sheetIsLocked = $derived(
-    !actor.isOwner ? true : (flags?.sheetIsLocked ?? true),
-  );
+  let sheetIsLocked = $derived(!actor.isOwner ? true : (flags?.sheetIsLocked ?? true));
 
   setContext("actor", actor);
   setContext("sheet", sheet);
@@ -156,16 +190,15 @@
 </script>
 
 <main class="a5e-actor-sheet">
-  <ActorSidebar />
+  {#if isVehicle}
+    <VehicleSidebar />
+    <VehicleHeader />
+  {:else}
+    <ActorSidebar />
+    <ActorSheetHeader />
+  {/if}
 
-  <ActorSheetHeader />
-
-  <NavigationBar
-    {currentTab}
-    {tabs}
-    showLock={true}
-    onTabChange={updateCurrentTab}
-  />
+  <NavigationBar {currentTab} {tabs} showLock={true} onTabChange={updateCurrentTab} />
 
   <section class="a5e-actor-sheet__page">
     <currentTab.component />
@@ -203,7 +236,7 @@
       display: flex;
       flex-direction: column;
 
-      padding-inline: 0.5rem;
+      padding-inline: var(--a5e-spacing-sm);
       padding-block: 0.75rem;
       overflow-y: hidden;
       min-height: 0;
@@ -214,13 +247,13 @@
       grid-area: footer;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.25rem;
+      gap: var(--a5e-spacing-sm);
       align-items: center;
       justify-content: space-between;
-      font-size: var(--a5e-sm-text);
+      font-size: var(--a5e-text-sm);
       padding-right: var(--a5e-actor-footer-padding-right, 0);
       padding-block: 0.5rem;
-      padding-inline: 0.5rem;
+      padding-inline: var(--a5e-spacing-sm);
     }
   }
 </style>

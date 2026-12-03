@@ -15,7 +15,7 @@
     },
   ) {
     const dragData = {
-      grantId: grant._id,
+      grantId: grant.id,
       itemUuid: item.uuid,
       type: "Grant",
     };
@@ -31,8 +31,7 @@
   let { grant }: Props = $props();
   let item: any = getContext("item");
 
-  let rightClickConfigure =
-    game.settings.get("a5e", "itemRightClickConfigure") ?? false;
+  let rightClickConfigure = game.settings.get("a5e", "itemRightClickConfigure") ?? false;
 
   let sheetIsLocked = !item.isOwner;
 </script>
@@ -105,7 +104,7 @@
               aria-label="A5E.buttons.tooltips.duplicate"
               onclick={(e) => {
                 e.stopPropagation();
-                item.grants.duplicate(grant._id);
+                item.grants.duplicate(grant.id);
               }}
             >
               <i class="fa-solid fa-clone"></i>
@@ -140,9 +139,9 @@
 
   .grant-activate-button {
     width: 1.5rem;
-    height: 1.5rem;
-    padding: 0;
-    margin: 0;
+    height: var(--a5e-control-height-xs);
+    padding: var(--a5e-spacing-none);
+    margin: var(--a5e-spacing-none);
     background: transparent;
     border-radius: var(--a5e-border-radius-standard);
     grid-area: icon;
@@ -162,13 +161,13 @@
     display: flex;
     align-items: center;
     flex-grow: 0;
-    gap: 0.5rem;
+    gap: var(--a5e-spacing-sm);
     overflow: hidden;
     grid-area: name;
   }
 
   .name {
-    font-size: var(--a5e-sm-text);
+    font-size: var(--a5e-text-sm);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -178,15 +177,15 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.75rem;
+    gap: var(--a5e-spacing-md);
     margin-inline: 0.25rem;
     grid-area: indicators;
   }
 
   .action-button {
-    padding: 0.25rem;
+    padding: var(--a5e-spacing-xs);
     color: var(--a5e-button-gray);
-    border: 0;
+    border: var(--a5e-border-width-none);
     background: none;
 
     // 17.5 pixels: the width of the largest icon we have
@@ -215,7 +214,7 @@
     display: flex;
     align-items: center;
     width: 1.5rem;
-    height: 1.5rem;
+    height: var(--a5e-control-height-xs);
     margin-inline: 0.5rem 0.5rem;
     border-radius: 50%;
     color: var(--a5e-track-color);
@@ -227,7 +226,7 @@
       z-index: 1;
       display: flex;
       width: 1.5rem;
-      height: 1.5rem;
+      height: var(--a5e-control-height-xs);
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
@@ -235,7 +234,7 @@
       background: var(--a5e-track-icon-background);
       border-radius: 50%;
       cursor: pointer;
-      font-size: var(--a5e-md-text);
+      font-size: var(--a5e-text-md);
       transform: translateX(-1px);
 
       transition: var(--a5e-transition-standard);
@@ -245,12 +244,12 @@
       z-index: 0;
       display: none;
       align-items: center;
-      gap: 0.25rem;
-      height: 1.5rem;
+      gap: var(--a5e-spacing-sm);
+      height: var(--a5e-control-height-xs);
       padding: 0 1rem 0 0.5rem;
       border: 1px solid var(--a5e-track-icon-border);
       border-left: 0;
-      margin: 0;
+      margin: var(--a5e-spacing-none);
       background: var(--a5e-track-icon-background);
       border-radius: 0.75rem 0 0 0.75rem;
       list-style: none;

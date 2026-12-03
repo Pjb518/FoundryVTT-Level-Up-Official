@@ -1,0 +1,164 @@
+{
+	"name": "Silent Passenger",
+	"type": "spell",
+	"img": "icons/magic/death/undead-ghost-scream-teal.webp",
+	"folder": null,
+	"system": {
+		"description": "<p>You psychically inhabit the corporeal body of another creature, perceiving all its thoughts, actions, and sensations as if they are your own. While in this state you are unaware of your own physical surroundings. A creature that fails its initial saving throw may make an additional saving throw every 15 minutes; on a success your presence is ejected and the creature is aware it was inhabited, though not by whom or for how long.</p><p><strong>Surge.</strong> You can spend +1 psionic point to reserve a portion of your consciousness with your own body (choose one sense to leave behind).</p>",
+		"source": "voidrunnersCodex",
+		"level": 4,
+		"classes": [],
+		"components": {
+			"vocalized": false,
+			"seen": false,
+			"material": false
+		},
+		"schools": {
+			"primary": "",
+			"secondary": []
+		},
+		"disciplines": [
+			"telepathic"
+		],
+		"concentration": true,
+		"ritual": false,
+		"actions": {
+			"5650be83dffce575": {
+				"name": "Silent Passenger",
+				"default": true,
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"value": "1",
+					"unit": "hour",
+					"concentration": true
+				},
+				"ranges": {
+					"38a6ac77d545ede2": {
+						"range": "short",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"target": {
+					"type": "other",
+					"quantity": 1,
+					"otherText": "One living creature",
+					"heard": false,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"effects": [
+					"5ab6546f3f972078"
+				],
+				"rolls": {},
+				"prompts": {
+					"c4b3f4e359c65dad": {
+						"type": "savingThrow",
+						"ability": "cha",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "",
+						"label": "",
+						"default": true
+					}
+				},
+				"consumers": {
+					"b02baf16ded04d25": {
+						"type": "spell",
+						"mode": "pointsOnly",
+						"points": 4,
+						"spellLevel": 4,
+						"default": true,
+						"label": "",
+						"charges": 0
+					}
+				},
+				"id": "",
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"secretDescription": "",
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"materials": "",
+		"materialsConsumed": false,
+		"prepared": 0,
+		"prerequisite": "",
+		"rare": false,
+		"spellBook": "",
+		"slug": "",
+		"tags": []
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.0",
+		"createdTime": 1794877493644,
+		"modifiedTime": 1795980895837,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "kbKmshxi6ecsUTQ5"
+}

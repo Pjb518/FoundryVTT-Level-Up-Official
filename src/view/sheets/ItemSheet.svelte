@@ -2,9 +2,10 @@
   import { setContext } from "svelte";
 
   import type { Tab } from "#view/navigation/data.ts";
-
   import NavigationBar from "../navigation/NavigationBar.svelte";
+
   import ItemSheetHeader from "./components/item/ItemSheetHeader.svelte";
+  import ItemSideBar from "./components/item/ItemSideBar.svelte";
 
   import ItemActionsPage from "./pages/item/ItemActionsPage.svelte";
   import ItemCorePage from "./pages/item/ItemCorePage.svelte";
@@ -15,33 +16,10 @@
   import ItemPropertiesPage from "./pages/item/ItemPropertiesPage.svelte";
 
   type Props = {
-    item: any;
+    item: ActionItem;
     sheet: any;
     editable: boolean;
   };
-
-  let { item, sheet, editable }: Props = $props();
-
-  async function _onDrop(
-    event: DragEvent & {
-      currentTarget: EventTarget & HTMLElement;
-    },
-  ) {
-    event.preventDefault();
-    event.stopPropagation();
-
-    const transferData = event.dataTransfer?.getData("text/plain");
-    if (!transferData) return;
-
-    const dragData = JSON.parse(transferData);
-    sheet._onDropDocument(dragData);
-  }
-
-  function updateCurrentTab(name: string) {
-    const newTabName = name ?? "core";
-
-    currentTab = tabs.find((tab) => tab.name === newTabName) ?? tabs[0];
-  }
 
   function getTabs(): Tab[] {
     return [
@@ -63,10 +41,7 @@
         label: "A5E.objects.equipment",
         icon: "fa-solid fa-box-open",
         component: ItemEquipmentPage,
-        display:
-          item.type === "object" &&
-          itemStore.objectType === "container" &&
-          canEdit,
+        display: item.type === "object" && itemData.objectType === "container" && canEdit,
       },
       {
         name: "actions",
@@ -106,9 +81,31 @@
     ];
   }
 
-  let itemStore: any = $derived(item.reactive.system);
+  async function _onDrop(
+    event: DragEvent & {
+      currentTarget: EventTarget & HTMLElement;
+    },
+  ) {
+    event.preventDefault();
+    event.stopPropagation();
 
-  let canEdit = $state(editable || game.user?.isGM);
+    const transferData = event.dataTransfer?.getData("text/plain");
+    if (!transferData) return;
+
+    const dragData = JSON.parse(transferData);
+    sheet._onDropDocument(dragData);
+  }
+
+  function updateCurrentTab(name: string) {
+    const newTabName = name ?? "core";
+
+    currentTab = tabs.find((tab) => tab.name === newTabName) ?? tabs[0];
+  }
+
+  let { item, sheet, editable }: Props = $props();
+
+  let itemData = $derived(item.reactive.system);
+  let canEdit = $derived(editable || game.user?.isGM);
 
   let tabs = $state(getTabs());
   let currentTab = $derived(tabs[0]);
@@ -117,42 +114,59 @@
   setContext("sheet", sheet);
 </script>
 
-<main class="a5e-item-sheet" ondrop={(e) => _onDrop(e)}>
-  <ItemSheetHeader />
+<div
+  class="a5e-item-sheet"
+  ondragover={(e) => e.preventDefault()}
+  ondrop={(e) => _onDrop(e)}
+>
+  <ItemSideBar />
 
-  <NavigationBar
-    {currentTab}
-    {tabs}
-    showLock={false}
-    onTabChange={updateCurrentTab}
-  />
+  <main class="a5e-item-sheet__main">
+    <ItemSheetHeader />
 
-  <section class="a5e-item-sheet__page">
-    <currentTab.component />
-  </section>
-</main>
+    <NavigationBar {currentTab} {tabs} showLock={false} onTabChange={updateCurrentTab} />
+
+    <section class="a5e-item-sheet__page">
+      <currentTab.component />
+    </section>
+  </main>
+</div>
 
 <style lang="scss">
   .a5e-item-sheet {
-    position: relative;
-    width: 100%;
-    height: 100%;
-
     display: grid;
-    grid-template-areas:
-      "header"
-      "primaryNavigation"
-      "secondaryNavigation"
-      "page";
-    grid-template-rows: min-content min-content min-content minmax(0, 1fr);
-    gap: 0.5rem;
+    grid-template-areas: "aside main";
+    grid-template-columns: 2fr 4fr;
+    grid-template-rows: auto;
+    gap: var(--a5e-spacing-sm);
+    height: 100%;
+    padding-right: 0.25rem;
 
-    padding-block: 0.5rem;
+    &__main {
+      grid-area: main;
 
-    &__page {
-      grid-area: page;
-      overflow-y: auto;
-      padding-inline: 0.5rem;
+      position: relative;
+
+      display: grid;
+      grid-template-areas:
+        "header"
+        "primaryNavigation"
+        "page";
+      grid-template-rows: min-content min-content minmax(0, 1fr);
+      gap: var(--a5e-spacing-sm);
+
+      height: 100%;
+      min-height: 0;
+      width: 100%;
+
+      &__page {
+        grid-area: page;
+        padding-inline: var(--a5e-spacing-sm);
+        height: 100%;
+        // min-height: 0;
+        overflow-y: auto;
+        padding-bottom: var(--a5e-spacing-md);
+      }
     }
   }
 </style>

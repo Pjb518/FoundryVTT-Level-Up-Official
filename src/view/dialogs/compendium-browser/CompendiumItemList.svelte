@@ -31,6 +31,8 @@
       );
     }
 
+    if (doc.type === "follower") return false;
+
     return doc.type === compendiumType;
   }
 
@@ -74,9 +76,7 @@
 
   function getTotalDocuments() {
     return packs.reduce((total, pack) => {
-      const count = pack.index.filter((doc) =>
-        matchesCompendiumType(doc),
-      ).length;
+      const count = pack.index.filter((doc) => matchesCompendiumType(doc)).length;
       return total + count;
     }, 0);
   }
@@ -91,10 +91,8 @@
     const { collection } = d;
 
     const isOwner =
-      collection.testUserPermission(
-        game.user,
-        CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER,
-      ) || game.user!.isGM;
+      collection.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER) ||
+      game.user!.isGM;
 
     if (!isOwner) {
       ui.notifications.warn(
@@ -208,6 +206,14 @@
           ></i>
         {/if}
 
+        {#if doc.system?.prerequisite}
+          <i
+            class="a5e-item__icon icon fa-solid fa-key"
+            data-tooltip={doc.system.prerequisite}
+            data-tooltip-direction="UP"
+          ></i>
+        {/if}
+
         {#if doc.type === "spell" && doc.system?.rare}
           <i
             class="a5e-item__icon icon fa-solid fa-sun"
@@ -312,11 +318,11 @@
 
   .a5e-compendium-import-button {
     grid-area: import;
-    margin: 0;
-    padding: 0.25rem;
+    margin: var(--a5e-spacing-none);
+    padding: var(--a5e-spacing-xs);
     color: var(--a5e-button-gray);
     background: transparent;
-    border: 0;
+    border: var(--a5e-border-width-none);
     transition: var(--a5e-transition-standard);
 
     &:hover {
@@ -333,17 +339,17 @@
     height: 1rem;
     width: 1rem;
     border-radius: var(--a5e-border-radius-standard);
-    font-size: var(--a5e-xxs-text);
+    font-size: var(--a5e-text-2xs);
     background: var(--a5e-border-color);
   }
 
   .component-wrapper {
     display: flex;
     justify-content: flex-end;
-    gap: 0.25rem;
+    gap: var(--a5e-spacing-sm);
     grid-area: components;
     margin: 0 0.25rem;
-    padding: 0;
+    padding: var(--a5e-spacing-none);
     font-family: var(--a5e-primary-font);
     list-style: none;
   }

@@ -72,7 +72,7 @@
             displayOnly={true}
             optionStyles="
             max-width: 98%;
-            border: 1px solid var(--a5e-border-color);
+            border: var(--a5e-border-width-thin) solid var(--a5e-color-border-subtle);
         "
             --a5e-tag-background-color="var(--a5e-actor-sidebar-pill-color)"
             --a5e-tag-border-color="var(--a5e-actor-sidebar-pill-border)"
@@ -114,15 +114,15 @@
 
 <style lang="scss">
   .a5e-default-selection {
-    margin: 0;
-    padding: 0;
+    margin: var(--a5e-spacing-none);
+    padding: var(--a5e-spacing-none);
     padding-block-end: 0.25rem;
 
     display: flex;
-    gap: 0.25rem;
+    gap: var(--a5e-spacing-sm);
     flex-wrap: wrap;
 
     list-style: none;
-    font-size: var(--a5e-xs-text);
+    font-size: var(--a5e-text-xs);
   }
 </style>

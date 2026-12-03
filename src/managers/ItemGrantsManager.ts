@@ -70,16 +70,20 @@ export class ItemGrantsManager extends Map<string, Grant> {
 	}
 
 	async duplicate(id: string) {
-		const newGrant = foundry.utils.deepClone(this.#item.system.grants?.[id] ?? {});
-		// @ts-expect-error
-		newGrant.name = `${newGrant.name} (Copy)`;
+		const source: any = this.#item.system.grants?.[id];
+		if (!source) return;
+
+		const newGrant: any = foundry.utils.deepClone(
+			typeof source.toObject === 'function' ? source.toObject() : source,
+		);
+
+		const newId = foundry.utils.randomID();
+		newGrant.id = newId;
+		if (newGrant._id) newGrant._id = newId;
+		if (newGrant.name) newGrant.name = `${newGrant.name} (Copy)`;
 
 		await this.#item.update({
-			// @ts-expect-error
-			'system.grants': {
-				...this.#item.system.grants,
-				[foundry.utils.randomID()]: newGrant,
-			},
+			[`system.grants.${newId}`]: newGrant,
 		});
 	}
 
@@ -105,7 +109,11 @@ export class ItemGrantsManager extends Map<string, Grant> {
 	 * ************************************************ */
 	static async addGrant(item: any, data = {}, update = true, returnId = false) {
 		const model = ITEM_GRANT_TYPES[data.type || 'skill'];
-		const initial = model.schema.getInitialValue();
+
+		// For Resource Grants assign the default resource type
+		foundry.utils.setProperty(data, 'config.type', 'uses');
+
+		const initial = model.schema.getInitialValue(data);
 		initial.levelType = ['class', 'archetype'].includes(item.type) ? 'class' : 'character';
 
 		const newGrant: Grant = foundry.utils.mergeObject(initial, data);

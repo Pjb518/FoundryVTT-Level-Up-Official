@@ -69,6 +69,7 @@
   // We add these for inventory
   setContext("actor", party);
   setContext("sheetIsLocked", () => !game.user.isGM);
+  setContext('sheet', sheet);
 </script>
 
 <main class="a5e-party">
@@ -136,7 +137,7 @@
   .a5e-party {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--a5e-spacing-md);
     max-height: 80vh;
     padding-block-end: 0.75rem;
 
@@ -147,7 +148,7 @@
       height: 5rem;
       padding: 1rem;
       margin: 1rem;
-      font-size: var(--a5e-md-text);
+      font-size: var(--a5e-text-md);
       border: 2px dashed var(--a5e-border-color);
       border-radius: var(--a5e-border-radius-standard);
     }

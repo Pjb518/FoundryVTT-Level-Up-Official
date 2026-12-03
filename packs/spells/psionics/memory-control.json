@@ -1,0 +1,334 @@
+{
+	"name": "Memory Control",
+	"type": "spell",
+	"img": "icons/magic/time/arrows-circling-pink.webp",
+	"folder": null,
+	"system": {
+		"description": "<p>You steal or alter a creature’s thoughts or memories. The target has advantage on its saving throw if you or your allies are in combat with it. When you manifest this power, select one of the following options:</p><ul><li><p><strong>Alter Memory.</strong> You dictate changes to any memories of an event that took place within the last 24 hours and lasted 10 minutes or less to the target in a language you both understand.</p></li><li><p><strong>Wipe Core Memory.</strong> The target forgets a defining moment in its history within the past 5 years and suffers a short-term mental stress effect.</p></li><li><p><strong>Insert Memory.</strong> You dictate an entirely new memory to the target in a language you both understand. This memory must be of an event that took place within the last 24 hours and lasted 10 minutes or less. The creature is also enervated for 1 minute, making a Wisdom saving throw at the end of each of its turns to end the condition.</p></li><li><p><strong>Wipe Recent Events.</strong> The target forgets everything it has experienced in the last 5 minutes. It is confused for 1 minute, making a Wisdom saving throw at the end of each of its turns to end the condition.</p></li><li><p><strong>Wipe Specific Memory.</strong> The target forgets one specific memory from up to 5 years in the past and suffers a level of strife.</p></li></ul><p>Memories removed, inserted, or altered in this way can specifically change the behavior of a creature, especially if the memory conflicts with the creature’s personality, beliefs, or innate tendencies. When a modified or inserted memory is illogical or nonsensical the creature vehemently believes it, defending its veracity with aggression if pushed on the matter. The true memory returns in [[/r 1d6]] days or when another creature succeeds on a Persuasion check against your psionics save DC to stir its memories.</p><p><strong>Surge.</strong> You can spend +1 psionic point per creature to target up to a total of 8 creatures within 30 feet of the first target (all targets experience the same effect) [requires power rating VI]; +2 psionic points for a target in combat to make its saving throw without advantage; +2 psionic points per target to make the effect permanent if the target fails the initial Charisma saving throw by 5 or more [requires power rating VI].</p>",
+		"source": "voidrunnersCodex",
+		"level": 4,
+		"classes": [],
+		"components": {
+			"vocalized": false,
+			"seen": false,
+			"material": false
+		},
+		"schools": {
+			"primary": "",
+			"secondary": []
+		},
+		"disciplines": [
+			"telepathic"
+		],
+		"concentration": false,
+		"ritual": false,
+		"actions": {
+			"5650be83dffce575": {
+				"name": "Memory Control",
+				"default": true,
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"value": "0",
+					"unit": "instantaneous",
+					"concentration": false
+				},
+				"ranges": {
+					"38a6ac77d545ede2": {
+						"range": "short",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"target": {
+					"type": "other",
+					"quantity": 1,
+					"otherText": "One creature with an Intelligence of at least 6",
+					"heard": false,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"effects": [
+					"c5bf0dfe1e226552",
+					"4e68d2061d52d5f0",
+					"zoJs4r0mgfOa9BbU",
+					"vWA2PN91mIQxAE3p",
+					"5RjaG8jxFCpmwvQf"
+				],
+				"rolls": {},
+				"prompts": {
+					"c4b3f4e359c65dad": {
+						"type": "savingThrow",
+						"ability": "cha",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "",
+						"label": "",
+						"default": true
+					},
+					"yibCqawcmUeQM82Y": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "wis",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "",
+						"label": ""
+					}
+				},
+				"consumers": {
+					"b02baf16ded04d25": {
+						"type": "spell",
+						"mode": "pointsOnly",
+						"points": 4,
+						"spellLevel": 4,
+						"default": true,
+						"label": "",
+						"charges": 0
+					}
+				},
+				"id": "",
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"secretDescription": "",
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"materials": "",
+		"materialsConsumed": false,
+		"prepared": 0,
+		"prerequisite": "",
+		"rare": false,
+		"spellBook": "",
+		"slug": "",
+		"tags": []
+	},
+	"effects": [
+		{
+			"name": "Confused",
+			"img": "icons/magic/time/arrows-circling-pink.webp",
+			"origin": "Item.SYB2S7sUY31LmLVr",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [
+					{
+						"key": "flags.a5e.effects.statusConditions",
+						"type": "custom",
+						"value": [
+							"confused"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": false,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "zoJs4r0mgfOa9BbU",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": 1,
+				"units": "minutes",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<ul><li><p>A confused creature can't take reactions.</p></li><li><p>On its turn a confused creature rolls a [[/r 1d8]] to determine what it does.</p><ul><li><p>On a 1 to 4, a confused creature does nothing.</p></li><li><p>On a 5 or 6, a confused creature takes no action or bonus action and uses all its movement to move in a randomly determined direction.</p></li><li><p>On a 7 or 8, a confused creature makes a melee attack against a randomly determined creature within its reach or does nothing if it can't make such an attack.</p></li></ul></li></ul>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.0",
+				"createdTime": 1795979329367,
+				"modifiedTime": 1795979353444,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		},
+		{
+			"name": "Strife",
+			"img": "icons/magic/time/arrows-circling-pink.webp",
+			"origin": "Item.SYB2S7sUY31LmLVr",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [
+					{
+						"key": "system.attributes.strife",
+						"type": "add",
+						"value": "1",
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": false,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "vWA2PN91mIQxAE3p",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.0",
+				"createdTime": 1795979366968,
+				"modifiedTime": 1795979424860,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		},
+		{
+			"name": "Enervated",
+			"img": "icons/magic/time/arrows-circling-pink.webp",
+			"origin": "Item.SYB2S7sUY31LmLVr",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [
+					{
+						"key": "flags.a5e.effects.statusConditions",
+						"type": "custom",
+						"value": [
+							"enervated"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": false,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "5RjaG8jxFCpmwvQf",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": 1,
+				"units": "minutes",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<ul><li><p>An enervated creature can’t use psionic powers or features that require psionic points.</p></li><li><p>An enervated creature suffers a –2 penalty on all ability checks, saving throws, and attacks.</p></li></ul>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.0",
+				"createdTime": 1795979391437,
+				"modifiedTime": 1795979416612,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.0",
+		"createdTime": 1794877493605,
+		"modifiedTime": 1795979450664,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "K8P8Xob9fcXzWhSh"
+}

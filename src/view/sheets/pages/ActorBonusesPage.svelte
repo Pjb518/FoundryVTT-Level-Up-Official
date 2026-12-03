@@ -201,9 +201,9 @@
     display: flex;
     align-items: center;
 
-    padding: 0.25rem;
+    padding: var(--a5e-spacing-xs);
     color: #999;
-    border: 0;
+    border: var(--a5e-border-width-none);
     background: none;
 
     // 17.5 pixels: the width of the largest icon we have
@@ -231,25 +231,25 @@
   .bonus-buttons {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    margin: 0;
-    padding: 0;
+    gap: var(--a5e-spacing-sm);
+    margin: var(--a5e-spacing-none);
+    padding: var(--a5e-spacing-none);
     list-style: none;
 
     & > li {
-      margin: 0;
+      margin: var(--a5e-spacing-none);
     }
   }
 
   // .divider {
-  //     border: 0;
+  //     border: var(--a5e-border-width-none);
   //     border-bottom: 0.5px solid #ccc;
-  //     margin: 0;
+  //     margin: var(--a5e-spacing-none);
   // }
 
   .global-bonus-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.5rem;
+    gap: var(--a5e-spacing-sm);
   }
 </style>

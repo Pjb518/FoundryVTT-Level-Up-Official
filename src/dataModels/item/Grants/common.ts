@@ -52,6 +52,12 @@ export const proficiencyGrantSchema = () => ({
 	upgraded: new fields.BooleanField({ required: true, nullable: false, initial: false }),
 });
 
+export const resourceGrantSchema = () => ({
+	...baseSchema(),
+	grantType: new fields.StringField({ required: true, nullable: false, initial: 'resource' }),
+	slug: new fields.StringField({ required: true, nullable: false, initial: '' }),
+});
+
 export const rollOverrideGrantSchema = () => ({
 	...baseSchema(),
 	grantType: new fields.StringField({ required: true, nullable: false, initial: 'rollOverride' }),
@@ -79,6 +85,13 @@ export const skillSpecialtyGrantSchema = () => ({
 	),
 	total: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
 	skill: new fields.StringField({ required: true, nullable: false, initial: '' }),
+	pool: new fields.ArrayField(
+		new fields.SchemaField({
+			skill: new fields.StringField({ required: true, nullable: false, initial: '' }),
+			specialty: new fields.StringField({ required: true, nullable: false, initial: '' }),
+		}),
+		{ required: true, nullable: false, initial: [] },
+	),
 });
 
 export const traitGrantSchema = () => ({

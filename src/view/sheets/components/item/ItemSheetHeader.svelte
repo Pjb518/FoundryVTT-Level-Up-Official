@@ -1,281 +1,179 @@
 <script lang="ts">
-    import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
+  import { getContext } from "svelte";
+  import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
-    import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
-    import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
+  function getItemDetails() {
+    const details: string[] = [];
 
-    async function updateClassLevel(newLevel: number) {
-        // @ts-ignore
-        const value = Number.parseInt(newLevel, 10);
-        const current = item.system.classLevels;
-        const diff = Math.abs(current - value);
-        const sign = Math.sign(value - current);
-
-        for (let i = 0; i < diff; i++) {
-            if (sign === 1) {
-                await item.update({
-                    "system.classLevels": Math.min(
-                        item.system.classLevels + 1,
-                        item.system.maxLevel,
-                    ),
-                });
-            } else {
-                await item.update({
-                    "system.classLevels": item.system.classLevels - 1,
-                });
-            }
-        }
+    if (item.type === "object") {
+      details.push(CONFIG.A5E.objectTypes[item.system.objectType]);
     }
 
-    let item: any = getContext("item");
-    let itemStore = $derived(item.reactive.system);
+    return details;
+  }
 
-    const isGM = game.user?.isGM;
-    const prerequisiteTypes = ["maneuver", "feature", "spell"];
-    const { DAMAGED_STATES, damagedStates } = CONFIG.A5E;
+  let item: ActionItem = getContext("item");
+  const { A5E } = CONFIG;
+
+  let itemDetails = $derived(getItemDetails());
 </script>
 
-<header class="a5e-item-sheet-header">
-    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <img
-        class="a5e-item-image"
-        src={item.reactive.img}
-        alt={item.reactive.name}
-        onclick={() => editDocumentImage(item)}
+<header class="a5e-item-sheet__header">
+  <div class="a5e-item-sheet__header__name-wrapper">
+    <input
+      class="a5e-item-sheet__header__item-name"
+      type="text"
+      value={item.reactive.name}
+      placeholder={_loc("A5E.Name")}
+      onchange={({ currentTarget }) =>
+        updateDocumentDataFromField(item, "name", currentTarget.value)}
     />
+  </div>
 
-    <div class="a5e-item-sheet__name-wrapper">
+  <div class="a5e-item-sheet__header__details-wrapper">
+    {#if item.isType("maneuver")}
+      <div class="a5e-item-sheet__header__details-wrapper--input">
+        <label for="" class="a5e-item-sheet__header__details-wrapper__label">
+          Prerequisites:
+        </label>
+
         <input
-            class="a5e-item-sheet__item-name"
-            type="text"
-            value={item.reactive.name}
-            placeholder={localize("A5E.Name")}
-            onchange={({ currentTarget }) =>
-                updateDocumentDataFromField(item, "name", currentTarget.value)}
+          class="a5e-item-sheet__header__details-wrapper__input"
+          type="text"
+          value={item.reactive.system.prerequisite ?? ""}
+          placeholder={_loc("A5E.None")}
+          onchange={({ currentTarget }) => {
+            updateDocumentDataFromField(item, "system.prerequisite", currentTarget.value);
+          }}
         />
+      </div>
+    {:else}
+      {itemDetails.join(", ")}
+    {/if}
+  </div>
 
-        {#if prerequisiteTypes.includes(item.type)}
-            <div class="a5e-item-sheet__prerequisites">
-                <label
-                    class="a5e-item-sheet__prerequisites-label"
-                    for="{item.uuid}-prerequisites"
-                >
-                    {localize("A5E.items.headings.prerequisite")}:
-                </label>
+  <!-- Summary for different items -->
+  <div class="a5e-item-sheet__header__summary-wrapper">
+    <!-- Maneuver -->
+    {#if item.isType("maneuver")}
+      {let itemData = $derived(item.reactive.system)}
+      <!-- Degree -->
+      <div class="a5e-item-sheet__header__summary">
+        <span class="a5e-summary-value">
+          {A5E.maneuverDegrees[itemData.degree]}
+        </span>
+      </div>
 
-                <input
-                    id="{item.uuid}-prerequisites"
-                    class="a5e-input a5e-input--slim a5e-item-sheet__prerequisites-input"
-                    type="text"
-                    name="system.prerequisite"
-                    value={itemStore.prerequisite}
-                    placeholder={localize("A5E.None")}
-                    onchange={({ currentTarget }) =>
-                        updateDocumentDataFromField(
-                            item,
-                            currentTarget.name,
-                            currentTarget.value,
-                        )}
-                />
-            </div>
-        {/if}
-    </div>
+      <!-- Tradition -->
+      <div class="a5e-item-sheet__header__summary">
+        <span class="a5e-summary-value">
+          {A5E.maneuverTraditions[itemData.tradition] ?? itemData.tradition}
+        </span>
+      </div>
 
-    {#if item.type === "object"}
-        <div class="a5e-item-sheet-header__button-container">
-            <button
-                type="button"
-                class="a5e-button a5e-item-sheet-header__button"
-                class:a5e-item-sheet-header__button-active={itemStore.unidentified}
-                class:a5e-item-sheet-header__button-locked={!isGM}
-                disabled={!isGM}
-                data-tooltip={itemStore.unidentified
-                    ? localize("A5E.buttons.tooltips.unidentified")
-                    : localize("A5E.buttons.tooltips.identified")}
-                data-tooltip-direction="UP"
-                aria-label="Toggle Mystification"
-                onclick={(e) => {
-                    e.stopPropagation();
-                    item.toggleUnidentified();
-                }}
-            >
-                <i class="fa-solid fa-circle-question"></i>
-            </button>
-
-            {#if item.actor && itemStore.requiresAttunement}
-                <button
-                    type="button"
-                    class="a5e-button a5e-item-sheet-header__button"
-                    class:a5e-item-sheet-header__button-active={itemStore.attuned}
-                    data-tooltip={itemStore.attuned
-                        ? localize("A5E.buttons.tooltips.breakAttunement", {
-                              item: item.name,
-                          })
-                        : localize("A5E.buttons.tooltips.attune")}
-                    data-tooltip-direction="UP"
-                    aria-label="Toggle Attunement"
-                    onclick={(e) => {
-                        e.stopPropagation();
-                        item.toggleAttunement();
-                    }}
-                >
-                    <i class="fa-solid fa-link"></i>
-                </button>
-            {/if}
-
-            <button
-                type="button"
-                class="a5e-button a5e-item-sheet-header__button"
-                data-tooltip={damagedStates[itemStore.damagedState ?? 0]}
-                data-tooltip-direction="UP"
-                aria-label="Toggle Damaged State"
-                onclick={(e) => {
-                    e.stopPropagation();
-                    item.toggleDamagedState();
-                }}
-            >
-                <i
-                    class="fa-solid"
-                    class:fa-heart={itemStore.damagedState === DAMAGED_STATES.INTACT}
-                    class:fa-heart-crack={itemStore.damagedState ===
-                        DAMAGED_STATES.DAMAGED}
-                    class:fa-heart-pulse={itemStore.damagedState ===
-                        DAMAGED_STATES.BROKEN}
-                    class:a5e-item-sheet-header__button-active={[
-                        DAMAGED_STATES.DAMAGED,
-                        DAMAGED_STATES.BROKEN,
-                    ].includes(itemStore.damagedState)}
-                ></i>
-            </button>
+      <!-- Stance -->
+      {#if itemData.stance}
+        <div class="a5e-item-sheet__header__summary">
+          <span class="a5e-summary-value">Stance</span>
         </div>
+      {/if}
+
+      <!-- Cost -->
+      <div class="a5e-item-sheet__header__summary">
+        <span class="a5e-summary-label">Cost: </span>
+        <span class="a5e-summary-value">{itemData.exertionCost}</span>
+      </div>
     {/if}
 
-    <!-- Add Class Level -->
-    {#if item.type === "class" && item.actor}
-        <input
-            class="a5e-item-sheet-header__class-level"
-            type="number"
-            min="1"
-            max="20"
-            value={itemStore.classLevels}
-            onchange={({ target }) => updateClassLevel(target.value)}
-        />
+    <!-- Object -->
+    {#if item.isType("object")}
+      {let itemData = $derived(item.reactive.system)}
+      {#if itemData?.price?.value}
+        <!-- Currency -->
+        <div class="a5e-item-sheet__header__summary">
+          <i class="a5e-summary-icon fa-solid fa-coins"></i>
+          <span class="a5e-summary-value">{itemData.price.value}</span>
+          <span class="a5e-summary-label">
+            {itemData.price.denomination?.toUpperCase()}
+          </span>
+        </div>
+      {/if}
+
+      <!-- Weight -->
+      <div class="a5e-item-sheet__header__summary">
+        <i class="a5e-summary-icon fa-solid fa-weight-hanging"></i>
+        <span class="a5e-summary-value">{itemData.weight}</span>
+        <span class="a5e-summary-label">lb</span>
+      </div>
+
+      <!-- Quantity -->
+      <div class="a5e-item-sheet__header__summary">
+        <span class="a5e-summary-label">Quantity: </span>
+        <span class="a5e-summary-value">{itemData.quantity}</span>
+      </div>
     {/if}
+  </div>
 </header>
 
 <style lang="scss">
-    .a5e-item-sheet-header {
+  .a5e-item-sheet__header {
+    grid-area: header;
+    display: flex;
+    flex-direction: column;
+    gap: var(--a5e-spacing-sm);
+    margin-top: var(--a5e-spacing-sm);
+    margin-bottom: var(--a5e-spacing-md);
+
+    &__item-name {
+      font-family: var(--a5e-secondary-font);
+      font-size: var(--a5e-text-xl);
+      border: var(--a5e-border-width-none);
+      background: transparent;
+      text-overflow: ellipses;
+      padding: var(--a5e-spacing-none);
+      margin: var(--a5e-spacing-none);
+    }
+
+    &__details-wrapper {
+      font-style: italic;
+      font-size: var(--a5e-text-sm);
+
+      &--input {
         display: flex;
-        gap: 0.5rem;
-        grid-area: header;
+        gap: var(--a5e-spacing-sm);
         align-items: center;
+      }
 
-        &__button-container {
-            display: flex;
-            margin-left: auto;
-            gap: 0.75rem;
-        }
-
-        &__button {
-            display: flex;
-            font-size: 2.25rem;
-            padding: 0;
-            margin: 0;
-            background: none;
-            border: 0;
-            width: min-content;
-            color: var(--a5e-button-gray);
-
-            &:hover,
-            &:focus {
-                color: var(--a5e-button-gray-hover);
-                transform: scale(1.2);
-            }
-
-            &-active {
-                color: var(--a5e-color-primary);
-
-                &:hover,
-                &:focus {
-                    color: var(--a5e-color-primary);
-                }
-            }
-
-            &-locked {
-                cursor: default;
-
-                &:hover {
-                    transform: none;
-                    color: var(--a5e-button-gray);
-                }
-            }
-        }
-
-        &__class-level {
-            font-size: var(--a5e-xxl-text);
-            width: 5rem;
-            height: 2rem;
-            color: var(--a5e-text-color-dark);
-            font-family: var(--a5e-secondary-font);
-            text-align: center;
-            background-color: var(--a5e-input-background);
-            box-shadow: none;
-            border: 1px solid var(--a5e-border-color);
-            border-radius: 5px;
-
-            &:focus {
-                box-shadow: none;
-            }
-        }
+      &__input {
+        background: transparent;
+        text-overflow: ellipses;
+        font-size: var(--a5e-text-sm);
+        padding: var(--a5e-spacing-none);
+        border: var(--a5e-border-width-none);
+        height: calc(var(--a5e-text-sm) + 0.125rem) !important;
+      }
     }
 
-    .a5e-item-sheet {
-        &__name-wrapper {
-            display: flex;
-            flex-direction: column;
-            padding: 0;
-            margin: 0;
-            width: 100%;
-        }
+    &__summary-wrapper {
+      display: flex;
+      // gap: var(--a5e-spacing-sm);
+      font-size: var(--a5e-text-sm);
 
-        &__item-name {
-            font-family: var(--a5e-secondary-font);
-            font-size: var(--a5e-xl-text);
-            color: var(--a5e-text-color-dark);
-            border: 0;
-            background: transparent;
-            text-overflow: ellipsis;
-            padding: 0;
-            margin: 0;
-        }
-
-        &__prerequisites {
-            display: flex;
-            align-items: center;
-
-            &-label {
-                padding-inline: 0.5rem 0rem;
-                font-family: var(--a5e-secondary-font);
-                font-size: var(--a5e-sm-text);
-            }
-
-            &-input {
-                border: 0;
-                background: transparent;
-                font-family: var(--a5e-secondary-font);
-                font-size: var(--a5e-sm-text);
-                color: var(--a5e-text-color-dark);
-                height: var(--a5e-sm-text);
-            }
-        }
+      > :not(:last-child)::after {
+        content: "|";
+        margin-inline: var(--a5e-spacing-sm) var(--a5e-spacing-md);
+      }
     }
 
-    .a5e-item-image {
-        width: 4rem;
-        aspect-ratio: 1;
-        border-radius: var(--a5e-border-radius-standard);
-        cursor: pointer;
+    &__summary {
+      display: flex;
+      align-items: center;
+      gap: var(--a5e-spacing-sm);
     }
+  }
+
+  .a5e-summary-icon,
+  .a5e-summary-label {
+    color: var(--a5e-text-color-medium);
+  }
 </style>

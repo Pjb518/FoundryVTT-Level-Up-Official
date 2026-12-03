@@ -3,7 +3,9 @@
 		"Actor": {
 			"character": "Player Character",
 			"npc": "Non-Player Character",
-			"party": "Party"
+			"party": "Party",
+			"follower": "Follower",
+			"vehicle": "Vehicle"
 		},
 		"Item": {
 			"archetype": "Archetype",
@@ -473,8 +475,10 @@
 		"fighter": "Fighter",
 		"fireLord": "Fire Lord",
 		"gambler": "Gambler",
+		"gunslinger": "Gunslinger",
 		"herald": "Herald",
 		"marshal": "Marshal",
+		"marshalRevised": "Marshal (Revised)",
 		"monk": "Monk",
 		"paladin": "Paladin",
 		"psion": "Psion",
@@ -485,8 +489,10 @@
 		"scholar": "Scholar",
 		"scientist": "Scientist",
 		"scout": "Scout",
+		"sentinel": "Sentinel",
 		"sorcerer": "Sorcerer",
 		"trooper": "Trooper",
+		"warcaster": "Warcaster",
 		"warlock": "Warlock",
 		"wielder": "Wielder",
 		"witch": "Witch",
@@ -816,7 +822,9 @@
 		"gender": "Gender",
 		"hairColor": "Hair Color",
 		"height": "Height",
+		"heightWeightSpecific": "Height and Weight: {type}",
 		"heritage": "Heritage",
+		"rollHeightAndWeight": "Roll Height and Weight",
 		"languages": "Languages",
 		"languagesConfigurationPrompt": "{name}: Configure Language Proficiencies",
 		"notesPrivate": "Private Notes",
@@ -1132,7 +1140,8 @@
 				"expertiseDice": {
 					"all": "Global Expertise Dice",
 					"allChecks": "Global Checks Expertise Dice",
-					"allSaves": "Global Saves Expertise Dice"
+					"allSaves": "Global Saves Expertise Dice",
+					"attack": { "all": "Global Attack Expertise Dice" }
 				},
 				"movement": {
 					"allDistances": "All Movement Distances",
@@ -1690,7 +1699,9 @@
 			"class": "Class Feature",
 			"culture": "Culture Feature",
 			"destiny": "Destiny Feature",
+			"driverFeature": "Driver Feature",
 			"feat": "Feat",
+			"followerFeature": "Follower Feature",
 			"heritage": "Heritage Feature",
 			"knack": "Knack",
 			"legendaryAction": "Legendary Action",
@@ -1733,6 +1744,7 @@
 			"maneuver": "Maneuver Grant",
 			"movement": "Movement Grant",
 			"proficiency": "Proficiency Grant",
+			"resource": "Resource Grant",
 			"rollOverride": "Roll Override Grant",
 			"senses": "Senses Grant",
 			"settings": "Settings Grant",
@@ -1757,6 +1769,7 @@
 			"maneuver": "Maneuver Grants",
 			"movement": "Movement Grants",
 			"proficiency": "Proficiency Grants",
+			"resource": "Resource Grants",
 			"rollOverride": "Roll Override Grants",
 			"senses": "Senses Grants",
 			"settings": "Settings Grants",
@@ -1994,15 +2007,20 @@
 			"adamantMountain": "Adamant Mountain",
 			"arcaneArtillery": "Arcane Artillery",
 			"arcaneKnight": "Arcane Knight",
+			"arcaneKnightMartialArtistry": "Arcane Knight (Martial Artistry)",
 			"awakenedMind": "Awakened Mind",
 			"beastUnity": "Beast Unity",
 			"bitingZephyr": "Biting Zephyr",
 			"blazingStarglaive": "Blazing Starglaive",
 			"comedicJabs": "Comedic Jabs",
 			"cuttingOmen": "Cutting Omen",
+			"duskwoodSniper": "Duskwood Sniper",
 			"eldritchBlackguard": "Eldritch Blackguard",
+			"eldritchBlackguardMartialArtistry": "Eldritch Blackguard (Martial Artistry)",
+			"fourNations": "Four Nations",
 			"gallantHeart": "Gallant Heart",
 			"grindingCog": "Grinding Cog",
+			"inquisitorsBrand": "Inquisitor's Brand",
 			"mindfulBody": "Mindful Body",
 			"mirrorsGlint": "Mirror's Glint",
 			"mistAndShade": "Mist and Shade",
@@ -2011,9 +2029,13 @@
 			"sanctifiedSteel": "Sanctified Steel",
 			"sanguineKnot": "Sanguine Knot",
 			"selflessSentinel": "Selfless Sentinel",
+			"serpentsGrip": "Serpent's Grip",
 			"spiritedSteed": "Spirited Steed",
+			"surgeonsPrecision": "Surgeon's Precision",
 			"temperedIron": "Tempered Iron",
+			"thunderingBombard": "Thundering Bombard",
 			"toothAndClaw": "Tooth and Claw",
+			"trickshotChicanery": "Trickshot Chicanery",
 			"unendingWheel": "Unending Wheel",
 			"viciousVein": "Vicious Vein",
 			"vipersFangs": "Viper's Fangs"
@@ -2027,6 +2049,18 @@
 		"hidden": {
 			"setting": "Hide from item list when sheet is locked",
 			"title": "Hidden"
+		},
+		"slug": {
+			"setting": "Slug",
+			"title": "Slug"
+		},
+		"source": {
+			"setting": "Source",
+			"title": "Source"
+		},
+		"tags": {
+			"setting": "Tags",
+			"title": "Tags"
 		}
 	},
 	"A5E.migration": {
@@ -2055,6 +2089,7 @@
 		"plotItem": "Plot Item",
 		"price": "Price",
 		"rarity": "Rarity",
+		"stackable": "Stackable",
 		"technologyLevel": "Technology Level",
 		"typePrompt": "Object Type",
 		"unidentified": "Unidentified",
@@ -2295,7 +2330,7 @@
 			"spellPoints": "Spell Points"
 		},
 		"summaries": {
-			"artifactCharge": {
+			"artifactCharges": {
 				"damage": "Plus an additional {formula} damage per additional artifact charge expended.",
 				"duration": "",
 				"healing": "Plus an additional {formula} {healingType} per additional artifact charge expended.",
@@ -2303,7 +2338,7 @@
 				"template": "The {shape}'s {property} increases by {value} {unit} for every additional artifact charge expended.",
 				"templateMulti": "The {shape}'s {property} increases by {value} {unit} and its {property2} increases by {value2} {unit} for every additional artifact charge expended."
 			},
-			"steppedArtifactCharge": {
+			"steppedArtifactCharges": {
 				"damage": "Plus an additional {formula} damage per additional {step} artifact charges expended.",
 				"duration": "",
 				"healing": "Plus an additional {formula} {healingType} per additional {step} artifact charges expended.",
@@ -2335,7 +2370,7 @@
 				"template": "The {shape}'s {property} increases by {value} {unit} for every {step} slot levels above {level}.",
 				"templateMulti": "The {shape}'s {property} increases by {value} {unit} and its {property2} increases by {value2} {unit} for every {step} slot levels above {level}."
 			},
-			"spellPoint": {
+			"spellPoints": {
 				"damage": "Plus an additional {formula} damage per additional spell point expended.",
 				"duration": "",
 				"healing": "Plus an additional {formula} {healingType} per additional spell point expended.",
@@ -2343,7 +2378,7 @@
 				"template": "The {shape}'s {property} increases by {value} {unit} for every additional spell point expended.",
 				"templateMulti": "The {shape}'s {property} increases by {value} {unit} and its {property2} increases by {value2} {unit} for every additional spell point expended."
 			},
-			"steppedSpellPoint": {
+			"steppedSpellPoints": {
 				"damage": "Plus an additional {formula} damage per additional {step} spell points expended.",
 				"duration": "",
 				"healing": "Plus an additional {formula} {healingType} per additional {step} spell points expended.",
@@ -2360,7 +2395,7 @@
 				"templateMulti": "The {shape}'s {property} increases by {value} {unit} and its {property2} increases by {value2} {unit} for every additional use expended."
 			},
 			"steppedUses": {
-				"damage": "Plus an additional {formula} {healingType} at 5th, 11th, and 17th level.",
+				"damage": "Plus an additional {formula} damage per additional {step} uses expended.",
 				"duration": "",
 				"healing": "Plus an additional {formula} {healingType} per additional {step} uses expended.",
 				"target": "Plus an additional {formula} {targetType} per additional {step} uses expended.",
@@ -2595,7 +2630,47 @@
 	"A5E.sheetClasses": {
 		"character": "Default A5e Character Sheet",
 		"item": "Default A5e Item Sheet",
-		"npc": "A5e NPC Sheet"
+		"npc": "A5e NPC Sheet",
+		"follower": "A5e Follower Sheet",
+		"vehicle": "A5e Vehicle Sheet"
+	},
+	"A5E.follower": {
+		"experienceType": "Experience Type",
+		"feature": "Follower Feature",
+		"type": "Follower Type",
+		"featureSummary": "Feature Summary",
+		"uses": "Uses",
+		"personality": "Personality",
+		"quirk": "Quirk",
+		"motivation": "Motivation",
+		"experienceTypes": {
+			"inexperienced": "Inexperienced",
+			"seasoned": "Seasoned",
+			"expert": "Expert"
+		},
+		"types": {
+			"apothecary": "Apothecary",
+			"bodyguard": "Bodyguard",
+			"caretaker": "Caretaker",
+			"cleaner": "Cleaner",
+			"cook": "Cook",
+			"cryptographer": "Cryptographer",
+			"digger": "Digger",
+			"diviner": "Diviner",
+			"footpad": "Footpad",
+			"gunneryMaster": "Gunnery Master",
+			"healer": "Healer",
+			"interpreter": "Interpreter",
+			"inventor": "Inventor",
+			"minstrel": "Minstrel",
+			"operative": "Operative",
+			"porter": "Porter",
+			"sage": "Sage",
+			"smith": "Smith",
+			"squire": "Squire",
+			"teamster": "Teamster",
+			"torchbearer": "Torchbearer"
+		}
 	},
 	"A5E.shieldProperties": {
 		"handsFree": "Hands-Free",
@@ -2704,6 +2779,7 @@
 		"gatheringRumors": "Gathering Rumors",
 		"genealogy": "Genealogy",
 		"gods": "Gods",
+		"gunTricks": "Gun Tricks",
 		"herbalism": "Herbalism",
 		"holySymbols": "Holy Symbols",
 		"hunting": "Hunting",
@@ -2727,7 +2803,9 @@
 		"monstrosities": "Monstrosities",
 		"morality": "Morality",
 		"negotiation": "Negotiation",
+		"nonthreatening": "Nonthreatening",
 		"oozes": "Oozes",
+		"passingBlame": "Passing Blame",
 		"peacemaking": "Peacemaking",
 		"physics": "Physics",
 		"pickpocketing": "Pickpocketing",
@@ -2862,6 +2940,7 @@
 			"psionic": "Psionic",
 			"psychic": "Psychic",
 			"radiant": "Radiant",
+			"ritual": "Ritual",
 			"scrying": "Scrying",
 			"senses": "Senses",
 			"shadow": "Shadow",
@@ -3168,6 +3247,57 @@
 			"invalidSubObjectDocument": "Invalid object document type"
 		}
 	},
+	"A5E.vehicle": {
+		"addDriverDex": "Add the Driver's Dexterity modifier to AC",
+		"collision": {
+			"button": "Collision",
+			"configure": "Configure Collision Damage",
+			"configurePrompt": "{name}: Collision Damage",
+			"configureHint": "Leave blank to use the default formula for this vehicle's size.",
+			"damage": "Collision Damage",
+			"invalidFormula": "The collision damage formula is not valid.",
+			"label": "Collision",
+			"roll": "Roll Collision",
+			"title": "{name}: Collision"
+		},
+		"cost": "Cost",
+		"crew": "Crew",
+		"driver": "Driver",
+		"driverFeatureWarning": "Driver Features can only be added to vehicles.",
+		"impulse": {
+			"average": "Average",
+			"fast": "Fast",
+			"slow": "Slow"
+		},
+		"impulseSpeed": "Impulse Speed",
+		"journeySpeed": "Journey Speed",
+		"momentum": "Momentum",
+		"movementSpeed": "Movement Speed",
+		"noDriver": "No driver assigned",
+		"noMomentum": "No Momentum",
+		"settings": {
+			"bulky": "Max Bulky Items",
+			"carry": "Max Carrying Capacity",
+			"hint": "Leave a value blank to use the default for this vehicle's size.",
+			"supply": "Max Supply"
+		},
+		"maxBulky": "Maximum Bulky",
+		"maxSupply": "Maximum Supply",
+		"weight": "Weight",
+		"passengers": "Passengers",
+		"properties": {
+			"armed": "Armed",
+			"drawn": "Drawn",
+			"personal": "Personal",
+			"threeDimensional": "Three-Dimensional",
+			"transport": "Transport"
+		},
+		"propertiesConfigurationPrompt": "{name}: Configure Special Properties",
+		"removeDriver": "Remove Driver",
+		"specialProperties": "Special Properties",
+		"supply": "Supply",
+		"terrain": "Vehicle Type"
+	},
 	"A5E.vehicles": {
 		"singular": {
 			"air": "Air Vehicle",
@@ -3183,6 +3313,12 @@
 		}
 	},
 	"A5E.weapons": {
+		"siege": {
+			"ac": "AC",
+			"heading": "Siege Property",
+			"hp": "HP",
+			"size": "Size"
+		},
 		"proficiencies": "Weapon Proficiencies",
 		"proficienciesConfigurationPrompt": "{name}: Configure Weapon Proficiencies",
 		"titlePlural": "Weapons",
@@ -3201,6 +3337,7 @@
 		},
 		"categories": {
 			"exotic": "Exotic Weapons",
+			"firearms": "Firearms",
 			"martial": "Martial Weapons",
 			"miscellaneous": "Miscellaneous Weapons",
 			"other": "Other Weapons",
@@ -3215,9 +3352,11 @@
 			"ammunition": "Ammunition",
 			"aquatic": "Aquatic",
 			"areaFire": "Area Fire",
+			"assistive": "Assistive",
 			"blackPowderPyrotechnics": "Black Powder Pyrotechnics",
 			"breaker": "Breaker",
 			"breakerSpecific": "Breaker ({type})",
+			"brutal": "Brutal",
 			"burn": "Burn",
 			"burstFire": "Burst Fire",
 			"clubbing": "Clubbing",
@@ -3245,6 +3384,7 @@
 			"parrying": "Parrying",
 			"parryingImmunity": "Parrying Immunity",
 			"quickdraw": "Quickdraw",
+			"precision": "Precision",
 			"punching": "Punching",
 			"range": "Range",
 			"reach": "Reach",
@@ -3252,6 +3392,7 @@
 			"rifled": "Rifled",
 			"scatter": "Scatter",
 			"shock": "Shock",
+			"siege": "Siege",
 			"simple": "Simple",
 			"surpriseShot": "Surprise Shot",
 			"thrown": "Thrown",
@@ -3301,6 +3442,7 @@
 			"handaxe": "Handaxe",
 			"handCrossbow": "Hand Crossbow",
 			"heavyCrossbow": "Heavy Crossbow",
+			"heavyFirearm": "Heavy Firearm",
 			"helmCleaver": "Helm Cleaver",
 			"hypodermicPistol": "Hypodermic Pistol",
 			"improvised": "Improvised Weapon",
@@ -3311,6 +3453,7 @@
 			"lance": "Lance",
 			"laserPistol": "Laser Pistol",
 			"lightCrossbow": "Light Crossbow",
+			"lightFirearm": "Light Firearm",
 			"lightHammer": "Light Hammer",
 			"longbow": "Longbow",
 			"longspear": "Longspear",
@@ -3344,6 +3487,7 @@
 			"shotgun": "Shotgun",
 			"sickle": "Sickle",
 			"siegeArbalest": "Siege Arbalest",
+			"siegeWeapon": "Siege Weapon",
 			"skullCrusher": "Skull Crusher",
 			"sling": "Sling",
 			"slugger": "Slugger",
@@ -3407,6 +3551,7 @@
 			"handaxe": "Handaxes",
 			"handCrossbow": "Hand Crossbows",
 			"heavyCrossbow": "Heavy Crossbows",
+			"heavyFirearm": "Heavy Firearms",
 			"helmCleaver": "Helm Cleavers",
 			"hypodermicPistol": "Hypodermic Pistols",
 			"improvised": "Improvised Weapons",
@@ -3417,6 +3562,7 @@
 			"lance": "Lances",
 			"laserPistol": "Laser Pistols",
 			"lightCrossbow": "Light Crossbows",
+			"lightFirearm": "Light Firearms",
 			"lightHammer": "Light Hammers",
 			"longbow": "Longbows",
 			"longspear": "Longspears",
@@ -3450,6 +3596,7 @@
 			"shotgun": "Shotguns",
 			"sickle": "Sickles",
 			"siegeArbalest": "Siege Arbalests",
+			"siegeWeapon": "Siege Weapons",
 			"sling": "Slings",
 			"skullCrusher": "Skull Crushers",
 			"slugger": "Sluggers",
@@ -3511,6 +3658,7 @@
 	"A5E.SaveSubmit": "Save",
 	"A5E.SituationalMods": "Situational Modifiers",
 	"A5E.SpellConcentration": "Concentration",
+	"A5E.Slug": "Slug",
 	"A5E.UIClearAll": "Clear All",
 	"A5E.Uncategorized": "Uncategorized",
 	"A5E.Unit": "Unit",

@@ -7,13 +7,11 @@
 
   async function deleteEquipment(uuid: string) {
     const child = await fromUuid(uuid);
-    await item.containerItems.remove(uuid);
-
-    const actor = item?.parent?.documentName === "Actor" ? item.parent : null;
-
-    if (!actor || !child) return;
-    if (actor.uuid !== item.parent?.uuid) return;
-    await child.update({ "system.containerId": "" });
+    if (item.actor) {
+      await child?.update({ "system.containerId": "" });
+      docs = getDocs();
+    }
+    else await item.containerItems?.removeRef(string);
   }
 
   function updateCurrency(denom: string, v: string) {
@@ -23,7 +21,7 @@
     updateDocumentDataFromField(item, `system.currency.${denom}`, updated);
   }
 
-  async function updateEquipment({ uuid }: { uuid: string }) {
+  async function add({ uuid }: { uuid: string }) {
     let child: any;
 
     try {
@@ -34,29 +32,45 @@
         return;
       }
 
-      if (item.isEmbedded) {
-        const d = doc.toObject() as unknown as Item.OfType<"object">;
-        d.system.containerId = item.uuid;
-        child = (await item.actor.createEmbeddedDocuments("Item", [d]))?.[0];
-      } else {
-        child = doc;
-      }
+      if (item.actor) {
+        if (doc.actor?.uuid === item.actor.uuid) {
+          // @ts-expect-error
+          await doc.update({ "system.containerId": item.uuid });
+        } else {
+          const d = doc.toObject() as unknown as Item.OfType<"object">;
+          d.system.containerId = item.uuid ?? "";
+          await item.actor.createEmbeddedDocuments("Item", [d]);
+        }
+
+      docs = getDocs();
+      } else item.containerItems?.addRef(uuid);
     } catch (err) {
-      console.error(err);
+      ui.notifications.error(String(err), { console: true });
       return;
     }
+  }
 
-    await item.containerItems.add(child.uuid);
+  function getDocs() {
+    itemStore;
+    if (item.actor) {
+      return [...(item.reactive.containerItems ?? [])].map((i) => [
+        i.id,
+        i,
+        i.system.quantity,
+      ]);
+    }
+
+    return (
+      item.reactive.containerItems?.rawEntries
+        .map(([id, e]) => [id, fromUuidSync(e.uuid), e.quantity])
+        .filter(([, d]) => !!d) ?? []
+    );
   }
 
   let item: Item.OfType<"object"> = getContext("item");
   let itemStore = $derived(item.reactive.system);
 
-  let docs = $derived(
-    Object.entries(itemStore.items ?? {})
-      .map(([id, e]: any) => [id, fromUuidSync(e.uuid), e.quantity])
-      .filter(([, d]: any) => !!d),
-  );
+  let docs = $derived(getDocs(itemStore));
 
   let coins = $derived(Object.entries(itemStore.currency ?? {}));
 </script>
@@ -94,11 +108,7 @@
   <hr />
 
   <section class="section-wrapper">
-    <DropArea
-      type="uuid"
-      documentType="Item"
-      onDocumentDropped={(value) => updateEquipment(value)}
-    />
+    <DropArea type="uuid" documentType="Item" onDocumentDropped={(value) => add(value)} />
 
     <ul class="a5e-document-list">
       {#each docs as [docId, doc, quantity]}
@@ -107,12 +117,12 @@
 
           <h3>{doc?.name}</h3>
 
-          {#if doc.isEmbedded}
+          {#if doc.actor}
             <div class="a5e-quantity-wrapper">
               <input
                 class="a5e-input a5e-input--slim a5e-input--small"
                 type="number"
-                id="{doc.uuid}-quantityOverride"
+                id="{doc.uuid}-quantity"
                 value={doc.system.quantity || 1}
                 min="1"
                 onchange={({ currentTarget }) => {
@@ -129,7 +139,7 @@
               <input
                 class="a5e-input a5e-input--slim a5e-input--small"
                 type="number"
-                id="{doc.uuid}-quantityOverride"
+                id="{doc.uuid}-quantity"
                 value={quantity || doc.system.quantity || 1}
                 min="1"
                 onchange={({ currentTarget }) => {
@@ -164,28 +174,31 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    overflow-y: auto;
+
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .currency {
     &__wrapper {
-      font-size: var(--a5e-sm-text);
+      font-size: var(--a5e-text-sm);
     }
 
     &__header {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: var(--a5e-spacing-sm);
       background-color: var(--a5e-color-primary);
       color: var(--a5e-text-color-white);
-      padding-inline: 0.25rem;
+      padding-inline: var(--a5e-spacing-xs);
       padding-block: 0.125rem;
     }
 
     &__coins {
       display: flex;
-      gap: 0.25rem;
-      padding: 0.25rem;
+      gap: var(--a5e-spacing-sm);
+      padding: var(--a5e-spacing-xs);
       align-items: center;
       justify-content: space-between;
 
@@ -205,14 +218,15 @@
     display: flex;
     flex-direction: column;
     gap: 0.275rem;
+    overflow-y: auto;
   }
 
   .a5e-document-list {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    padding: 0;
-    margin: 0;
+    gap: var(--a5e-spacing-sm);
+    padding: var(--a5e-spacing-none);
+    margin: var(--a5e-spacing-none);
     list-style: none;
     overflow-y: auto;
   }
@@ -221,18 +235,18 @@
     display: flex;
     align-items: center;
     width: 100%;
-    gap: 0.5rem;
-    padding: 0.25rem;
+    gap: var(--a5e-spacing-sm);
+    padding: var(--a5e-spacing-xs);
     padding-right: 0.5rem;
-    font-size: var(--a5e-sm-text);
+    font-size: var(--a5e-text-sm);
     background: var(--a5e-background-light);
     border-radius: var(--a5e-border-radius-standard);
     border: 1px solid var(--a5e-color-border);
 
     h3 {
-      margin: 0;
+      margin: var(--a5e-spacing-none);
       flex: 1;
-      font-size: var(--a5e-sm-text);
+      font-size: var(--a5e-text-sm);
     }
   }
 
@@ -244,7 +258,7 @@
 
   .delete-button {
     margin-inline: auto 0.5rem;
-    padding: 0.25rem;
+    padding: var(--a5e-spacing-xs);
   }
 
   .a5e-quantity-wrapper {
@@ -258,7 +272,7 @@
     border: 1px solid var(--input-border-color, var(--a5e-color-border));
     height: 1.125rem;
     width: 7ch;
-    font-size: var(--a5e-xs-text);
+    font-size: var(--a5e-text-xs);
     text-align: center;
 
     &:hover {

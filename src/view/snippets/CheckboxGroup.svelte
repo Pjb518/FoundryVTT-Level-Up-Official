@@ -120,12 +120,12 @@
 
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: var(--a5e-spacing-sm);
 
-    margin: 0;
-    padding: 0;
+    margin: var(--a5e-spacing-none);
+    padding: var(--a5e-spacing-none);
 
-    font-size: var(--a5e-xs-text);
+    font-size: var(--a5e-text-xs);
     width: 100%;
   }
 </style>

@@ -337,10 +337,10 @@
       display: flex;
       flex-wrap: wrap;
       align-content: center;
-      gap: 0.25rem;
+      gap: var(--a5e-spacing-sm);
 
-      padding: 0;
-      margin: 0;
+      padding: var(--a5e-spacing-none);
+      margin: var(--a5e-spacing-none);
       list-style-type: none;
     }
   }

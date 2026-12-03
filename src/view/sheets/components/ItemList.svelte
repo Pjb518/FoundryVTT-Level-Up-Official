@@ -1,21 +1,18 @@
 <script lang="ts">
-  import type { Action } from "#types/action.d.ts";
-
   import { getContext } from "svelte";
   import { slide } from "svelte/transition";
-  import { localize } from "#utils/localization/localize.ts";
-
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
-  import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
+  import type { Action } from "#types/action.d.ts";
+  import { localize } from "#utils/localization/localize.ts";
   import { getSummaryData } from "#utils/summaries/getSummaryData.ts";
-
+  import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
+  import Self from "./ItemList.svelte";
   import ItemListActionButtons from "./ItemListActionButtons.svelte";
   import ItemListData from "./ItemListData.svelte";
-  import ItemListSummary from "./ItemListSummary.svelte";
-  import Self from "./ItemList.svelte";
+  import ItemSummary from "./item/ItemSummary.svelte";
 
   type Props = {
-    item: Item;
+    item: Item.Implementation;
     action?: Action;
     actionId?: string;
     showDescription: boolean;
@@ -29,9 +26,7 @@
     if (actor.isParty()) return false;
     if (!item.reactive.actions) return false;
 
-    // @ts-expect-error
     if (item.reactive.actions?.count < 2) {
-      // @ts-expect-error
       return [...(item.actions?.values() ?? [])]?.some(
         (action) => action.uses?.value || action.uses?.max,
       );
@@ -41,8 +36,7 @@
     const actionListFlag = item.reactive.flags.a5e?.showActionList ?? true;
     if (actionListFlag === false) return false;
 
-    if (game.settings.get("a5e", "collapseActionList") && sheetIsLocked())
-      return false;
+    if (game.settings.get("a5e", "collapseActionList") && sheetIsLocked()) return false;
 
     return true;
   }
@@ -55,12 +49,10 @@
 
   async function onConfigure() {
     if (actionId) {
-      // @ts-expect-error
       item.actions?.configure(actionId);
       return;
     }
 
-    // @ts-expect-error
     item.configureItem();
   }
 
@@ -69,15 +61,7 @@
       currentTarget: EventTarget & HTMLLIElement;
     },
   ) {
-    const dragData = item.toDragData();
-    if (!dragData) return;
-
-    // @ts-expect-error
-    dragData.actorId = item?.parent.id;
-    // @ts-expect-error
-    if (actionId) dragData.actionId = actionId;
-
-    return event.dataTransfer?.setData("text/plain", JSON.stringify(dragData));
+    return sheet._onDragStart(event);
   }
 
   async function getDescription(item: Item) {
@@ -127,25 +111,25 @@
         return 0;
 
       default:
+        // if (a.sort < b.sort) return -1;
+        // if (a.sort > b.sort) return 1;
         return 0;
     }
   }
 
   let actor: any = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let sheet: any = getContext("sheet");
   let actorStore = $derived(actor.reactive.system);
-  // @ts-expect-error
   let itemStore = $derived(item.reactive.system);
 
   const { A5E } = CONFIG;
 
-  let rightClickConfigure =
-    game.settings?.get("a5e", "itemRightClickConfigure") ?? false;
+  let rightClickConfigure = game.settings?.get("a5e", "itemRightClickConfigure") ?? false;
 
   let isGM = game.user?.isGM;
 
   let description = $derived.by(() =>
-    // @ts-expect-error
     getDescription(item.reactive)
       .then((data) => (description = data))
       .catch((err) => (description = err)),
@@ -155,8 +139,7 @@
   let sortDirection = $derived(item.reactive.system.containerSortDirection);
 
   let containerItems = $derived(
-    item.reactive.type === "object" &&
-      item.reactive.system.objectType === "container"
+    item.reactive.type === "object" && item.reactive.system.objectType === "container"
       ? [...(actor.reactive.items?.values() ?? [])]
           .filter((child) => child.system.containerId === item.uuid)
           .sort((a, b) => sortContainer(a, b))
@@ -169,7 +152,6 @@
     // @ts-expect-error
     item.reactive.flags.a5e?.showContainer ?? containerItems.length > 0,
   );
-  // @ts-expect-error
   let summaryData = $derived(getSummaryData(item.reactive, action));
 </script>
 
@@ -179,14 +161,17 @@
   class="a5e-item"
   class:a5e-item--highlight={Number(itemStore.prepared ?? 0) ===
     A5E.PREPARED_STATES.PREPARED ||
-    (itemStore.equippedState === A5E.EQUIPPED_STATES.EQUIPPED &&
-      !itemStore?.containerId)}
+    (itemStore.equippedState === A5E.EQUIPPED_STATES.EQUIPPED && !itemStore?.containerId)}
   class:a5e-item--purple-highlight={Number(itemStore.prepared ?? 0) ===
     A5E.PREPARED_STATES.ALWAYS_PREPARED}
   class:a5e-item--red-highlight={itemStore.requiresBloodied}
   draggable="true"
   data-document-uuid={item.uuid}
   data-item-id={item.id}
+  data-action-id={actionId}
+  data-container-id={item.system.objectType === "container"
+    ? item.uuid
+    : item.system.containerId || ""}
   ondragstart={onDragStart}
   onclick={() => {
     showDescription = !showDescription;
@@ -242,7 +227,7 @@
         localize("A5E.NoUnidentifiedDescription")}
     {:else}
       {#if Object.values(summaryData).some(Boolean)}
-        <ItemListSummary {summaryData} --margin-bottom="0.375rem" />
+        <ItemSummary {summaryData} --margin-bottom="0.375rem" />
 
         {#if description}
           <hr class="a5e-rule" style="margin-block: 0.5rem;" />
@@ -272,7 +257,7 @@
 
 <style lang="scss">
   .description-wrapper {
-    padding: 0.25rem;
+    padding: var(--a5e-spacing-xs);
   }
 
   .disable-pointer-events {

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import type { Action } from "types/action.d.ts";
-  import { formulaIsClassResource } from "#utils/formulaIsClassResource.ts";
+  import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { weightRequired } from "#utils/view/weightRequired.ts";
@@ -15,8 +15,7 @@
     toggleContainer?: () => void;
   };
 
-  let { item, action, actionId, toggleActionList, toggleContainer }: Props =
-    $props();
+  let { item, action, actionId, toggleActionList, toggleContainer }: Props = $props();
 
   function getActivationCost() {
     let _action = action;
@@ -89,7 +88,7 @@
     return ammoConsumer[1].itemId;
   }
 
-  function hasAmmunition(item: ItemA5e, action: Action) {
+  function hasAmmunition(item: ActionItem, action: Action) {
     let _action = action;
 
     if (!item.actions) return false;
@@ -128,12 +127,12 @@
     );
   }
 
-  function hasRecharge(item: ItemA5e) {
+  function hasRecharge(item: ActionItem) {
     if (actionId && action) return action.uses?.per === "recharge";
     return item.reactive.system?.uses?.per === "recharge";
   }
 
-  function hasCountdown(item: ItemA5e) {
+  function hasCountdown(item: ActionItem) {
     if (actionId && action) {
       return action.uses?.per === "countdown" && (action.uses?.value ?? 0) > 0;
     }
@@ -153,7 +152,7 @@
     event.preventDefault();
 
     const { target } = event;
-    if (isClassResource) {
+    if (isNamedResource) {
       updateDocumentDataFromField(actor, target.name, Number(target.value));
     } else {
       updateDocumentDataFromField(item, target.name, Number(target.value));
@@ -190,10 +189,7 @@
       action: {
         value: action ? action.uses?.value : 0,
         max: action
-          ? getDeterministicBonus(
-              action.uses?.max ?? 0,
-              actor.getRollData(item),
-            )
+          ? getDeterministicBonus(action.uses?.max ?? 0, actor.getRollData(item))
           : 0,
         updatePath: `system.actions.${actionId}.uses`,
       },
@@ -214,20 +210,18 @@
 
     if (!maxFormula) return usesData;
 
-    if (isClassResource) {
-      const reg = new RegExp(/@classResources.(\S+)/gm);
+    if (isNamedResource) {
+      const reg = new RegExp(/@resource.(\S+)/gm);
       const slug = reg.exec(maxFormula)?.[1];
 
       if (!slug) return usesData;
 
       const resource =
-        foundry.utils.getProperty(
-          actor._source,
-          `system.resources.classResources.${slug}`,
-        ) ?? getDeterministicBonus(maxFormula, actor.getRollData(item));
+        foundry.utils.getProperty(actor._source, `system.resources.${slug}`) ??
+        getDeterministicBonus(maxFormula, actor.getRollData(item));
 
       usesData[usesType].value = resource;
-      usesData[usesType].updatePath = `system.resources.classResources.${slug}`;
+      usesData[usesType].updatePath = `system.resources.${slug}`;
     }
 
     return usesData;
@@ -247,20 +241,15 @@
     PREPARED_STATES,
   } = CONFIG.A5E;
 
-  let hideBrokenAndDamaged = game.settings.get(
-    "a5e",
-    "hideBrokenAndDamaged",
-  ) as boolean;
+  let hideBrokenAndDamaged = game.settings.get("a5e", "hideBrokenAndDamaged") as boolean;
 
   let usesType: "action" | "item" = actionId ? "action" : "item";
 
-  let rightClickConfigure = (game.settings.get(
-    "a5e",
-    "itemRightClickConfigure",
-  ) ?? false) as boolean;
+  let rightClickConfigure = (game.settings.get("a5e", "itemRightClickConfigure") ??
+    false) as boolean;
 
   let flags = $derived(actor.reactive.flags);
-  let isClassResource = $derived.by(() => {
+  let isNamedResource = $derived.by(() => {
     const maxFormula =
       usesType === "action" && action
         ? (action.uses?.max ?? "")
@@ -268,21 +257,18 @@
 
     if (!maxFormula) return false;
 
-    return formulaIsClassResource(maxFormula);
+    return formulaIsNamedResource(maxFormula);
   });
 
   let uses = $derived(generateUsesConfig());
   let showWeightColumnFlag = $derived(flags.a5e?.showWeightColumn ?? 0);
-  let showWeight = $derived(
-    weightRequired(actor.reactive.items, showWeightColumnFlag),
-  );
+  let showWeight = $derived(weightRequired(actor.reactive.items, showWeightColumnFlag));
 
   let ammunitionItems = $derived.by(() =>
     actor.reactive.items
       .filter(
         (i: Item) =>
-          i.reactive.type === "object" &&
-          i.reactive.system.objectType === "ammunition",
+          i.reactive.type === "object" && i.reactive.system.objectType === "ammunition",
       )
       .map((i) => ({ name: i.name, id: i.id }))
       .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase())),
@@ -302,8 +288,7 @@
   let selectedAmmo = $derived(getSelectedAmmo(item, action));
 
   let isMagicalItem = $derived(
-    item.reactive.type === "object" &&
-      !["mundane", ""].includes(itemStore.rarity),
+    item.reactive.type === "object" && !["mundane", ""].includes(itemStore.rarity),
   );
 
   // $effect(() => {
@@ -321,10 +306,7 @@
   // });
 </script>
 
-<div
-  class="name-wrapper"
-  class:name-wrapper--ammunition={hasAmmunition(item, action)}
->
+<div class="name-wrapper" class:name-wrapper--ammunition={hasAmmunition(item, action)}>
   <div class="name">
     <span class="name__text">{action?.name ?? item.reactive.name}</span>
 
@@ -412,10 +394,7 @@
       onclick={(e) => e.stopPropagation()}
       onchange={updateAmmunition}
     >
-      <option
-        value=""
-        onclick={(e) => e.stopPropagation()}
-        selected={selectedAmmo === ""}
+      <option value="" onclick={(e) => e.stopPropagation()} selected={selectedAmmo === ""}
       ></option>
       {#each ammunitionItems as { name, id } (id)}
         <option
@@ -527,16 +506,13 @@
           <button
             type="button"
             class="action-button icon fas"
-            class:fa-shield-alt={itemStore.equippedState ===
-              EQUIPPED_STATES.EQUIPPED}
+            class:fa-shield-alt={itemStore.equippedState === EQUIPPED_STATES.EQUIPPED}
             class:fa-person-carry-box={itemStore.equippedState ===
               EQUIPPED_STATES.CARRIED}
-            class:fa-tents={itemStore.equippedState ===
-              EQUIPPED_STATES.NOT_CARRIED}
-            class:active={[
-              EQUIPPED_STATES.EQUIPPED,
-              EQUIPPED_STATES.CARRIED,
-            ].includes(itemStore.equippedState)}
+            class:fa-tents={itemStore.equippedState === EQUIPPED_STATES.NOT_CARRIED}
+            class:active={[EQUIPPED_STATES.EQUIPPED, EQUIPPED_STATES.CARRIED].includes(
+              itemStore.equippedState,
+            )}
             data-tooltip={equippedStates[itemStore.equippedState ?? 0]}
             data-tooltip-direction="UP"
             aria-label="Toggle Equipped State"
@@ -552,14 +528,11 @@
             type="button"
             class="action-button icon fas"
             class:fa-heart={itemStore.damagedState === DAMAGED_STATES.INTACT}
-            class:fa-heart-crack={itemStore.damagedState ===
-              DAMAGED_STATES.DAMAGED}
-            class:fa-heart-pulse={itemStore.damagedState ===
-              DAMAGED_STATES.BROKEN}
-            class:active={[
-              DAMAGED_STATES.DAMAGED,
-              DAMAGED_STATES.BROKEN,
-            ].includes(itemStore.damagedState)}
+            class:fa-heart-crack={itemStore.damagedState === DAMAGED_STATES.DAMAGED}
+            class:fa-heart-pulse={itemStore.damagedState === DAMAGED_STATES.BROKEN}
+            class:active={[DAMAGED_STATES.DAMAGED, DAMAGED_STATES.BROKEN].includes(
+              itemStore.damagedState,
+            )}
             data-tooltip={damagedStates[itemStore.damagedState ?? 0]}
             data-tooltip-direction="UP"
             aria-label="Toggle Damaged Dtate"
@@ -575,10 +548,9 @@
         <button
           type="button"
           class="action-button icon fas"
-          class:fa-book={[
-            PREPARED_STATES.UNPREPARED,
-            PREPARED_STATES.PREPARED,
-          ].includes(Number(itemStore.prepared ?? 0))}
+          class:fa-book={[PREPARED_STATES.UNPREPARED, PREPARED_STATES.PREPARED].includes(
+            Number(itemStore.prepared ?? 0),
+          )}
           class:fa-book-sparkles={Number(itemStore.prepared ?? 0) ===
             PREPARED_STATES.ALWAYS_PREPARED}
           class:active={[
@@ -708,13 +680,13 @@
   </div>
 {/if}
 
-{#if actor.isCreature() && ((!actionId && itemStore?.uses?.max) || (action && action.uses?.max))}
+{#if (actor.isCreature() || actor.isVehicle()) && ((!actionId && itemStore?.uses?.max) || (action && action.uses?.max))}
   <div class="uses-wrapper">
     <input
       class="number-input"
       id="{actor.id}-{item.id}-current-uses"
       type="number"
-      name={isClassResource
+      name={isNamedResource
         ? `${uses[usesType].updatePath}`
         : `${uses[usesType].updatePath}.value`}
       value={uses[usesType].value}
@@ -755,10 +727,10 @@
   .action-button {
     flex-grow: 0;
     width: fit-content;
-    padding: 0;
-    margin: 0;
+    padding: var(--a5e-spacing-none);
+    margin: var(--a5e-spacing-none);
     color: var(--icon-color, #999);
-    border: 0;
+    border: var(--a5e-border-width-none);
     background: none;
     box-shadow: none;
     outline: none;
@@ -785,7 +757,7 @@
       justify-content: center;
       height: 1rem;
       width: fit-content;
-      font-size: var(--a5e-xxs-text);
+      font-size: var(--a5e-text-2xs);
       color: var(--indicator-text-color, inherit);
       border-radius: var(--a5e-border-radius-standard);
       background: var(--indicator-background, #c6c5bc);
@@ -827,7 +799,7 @@
   .ammunition-selector {
     height: 1.25rem;
     flex-grow: 0;
-    font-size: var(--a5e-xs-text);
+    font-size: var(--a5e-text-xs);
 
     &:focus {
       box-shadow: none;
@@ -842,13 +814,13 @@
   }
 
   .component-wrapper {
-    gap: 0.25rem;
+    gap: var(--a5e-spacing-sm);
     font-family: var(--a5e-primary-font);
   }
 
   .button-wrapper {
     margin-inline: 0.25rem;
-    gap: 0.5rem;
+    gap: var(--a5e-spacing-sm);
   }
 
   .component {
@@ -858,7 +830,7 @@
     height: 1rem;
     width: 1rem;
     border-radius: var(--a5e-border-radius-standard);
-    font-size: var(--a5e-xxs-text);
+    font-size: var(--a5e-text-2xs);
     background: var(--indicator-background, #c6c5bc);
   }
 
@@ -866,7 +838,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.75rem;
+    gap: var(--a5e-spacing-md);
     margin-inline: 0.25rem;
     grid-area: indicators;
     color: var(--indicator-text-color, inherit);
@@ -890,7 +862,7 @@
   .name-wrapper {
     display: grid;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--a5e-spacing-sm);
     overflow: hidden;
     grid-area: name;
 
@@ -911,7 +883,7 @@
   }
 
   .number-input {
-    font-size: var(--a5e-xs-text);
+    font-size: var(--a5e-text-xs);
     text-align: center;
 
     &:disabled {
@@ -928,7 +900,7 @@
   }
 
   .uses-wrapper {
-    gap: 0.25rem;
+    gap: var(--a5e-spacing-sm);
     grid-area: uses;
   }
 

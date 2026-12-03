@@ -2,16 +2,15 @@
   import { setContext } from "svelte";
 
   import type { Tab } from "#view/navigation/data.ts";
-
-  import ItemSheetHeader from "./components/item/ItemSheetHeader.svelte";
   import NavigationBar from "#view/navigation/NavigationBar.svelte";
+  import ItemSheetHeader from "./components/item/ItemSheetHeaderOld.svelte";
 
   import ArchetypePropertiesPage from "./pages/item/ArchetypePropertiesPage.svelte";
   import ClassPropertiesPage from "./pages/item/ClassPropertiesPage.svelte";
+  import DestinyFeaturesPage from "./pages/item/DestinyFeaturesPage.svelte";
   import ItemGrantsPage from "./pages/item/ItemGrantsPage.svelte";
   import OriginCorePage from "./pages/item/OriginCorePage.svelte";
   import OriginResourcesPage from "./pages/item/OriginResourcesPage.svelte";
-  import DestinyFeaturesPage from "./pages/item/DestinyFeaturesPage.svelte";
 
   type Props = {
     item: any;
@@ -50,13 +49,13 @@
         display: item.type === "destiny",
       },
       // Resources
-      {
+      /*   {
         name: "resources",
         label: "A5E.tabs.resources",
         icon: "fa-solid fa-dice-d20",
         component: OriginResourcesPage,
         display: ["archetype", "class"].includes(item.type),
-      },
+      } */
       // Grants
       {
         name: "grants",
@@ -66,6 +65,23 @@
         display: item.type !== "destiny",
       },
     ];
+  }
+
+  async function _onDrop(event: DragEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const transferData = event.dataTransfer?.getData("text/plain");
+    if (!transferData) return;
+
+    let dragData;
+    try {
+      dragData = JSON.parse(transferData);
+    } catch {
+      return;
+    }
+
+    await sheet._onDropDocument(dragData);
   }
 
   function updateCurrentTab(name: string) {
@@ -84,15 +100,10 @@
   setContext("sheet", sheet);
 </script>
 
-<main class="a5e-origin-sheet">
+<main class="a5e-origin-sheet" ondragover={(e) => e.preventDefault()} ondrop={_onDrop}>
   <ItemSheetHeader />
 
-  <NavigationBar
-    {currentTab}
-    {tabs}
-    showLock={false}
-    onTabChange={updateCurrentTab}
-  />
+  <NavigationBar {currentTab} {tabs} showLock={false} onTabChange={updateCurrentTab} />
 
   <section class="a5e-origin-sheet__page">
     <currentTab.component />
@@ -112,10 +123,10 @@
       "secondaryNavigation"
       "page";
     grid-template-rows: min-content min-content min-content 1fr;
-    gap: 0.5rem;
+    gap: var(--a5e-spacing-sm);
 
     padding-block: 0.5rem;
-    padding-inline: 0.5rem;
+    padding-inline: var(--a5e-spacing-sm);
 
     &__page {
       grid-area: page;

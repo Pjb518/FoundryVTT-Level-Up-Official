@@ -186,25 +186,25 @@
   .form {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 0.75rem;
+    gap: var(--a5e-spacing-md);
+    padding: var(--a5e-spacing-md);
   }
 
   .a5e-hit-die-container {
     display: flex;
-    font-size: var(--a5e-md-text);
-    gap: 0.5rem;
+    font-size: var(--a5e-text-md);
+    gap: var(--a5e-spacing-sm);
   }
 
   .supply-amount-wrapper {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    font-size: var(--a5e-sm-text);
+    gap: var(--a5e-spacing-sm);
+    font-size: var(--a5e-text-sm);
   }
 
   .supply-warning {
     color: var(--a5e-color-disadvantage);
-    font-size: var(--a5e-sm-text);
+    font-size: var(--a5e-text-sm);
   }
 </style>

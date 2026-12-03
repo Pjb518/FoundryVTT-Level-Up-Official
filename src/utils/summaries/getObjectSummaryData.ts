@@ -5,6 +5,7 @@ import getEndemicLifeProperties from './getEndemicLifeProperties.ts';
 import getMaterialProperties from './getMaterialProperties.ts';
 import getObjectMechanicsLabel from './getObjectMechanicsLabel.ts';
 import getShieldProperties from './getShieldProperties.ts';
+import getSiegeLabel from './getSiegeLabel.ts';
 import getWeaponAugments from './getWeaponAugments.ts';
 import getWeaponProperties from './getWeaponProperties.ts';
 
@@ -17,15 +18,19 @@ export default function getObjectSummaryData(
 		objectProperties: string;
 		craftingComponents?: string;
 		objectMechanics: string;
+		siege?: string;
 	} = {};
 
 	const { objectType } = item.system;
 
 	const objectProperties = getMaterialProperties(item);
 
-	if (objectType === 'armor')
+	if (objectType === 'armor') {
+		// Add armor type
+		objectProperties.push(CONFIG.A5E.armor[item.system.armorCategory] ?? item.system.armorCategory);
+
 		objectProperties.push(...getArmorProperties(item), ...getArmorMods(item));
-	else if (objectType === 'shield') objectProperties.push(...getShieldProperties(item));
+	} else if (objectType === 'shield') objectProperties.push(...getShieldProperties(item));
 	else if (objectType === 'weapon')
 		objectProperties.push(...getWeaponProperties(item), ...getWeaponAugments(item));
 
@@ -40,6 +45,8 @@ export default function getObjectSummaryData(
 	}
 
 	summaryData.objectMechanics = getObjectMechanicsLabel(item, options);
+
+	if (objectType === 'weapon') summaryData.siege = getSiegeLabel(item);
 
 	return summaryData;
 }

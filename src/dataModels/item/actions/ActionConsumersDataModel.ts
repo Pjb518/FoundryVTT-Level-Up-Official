@@ -1,5 +1,3 @@
-import type { ItemA5e } from '../../../documents/item/item.ts';
-
 import fields = foundry.data.fields;
 import DataModel = foundry.abstract.DataModel;
 
@@ -58,7 +56,7 @@ const hitDiceSchema = () => ({
 });
 
 const resourceSchema = () => ({
-	classIdentifier: new fields.StringField({ required: true, nullable: false, initial: '' }),
+	resourceSlug: new fields.StringField({ required: true, nullable: false, initial: '' }),
 	quantity: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
 	resource: new fields.StringField({ required: true, nullable: false, initial: '' }),
 	type: new fields.StringField({
@@ -131,7 +129,7 @@ class ActionUsesConsumerData extends DataModel<ActionUsesConsumerData.Schema> {
 		};
 	}
 
-	getActivationData(actor: Creature, item: ItemA5e) {
+	getActivationData(actor: Creature, item: ActionItem) {
 		// @ts-expect-error
 		const actionUses = this.parent?.uses ?? {};
 
@@ -165,7 +163,7 @@ class HitDiceConsumerData extends DataModel<HitDiceConsumerData.Schema> {
 		};
 	}
 
-	getActivationData(actor: Creature, item?: ItemA5e) {
+	getActivationData(actor: Creature, item?: ActionItem) {
 		const availableHitDice = actor.HitDiceManager.availableList;
 
 		const hitDiceData = {
@@ -188,7 +186,7 @@ class ItemUsesConsumerData extends DataModel<ItemUsesConsumerData.Schema> {
 		};
 	}
 
-	getActivationData(actor: Creature, item: ItemA5e) {
+	getActivationData(actor: Creature, item: ActionItem) {
 		const itemUses = item.system.uses;
 
 		return {
@@ -227,27 +225,49 @@ class ResourceConsumerData extends DataModel<ResourceConsumerData.Schema> {
 		return { ...resourceSchema() };
 	}
 
-	getActivationData(actor: Creature, item?: ItemA5e) {
+	getActivationData(actor: Creature, item?: ActionItem) {
 		const config = CONFIG.A5E.resourceConsumerConfig[this.resource] ?? {};
-		const label = localize(config?.label);
+		const label =
+			this.resource === 'namedResource'
+				? actor.system.resources[this.resourceSlug]?.name || _loc(config?.label)
+				: _loc(config?.label);
 
 		// Get available uses
 		let current: number | null = null;
 		let max: number | null = null;
 
-		if (!foundry.utils.isEmpty(config)) {
+		if (this.resource === 'momentum') {
+			current = Number((actor.system as any).momentum ?? 0);
+			max = 1;
+		} else if (!foundry.utils.isEmpty(config)) {
 			let path: string;
 
-			if (this.resource === 'classResource') {
-				path = `resources.${this.classIdentifier}`;
+			if (this.resource === 'namedResource') {
+				path = `resources.${this.resourceSlug}`;
 			} else {
 				path = config.path.substring(0, config.path.lastIndexOf('.'));
 			}
 
 			const prop = foundry.utils.getProperty(actor.system, path) as any | undefined;
 
-			if (prop?.value != null || prop?.current != null) current = prop.value ?? prop.current;
-			if (prop?.max != null) max = getDeterministicBonus(prop.max, actor.getRollData());
+			if (
+				this.resource === 'namedResource' &&
+				prop?.type === 'dice' &&
+				prop?.consumeType !== 'none'
+			) {
+				if (prop.consumeType === 'number') {
+					current = prop.size ?? 0;
+					max = prop.defaultDie.size ?? 0;
+				} else {
+					current = prop.denom ?? 0;
+					max = prop.defaultDie.denom ?? 0;
+				}
+
+				if (prop?.useType === 'increment') max = 0;
+			} else {
+				if (prop?.value != null || prop?.current != null) current = prop.value ?? prop.current;
+				if (prop?.max != null) max = getDeterministicBonus(prop.max, actor.getRollData());
+			}
 		}
 
 		const usesData = {
@@ -275,7 +295,7 @@ class SpellConsumerData extends DataModel<SpellConsumerData.Schema> {
 		};
 	}
 
-	getActivationData(actor: Creature, item: ItemA5e) {
+	getActivationData(actor: Creature, item: ActionItem) {
 		const { A5E } = CONFIG;
 		const spellLevels = Object.entries(A5E.spellLevels).slice(1);
 		const spellBook = actor.spellBooks.get(item.system.spellBook || '');

@@ -37,7 +37,11 @@ class ActorGrantsManager extends Map<string, Grant> {
 
 			Object.values(item.system.grants ?? {}).forEach((grant) => {
 				// Only add applied grants
-				if (!grant.applied.isApplied) return;
+				if (!grant.applied.isApplied) {
+					if (grant.type === 'resource') {
+					} else return;
+				}
+
 				this.set(grant.fullId, grant);
 			});
 		});
@@ -812,6 +816,14 @@ class ActorGrantsManager extends Map<string, Grant> {
 			return updates;
 		}
 
+		if (grant.applied.grantType === 'resource') {
+			grant = grant as Grant<'resource'>;
+			const { slug } = grant.applied;
+			if (slug) updates[`system.resources.${slug}`] = _del;
+
+			return updates;
+		}
+
 		if (grant.applied.grantType === 'settings') {
 			grant = grant as Grant<'settings'>;
 
@@ -826,7 +838,27 @@ class ActorGrantsManager extends Map<string, Grant> {
 
 		if (grant.applied.grantType === 'skillSpecialty') {
 			grant = grant as Grant<'skillSpecialty'>;
-			const { skill } = grant.applied;
+			const { skill, pool } = grant.applied;
+
+			if (pool?.length) {
+				const bySkill: Record<string, Set<string>> = {};
+				pool.forEach((pick) => {
+					(bySkill[pick.skill] ??= new Set()).add(pick.specialty);
+				});
+
+				Object.entries(bySkill).forEach(([poolSkill, removals]) => {
+					const key = `system.skills.${poolSkill}.specialties`;
+					const current = new Set<string>(
+						(updates[key] as string[]) ??
+							(foundry.utils.getProperty(this.actor, key) as string[]) ??
+							[],
+					);
+					// @ts-expect-error
+					updates[key] = [...current.difference(removals)];
+				});
+
+				return updates;
+			}
 
 			const existing: Set<string> = new Set(
 				(foundry.utils.getProperty(this.actor, `system.skills.${skill}.specialties`) as string[]) ??

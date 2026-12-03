@@ -109,24 +109,24 @@
     display: flex;
     align-items: center;
     background-color: rgba(0, 0, 0, 0.05);
-    gap: 0.5rem;
-    padding: 0.25rem;
+    gap: var(--a5e-spacing-sm);
+    padding: var(--a5e-spacing-xs);
     border-radius: 4px;
     font-size: var(--a5e-drop-tag-font-size, inherit);
   }
 
   .a5e-tag-img {
     width: 1.5rem;
-    height: 1.5rem;
+    height: var(--a5e-control-height-xs);
     border-radius: 4px;
   }
 
   .a5e-tag-count {
     width: 3rem;
     height: 1.25rem;
-    padding-inline: 0.25rem;
+    padding-inline: var(--a5e-spacing-xs);
     padding-block: 0rem;
-    font-size: var(--a5e-xs-text);
+    font-size: var(--a5e-text-xs);
     text-align: center;
   }
 

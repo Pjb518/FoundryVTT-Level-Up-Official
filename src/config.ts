@@ -1,9 +1,6 @@
-// import registerModuleIncompatibilities from './config/registerModuleIncompatibilities.ts';
 import registerModuleIncompatibilities from './config/premiumContent/moduleIncompatibilities.ts';
 import registerProductLineConfig from './config/premiumContent/productLines.ts';
-// import registerPremiumContentConfig from './config/registerPremiumContentConfig.ts';
 import registerPremiumContentConfig from './config/premiumContent/products.ts';
-// import registerPublisherConfig from './config/registerPublisherConfig.ts';
 import registerPublisherConfig from './config/premiumContent/publishers.ts';
 import registerActionsConfig from './config/registerActionsConfig.ts';
 import registerActiveEffectConfig from './config/registerActiveEffectConfig.ts';
@@ -12,7 +9,6 @@ import registerCharacterClassesConfig from './config/registerCharacterClassesCon
 import registerClassesConfig from './config/registerClassesConfig.ts';
 import registerConditionsConfig from './config/registerConditionsConfig.ts';
 import registerContextsConfig from './config/registerContextsConfig.ts';
-import registerDocumentConfig from './config/registerDocumentConfig.ts';
 import registerEffectGroupConfig from './config/registerEffectGroupConfig.ts';
 import registerEffectLocalizationConfig from './config/registerEffectLocalizationConfig.ts';
 import registerEncounterElements from './config/registerEncounterElements.ts';
@@ -20,6 +16,7 @@ import registerFilterConfig from './config/registerFilterConfig.ts';
 import registerGrantsConfig from './config/registerGrantsConfig.ts';
 import PRELOCALIZED_KEYS from './config/registerPreLocalizationProperties.ts';
 import registerReducerConfig from './config/registerReducerConfig.ts';
+import { registerResourcesConfig } from './config/registerResourcesConfig.ts';
 import registerSettingsConfig from './config/registerSettingsConfig.ts';
 
 /* ------------------------------------------------- */
@@ -122,6 +119,7 @@ const EQUIPPED_STATES = {
 	EQUIPPED: 2,
 };
 
+const FOLLOWER_EXPERIENCE_RANKS = ['inexperienced', 'seasoned', 'expert'] as const;
 const FEATURES_LIST = ['background', 'class', 'culture', 'destiny', 'heritage'] as const;
 const MONSTER_FEATURE_LIST = ['legendaryAction', 'monster', 'naturalWeapon'] as const;
 
@@ -485,7 +483,16 @@ const currencyDenominations = {
 	gp: 'A5E.currency.gold',
 	pp: 'A5E.currency.platinum',
 	cr: 'A5E.currency.credits',
-};
+} as const;
+
+const denominationRates = {
+	cp: 1,
+	sp: 10,
+	ep: 50,
+	gp: 100,
+	pp: 1000,
+	cr: 100,
+} as const;
 
 const currencyToCopper = {
 	cp: (v: number) => v,
@@ -496,6 +503,7 @@ const currencyToCopper = {
 	cr: (v: number) => v * 100,
 };
 
+/** @deprecated */
 const currencyToGold = {
 	cp: (v: number) => v * 0.01,
 	sp: (v: number) => v * 0.1,
@@ -657,7 +665,9 @@ const featureTypes = {
 	class: 'A5E.features.types.class',
 	culture: 'A5E.features.types.culture',
 	destiny: 'A5E.features.types.destiny',
+	driverFeature: 'A5E.features.types.driverFeature',
 	feat: 'A5E.features.types.feat',
+	followerFeature: 'A5E.features.types.followerFeature',
 	heritage: 'A5E.features.types.heritage',
 	knack: 'A5E.features.types.knack',
 	legendaryAction: 'A5E.features.types.legendaryAction',
@@ -665,6 +675,69 @@ const featureTypes = {
 	naturalWeapon: 'A5E.features.types.naturalWeapon',
 	paragon: 'A5E.features.types.paragon',
 	other: 'A5E.features.types.other',
+};
+
+const vehicleSizeDefaults = {
+	sm: { str: 10, con: 10, passengers: 1 },
+	med: { str: 12, con: 12, passengers: 2 },
+	lg: { str: 14, con: 14, passengers: 3 },
+	huge: { str: 18, con: 18, passengers: 6 },
+	grg: { str: 22, con: 22, passengers: 0 },
+	titan: { str: 26, con: 26, passengers: 0 },
+};
+
+const vehicleTypes = {
+	land: 'A5E.vehicles.singular.land',
+	water: 'A5E.vehicles.singular.water',
+	air: 'A5E.vehicles.singular.air',
+	space: 'A5E.vehicles.singular.space',
+};
+
+const vehicleCapacity = {
+	sm: { supply: 10, bulky: 2, carry: 300 },
+	med: { supply: 15, bulky: 5, carry: 500 },
+	lg: { supply: 40, bulky: 10, carry: 2000 },
+	huge: { supply: 80, bulky: 20, carry: 4000 },
+	grg: { supply: 800, bulky: 200, carry: 40000 },
+	titan: { supply: 4000, bulky: 1000, carry: 200000 },
+};
+
+const vehicleProperties = {
+	armed: 'A5E.vehicle.properties.armed',
+	drawn: 'A5E.vehicle.properties.drawn',
+	personal: 'A5E.vehicle.properties.personal',
+	threeDimensional: 'A5E.vehicle.properties.threeDimensional',
+	transport: 'A5E.vehicle.properties.transport',
+};
+
+const followerTypes = {
+	apothecary: 'A5E.follower.types.apothecary',
+	bodyguard: 'A5E.follower.types.bodyguard',
+	caretaker: 'A5E.follower.types.caretaker',
+	cleaner: 'A5E.follower.types.cleaner',
+	cook: 'A5E.follower.types.cook',
+	cryptographer: 'A5E.follower.types.cryptographer',
+	digger: 'A5E.follower.types.digger',
+	diviner: 'A5E.follower.types.diviner',
+	footpad: 'A5E.follower.types.footpad',
+	gunneryMaster: 'A5E.follower.types.gunneryMaster',
+	healer: 'A5E.follower.types.healer',
+	interpreter: 'A5E.follower.types.interpreter',
+	inventor: 'A5E.follower.types.inventor',
+	minstrel: 'A5E.follower.types.minstrel',
+	operative: 'A5E.follower.types.operative',
+	porter: 'A5E.follower.types.porter',
+	sage: 'A5E.follower.types.sage',
+	smith: 'A5E.follower.types.smith',
+	squire: 'A5E.follower.types.squire',
+	teamster: 'A5E.follower.types.teamster',
+	torchbearer: 'A5E.follower.types.torchbearer',
+};
+
+const followerExperienceTypes = {
+	inexperienced: 'A5E.follower.experienceTypes.inexperienced',
+	seasoned: 'A5E.follower.experienceTypes.seasoned',
+	expert: 'A5E.follower.experienceTypes.expert',
 };
 
 /**
@@ -741,12 +814,14 @@ const knackTypes = {
 	bard: 'Adventuring Trick',
 	berserker: 'Developed Talent',
 	bloodblade: 'Esoteric Arts',
+	champion: "Warrior's Forte",
 	cleric: 'Sign of Faith',
 	druid: 'Secret of Nature',
 	elementalist: 'Elemental Adaptation',
 	fighter: 'Soldiering Knack',
 	fireLord: 'Edict of Flame',
 	herald: 'Divine Lesson',
+	gunslinger: 'Trick of the Trail',
 	marshal: 'Lesson of War',
 	psion: 'Cognitive Discoveries',
 	psyknight: 'Psychic Isometrics',
@@ -756,8 +831,10 @@ const knackTypes = {
 	scholar: 'Scholarly Discovery',
 	scientist: 'Scientific Praxes',
 	scout: 'Clever Trick',
+	sentinel: 'Teamwork',
 	sorcerer: 'Arcane Innovation',
 	trooper: 'Drill',
+	warcaster: 'Legerdemain',
 	warlock: 'Secret of Arcana',
 	wielder: 'Artifact Whisper',
 	witch: 'Magical Mystery',
@@ -818,15 +895,20 @@ const maneuverTraditions = {
 	adamantMountain: 'A5E.maneuvers.traditions.adamantMountain',
 	arcaneArtillery: 'A5E.maneuvers.traditions.arcaneArtillery',
 	arcaneKnight: 'A5E.maneuvers.traditions.arcaneKnight',
+	arcaneKnightMartialArtistry: 'A5E.maneuvers.traditions.arcaneKnightMartialArtistry',
 	awakenedMind: 'A5E.maneuvers.traditions.awakenedMind',
 	beastUnity: 'A5E.maneuvers.traditions.beastUnity',
 	bitingZephyr: 'A5E.maneuvers.traditions.bitingZephyr',
 	blazingStarglaive: 'A5E.maneuvers.traditions.blazingStarglaive',
 	comedicJabs: 'A5E.maneuvers.traditions.comedicJabs',
 	cuttingOmen: 'A5E.maneuvers.traditions.cuttingOmen',
+	duskwoodSniper: 'A5E.maneuvers.traditions.duskwoodSniper',
 	eldritchBlackguard: 'A5E.maneuvers.traditions.eldritchBlackguard',
+	eldritchBlackguardMartialArtistry: 'A5E.maneuvers.traditions.eldritchBlackguardMartialArtistry',
+	fourNations: 'A5E.maneuvers.traditions.fourNations',
 	gallantHeart: 'A5E.maneuvers.traditions.gallantHeart',
 	grindingCog: 'A5E.maneuvers.traditions.grindingCog',
+	inquisitorsBrand: 'A5E.maneuvers.traditions.inquisitorsBrand',
 	mindfulBody: 'A5E.maneuvers.traditions.mindfulBody',
 	mirrorsGlint: 'A5E.maneuvers.traditions.mirrorsGlint',
 	mistAndShade: 'A5E.maneuvers.traditions.mistAndShade',
@@ -835,9 +917,13 @@ const maneuverTraditions = {
 	sanctifiedSteel: 'A5E.maneuvers.traditions.sanctifiedSteel',
 	sanguineKnot: 'A5E.maneuvers.traditions.sanguineKnot',
 	selflessSentinel: 'A5E.maneuvers.traditions.selflessSentinel',
+	serpentsGrip: 'A5E.maneuvers.traditions.serpentsGrip',
 	spiritedSteed: 'A5E.maneuvers.traditions.spiritedSteed',
+	surgeonsPrecision: 'A5E.maneuvers.traditions.surgeonsPrecision',
 	temperedIron: 'A5E.maneuvers.traditions.temperedIron',
+	thunderingBombard: 'A5E.maneuvers.traditions.thunderingBombard',
 	toothAndClaw: 'A5E.maneuvers.traditions.toothAndClaw',
+	trickshotChicanery: 'A5E.maneuvers.traditions.trickshotChicanery',
 	unendingWheel: 'A5E.maneuvers.traditions.unendingWheel',
 	viciousVein: 'A5E.maneuvers.traditions.viciousVein',
 	vipersFangs: 'A5E.maneuvers.traditions.vipersFangs',
@@ -1049,7 +1135,14 @@ const resourceRecoveryOptions = {
 	week: 'A5E.durations.week',
 	month: 'A5E.durations.month',
 	year: 'A5E.durations.year',
-};
+} as const;
+
+const resourceTypes = {
+	counter: 'Counter',
+	dice: 'Dice',
+	item: 'Item',
+	uses: 'Uses',
+} as const;
 
 const rollModes = {
 	normal: 'A5E.rollLabels.modes.normal',
@@ -1288,6 +1381,7 @@ const spellSchools = {
 		psionic: 'A5E.spells.secondarySchools.psionic',
 		psychic: 'A5E.spells.secondarySchools.psychic',
 		radiant: 'A5E.spells.secondarySchools.radiant',
+		ritual: 'A5E.spells.secondarySchools.ritual',
 		scrying: 'A5E.spells.secondarySchools.scrying',
 		senses: 'A5E.spells.secondarySchools.senses',
 		shadow: 'A5E.spells.secondarySchools.shadow',
@@ -1470,6 +1564,8 @@ const skillSpecialties = {
 		concealingEmotions: 'A5E.skillSpecialties.concealingEmotions',
 		liesOfOmission: 'A5E.skillSpecialties.liesOfOmission',
 		mimicry: 'A5E.skillSpecialties.mimicry',
+		nonthreatening: 'A5E.skillSpecialties.nonthreatening',
+		passingBlame: 'A5E.skillSpecialties.passingBlame',
 	},
 	eng: {
 		architecture: 'A5E.skillSpecialties.architecture',
@@ -1577,6 +1673,7 @@ const skillSpecialties = {
 	},
 	slt: {
 		distraction: 'A5E.skillSpecialties.distraction',
+		gunTricks: 'A5E.skillSpecialties.gunTricks',
 		legerdemain: 'A5E.skillSpecialties.legerdemain',
 		pickpocketing: 'A5E.skillSpecialties.pickpocketing',
 	},
@@ -1859,11 +1956,7 @@ const toolsPlural = {
 	},
 } as const;
 
-// Flatten the tools config object and extract just the inner tools keys
-const toolsFlattened: Record<string, string> = Object.values(tools).reduce(
-	(acc, curr) => ({ ...acc, ...curr }),
-	{},
-);
+const toolsFlattened: Record<string, string> = Object.assign({}, ...Object.values(tools));
 
 const usesRecoveryTypeOptions = {
 	recoverAll: 'A5E.uses.recoveryTypes.recoverAll',
@@ -1876,6 +1969,7 @@ const weaponCategories = {
 	martial: 'A5E.weapons.categories.martial',
 	rare: 'A5E.weapons.categories.rare',
 	exotic: 'A5E.weapons.categories.exotic',
+	firearms: 'A5E.weapons.categories.firearms',
 	miscellaneous: 'A5E.weapons.categories.miscellaneous',
 	other: 'A5E.weapons.categories.other',
 };
@@ -1995,8 +2089,13 @@ const weapons = {
 		skullCrusher: 'A5E.weapons.singular.skullCrusher',
 		torchMace: 'A5E.weapons.singular.torchMace',
 	},
+	firearms: {
+		lightFirearm: 'A5E.weapons.singular.lightFirearm',
+		heavyFirearm: 'A5E.weapons.singular.heavyFirearm',
+	},
 	miscellaneous: {
 		improvised: 'A5E.weapons.singular.improvised',
+		siegeWeapon: 'A5E.weapons.singular.siegeWeapon',
 		starship: 'A5E.weapons.singular.starship',
 	},
 };
@@ -2116,8 +2215,13 @@ const weaponsPlural = {
 		skullCrusher: 'A5E.weapons.plural.skullCrusher',
 		torchMace: 'A5E.weapons.plural.torchMace',
 	},
+	firearms: {
+		lightFirearm: 'A5E.weapons.plural.lightFirearm',
+		heavyFirearm: 'A5E.weapons.plural.heavyFirearm',
+	},
 	miscellaneous: {
 		improvised: 'A5E.weapons.plural.improvised',
+		siegeWeapon: 'A5E.weapons.plural.siegeWeapon',
 		starship: 'A5E.weapons.plural.starship',
 	},
 };
@@ -2155,8 +2259,10 @@ const weaponProperties = {
 	ammunition: 'A5E.weapons.properties.ammunition',
 	aquatic: 'A5E.weapons.properties.aquatic',
 	areaFire: 'A5E.weapons.properties.areaFire',
+	assistive: 'A5E.weapons.properties.assistive',
 	blackPowderPyrotechnics: 'A5E.weapons.properties.blackPowderPyrotechnics',
 	breaker: 'A5E.weapons.properties.breaker',
+	brutal: 'A5E.weapons.properties.brutal',
 	burstFire: 'A5E.weapons.properties.burstFire',
 	clubbing: 'A5E.weapons.properties.clubbing',
 	compounding: 'A5E.weapons.properties.compounding',
@@ -2180,6 +2286,7 @@ const weaponProperties = {
 	overkill: 'A5E.weapons.properties.overkill',
 	parrying: 'A5E.weapons.properties.parrying',
 	parryingImmunity: 'A5E.weapons.properties.parryingImmunity',
+	precision: 'A5E.weapons.properties.precision',
 	punching: 'A5E.weapons.properties.punching',
 	quickdraw: 'A5E.weapons.properties.quickdraw',
 	range: 'A5E.weapons.properties.range',
@@ -2189,6 +2296,7 @@ const weaponProperties = {
 	rifled: 'A5E.weapons.properties.rifled',
 	scatter: 'A5E.weapons.properties.scatter',
 	shock: 'A5E.weapons.properties.shock',
+	siege: 'A5E.weapons.properties.siege',
 	simple: 'A5E.weapons.properties.simple',
 	stealthy: 'A5E.objects.properties.stealthy',
 	storage: 'A5E.objects.properties.storage',
@@ -2202,6 +2310,7 @@ const weaponProperties = {
 };
 
 const breakerProperties = {
+	brushVines: 'Brush/Vines',
 	wood: 'Wood',
 	stone: 'Stone',
 };
@@ -2229,7 +2338,6 @@ const weightColumnOptions = {
 /*               Function Configs                    */
 /* ------------------------------------------------- */
 // These are sorted by priority
-const documentConfig = registerDocumentConfig();
 
 const classesConfig = registerClassesConfig();
 
@@ -2265,6 +2373,7 @@ const publisherConfig = registerPublisherConfig();
 const productLineConfig = registerProductLineConfig();
 const reducerConfig = registerReducerConfig();
 const settingsConfig = registerSettingsConfig();
+const resourcesConfig = registerResourcesConfig();
 
 /* ------------------------------------------------- */
 /*                    Object                         */
@@ -2281,6 +2390,7 @@ const A5E = {
 	DICE_SIDES_MAP,
 	EQUIPPED_STATES,
 	FEATURES_LIST,
+	FOLLOWER_EXPERIENCE_RANKS,
 	MONSTER_FEATURE_LIST,
 	PREPARED_STATES,
 	ROLL_MODE,
@@ -2315,6 +2425,7 @@ const A5E = {
 	creatureTypes,
 	currencyDenominations,
 	currencyToCopper,
+	denominationRates,
 	currencyToGold,
 	damagedStates,
 	scalingModes,
@@ -2333,6 +2444,8 @@ const A5E = {
 	featureTypes,
 	healingTypes,
 	healingColors,
+	followerExperienceTypes,
+	followerTypes,
 	interactionTypes,
 	itemRarity,
 	itemTechLevels,
@@ -2348,6 +2461,10 @@ const A5E = {
 	movement,
 	movementAbbreviations,
 	distanceUnits,
+	vehicleCapacity,
+	vehicleSizeDefaults,
+	vehicleTypes,
+	vehicleProperties,
 	distanceAbbreviations,
 	visionUnits,
 	objectTypes,
@@ -2359,6 +2476,7 @@ const A5E = {
 	regions,
 	repairTools,
 	resourceRecoveryOptions,
+	resourceTypes,
 	rollModes,
 	rollTypes,
 	saveDCOptions,
@@ -2403,7 +2521,6 @@ const A5E = {
 
 	// Function Properties
 	// These are purposefully done first
-	...documentConfig,
 	...classesConfig,
 	...contextsConfig,
 	...conditionsConfig,
@@ -2421,6 +2538,7 @@ const A5E = {
 	...publisherConfig,
 	...productLineConfig,
 	...reducerConfig,
+	...resourcesConfig,
 	...settingsConfig,
 	PRELOCALIZED_KEYS,
 };

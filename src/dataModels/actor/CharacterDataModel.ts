@@ -92,6 +92,7 @@ const characterSchema = () => ({
 		hairColor: new fields.StringField({ required: true, initial: '' }),
 		heritage: new fields.StringField({ required: true, initial: '' }),
 		height: new fields.StringField({ required: true, initial: '' }),
+		heightFormula: new fields.StringField({ required: true, initial: '' }),
 		level: new fields.NumberField({
 			required: true,
 			nullable: false,
@@ -103,22 +104,18 @@ const characterSchema = () => ({
 		ideals: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		goals: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		notes: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
+		party: new fields.StringField({ required: true, nullable: false, initial: '' }),
 		prestige: new fields.NumberField({ required: true, initial: 1, integer: true }),
 		skinColor: new fields.StringField({ required: true, initial: '' }),
 		weight: new fields.StringField({ required: true, initial: '' }),
+		weightFormula: new fields.StringField({ required: true, initial: '' }),
 		xp: new fields.NumberField({ required: true, initial: 0, integer: true }),
 		...details(),
 	}),
 	classes: new fields.SchemaField({
 		startingClass: new fields.StringField({ required: true, initial: '' }),
 	}),
-	resources: new fields.SchemaField(
-		{
-			classResources: new fields.ObjectField({ required: true, nullable: false }),
-			...resources(),
-		},
-		{ required: true, nullable: false },
-	),
+	...resources(),
 	rolls: new fields.SchemaField({ ...rolls() }, { persisted: false }),
 	spellResources: new fields.SchemaField({
 		artifactCharges: new fields.SchemaField({

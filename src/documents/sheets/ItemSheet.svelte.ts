@@ -2,6 +2,7 @@ import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationM
 import getDocumentSourceTooltip from '#utils/getDocumentSourceTooltip.ts';
 
 import ItemSheetComponent from '#view/sheets/ItemSheet.svelte';
+import ItemSheetComponentOld from '#view/sheets/ItemSheetOld.svelte';
 import LimitedSheetComponent from '#view/sheets/LimitedSheet.svelte';
 import OriginSheet from '#view/sheets/OriginSheet.svelte';
 
@@ -29,6 +30,12 @@ export default class ItemSheet extends SvelteApplicationMixin(
 			options.position ??= {};
 			const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 			options.position.width = ItemSheet.DEFAULT_OPTIONS.position.width * scale;
+
+			// TEMP: Adds new width for item sheets
+			if (['maneuver', 'object'].includes(item.document.type)) {
+				options.position.width = 620 * scale;
+				options.position.height = 650;
+			}
 		}
 
 		super(
@@ -44,7 +51,7 @@ export default class ItemSheet extends SvelteApplicationMixin(
 	static override DEFAULT_OPTIONS = {
 		baseApplication: 'ItemSheet',
 		classes: ['a5e-sheet', 'a5e-sheet--item'],
-		position: { width: 555, height: 592 },
+		position: { width: 570, height: 592 },
 		actions: {
 			openSourceLink: ItemSheet.#onSourceLinkClick,
 		},
@@ -107,8 +114,14 @@ export default class ItemSheet extends SvelteApplicationMixin(
 		if (!grantId || !itemUuid) return;
 
 		const document = (await fromUuid(itemUuid)) as Item;
-		const grant = foundry.utils.duplicate(document?.grants.get(grantId));
-		if (!grant) return;
+		const source: any = document?.grants.get(grantId);
+		if (!source) return;
+
+		const grant: any = foundry.utils.deepClone(
+			typeof source.toObject === 'function' ? source.toObject() : source,
+		);
+		delete grant.id;
+		delete grant._id;
 
 		// Change image
 		grant.img ??= document?.img;
@@ -191,6 +204,9 @@ export default class ItemSheet extends SvelteApplicationMixin(
 		if (type === 'culture') return OriginSheet;
 		if (type === 'destiny') return OriginSheet;
 		if (type === 'heritage') return OriginSheet;
-		return ItemSheetComponent;
+		if (['maneuver', 'object'].includes(type)) {
+			return ItemSheetComponent;
+		}
+		return ItemSheetComponentOld;
 	}
 }

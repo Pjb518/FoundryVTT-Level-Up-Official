@@ -3,7 +3,21 @@ import { RollModeField } from './fields/RollModeField.ts';
 
 const { fields } = foundry.data;
 
-// eslint-disable-next-line import/prefer-default-export
+// -----------------------------------------
+// Meta Data
+// -----------------------------------------
+export const slugData = () => ({
+	slug: new fields.StringField({ required: true, nullable: false, initial: '' }),
+	tags: new fields.SetField(
+		new fields.StringField({ required: true, nullable: false, initial: '' }),
+	),
+});
+
+export type SlugData = ReturnType<typeof slugData>;
+
+// -----------------------------------------
+// Migration Data
+// -----------------------------------------
 export const migrationData = () => ({
 	migrationData: new fields.SchemaField({
 		version: new fields.NumberField({
@@ -80,6 +94,24 @@ export const d20RollModification = () => ({
 });
 
 export type D20RollModification = ReturnType<typeof d20RollModification>;
+
+export const conditionResistanceRollModification = () => ({
+	...d20RollModification(),
+	expertiseDice: new fields.NumberField({
+		required: true,
+		nullable: false,
+		integer: true,
+		initial: 0,
+		min: 0,
+		max: 6,
+	}),
+	bonus: new fields.NumberField({
+		required: true,
+		nullable: false,
+		integer: true,
+		initial: 0,
+	}),
+});
 
 // -----------------------------------------
 // Source

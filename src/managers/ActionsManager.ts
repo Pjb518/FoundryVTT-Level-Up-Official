@@ -1,15 +1,14 @@
 import type { A5EActionData } from '#data/item/actions/ActionDataModel.ts';
 import type { Action } from '#types/action.d.ts';
-import type { ItemA5e } from '../documents/item/item.ts';
 
 import { ActionSheet } from '../documents/sheets/ActionSheet.svelte.ts';
 
 class ActionsManager extends Map<string, A5EActionData> {
-	#item: ItemA5e;
+	#item: ActionItem;
 
 	default: A5EActionData | null;
 
-	constructor(item: ItemA5e) {
+	constructor(item: ActionItem) {
 		super();
 
 		this.#item = item;
@@ -179,10 +178,23 @@ class ActionsManager extends Map<string, A5EActionData> {
 
 		if (!data) return null;
 
-		const newBehavior = {
+		const newBehavior: Record<string, any> = {
 			name: data.name || `${_loc(typeLabels[data.type])} Behavior`,
 			type: data.type,
 		};
+
+		if (data.type === 'applyActiveEffect') {
+			newBehavior.isAura = action.area?.isAura ?? false;
+
+			// Add dispositions
+			if (newBehavior.isAura) newBehavior.dispositions = [1];
+			else newBehavior.dispositions = [0, -1];
+
+			// Effects are added on rolling
+		} else if (data.type === 'difficultTerrain') {
+			// Set magical
+			if (this.#item.isType('spell')) newBehavior.isMagical = true;
+		}
 
 		await this.#item.update({
 			[`system.actions.${action.id}.area.behaviors`]: {
@@ -242,7 +254,25 @@ class ActionsManager extends Map<string, A5EActionData> {
 			system,
 		};
 
-		const regionDoc = new foundry.documents.RegionBehavior(tempBehavior);
+		const regionDoc = new foundry.documents.RegionDocument({
+			name: '_temp',
+			behaviors: [tempBehavior],
+			// @ts-expect-error
+			ownership: { default: 0, [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
+		});
+
+		const behaviorDoc = [...regionDoc.behaviors][0];
+
+		// Override getUserLevel for this behavior
+		behaviorDoc.getUserLevel = function (user) {
+			const currentProto = Object.getPrototypeOf(this);
+			const clientProto = Object.getPrototypeOf(currentProto);
+			const baseProto = Object.getPrototypeOf(clientProto);
+			const docProto = Object.getPrototypeOf(baseProto);
+
+			const level = docProto.getUserLevel.call(this, user);
+			return level;
+		};
 
 		const sheetCls = class extends foundry.applications.sheets.RegionBehaviorConfig {
 			// @ts-expect-error
@@ -261,7 +291,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 			}
 		};
 
-		const sheet = new sheetCls({ document: regionDoc });
+		const sheet = new sheetCls({ document: behaviorDoc });
 		await sheet.render(true);
 	}
 
@@ -293,10 +323,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 		newAction.effects = duplicatedEffects.map((e) => e.id);
 
 		await this.#item.update({
-			'system.actions': {
-				...this.#item.system.actions,
-				[newActionId]: newAction,
-			},
+			[`system.actions.${newActionId}`]: newAction,
 		});
 	}
 
@@ -325,7 +352,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 	 * Static Methods
 	 * ************************************************ */
 	static async addAction(
-		item: ItemA5e,
+		item: ActionItem,
 		data: Record<string, any> = {},
 		update = true,
 		returnId = false,
@@ -377,7 +404,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 	/** ----------------------------------------- */
 
 	static async addRoll(
-		item: ItemA5e,
+		item: ActionItem,
 		action: [string, Action],
 		type: string, // TODO: Switch to roll types
 		data: Record<string, any> = {},
@@ -427,7 +454,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 	/** ----------------------------------------- */
 
 	static async addPrompt(
-		item: ItemA5e,
+		item: ActionItem,
 		action: [string, Action],
 		type: string, // TODO: Change to prompt types
 		data: Record<string, any> = {},
@@ -464,7 +491,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 	/** ----------------------------------------- */
 
 	static async addConsumer(
-		item: ItemA5e,
+		item: ActionItem,
 		action: [string, Action],
 		type: string, // TODO: Use consumer types here
 		data: Record<string, any> = {},
@@ -512,7 +539,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 	}
 
 	/** ----------------------------------------- */
-	static async addEffect(item: ItemA5e, actionId: string, effectId: string) {
+	static async addEffect(item: ActionItem, actionId: string, effectId: string) {
 		const action = item.actions.get(actionId);
 		if (!action) return false;
 
@@ -525,7 +552,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 
 	/** ----------------------------------------- */
 
-	static getActionName(item: ItemA5e): string {
+	static getActionName(item: ActionItem): string {
 		const type = game.settings.get('a5e', 'newActionNameType');
 
 		if (type === 'action') return 'New Action';

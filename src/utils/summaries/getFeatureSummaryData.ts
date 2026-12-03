@@ -1,10 +1,14 @@
-import type { ItemA5e } from '../../documents/item/item';
-
 export default function getFeatureSummaryData(
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	item: ItemA5e,
+	item: ActionItem,
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	options: Record<string, any>,
 ) {
-	return {};
+	if (item.system.featureType !== 'followerFeature') return {};
+
+	const { followerType, experienceType } = item.system;
+
+	const type = followerType ? _loc(CONFIG.A5E.followerTypes[followerType]) : '';
+	const experience = experienceType ? _loc(CONFIG.A5E.followerExperienceTypes[experienceType]) : '';
+
+	return { featureProperties: type && experience ? `${type} (${experience})` : type || experience };
 }

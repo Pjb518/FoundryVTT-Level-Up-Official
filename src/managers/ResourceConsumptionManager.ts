@@ -1,13 +1,12 @@
 import type * as ConsumerData from '../dataModels/item/actions/ActionConsumersDataModel.ts';
 import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel.ts';
 import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
-import type { ItemA5e } from '../documents/item/item.ts';
 import type { RollStateManager } from './RollStateManager.ts';
 
 class ResourceConsumptionManager {
 	#actor: Actor.OfType<'character'> | Actor.OfType<'npc'>;
 
-	#item: ItemA5e;
+	#item: ActionItem;
 
 	#action: A5EActionData;
 
@@ -36,7 +35,7 @@ class ResourceConsumptionManager {
 
 		// Promise all here
 		consumers.forEach((consumer) => {
-			const consumerType = consumer.type;
+			const consumerType = consumer?.type;
 			if (!consumerType) return;
 
 			if (consumerType === 'actionUses') this.#consumeActionUses(actionUses);
@@ -129,13 +128,13 @@ class ResourceConsumptionManager {
 		}
 
 		await this.#actor.updateEmbeddedDocuments('Item', [
+			// @ts-expect-error
 			{ _id: item.id, 'system.quantity': newQuantity },
 		]);
 	}
 
 	#consumeResource(consumer: ConsumerData.ResourceConsumerData) {
-		const { resource } = consumer;
-		let { classIdentifier } = consumer;
+		const { resource, resourceSlug } = consumer;
 
 		const consumptionData = this.#state.consumptionData.resources?.[consumer.id] ?? {};
 		const quantity = consumptionData.quantity ?? consumer.quantity ?? 1;
@@ -143,25 +142,31 @@ class ResourceConsumptionManager {
 		const config = CONFIG.A5E.resourceConsumerConfig?.[resource];
 		if (!this.#actor || !resource || !config) return;
 
-		// Handle class resources
-		if (resource === 'classResource') {
-			classIdentifier = classIdentifier.replace('@classResources.', '');
+		// Handle named resources
+		if (resource === 'namedResource') {
+			const r = foundry.utils.getProperty(this.#actor.system, `resources.${resourceSlug}`) as
+				| any
+				| undefined;
+			if (!r) return;
 
-			const value =
-				(foundry.utils.getProperty(
-					this.#actor._source.system,
-					`resources.classResources.${classIdentifier}`,
-				) as number) ?? 0;
-
-			this.#updates.actor[`system.resources.classResources.${classIdentifier}`] = Math.max(
-				value - quantity,
-				0,
-			);
+			if (r.type === 'item') r.useResource({ quantity });
+			else {
+				const data = r.useResource({ quantity, update: false });
+				Object.assign(this.#updates.actor, data);
+			}
 
 			return;
 		}
 
 		const { path } = config;
+
+		if (resource === 'momentum') {
+			const momentum = Number(foundry.utils.getProperty(this.#actor.system, path) ?? 0);
+			this.#updates.actor[`system.${path}`] = Math.clamp(momentum - quantity, 0, 1) > 0;
+
+			return;
+		}
+
 		const value = (foundry.utils.getProperty(this.#actor.system, path) as number) ?? 0;
 
 		if (resource === 'fatigue' || resource === 'strife') {

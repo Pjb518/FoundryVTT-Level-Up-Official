@@ -13,7 +13,13 @@
     document: any;
     grantId: string;
     grantType:
-      "abilities" | "damage" | "healing" | "hitDice" | "movement" | "senses" | "skills";
+      | "abilities"
+      | "damage"
+      | "healing"
+      | "hitDice"
+      | "movement"
+      | "senses"
+      | "skills";
   };
 
   function updateImage() {
@@ -48,12 +54,12 @@
     damage: {
       selectHeading: "A5E.damage.headings.type",
       selectTypes: CONFIG.A5E.damageTypes,
-      selectProperty: "config.damageType",
+      selectProperty: "damageType",
     },
     healing: {
       selectHeading: "A5E.healing.type",
       selectTypes: CONFIG.A5E.healingTypes,
-      selectProperty: "config.healingType",
+      selectProperty: "healingType",
     },
     hitDice: {
       selectHeading: "A5E.contexts.bonusType",
@@ -63,12 +69,12 @@
     movement: {
       selectHeading: "A5E.Unit",
       selectTypes: CONFIG.A5E.distanceUnits,
-      selectProperty: "config.unit",
+      selectProperty: "unit",
     },
     senses: {
       selectHeading: "A5E.Unit",
       selectTypes: CONFIG.A5E.visionUnits,
-      selectProperty: "config.unit",
+      selectProperty: "unit",
     },
     skills: {
       selectHeading: "",
@@ -110,8 +116,7 @@
         name="name"
         value={grant.name ?? ""}
         placeholder="Bonus Name"
-        onchange={({ currentTarget }) =>
-          onUpdateValue("name", currentTarget.value)}
+        onchange={({ currentTarget }) => onUpdateValue("name", currentTarget.value)}
       />
     </div>
   </header>
