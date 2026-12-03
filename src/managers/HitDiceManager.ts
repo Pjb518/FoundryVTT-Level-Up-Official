@@ -209,6 +209,7 @@ export default class HitDiceManager {
 
 		const { size }: { size: number } = cls.hitDice;
 		const formula = this.#getRollFormula(size, quantity, conMod, hitDiceType);
+		console.log(formula);
 		const { hookData, chatData } = await this.#rollHitDice(
 			`d${size}`,
 			cls.hitDice.current,
