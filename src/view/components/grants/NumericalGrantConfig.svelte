@@ -126,6 +126,7 @@
     >
       <input
         class="a5e-input"
+        class:a5e-input--slim={hasSelectDialog}
         type="text"
         value={grant.config.bonus ?? ""}
         onchange={({ currentTarget }) =>

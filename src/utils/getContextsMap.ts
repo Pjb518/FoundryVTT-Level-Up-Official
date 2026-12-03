@@ -186,14 +186,6 @@ export default function getContextsMap(
         component: 'Checkbox',
       },
     );
-
-    if (type === 'grant') {
-      map.push({
-        heading: 'context.default',
-        selectedProperty: 'context.default',
-        component: 'Checkbox',
-      });
-    }
   }
 
 	if (contextType === 'hitPoint') {
