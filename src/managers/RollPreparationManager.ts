@@ -23,12 +23,20 @@ class RollPreparationManager {
 
 	#isCrit: boolean | undefined;
 
+	/** A reference to the last seen die */
+	#die: {
+		number?: number;
+		denom?: number;
+	};
+
 	constructor(state: RollStateManager.WorkflowState) {
 		this.#actor = state.actor;
 		this.#item = state.item;
 
 		this.#state = state;
 		this.#isCrit = undefined;
+
+		this.#die = {};
 	}
 
 	/** ================================================ */
@@ -49,6 +57,10 @@ class RollPreparationManager {
 
 				if (roll.type === 'damage') {
 					hasDamageRoll = true;
+
+					this.#die.number = roll.die.number || 0;
+					this.#die.denom = roll.die.denom || 0;
+
 					return await this.#prepareDamageRoll(roll, { applyGenericBonus: true });
 				}
 
@@ -56,6 +68,9 @@ class RollPreparationManager {
 					const healingType = roll.healingType;
 					if (healingType === 'temporaryHealing') hasTempHealing = true;
 					else hasHealingRoll = true;
+
+					this.#die.number = roll.die.number || 0;
+					this.#die.denom = roll.die.denom || 0;
 
 					return await this.#prepareHealingRoll(roll);
 				}
@@ -175,7 +190,8 @@ class RollPreparationManager {
 						canCrit: true,
 						critBonus: '',
 						damageType,
-						getFormula: () => formula,
+						getFormula: () =>
+							formula.replaceAll('@number', this.#die.number).replaceAll('@denom', this.#die.denom),
 					} as DamageRollData,
 					{ context },
 				),
@@ -194,7 +210,8 @@ class RollPreparationManager {
 					label: label || 'Bonus Healing',
 					formula,
 					healingType: healingType || 'healing',
-					getFormula: () => formula,
+					getFormula: () =>
+						formula.replaceAll('@number', this.#die.number).replaceAll('@denom', this.#die.denom),
 				} as unknown as HealingRollData),
 			),
 		);

@@ -6,7 +6,7 @@ import DataModel = foundry.abstract.DataModel;
 import getAttackAbility from '#utils/getAttackAbility.ts';
 import { getNearestDocument } from '#utils/getNearestDocument.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
-import { scalingFieldBase, scalingFieldRoll } from '../../fields/ScalingField.ts';
+import { scalingFieldRoll } from '../../fields/ScalingField.ts';
 
 // ======================================================
 //                        Schemas
@@ -298,6 +298,10 @@ export class DamageRollData extends DataModel<DamageRollData.Schema> {
 		if (formula.length && this.formula.length) formula += ` + ${this.formula}`;
 		else formula += `${this.formula}`;
 
+		// Sub @number and @die
+		formula = formula.replaceAll('@number', String(this.die.number ?? 0));
+		formula = formula.replaceAll('@denom', String(this.die.denom ?? 0));
+
 		return formula;
 	}
 }
@@ -385,6 +389,10 @@ export class HealingRollData extends DataModel<HealingRollData.Schema> {
 		// Add bonus
 		if (formula.length && this.formula.length) formula += ` + ${this.formula}`;
 		else formula += `${this.formula}`;
+
+		// Sub @number and @die
+		formula = formula.replaceAll('@number', String(this.die.number ?? 0));
+		formula = formula.replaceAll('@denom', String(this.die.denom ?? 0));
 
 		return formula;
 	}
