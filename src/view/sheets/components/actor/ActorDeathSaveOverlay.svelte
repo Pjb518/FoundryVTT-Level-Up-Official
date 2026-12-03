@@ -26,12 +26,12 @@
     <i class="fa-solid fa-check"></i>
   </button>
 
-  {#if !isBlind}
+  {#if !isBlind || game.user.isGM}
     <input
       class="a5e-input a5e-input--slim a5e-actor-death-saves__input"
       type="number"
       name="system.attributes.death.success"
-      placeholder="?"
+      placeholder="0"
       min="0"
       data-tooltip="A5E.deathSavingThrow.success"
       data-tooltip-direction="UP"
@@ -60,7 +60,7 @@
     </button>
   </div>
 
-  {#if !isBlind}
+  {#if !isBlind || game.user.isGM}
     <input
       class="a5e-input a5e-input--slim a5e-actor-death-saves__input"
       type="number"
@@ -70,7 +70,7 @@
       min="0"
       data-tooltip="A5E.deathSavingThrow.failure"
       data-tooltip-direction="UP"
-      value={isBlind ? "?" : death.failure}
+      value={death.failure}
       onchange={({ currentTarget }) =>
         updateDocumentDataFromField(
           actor,
@@ -98,6 +98,7 @@
 <style lang="scss">
   .a5e-actor-death-saves {
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: var(--a5e-spacing-sm);
 
