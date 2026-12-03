@@ -142,9 +142,10 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	}
 
 	/** Narrows down type to a certain item subtype */
-	isType<SubType extends Item.SubType = Item.SubType>(type: SubType): this is Item.OfType<SubType> {
-		// @ts-expect-error
-		return this.type === type;
+	isType<SubType extends Item.SubType = Item.SubType>(
+		...types: SubType[]
+	): this is Item.OfType<SubType> {
+		return (types as Item.SubType[]).includes(this.type);
 	}
 
 	/** ================================================================= */
