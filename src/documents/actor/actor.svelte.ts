@@ -2521,7 +2521,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		await this.applyGroupUpdate(update);
 
-		const results = await null;
+		// @ts-expect-error
+		const results = await targetActor.inventory.add(itemTransfer, {
+			container,
+			stack: itemTransfer.length < 2 && !newStack,
+			keepId: true,
+		});
+
+		return results[0];
 	}
 
 	/** ================================================================= */

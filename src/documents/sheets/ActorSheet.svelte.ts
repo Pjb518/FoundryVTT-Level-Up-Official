@@ -5,6 +5,8 @@ import {
 	actorSheetTempSettings,
 } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import getDocumentSourceTooltip from '#utils/getDocumentSourceTooltip.ts';
+import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
+import ObjectQuantitySelector from '#view/dialogs/ObjectQuantitySelector.svelte';
 import ActorSheetComponent from '#view/sheets/ActorSheet.svelte';
 
 export default class ActorSheet extends SvelteApplicationMixin(
@@ -158,7 +160,6 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		if (Hooks.call('dropActorSheetData', actor, this, data) === false) return;
 
 		// Add spell book and container id to context
-		console.log('here');
 		// @ts-expect-error
 		const target = event.target?.closest('.a5e-item') as HTMLElement;
 		if (target) {
@@ -306,14 +307,10 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		}
 
 		return (
-			// @ts-expect-error
-			(
-				await this.actor.inventory.add(new Item.implementation(i), {
-					containerId: context.containerId,
-				})
-			)?.at(0)
-		);
-		// return (await this.actor.createEmbeddedDocuments('Item', [i]))?.[0];
+			await this.actor.inventory.add(new Item.implementation(i) as Item.OfType<'object'>, {
+				containerId: context.containerId,
+			})
+		)?.at(0);
 	}
 
 	/** Move an object from another actor */
@@ -329,11 +326,20 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		// TODO: Trading via purchase
 
 		const containerId = context.containerId ?? '';
-		const stackable = !!recipient.inventory.findStackableItem(item._source, { containerId });
-		const mode = 'move';
 
-		const result = null;
-		// TODO:
+		const dialog = new GenericConfigDialog(
+			item,
+			`Select Quantity: ${item.name}`,
+			ObjectQuantitySelector,
+			{ item },
+		);
+
+		await dialog.render({ force: true });
+		// @ts-expect-error
+		const quantity = await dialog.promise;
+		if (!quantity) return;
+
+		sourceActor.transferItemToActor(recipient, item, quantity, containerId, false, false);
 	}
 
 	/** Handle dropping of a spell item */

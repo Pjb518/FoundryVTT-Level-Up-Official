@@ -167,7 +167,12 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 		itemOrItems: Item.OfType<'object'> | Item.OfType<'object'>[],
 		{ stack = true, render = true, container, keepId, ...options }: AddItemOptions = {},
 	) {
-		const items = Array.isArray(itemOrItems) ? itemOrItems : [itemOrItems];
+		const items = (Array.isArray(itemOrItems) ? itemOrItems : [itemOrItems]).map((i) =>
+			i instanceof Item.implementation
+				? i.clone()
+				: (new Item.implementation(foundry.utils.deepClone(i)) as Item.OfType<'object'>),
+		);
+
 		const itemCreates: any[] = [];
 		const newQuantities: Record<string, number> = {};
 		const containerId = container?.id ?? options.containerId ?? '';
@@ -183,7 +188,7 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 				if (stackableItem) {
 					resultIds.push(stackableItem.id!);
 					newQuantities[stackableItem.id!] ??= stackableItem.system.quantity;
-					newQuantities[stackableItem.id!] += stackableItem.system.quantity;
+					newQuantities[stackableItem.id!] += item.system.quantity;
 					continue;
 				}
 			}
