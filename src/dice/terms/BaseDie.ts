@@ -9,7 +9,17 @@ class BaseDie extends terms.Die {
 		...super.MODIFIERS,
 		adv: 'rollMode',
 		dis: 'rollMode',
+		maximize: 'maximize',
 	};
+
+	async maximize(modifier: string) {
+		for (const r of this.results) {
+			if (r.result !== this.faces) {
+				r.count = this.faces;
+				r.rerolled = true;
+			}
+		}
+	}
 
 	async rollMode(modifier: string) {
 		const expansion = this.options.pending?.rollMode;

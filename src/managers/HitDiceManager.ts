@@ -126,23 +126,28 @@ export default class HitDiceManager {
 		await this.#actor.updateEmbeddedDocuments('Item', updates);
 	}
 
-  #getRollFormula(size: number, quantity: number, conMod: number, hitDiceType: string): string {
-    const bonusesManager = this.#actor.BonusesManager;
-    const override = bonusesManager?.getHitDiceOverrideFormula(hitDiceType);
-    const modifiers = bonusesManager?.getHitDiceModifiers(hitDiceType) ?? '';
+	#getRollFormula(size: number, quantity: number, conMod: number, hitDiceType: string): string {
+		const bonusesManager = this.#actor.BonusesManager;
+		const override = bonusesManager?.getHitDiceOverrideFormula(hitDiceType);
+		const modifiers = bonusesManager?.getHitDiceModifiers(hitDiceType) ?? '';
 
-    const diceTerm = override
-      ? Array.from({ length: quantity }, () => `(${override})`).join(' + ')
-      : `${quantity}d${size}${modifiers}`;
+		const diceTerm = override
+			? Array.from({ length: quantity }, () => `(${override})`).join(' + ')
+			: `${quantity}d${size}${modifiers}`;
 
-    const bonus = bonusesManager?.getHitDiceBonusFormula(hitDiceType, quantity) ?? '';
+		const bonus = bonusesManager?.getHitDiceBonusFormula(hitDiceType, quantity) ?? '';
 
-    return [diceTerm, `${quantity * conMod}[Constitution Mod]`, bonus].filter(Boolean).join(' + ');
-  }
+		return [diceTerm, `${quantity * conMod}[Con Mod]`, bonus].filter(Boolean).join(' + ');
+	}
 
-	async rollHitDice(dieSize: string | null = null, quantity = 1, heal = true, 
-    hitDiceType = heal ? 'healing' : 'other' ): Promise<any> {
+	async rollHitDice(
+		dieSize: string | null = null,
+		quantity = 1,
+		heal = true,
+		hitDiceType = heal ? 'healing' : 'other',
+	): Promise<any> {
 		const actorData = this.#actor.system;
+		// @ts-expect-error
 		const conMod = Number.parseInt(actorData.abilities.con.check.mod, 10) || 0;
 
 		if (this.#actor.type === 'npc' || !this.#automate) {
@@ -151,12 +156,12 @@ export default class HitDiceManager {
 			if (!dieSize) return null;
 			if (attributes.hitDice[dieSize].current - quantity < 0) return null;
 
-      const formula = this.#getRollFormula(
-        Number.parseInt(dieSize.slice(1), 10),
-        quantity,
-        conMod,
-        hitDiceType,
-      );
+			const formula = this.#getRollFormula(
+				Number.parseInt(dieSize.slice(1), 10),
+				quantity,
+				conMod,
+				hitDiceType,
+			);
 
 			const { hookData, chatData } = await this.#rollHitDice(
 				dieSize,
@@ -164,10 +169,11 @@ export default class HitDiceManager {
 				quantity,
 				formula,
 				heal,
-        hitDiceType,
+				hitDiceType,
 			);
 
 			this.#actor.update({
+				// @ts-expect-error
 				'system.attributes': {
 					[`hitDice.${dieSize}.current`]: attributes.hitDice[dieSize].current - quantity,
 				},
@@ -179,7 +185,6 @@ export default class HitDiceManager {
 			return chatCard;
 		}
 
-		// @ts-expect-error
 		const classes = this.#actor.classes ?? ({} as any);
 		let cls: any;
 
@@ -203,14 +208,14 @@ export default class HitDiceManager {
 		}
 
 		const { size }: { size: number } = cls.hitDice;
-    const formula = this.#getRollFormula(size, quantity, conMod, hitDiceType);
+		const formula = this.#getRollFormula(size, quantity, conMod, hitDiceType);
 		const { hookData, chatData } = await this.#rollHitDice(
 			`d${size}`,
 			cls.hitDice.current,
 			quantity,
 			formula,
 			heal,
-      hitDiceType,
+			hitDiceType,
 		);
 
 		cls.update({
@@ -229,39 +234,39 @@ export default class HitDiceManager {
 		quantity: number,
 		formula: string,
 		heal: boolean,
-    hitDiceType: string,
+		hitDiceType: string,
 	): Promise<{ hookData: any; chatData: any }> {
 		const { attributes } = this.#actor.system;
 
-    const size = Number.parseInt(dieSize.slice(1), 10);
-    const sizedFormula = Roll.replaceFormulaData(formula, { size });
+		const size = Number.parseInt(dieSize.slice(1), 10);
+		const sizedFormula = Roll.replaceFormulaData(formula, { size });
 
-    let roll: Roll.Evaluated<Roll>;
+		let roll: Roll.Evaluated<Roll>;
 
-    if (heal) {
-      // Get healing bonuses
-      const rollData = {
-        healing: [
-          {
-            type: 'healing',
-            formula: sizedFormula,
-            healingType: 'hitDice',
-          },
-        ],
-      };
+		if (heal) {
+			// Get healing bonuses
+			const rollData = {
+				healing: [
+					{
+						type: 'healing',
+						formula: sizedFormula,
+						healingType: 'hitDice',
+					},
+				],
+			};
 
-      const healingBonuses = this.#actor.BonusesManager._prepareGlobalHealingBonuses({}, rollData);
+			const healingBonuses = this.#actor.BonusesManager._prepareGlobalHealingBonuses({}, rollData);
 
-      let healFormula = sizedFormula;
-      healingBonuses.forEach(([, bonus]) => {
-        healFormula += ` + ${bonus.formula}[${bonus.label}]`;
-      });
+			let healFormula = sizedFormula;
+			healingBonuses.forEach(([, bonus]) => {
+				healFormula += ` + ${bonus.formula}[${bonus.label}]`;
+			});
 
-      // @ts-expect-error
-      healFormula = constructRollFormula({ formula: healFormula, actor: this.#actor }).rollFormula;
+			// @ts-expect-error
+			healFormula = constructRollFormula({ formula: healFormula, actor: this.#actor }).rollFormula;
 
-      roll = await new CONFIG.Dice.BaseRoll(healFormula).roll();
-    } else roll = await new Roll(sizedFormula, this.#actor.getRollData()).roll();
+			roll = await new CONFIG.Dice.BaseRoll(healFormula).roll();
+		} else roll = await new Roll(sizedFormula, this.#actor.getRollData()).roll();
 
 		const title = localize('A5E.hitDice.chatHeader', {
 			dieSize: dieSize.toUpperCase(),
@@ -295,7 +300,7 @@ export default class HitDiceManager {
 			newHp: heal ? Math.min(attributes.hp.value + hpDelta, maxHP) : 0,
 			roll,
 			quantity,
-      hitDiceType,
+			hitDiceType,
 		};
 
 		return { hookData, chatData };
