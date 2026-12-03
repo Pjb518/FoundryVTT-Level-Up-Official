@@ -1,5 +1,7 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 import { type PartySheetStoreData, partySheetStore } from '#stores/PartySheetStore.svelte.ts';
+import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
+import ObjectQuantitySelector from '#view/dialogs/ObjectQuantitySelector.svelte';
 import PartySheetComponent from '#view/sheets/PartySheet.svelte';
 
 class PartySheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
@@ -76,6 +78,10 @@ class PartySheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.A
 	// Core Overrides
 	/** ---------------------------------- */
 
+	override _canDragDrop(selector: string) {
+		return this.isLootSheet || super._canDragDrop(selector);
+	}
+
 	override async _onDropActor(event: DragEvent, actor: Creature) {
 		if (!game.user.isGM) return null;
 		if (!actor.isCreature()) return null;
@@ -91,16 +97,51 @@ class PartySheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.A
 		return actor;
 	}
 
-	override async _onDropItem(event: DragEvent, item: Item) {
-		if (!game.user.isGM) return null;
+	// @ts-expect-error
+	override async _onDropItem(event: DragEvent, item: Item.OfTYpe<'object'>) {
+		if (!this.party.canUserModify(game.user, 'update')) return null;
 		if (!['object', 'spell'].includes(item.type)) return null;
 
-		if (item.type === 'spell') {
+		// Item Transfer for non-gms
+		if (!game.user.isGM) {
+			console.log(`Non-GM User adding an item to ${this.party.name}`);
+			if (item.actor && item.actor?.uuid !== this.party.uuid) {
+				return this.moveItemBetweenActors(event, item, this.party);
+			}
+
+			return null;
+		}
+
+		if (item.isType('spell')) {
 			this.#onDropSpell(item);
 			return;
 		}
 
 		return super._onDropItem(event, item);
+	}
+
+	/** Move an object from another actor */
+	protected async moveItemBetweenActors(
+		event: DragEvent,
+		item: Item.OfType<'object'>,
+		recipient: Actor.Implementation,
+	) {
+		const sourceActor = item.actor;
+		if (!sourceActor) throw Error('Missing Actor');
+
+		const dialog = new GenericConfigDialog(
+			item,
+			`Select Quantity: ${item.name}`,
+			ObjectQuantitySelector,
+			{ item },
+		);
+
+		await dialog.render({ force: true });
+		// @ts-expect-error
+		const quantity = await dialog.promise;
+		if (!quantity) return;
+
+		sourceActor.transferItemToActor(recipient, item, quantity, undefined, false, false);
 	}
 
 	async #onDropSpell(item: Item.OfType<'spell'>) {

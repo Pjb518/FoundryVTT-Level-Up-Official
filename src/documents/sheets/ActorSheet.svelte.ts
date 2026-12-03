@@ -629,6 +629,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			redirectToRoot: defaultImg ? [defaultImg] : [],
 			callback: async (path: string) => actor.update({ img: path }),
 			position: { top: this.position.top + 40, left: this.position.left + 10 },
+			// @ts-expect-error
 			document: actor,
 		}).browse();
 	}
