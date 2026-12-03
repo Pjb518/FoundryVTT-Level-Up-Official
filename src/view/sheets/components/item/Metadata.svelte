@@ -61,7 +61,11 @@
             updateDocumentDataFromField(item, "system.tags", values);
           }}
           preProcessValue={(value) => {
-            return value.trim().slugify({ strict: true });
+            return value
+              .trim()
+              .split(":")
+              .map((v) => v.slugify({ strict: true }))
+              .join(":");
           }}
           --a5e-pill-icon-size="var(--a5e-text-xs)"
         />
