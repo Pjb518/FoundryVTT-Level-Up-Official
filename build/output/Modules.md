@@ -85,6 +85,11 @@ If you've developed a module for the Level Up system and would like it listed he
 - [Level Up: Gate Pass Gazette Issue #20](https://bit.ly/49OPl2F)
 - [Level Up: Gate Pass Gazette Issue #21](https://bit.ly/4c1jnCf)
 
+#### Web Content
+
+- [Necromancer](https://a5esrd.com/s/a5e_srd_25_extras.pdf)
+- [Warmage](https://a5esrd.com/s/a5e_srd_25_extras.pdf)
+
 ### Kobold Press
 
 - [Deep Magic Volume 1](https://bit.ly/3TfgMvP)

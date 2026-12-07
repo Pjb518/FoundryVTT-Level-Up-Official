@@ -5,17 +5,58 @@ import url from 'node:url';
 import { globSync } from 'glob';
 
 import descriptionEnrichers from './validators/descriptionEnrichers.mjs';
+import documentSource from './validators/documentSource.mjs';
+import featureType from './validators/featureType.mjs';
 
-const CHECKS = [{ name: 'descriptionEnrichers', run: descriptionEnrichers }];
+const CHECKS = [
+	{ name: 'descriptionEnrichers', run: descriptionEnrichers },
+	{ name: 'documentSource', run: documentSource },
+	{ name: 'featureType', run: featureType },
+];
+
+let products;
+try {
+	({ products } = await import('../../src/config/premiumContent/data.ts'));
+} catch (err) {
+	throw new Error(
+		`[ERROR] - Could not load src/config/premiumContent/data.ts (Node 24+ is required): ${err.message}`,
+	);
+}
+const PRODUCT_KEYS = new Set(Object.keys(products));
+
+function readFeatureTypeKeys() {
+	const configPath = url.fileURLToPath(new URL('../../src/config.ts', import.meta.url));
+	const text = fs.readFileSync(configPath, { encoding: 'utf-8' });
+	const block = text.match(/const featureTypes = \{([\s\S]*?)\r?\n\};/);
+	if (!block)
+		throw new Error('[ERROR] - Could not find `const featureTypes = {...}` in src/config.ts.');
+	return new Set([...block[1].matchAll(/^\s*(\w+):/gm)].map((m) => m[1]));
+}
+const FEATURE_TYPE_KEYS = readFeatureTypeKeys();
 
 const SKIP_DND5E_PACKS = true;
-const SKIP_MONSTER_PACKS = false;
+const SKIP_ACTOR_PACKS = true;
 const SKIP_RULES = [
 	{ flag: 'SKIP_DND5E_PACKS', enabled: SKIP_DND5E_PACKS, test: (dir) => dir.startsWith('dnd5e-') },
-	{ flag: 'SKIP_MONSTER_PACKS', enabled: SKIP_MONSTER_PACKS, test: (dir) => dir === 'monsters' },
+	{
+		flag: 'SKIP_ACTOR_PACKS',
+		enabled: SKIP_ACTOR_PACKS,
+		test: (dir) => packTypeOf(dir) === 'Actor',
+	},
 ];
 const skipFlagFor = (dir) => SKIP_RULES.find((r) => r.enabled && r.test(dir))?.flag;
 const isSkippedDir = (dir) => Boolean(skipFlagFor(dir));
+
+let packTypeByDir;
+function packTypeOf(dir) {
+	packTypeByDir ??= new Map(
+		JSON.parse(fs.readFileSync(SYSTEM_JSON_PATH, { encoding: 'utf-8' })).packs.map((p) => [
+			path.basename(p.path).split('.')[0],
+			p.type,
+		]),
+	);
+	return packTypeByDir.get(dir);
+}
 
 const dirName = url.fileURLToPath(new URL('.', import.meta.url));
 const ROOT = path.resolve(dirName, '../..');
@@ -104,7 +145,7 @@ export default class Validator {
 
 			for (const { file, doc } of filesByDir.get(dir)) {
 				this.stats.filesScanned += 1;
-				const fileCtx = { ...ctx, packDir: dir, file };
+				const fileCtx = { ...ctx, packDir: dir, packType: ctx.dirToPack.get(dir)?.type, file };
 
 				for (const check of CHECKS) {
 					for (const f of check.run(doc, fileCtx)) {
@@ -169,7 +210,16 @@ export default class Validator {
 			docsByDir.set(dir, docs);
 		}
 
-		return { packsByName, dirToPack, idsByDir, fileIdsByDir, docsByDir, stats: this.stats };
+		return {
+			packsByName,
+			dirToPack,
+			idsByDir,
+			fileIdsByDir,
+			docsByDir,
+			productKeys: PRODUCT_KEYS,
+			featureTypeKeys: FEATURE_TYPE_KEYS,
+			stats: this.stats,
+		};
 	}
 
 	#printReport() {
