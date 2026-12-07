@@ -95,6 +95,10 @@ If you've developed a module for the Level Up system and would like it listed he
 - [Advanced Artificers](https://www.drivethrurpg.com/en/product/459022/advanced-artificers?affiliate_id=1388381)
 - [Wielder](https://www.drivethrurpg.com/en/product/518648/wielder-class-a5e-pdf-and-foundry-vtt?affiliate_id=1388381)
 
+### Nix Alba Designs
+
+- [Dastardly Desert Deeds](https://www.drivethrurpg.com/en/product/533567/dastardly-desert-deeds?affiliate_id=1388381)
+
 ### Owl(some) Games
 
 - [Fable of Flames](https://www.drivethrurpg.com/en/product/525752/fable-of-flames?affiliate_id=1388381)
@@ -104,6 +108,7 @@ If you've developed a module for the Level Up system and would like it listed he
 
 - [Bloody Heretics](https://www.drivethrurpg.com/en/product/498763/bloody-heretics?affiliate_id=1388381)
 - [Hearth & Home](https://www.drivethrurpg.com/en/product/488835/Hearth--Home-Cozy-Cottage-Origins?affiliate_id=1388381)
+- [Our Fearless Leader](https://www.drivethrurpg.com/en/product/548224/our-fearless-leader-the-marshal-reimagined-a5e?affiliate_id=1388381)
 - [Out of the Wilds](https://www.drivethrurpg.com/en/product/528982/out-of-the-wilds-a5e?affiliate_id=1388381)
 - [Paradigms of Skill](https://bit.ly/3TvtZRl)
 - [Toil and Trouble](https://bit.ly/3HE10VQ)
@@ -135,6 +140,7 @@ If you've developed a module for the Level Up system and would like it listed he
 - [Single-Class Synergy, Volume 1: The Core Four](https://www.drivethrurpg.com/en/product/521124/single-class-synergy-volume-1-the-core-four-a5e?affiliate_id=1388381)
 - [Single-Class Synergy, Volume 2: Singular Specialists](https://www.drivethrurpg.com/en/product/526798/single-class-synergy-volume-2-singular-specialists-a5e?affiliate_id=1388381)
 - [Single-Class Synergy, Volume 3: Higher Callings](https://www.drivethrurpg.com/en/product/530315/single-class-synergy-volume-3-higher-callings-a5e?affiliate_id=1388381)
+- [Single-Class Synergy, Volume 4: Arcane Power](https://www.drivethrurpg.com/en/product/535130/single-class-synergy-volume-4-arcane-power-a5e?affiliate_id=1388381)
 
 #### Thematic Toolkit
 
@@ -172,6 +178,7 @@ If you've developed a module for the Level Up system and would like it listed he
 
 ### Steampunkette
 
+- [Martial Artistry](https://www.drivethrurpg.com/en/product/526346/martial-artistry-a-compendium-of-combat-for-a5e-and-5e-compatible-games?affiliate_id=1388381)
 - [Paranormal Power](https://bit.ly/49bS1XH)
 
 ### Variant Codex Press

@@ -3,7 +3,7 @@
 	"type": "feature",
 	"img": "icons/magic/nature/stealth-hide-eyes-green.webp",
 	"system": {
-		"description": "<p>At 17th level, your skill in ambushing has reached its peak, allowing you to absolutely ruin your prey’s day. When you lay a @UUID[Compendium.a5e-martial-artistry.class-features.Item.DReb7GZPKbyfbuNi]{Catastrophic Failure}, you can lay up to three in the same amount of time and trigger them individually as bonus actions or all at once as an action.</p><p>Creatures that fail their perception check against your combat maneuver DC for catastrophic failure can either take actions or bonus actions on their turn but not both.</p>",
+		"description": "<p>At 17th level, your skill in ambushing has reached its peak, allowing you to absolutely ruin your prey’s day. When you lay a @UUID[Compendium.a5e.a5e-class-features.Item.0bp6asQaKozXVoRu]{Catastrophic Failure}, you can lay up to three in the same amount of time and trigger them individually as bonus actions or all at once as an action.</p><p>Creatures that fail their perception check against your combat maneuver DC for catastrophic failure can either take actions or bonus actions on their turn but not both.</p>",
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
@@ -35,11 +35,17 @@
 					"shape": "cube",
 					"quantity": 1,
 					"width": 20,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
@@ -57,7 +63,12 @@
 				"rolls": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
 					"type": "",
 					"heard": false,
 					"otherText": "",
@@ -69,7 +80,12 @@
 					"per": "",
 					"recharge": {
 						"formula": "",
-						"threshold": 0
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
 					}
 				}
 			},
@@ -92,11 +108,17 @@
 					"shape": "cube",
 					"quantity": 1,
 					"width": 20,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
@@ -114,7 +136,12 @@
 				"rolls": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
 					"type": "",
 					"heard": false,
 					"otherText": "",
@@ -126,7 +153,12 @@
 					"per": "",
 					"recharge": {
 						"formula": "",
-						"threshold": 0
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
 					}
 				}
 			}
@@ -147,7 +179,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"class": "",
@@ -161,18 +198,22 @@
 		"featClasses": [],
 		"featType": "",
 		"hidden": false,
-		"synergy": ""
+		"synergy": "",
+		"slug": "",
+		"tags": [],
+		"followerType": "",
+		"experienceType": "inexperienced"
 	},
 	"effects": [],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "13.351",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.1.14",
-		"createdTime": 1793567752092,
-		"modifiedTime": 1793567752092,
-		"lastModifiedBy": "xGHZVfC6qnAgOB1d"
+		"systemVersion": "1.5.4",
+		"createdTime": 1796676386315,
+		"modifiedTime": 1796676681191,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "zXDLKY3hkpCCK46R"
 }

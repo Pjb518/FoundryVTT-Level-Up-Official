@@ -1,37 +1,47 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
-
-import Pack from './lib/Pack.mjs';
+import { parseArgs } from 'node:util';
 import IdBuilder from './lib/IdBuilder.mjs';
+import Pack from './lib/Pack.mjs';
 
-// ---------------------------------------------------
-//
-// ---------------------------------------------------
+const { values: args } = parseArgs({
+	options: { validate: { type: 'boolean', default: false } },
+});
 
-console.log('[INFO] - Starting build process.');
+if (args.validate) {
+	const { default: Validator } = await import('./lib/Validator.mjs');
+	const ok = new Validator().run();
+	process.exitCode = ok ? 0 : 1;
+} else {
+	await build();
+}
 
-const dirName = url.fileURLToPath(new URL('.', import.meta.url));
-const dataPath = path.resolve(dirName, '../packs');
-const dirPaths = fs.readdirSync(dataPath).map((name) => path.resolve(dirName, dataPath, name));
+async function build() {
+	console.log('[INFO] - Starting build process.');
 
-console.log('[INFO] - Validating and Updating document ids.');
-const idBuilder = new IdBuilder();
-idBuilder.loadIds();
+	const dirName = url.fileURLToPath(new URL('.', import.meta.url));
+	const dataPath = path.resolve(dirName, '../packs');
+	const dirPaths = fs.readdirSync(dataPath).map((name) => path.resolve(dirName, dataPath, name));
 
-console.log(`[INFO] - Loading ${dirPaths.length - 1} packs.`);
-const packs = dirPaths.reduce((acc, pack) => {
-	if (pack.endsWith('json')) return acc;
-	acc.push(Pack.loadJSONFiles(pack));
-	return acc;
-}, []);
+	console.log('[INFO] - Validating and Updating document ids.');
+	const idBuilder = new IdBuilder();
+	idBuilder.loadIds();
 
-console.log(`[INFO] - Loaded ${packs.length} packs.`);
+	console.log(`[INFO] - Loading ${dirPaths.length - 1} packs.`);
+	const packs = dirPaths.reduce((acc, pack) => {
+		if (pack.endsWith('json')) return acc;
+		acc.push(Pack.loadJSONFiles(pack));
+		return acc;
+	}, []);
 
-const counts = await Promise.all(packs.map((p) => p.saveAsPack()));
-const totalCount = counts.reduce((acc, curr) => acc + curr, 0);
+	console.log(`[INFO] - Loaded ${packs.length} packs.`);
 
-console.log(
-	`[INFO] - Successfully built ${counts.length} packs with a total of ${totalCount} documents.`,
-);
-console.log(`[INFO] - ${idBuilder.summary}`);
+	const counts = await Promise.all(packs.map((p) => p.saveAsPack()));
+	const totalCount = counts.reduce((acc, curr) => acc + curr, 0);
+
+	console.log(
+		`[INFO] - Successfully built ${counts.length} packs with a total of ${totalCount} documents.`,
+	);
+	console.log(`[INFO] - ${idBuilder.summary}`);
+}

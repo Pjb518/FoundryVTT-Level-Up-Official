@@ -18,13 +18,15 @@
 				"name": "Dawn",
 				"activation": {
 					"type": "day",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {
 					"5OTPXaH1OK15uhdH": {
 						"type": "itemUses",
 						"default": true,
-						"quantity": -1
+						"quantity": -1,
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -35,8 +37,53 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			},
 			"QwYhQxgKL4wb9Xad": {
@@ -51,13 +98,19 @@
 						"mode": "variable",
 						"spellLevel": 1,
 						"points": 2,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"rolls": {
 					"s94L7q2SUWlijC86": {
 						"ability": "str",
-						"type": "abilityCheck"
+						"type": "abilityCheck",
+						"bonus": "",
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {},
@@ -67,35 +120,62 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "hour",
-					"value": "1"
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"iJ3osELZvlki2bnh": {
-						"range": "self"
+						"range": "self",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "self"
+					"quantity": 0,
+					"type": "self",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"img": "icons/equipment/head/mask-carved-wood-brown.webp",
 				"description": "<p>Until the spell ends or you use an action to dismiss it, you and your gear are cloaked by an illusory disguise that makes you appear like another creature of your general size and body type, including but not limited to: your heritage, 1 foot of height, weight, clothing, tattoos, piercings, facial features, hair style and length, skin and eye coloration, sex, and any other distinguishing features. You cannot disguise yourself as a creature of a different size category, and your limb structure remains the same; for example if you're bipedal, you can't use this spell to appear as a quadruped.</p><p>The disguise does not hold up to physical inspection. A creature that tries to grab an illusory hat, for example, finds its hand passes straight through the figment. To see through your disguise without such an inspection, a creature must use its action to make an Investigation check against your spell save DC.</p><p><strong><em>Cast at Higher Levels.</em></strong> When using a 3rd-level spell slot or higher, this spell functions identically to the seeming spell, except the spell's duration is 10 minutes.</p>",
 				"descriptionOutputs": [
 					"action"
-				]
+				],
+				"id": "",
+				"default": false,
+				"effects": [],
+				"macro": ""
 			}
 		},
-		"description": "<p>This set of novelty glasses has a comically-oversized false nose along with a thick fake mustache and bushy eyebrows. These glasses have 3 charges and regain 1 charge each dawn. While wearing the glasses you can expend 1 charge to cast the spell @UUID[Compendium.a5e.a5e-spells.Item.vemj08hawvmf44ya]{Disguise Self} (save DC 14).</p><p>However, you cannot mask the glasses themselves using disguise self in this way&mdash;no matter how your disguise looks, it includes the novelty glasses.</p><p>If you expend the last charge, roll a d20. On a result of 5 or less, the perfect disguise is glued to your face (as @UUID[Compendium.a5e.a5e-magic-items.Item.fhi2dhlr4jugr1qj]{Sovereign Glue}) and it becomes a mundane item.</p>",
+		"description": "<p>This set of novelty glasses has a comically-oversized false nose along with a thick fake mustache and bushy eyebrows. These glasses have 3 charges and regain 1 charge each dawn. While wearing the glasses you can expend 1 charge to cast the spell @UUID[Compendium.a5e.a5e-spells.Item.vemj08hawvmf44ya]{Disguise Self} (save DC 14).</p><p>However, you cannot mask the glasses themselves using disguise self in this way—no matter how your disguise looks, it includes the novelty glasses.</p><p>If you expend the last charge, roll a d20. On a result of 5 or less, the perfect disguise is glued to your face (as @UUID[Compendium.a5e.a5e-adventuring-gear.Item.twx1cc4jca5f1eq4]{Sovereign Glue}) and it becomes a mundane item.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "trialsAndTreasures",
@@ -105,6 +185,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -141,15 +226,67 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"effects": [],
 	"folder": null,
 	"flags": {},
-	"_id": "58r2ilz6marvt1ct",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796671553422,
+		"modifiedTime": 1796671574437,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "58r2ilz6marvt1ct"
 }
