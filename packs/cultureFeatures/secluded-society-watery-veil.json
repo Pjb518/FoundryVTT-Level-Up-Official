@@ -1,6 +1,6 @@
 {
 	"folder": null,
-	"name": "Secluded Society - Watery Veil:",
+	"name": "Secluded Society - Watery Veil",
 	"type": "feature",
 	"img": "icons/magic/water/heart-ice-freeze.webp",
 	"system": {
@@ -31,24 +31,29 @@
 					"per": "longRest",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "hour",
-					"value": "1"
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"iLg07tZsiFF9l4GS": {
-						"range": "long"
+						"range": "long",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
 					"shape": "sphere",
-					"radius": "20",
-					"placeTemplate": true,
+					"radius": 20,
 					"scaling": {
 						"mode": "spellLevel",
 						"formula": {
@@ -56,13 +61,36 @@
 							"radius": "20"
 						}
 					},
-					"quantity": 1
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": ""
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
-				"img": "icons/magic/air/fog-gas-smoke-blue-gray.webp"
+				"img": "icons/magic/air/fog-gas-smoke-blue-gray.webp",
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"effects": [],
+				"macro": ""
 			}
 		},
 		"description": "<p>You value your privacy, and do not appreciate those who insert themselves in your affairs.&nbsp;You know the @UUID[Compendium.a5e.a5e-spells.Item.i4ejucvglhqpfm57]{Fog Cloud} spell, and may cast it once per long rest without a spell slot.</p>",
@@ -75,47 +103,46 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "culture",
-		"grants": {
-			"Nwq4wawmdSja7TRm": {
-				"grantType": "feature",
-				"level": 1,
-				"levelType": "character",
-				"optional": false,
-				"_id": "Nwq4wawmdSja7TRm",
-				"label": "Secluded Options",
-				"id": "Nwq4wawmdSja7TRm",
-				"name": "Secluded Options",
-				"img": "",
-				"type": "feature",
-				"config": {
-					"features": {
-						"base": [],
-						"options": [],
-						"total": 0
-					}
-				}
-			}
-		},
+		"grants": {},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
-	"_id": "vazj8nobmtiyrwib",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796745097822,
+		"modifiedTime": 1796745107757,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "vazj8nobmtiyrwib"
 }

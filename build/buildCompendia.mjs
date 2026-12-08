@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import IdBuilder from './lib/IdBuilder.mjs';
 import Pack from './lib/Pack.mjs';
 
+// npm run build:compendia -- --validate
 const { values: args } = parseArgs({
 	options: { validate: { type: 'boolean', default: false } },
 });

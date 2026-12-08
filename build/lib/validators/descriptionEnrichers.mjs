@@ -106,7 +106,7 @@ function* descriptionStrings(value, path = '', underDescription = false) {
 // UUID resolution
 // ---------------------------------------------------
 
-function checkUuid(rawUuid, ctx) {
+export function checkUuid(rawUuid, ctx) {
 	const out = [];
 	const uuid = rawUuid.split('#')[0].trim();
 
@@ -184,7 +184,11 @@ function checkUuid(rawUuid, ctx) {
 		}
 
 		if (!id) {
-			out.push({ severity: 'error', rule: 'uuid-malformed', message: `Missing document id in uuid "${uuid}".` });
+			out.push({
+				severity: 'error',
+				rule: 'uuid-malformed',
+				message: `Missing document id in uuid "${uuid}".`,
+			});
 			return out;
 		}
 
@@ -203,15 +207,14 @@ function checkUuid(rawUuid, ctx) {
 
 	const validIds = ctx.idsByDir.get(pack.dir) ?? new Set();
 	if (!validIds.has(docId)) {
-		const fileIds = ctx.fileIdsByDir.get(pack.dir);
-		const existsAsFile = fileIds?.has(docId);
-		out.push({
-			severity: 'error',
-			rule: 'uuid-id-not-in-ids',
-			message: existsAsFile
-				? `Id "${docId}" is not in ids.json for "${pack.dir}" but exists as a document _id.`
-				: `Id "${docId}" not found in pack "${packName}" (not in ids.json, no document with that _id).`,
-		});
+		const otherDir = ctx.dirById.get(docId);
+		let message = `Id "${docId}" not found: no document in pack "${packName}" has it.`;
+		if (otherDir)
+			message = `Id "${docId}" is not in pack "${packName}"; that document is in "${otherDir}".`;
+		else if (ctx.idsJsonByDir.get(pack.dir)?.has(docId)) {
+			message = `Id "${docId}" is in ids.json for "${pack.dir}", but no document has it (stale entry).`;
+		}
+		out.push({ severity: 'error', rule: 'uuid-id-not-found', message });
 		return out;
 	}
 
@@ -240,6 +243,7 @@ function checkUuid(rawUuid, ctx) {
 		parent = child;
 	}
 
+	if (!out.some((f) => f.severity === 'error')) out.target = { pack, doc: parent };
 	return out;
 }
 
@@ -259,7 +263,13 @@ function scanAtEnrichers(text, ctx, report) {
 
 		if (!KNOWN_ENRICHERS.has(name)) {
 			const close = text.indexOf(']', openIdx);
-			report('error', 'enricher-unknown', `Unknown enricher "@${name}".`, start, close === -1 ? openIdx : close + 1);
+			report(
+				'error',
+				'enricher-unknown',
+				`Unknown enricher "@${name}".`,
+				start,
+				close === -1 ? openIdx : close + 1,
+			);
 			continue;
 		}
 
@@ -315,7 +325,11 @@ function scanAtEnrichers(text, ctx, report) {
 				for (const f of checkUuid(target ?? '', ctx)) at(f.severity, f.rule, f.message);
 				const bad = options.filter((o) => !/^[A-Za-z][\w-]*=\S+$/.test(o));
 				if (bad.length) {
-					at('error', 'embed-options', `@Embed options must be key=value pairs: ${bad.join(', ')}.`);
+					at(
+						'error',
+						'embed-options',
+						`@Embed options must be key=value pairs: ${bad.join(', ')}.`,
+					);
 				}
 				break;
 			}
@@ -341,12 +355,24 @@ function scanInlineCommands(text, ctx, report) {
 		const close = text.indexOf(']]', start + 3);
 		const nextOpen = text.indexOf('[[', start + 2);
 		if (close === -1 || (nextOpen !== -1 && nextOpen < close && name !== 'browser')) {
-			report('error', 'inline-unbalanced', `Unbalanced [[ ]] in [[/${name}.`, start, start + match[0].length);
+			report(
+				'error',
+				'inline-unbalanced',
+				`Unbalanced [[ ]] in [[/${name}.`,
+				start,
+				start + match[0].length,
+			);
 			continue;
 		}
 
 		if (!KNOWN_INLINE_COMMANDS.has(name.toLowerCase())) {
-			report('error', 'inline-unknown-command', `Unknown inline command "[[/${name}".`, start, close + 2);
+			report(
+				'error',
+				'inline-unknown-command',
+				`Unknown inline command "[[/${name}".`,
+				start,
+				close + 2,
+			);
 		}
 		re.lastIndex = close + 2;
 	}

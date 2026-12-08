@@ -5,13 +5,19 @@ import url from 'node:url';
 import { globSync } from 'glob';
 
 import descriptionEnrichers from './validators/descriptionEnrichers.mjs';
+import documentLocation from './validators/documentLocation.mjs';
 import documentSource from './validators/documentSource.mjs';
+import featureClasses from './validators/featureClasses.mjs';
 import featureType from './validators/featureType.mjs';
+import grants from './validators/grants.mjs';
 
 const CHECKS = [
 	{ name: 'descriptionEnrichers', run: descriptionEnrichers },
+	{ name: 'documentLocation', run: documentLocation },
 	{ name: 'documentSource', run: documentSource },
 	{ name: 'featureType', run: featureType },
+	{ name: 'featureClasses', run: featureClasses },
+	{ name: 'grants', run: grants },
 ];
 
 let products;
@@ -34,10 +40,14 @@ function readFeatureTypeKeys() {
 }
 const FEATURE_TYPE_KEYS = readFeatureTypeKeys();
 
-const SKIP_DND5E_PACKS = true;
+// Skips the dnd5e- packs, and id findings tied to them (ids filed under a dnd5e- key in ids.json).
+const SKIP_DND5E = true;
 const SKIP_ACTOR_PACKS = true;
+function isDnd5eDir(dir) {
+	return dir.startsWith('dnd5e-');
+}
 const SKIP_RULES = [
-	{ flag: 'SKIP_DND5E_PACKS', enabled: SKIP_DND5E_PACKS, test: (dir) => dir.startsWith('dnd5e-') },
+	{ flag: 'SKIP_DND5E', enabled: SKIP_DND5E, test: isDnd5eDir },
 	{
 		flag: 'SKIP_ACTOR_PACKS',
 		enabled: SKIP_ACTOR_PACKS,
@@ -76,6 +86,14 @@ function collectLeafStrings(node, out = new Set()) {
 	return out;
 }
 
+function collectIdEntries(node, prefix = [], out = new Map()) {
+	if (typeof node === 'string') out.set(prefix.join('/').toLowerCase(), node);
+	else if (node && typeof node === 'object') {
+		for (const [k, v] of Object.entries(node)) collectIdEntries(v, [...prefix, k], out);
+	}
+	return out;
+}
+
 export default class Validator {
 	constructor() {
 		/** @type {Array<{severity: string, check: string, rule: string, pack: string, file: string, path: string, message: string, snippet: string}>} */
@@ -83,6 +101,7 @@ export default class Validator {
 		this.stats = { filesScanned: 0, enrichersChecked: 0 };
 		/** @type {string[]} */
 		this.skippedDirs = [];
+		this.suppressed = { SKIP_DND5E: 0 };
 	}
 
 	run() {
@@ -145,6 +164,27 @@ export default class Validator {
 
 			for (const { file, doc } of filesByDir.get(dir)) {
 				this.stats.filesScanned += 1;
+
+				if (doc?._id && !ctx.idsJsonByDir.get(dir)?.has(doc._id)) {
+					const filedUnder = ctx.idsJsonDirsById.get(doc._id) ?? [];
+					if (SKIP_DND5E && filedUnder.some(isDnd5eDir)) {
+						this.suppressed.SKIP_DND5E += 1;
+					} else {
+						const where = filedUnder.length
+							? ` (it is filed under ${filedUnder.map((d) => `"${d}"`).join(', ')})`
+							: '';
+						this.#add({
+							severity: 'warn',
+							check: 'ids',
+							rule: 'id-missing-from-ids-json',
+							pack: dir,
+							file,
+							path: '_id',
+							message: `Document _id "${doc._id}" is not recorded in ids.json for "${dir}"${where}.`,
+							snippet: '',
+						});
+					}
+				}
 				const fileCtx = { ...ctx, packDir: dir, packType: ctx.dirToPack.get(dir)?.type, file };
 
 				for (const check of CHECKS) {
@@ -192,30 +232,53 @@ export default class Validator {
 			dirToPack.set(dir, info);
 		}
 
+		const idEntries = collectIdEntries(idsJSON);
+		const idsJsonDirsById = new Map();
+		for (const [key, node] of Object.entries(idsJSON)) {
+			for (const id of collectLeafStrings(node)) {
+				if (!idsJsonDirsById.has(id)) idsJsonDirsById.set(id, []);
+				idsJsonDirsById.get(id).push(key);
+			}
+		}
 		const idsByDir = new Map();
+		const idsJsonByDir = new Map();
 		const fileIdsByDir = new Map();
 		const docsByDir = new Map();
+		const dirById = new Map();
 		for (const dir of packDirs) {
-			idsByDir.set(dir, collectLeafStrings(idsJSON[dir]));
+			idsJsonByDir.set(dir, collectLeafStrings(idsJSON[dir]));
 
 			const fileIds = new Set();
 			const docs = new Map();
-			for (const { doc } of filesByDir.get(dir)) {
-				if (doc?._id) {
-					fileIds.add(doc._id);
-					docs.set(doc._id, doc);
-				}
+			for (const { file, doc } of filesByDir.get(dir)) {
+				let id = doc?._id;
+				if (id) fileIds.add(id);
+				else
+					id = idEntries.get(
+						file
+							.replace(/^packs\//, '')
+							.replace(/\.json$/, '')
+							.toLowerCase(),
+					);
+				if (!id) continue;
+				docs.set(id, doc);
+				dirById.set(id, dir);
 			}
+			idsByDir.set(dir, new Set(docs.keys()));
 			fileIdsByDir.set(dir, fileIds);
 			docsByDir.set(dir, docs);
 		}
 
 		return {
+			filesByDir,
 			packsByName,
 			dirToPack,
 			idsByDir,
+			idsJsonByDir,
+			idsJsonDirsById,
 			fileIdsByDir,
 			docsByDir,
+			dirById,
 			productKeys: PRODUCT_KEYS,
 			featureTypeKeys: FEATURE_TYPE_KEYS,
 			stats: this.stats,
@@ -256,6 +319,9 @@ export default class Validator {
 			const listed = s.skippedPacks.map((dir) => `${dir} (${skipFlagFor(dir)})`).join(', ');
 			console.log(`[INFO] -   Skipped packs:      ${listed}`);
 		}
+		for (const [flag, n] of Object.entries(s.suppressed)) {
+			if (n) console.log(`[INFO] -   Suppressed:         ${n} id finding(s) (${flag})`);
+		}
 		console.log(`[INFO] -   Enrichers checked:  ${s.enrichersChecked}`);
 		console.log(`[INFO] -   Errors:             ${s.errors}`);
 		console.log(`[INFO] -   Warnings:           ${s.warnings}`);
@@ -263,7 +329,7 @@ export default class Validator {
 			const parts = [c.error && `${c.error} error(s)`, c.warn && `${c.warn} warning(s)`].filter(
 				Boolean,
 			);
-			console.log(`[INFO] -     ${rule.padEnd(26)} ${parts.join(', ')}`);
+			console.log(`[INFO] -     ${rule.padEnd(30)} ${parts.join(', ')}`);
 		}
 		console.log(`[INFO] - Report written to ${toPosix(path.relative(ROOT, REPORT_PATH))}`);
 	}
@@ -280,6 +346,7 @@ export default class Validator {
 		return {
 			filesScanned: this.stats.filesScanned,
 			skippedPacks: this.skippedDirs,
+			suppressed: this.suppressed,
 			enrichersChecked: this.stats.enrichersChecked,
 			errors: this.errorCount,
 			warnings: this.warningCount,

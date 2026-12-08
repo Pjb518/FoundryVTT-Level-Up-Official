@@ -60,7 +60,8 @@
 					"4g2CDbI7FhxKvpLW": {
 						"type": "effect",
 						"default": true,
-						"effectId": ""
+						"effectId": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -69,6 +70,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -82,19 +88,39 @@
 				],
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"ranges": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			}
 		},
-		"description": "<ul>\n<li>Your Intelligence score increases by 1.</li>\n<li>Whenever a scholar ability would require you to spend inspiration, you may instead expend a hit die.</li>\n<li>You gain the @UUID[Compendium.a5e.a5e-class-features.Item.YqM47TWNxVJ4A2Aw]{Accelerated Recovery} ability, and add your scholar and bloodblade levels together to determine the CR of creatures you can affect. &nbsp;If you would already have the Accelerated Recovery ability, you may instead regain hit dice equal to either your constitution or intelligence modifier, whichever is higher.</li>\n<li>The duration of your mark from the @UUID[Compendium.a5e.a5e-feats.Item.rPmnSXeHL6w3Ds6R]{Scholar of the Blood} feat is also increased to 1 hour.</li>\n</ul>",
+		"description": "<ul><li><p>Your Intelligence score increases by 1.</p></li><li><p>Whenever a scholar ability would require you to spend inspiration, you may instead expend a hit die.</p></li><li><p>You gain the @UUID[Compendium.a5e.a5e-class-features.Item.YqM47TWNxVJ4A2Aw]{Accelerated Recovery} ability, and add your scholar and bloodblade levels together to determine the CR of creatures you can affect.  If you would already have the Accelerated Recovery ability, you may instead regain hit dice equal to either your constitution or intelligence modifier, whichever is higher.</p></li><li><p>The duration of your mark from the @UUID[Compendium.a5e.a5e-feats.Item.rPmnSXeHL6w3Ds6R]{Scholar of the Blood} feat is also increased to 1 hour.</p></li></ul>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "bloodyHeretics",
@@ -104,7 +130,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -115,7 +146,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "8JscxlkQ4JMMBy6q",
 				"label": "Hemosage",
 				"bonus": "1",
 				"abilities": {
@@ -152,6 +182,15 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"SOt0f594N39piwSS": {
@@ -159,7 +198,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": true,
-				"_id": "SOt0f594N39piwSS",
 				"label": "Hemosage",
 				"features": {
 					"base": [
@@ -168,7 +206,9 @@
 							"limitedReselection": true,
 							"selectionLimit": 1
 						}
-					]
+					],
+					"options": [],
+					"total": 0
 				},
 				"id": "SOt0f594N39piwSS",
 				"name": "Hemosage",
@@ -178,14 +218,29 @@
 					"features": {
 						"base": [
 							{
-								"uuid": "Compendium.a5e-bloody-heretics.bloody-heretics.Item.DhH2HdUvPQYNIbWE",
+								"uuid": "Compendium.a5e.a5e-class-features.Item.YqM47TWNxVJ4A2Aw",
 								"limitedReselection": true,
 								"selectionLimit": 1
 							}
 						],
 						"options": [],
 						"total": 0
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			}
 		},
@@ -201,15 +256,19 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"origin": "Item.88S2d82MrL1QvNJg",
+			"origin": "Item.ZwlyzUD69tQqoYxR",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -241,40 +300,37 @@
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 3600,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 3600,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Gain an expertise die on attack rolls against the marked creature for 1 minute, as well as any attempts to track them or locate them if hidden. You may shed some blood to gain the benefits of this feat on the check as part of the same bonus action.</p>",
 			"tint": "#ffffff",
 			"statuses": [],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.343",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.13",
-				"createdTime": null,
-				"modifiedTime": 1761555798446,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.4",
+				"createdTime": 1796743175786,
+				"modifiedTime": 1796743175808,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		}
 	],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.13",
-		"createdTime": 1761555798329,
-		"modifiedTime": 1761555798329,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.4",
+		"createdTime": 1796743175786,
+		"modifiedTime": 1796743231005,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "ZwlyzUD69tQqoYxR"
 }
