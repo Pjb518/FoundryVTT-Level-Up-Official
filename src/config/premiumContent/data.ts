@@ -55,6 +55,18 @@ export const productLines: Record<string, string> = {
 };
 
 export const products: Record<string, ProductEntry> = {
+	a5eTools: {
+		abbreviation: 'WEB',
+		affiliate: false,
+		category: 'premium',
+		publisher: 'enPublishing',
+		productLine: 'web',
+		systems: ['a5e'],
+		title: 'a5e.tools',
+		url: 'https://a5e.tools/',
+		moduleName: 'a5e-tools',
+		moduleDeprecated: true,
+	},
 	acesAdventuringGuideToNecromancy: {
 		abbreviation: 'AAGtN',
 		affiliate: true,

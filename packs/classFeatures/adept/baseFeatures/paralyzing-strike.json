@@ -4,8 +4,7 @@
 	"img": "icons/skills/melee/sword-damaged-broken-glow-red.webp",
 	"effects": [
 		{
-			"icon": "icons/skills/melee/sword-damaged-broken-glow-red.webp",
-			"origin": "Item.nGtTC2w46Z1V2f27",
+			"origin": "Item.n37frzy7ja5gyo33",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -19,13 +18,10 @@
 			"_id": "RsE8FvEKM3uq04qF",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": 1,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "turns",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<ul>\n<li>A paralyzed creature is incapacitated and can't move or speak.</li>\n<li>A paralyzed creature automatically fails Strength and Dexterity saving throws. </li>\n<li>Attack rolls against a paralyzed creature have advantage.</li>\n<li>Any attack that hits a paralyzed creature is a critical hit if the attacker is within 5 feet.</li>\n</ul>",
 			"statuses": [
@@ -33,22 +29,40 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.4",
+				"createdTime": 1796761414935,
+				"modifiedTime": 1796761428985,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": true,
+				"applyToSelf": false,
 				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"paralyzed\"]",
+						"value": [
+							"paralyzed"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -67,22 +81,38 @@
 			"D38WYaTFORoNrgZV": {
 				"name": "Paralyzing Strike",
 				"activation": {
-					"cost": "",
+					"cost": 0,
 					"type": "",
 					"reactionTrigger": ""
 				},
 				"duration": {
 					"unit": "",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": ""
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"prompts": {
 					"6tU0fxwgbyq3NUnh": {
@@ -92,7 +122,9 @@
 							"type": "custom",
 							"bonus": "8 + @prof + @wis.mod"
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
@@ -100,12 +132,39 @@
 						"type": "resource",
 						"default": true,
 						"resource": "exertion",
-						"quantity": 2
+						"quantity": 2,
+						"resourceSlug": "",
+						"label": ""
 					}
 				},
 				"effects": [
 					"RsE8FvEKM3uq04qF"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"ranges": {},
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>When you hit a creature with a melee weapon attack, you can spend 2 exertion to attempt a paralyzing strike. The target must succeed on a Constitution saving throw or be paralyzed until the end of your next turn.</p>",
@@ -118,6 +177,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -127,17 +191,31 @@
 		"prerequisite": "9th level",
 		"requiresBloodied": false,
 		"classes": "adept",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"folder": null,
-	"_id": "n37frzy7ja5gyo33",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796761414935,
+		"modifiedTime": 1796761414935,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "n37frzy7ja5gyo33"
 }

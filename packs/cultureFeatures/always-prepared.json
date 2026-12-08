@@ -15,7 +15,7 @@
 			"requiresUnarmored": false
 		},
 		"actions": {},
-		"description": "<p>Your penchant for collecting odds and ends always seems to come in handy. You know the @UUID[Compendium.a5e.a5e-spells.Item.zZaub9F2JsPqWgNh]{Preparedness}<em> </em>cantrip. This does not count against the number of spells you know.</p>",
+		"description": "<p>Your penchant for collecting odds and ends always seems to come in handy. You know the @UUID[Compendium.a5e.a5e-spells.Item.zZaub9F2JsPqWgNh]{Preparedness} spell. This does not count against the number of spells you know.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "hearthAndHome",
@@ -25,12 +25,59 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "culture",
-		"grants": {},
+		"grants": {
+			"vfLHSzgLCEDwCoa1": {
+				"id": "vfLHSzgLCEDwCoa1",
+				"label": "",
+				"name": "Always Prepared",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.zZaub9F2JsPqWgNh"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": true,
+					"changes": null,
+					"consumerData": {
+						"type": "spell",
+						"recover": "",
+						"value": "longRest"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"class": "",
@@ -43,21 +90,25 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.10",
-		"createdTime": 1754230802961,
-		"modifiedTime": 1754230838365,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.4",
+		"createdTime": 1796761066608,
+		"modifiedTime": 1796761098819,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "HNwf2cDdJcoAGYzx"
 }

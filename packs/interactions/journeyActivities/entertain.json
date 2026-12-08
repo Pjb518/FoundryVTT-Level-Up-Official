@@ -34,7 +34,8 @@
 				},
 				"duration": {
 					"unit": "",
-					"value": 0
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [
 					"P5qIvwR4ceks8pP0",
@@ -56,8 +57,16 @@
 				},
 				"target": {
 					"quantity": 0,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
 				},
 				"uses": {
 					"value": 0,
@@ -65,8 +74,24 @@
 					"per": "",
 					"recharge": {
 						"formula": "",
-						"threshold": 0
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
 					}
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			}
 		},
@@ -76,25 +101,27 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"interactionType": "journey",
 		"journeyProperties": {
 			"criticalFailure": "The adventurer’s performance is so bad that the party gains a level of strife.",
-			"failure": "The first time the adventurer or an ally, up to a number of creatures equal to the adventurer's proficiency bonus, would suffer a level of strife, they do not. When there is more than one member of the party that can benefit from this journey activity (like when the entire party makes saving throws against strife at the same time), the adventurer that performed chooses who benefits.",
-			"success": "The party manages to put an extra day between themselves and their pursuers for each day spent doing this journey activity.",
+			"failure": "The party is not entertained.",
+			"success": "The next time the adventurer or an ally would suffer a level of strife, they do not. When this journey activity is performed for multiple days, the next time the adventurer or one of their allies makes a saving throw against strife, they gain an expertise die for each day spent carrying out this journey activity. When there is more than one member of the party that can benefit from this journey activity (like when the entire party makes saving throws against strife at the same time), the adventurer that performed it chooses who benefits.",
 			"criticalSuccess": "The adventurer and any allies each recover one level of fatigue or strife. This benefit can only be gained by each adventurer once per week."
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": []
 	},
 	"effects": [
 		{
-			"origin": "Item.Z8OVhvd3UZECl2s6",
+			"origin": "Item.L00RxOHwIuINQZ5e",
 			"transfer": false,
 			"system": {
 				"effectType": "onUse",
@@ -110,9 +137,10 @@
 				"changes": [
 					{
 						"key": "system.attributes.strife",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
 				]
 			},
@@ -122,13 +150,10 @@
 			"type": "base",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "",
 			"tint": "#ffffff",
@@ -136,19 +161,19 @@
 			"sort": 0,
 			"flags": {},
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.4",
-				"createdTime": 1737057728530,
-				"modifiedTime": 1737057743349,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.4",
+				"createdTime": 1796761152901,
+				"modifiedTime": 1796761152924,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.Z8OVhvd3UZECl2s6",
+			"origin": "Item.L00RxOHwIuINQZ5e",
 			"transfer": false,
 			"system": {
 				"effectType": "onUse",
@@ -169,13 +194,10 @@
 			"type": "base",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>The first time the adventurer or an ally, up to a number of creatures equal to the adventurer's proficiency bonus, would suffer a level of strife, they do not. When there is more than one member of the party that can benefit from this journey activity (like when the entire party makes saving throws against strife at the same time), the adventurer that performed chooses who benefits.</p>",
 			"tint": "#ffffff",
@@ -183,26 +205,26 @@
 			"sort": 0,
 			"flags": {},
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.4",
-				"createdTime": 1737057755034,
-				"modifiedTime": 1737057795030,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.4",
+				"createdTime": 1796761152901,
+				"modifiedTime": 1796761152925,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		}
 	],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.4",
-		"createdTime": 1737057286217,
-		"modifiedTime": 1737057815432,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.4",
+		"createdTime": 1796761152901,
+		"modifiedTime": 1796761210076,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "L00RxOHwIuINQZ5e"
 }
