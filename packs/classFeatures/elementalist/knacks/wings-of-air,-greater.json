@@ -75,7 +75,7 @@
 				"optional": false,
 				"_id": "ZaI8CH4XdYKsfb6h",
 				"label": "Wings of Air, Greater",
-				"bonus": "2*@movement.walk.distance",
+				"bonus": "2*@attributes.movement.walk.distance",
 				"movementTypes": {
 					"base": [
 						"fly"
@@ -96,7 +96,7 @@
 						"options": [],
 						"total": 0
 					},
-					"bonus": "2*@movement.walk.distance",
+					"bonus": "2*@attributes.movement.walk.distance",
 					"context": {
 						"isHover": true
 					},
@@ -151,7 +151,7 @@
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
-						"value": "@movement.walk.distance",
+						"value": "@attributes.movement.walk.distance",
 						"priority": null,
 						"type": "override"
 					}
@@ -195,7 +195,7 @@
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
-						"value": "max(@movement.walk.distance,20)",
+						"value": "max(@attributes.movement.walk.distance,20)",
 						"priority": null,
 						"type": "override"
 					}

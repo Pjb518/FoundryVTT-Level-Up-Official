@@ -4,11 +4,13 @@ import url from 'node:url';
 
 import { globSync } from 'glob';
 
+import slugify from './slugify.mjs';
 import descriptionEnrichers from './validators/descriptionEnrichers.mjs';
 import documentLocation from './validators/documentLocation.mjs';
 import documentSource from './validators/documentSource.mjs';
 import featureClasses from './validators/featureClasses.mjs';
 import featureType from './validators/featureType.mjs';
+import formulas from './validators/formulas.mjs';
 import grants from './validators/grants.mjs';
 
 const CHECKS = [
@@ -18,6 +20,7 @@ const CHECKS = [
 	{ name: 'featureType', run: featureType },
 	{ name: 'featureClasses', run: featureClasses },
 	{ name: 'grants', run: grants },
+	{ name: 'formulas', run: formulas },
 ];
 
 let products;
@@ -30,15 +33,18 @@ try {
 }
 const PRODUCT_KEYS = new Set(Object.keys(products));
 
-function readFeatureTypeKeys() {
-	const configPath = url.fileURLToPath(new URL('../../src/config.ts', import.meta.url));
+// Keys of a top-level `const <name> = { key: ..., }` object in a config file.
+function readConfigKeys(name, file = 'src/config.ts') {
+	const configPath = url.fileURLToPath(new URL(`../../${file}`, import.meta.url));
 	const text = fs.readFileSync(configPath, { encoding: 'utf-8' });
-	const block = text.match(/const featureTypes = \{([\s\S]*?)\r?\n\};/);
-	if (!block)
-		throw new Error('[ERROR] - Could not find `const featureTypes = {...}` in src/config.ts.');
+	const block = text.match(new RegExp(`const ${name} = \\{([\\s\\S]*?)\\r?\\n\\t?\\};`));
+	if (!block) throw new Error(`[ERROR] - Could not find \`const ${name} = {...}\` in ${file}.`);
 	return new Set([...block[1].matchAll(/^\s*(\w+):/gm)].map((m) => m[1]));
 }
-const FEATURE_TYPE_KEYS = readFeatureTypeKeys();
+const FEATURE_TYPE_KEYS = readConfigKeys('featureTypes');
+const ABILITY_KEYS = readConfigKeys('abilities');
+const SKILL_KEYS = readConfigKeys('skills');
+const CONFIG_CLASS_KEYS = readConfigKeys('classes', 'src/config/registerClassesConfig.ts');
 
 // Skips the dnd5e- packs, and id findings tied to them (ids filed under a dnd5e- key in ids.json).
 const SKIP_DND5E = true;
@@ -94,11 +100,47 @@ function collectIdEntries(node, prefix = [], out = new Map()) {
 	return out;
 }
 
+// The keys formulas can reference that come from pack data rather than the schema. Read from every
+// pack, skipped ones included, since a formula can reference a slug defined anywhere.
+//  - resourceSlugs: slug -> where it is defined. A resource grant puts its resource at
+//    actor.system.resources.<slug>, read in formulas as @resource.<slug>
+//    (src/dataModels/item/Grants/ResourceGrants.ts, src/documents/actor/actor.svelte.ts getRollData).
+//  - classSlugs: keys of @classes.<slug>, the slug of each class item (system.slug, or its name
+//    slugified), plus the config's class keys lower-cased for classes with no item yet.
+function collectRollDataKeys(filesByDir) {
+	const resourceSlugs = new Map();
+	const classSlugs = new Set([...CONFIG_CLASS_KEYS].map((k) => k.toLowerCase()));
+
+	for (const entries of filesByDir.values()) {
+		for (const { file, doc } of entries) {
+			for (const [i, item] of [doc, ...(Array.isArray(doc?.items) ? doc.items : [])].entries()) {
+				if (item?.type === 'class') classSlugs.add(item.system?.slug || slugify(item.name, { strict: true }));
+
+				for (const [grantId, grant] of Object.entries(item?.system?.grants ?? {})) {
+					if (grant?.grantType !== 'resource') continue;
+					const slug = grant.config?.slug || slugify(grant.name, { strict: true });
+					if (!slug) continue;
+					if (!resourceSlugs.has(slug)) resourceSlugs.set(slug, []);
+					resourceSlugs.get(slug).push({
+						file,
+						path: `${i ? `items[${i - 1}].` : ''}system.grants.${grantId}`,
+						name: grant.name,
+						type: grant.config?.type,
+					});
+				}
+			}
+		}
+	}
+
+	return { resourceSlugs, classSlugs, abilityKeys: ABILITY_KEYS, skillKeys: SKILL_KEYS };
+}
+
 export default class Validator {
 	constructor() {
 		/** @type {Array<{severity: string, check: string, rule: string, pack: string, file: string, path: string, message: string, snippet: string}>} */
 		this.findings = [];
-		this.stats = { filesScanned: 0, enrichersChecked: 0 };
+		this.stats = { filesScanned: 0, enrichersChecked: 0, formulasChecked: 0 };
+		this.resourceSlugs = new Map();
 		/** @type {string[]} */
 		this.skippedDirs = [];
 		this.suppressed = { SKIP_DND5E: 0 };
@@ -143,6 +185,7 @@ export default class Validator {
 		}
 
 		const ctx = this.#buildContext(systemJSON, idsJSON, packDirs, filesByDir);
+		this.resourceSlugs = ctx.resourceSlugs;
 
 		this.skippedDirs = packDirs.filter(isSkippedDir);
 
@@ -270,6 +313,7 @@ export default class Validator {
 		}
 
 		return {
+			...collectRollDataKeys(filesByDir),
 			filesByDir,
 			packsByName,
 			dirToPack,
@@ -323,6 +367,8 @@ export default class Validator {
 			if (n) console.log(`[INFO] -   Suppressed:         ${n} id finding(s) (${flag})`);
 		}
 		console.log(`[INFO] -   Enrichers checked:  ${s.enrichersChecked}`);
+		console.log(`[INFO] -   Formulas checked:   ${s.formulasChecked}`);
+		console.log(`[INFO] -   Resource slugs:     ${s.resourceSlugs} (listed in the report)`);
 		console.log(`[INFO] -   Errors:             ${s.errors}`);
 		console.log(`[INFO] -   Warnings:           ${s.warnings}`);
 		for (const [rule, c] of Object.entries(s.byRule)) {
@@ -348,6 +394,8 @@ export default class Validator {
 			skippedPacks: this.skippedDirs,
 			suppressed: this.suppressed,
 			enrichersChecked: this.stats.enrichersChecked,
+			formulasChecked: this.stats.formulasChecked,
+			resourceSlugs: this.resourceSlugs.size,
 			errors: this.errorCount,
 			warnings: this.warningCount,
 			byRule: sorted,
@@ -360,6 +408,7 @@ export default class Validator {
 			generatedAt: new Date().toISOString(),
 			summary: this.summary,
 			findings: this.findings,
+			resourceSlugs: Object.fromEntries([...this.resourceSlugs].sort(([a], [b]) => a.localeCompare(b))),
 		};
 		fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, '\t')}\n`, { encoding: 'utf-8' });
 	}

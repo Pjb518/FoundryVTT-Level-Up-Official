@@ -1,14 +1,5 @@
 import { checkUuid } from './descriptionEnrichers.mjs';
 
-/**
- * Checks that grants pointing at other documents (feature, item, maneuver and spell grants) point
- * at documents that exist, and that feature/maneuver/spell grants point at the right item type.
- * Grants on items embedded in actors are checked too.
- *
- * Exported check signature: (doc, ctx) => Finding[]
- */
-
-// Grant collections that hold document references, and the item type each must point at
 // (null = any item).
 const COLLECTIONS = {
 	features: 'feature',
@@ -19,11 +10,11 @@ const COLLECTIONS = {
 
 const entriesOf = (collection) =>
 	['base', 'options'].flatMap((list) =>
-		Array.isArray(collection?.[list]) ? collection[list].map((entry, i) => ({ list, i, entry })) : [],
+		Array.isArray(collection?.[list])
+			? collection[list].map((entry, i) => ({ list, i, entry }))
+			: [],
 	);
 
-// Only `config.<collection>` is used by the system; the top-level `<collection>` copy is deprecated
-// (see src/dataModels/item/Grants/FeatureGrant.ts) and only read by old migrations.
 function* grantTargets(grant, grantPath) {
 	for (const [key, expectedType] of Object.entries(COLLECTIONS)) {
 		for (const { list, i, entry } of entriesOf(grant?.config?.[key])) {
@@ -101,7 +92,11 @@ function checkGrants(grants, basePath, ctx, findings) {
 			}
 
 			if (value === '[object Object]') {
-				add('error', 'grant-uuid-malformed', `Grant "${label}" has the text "[object Object]" instead of a uuid.`);
+				add(
+					'error',
+					'grant-uuid-malformed',
+					`Grant "${label}" has the text "[object Object]" instead of a uuid.`,
+				);
 				continue;
 			}
 
