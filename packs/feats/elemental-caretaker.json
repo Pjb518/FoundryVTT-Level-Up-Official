@@ -24,6 +24,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -51,7 +56,6 @@
 					"requiresProficiency": false,
 					"default": true
 				},
-				"_id": "PSmRsAswakF8jI6f",
 				"img": "",
 				"id": "PSmRsAswakF8jI6f",
 				"name": "Elemental Caretaker",
@@ -72,60 +76,89 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
-			"O7WkxzZtR7DBPfNT": {
-				"grantType": "feature",
-				"level": 1,
-				"levelType": "character",
-				"optional": true,
-				"label": "Elemental Caretaker",
-				"features": {
-					"base": [
-						{
-							"uuid": "Compendium.a5e.a5e-spells.Item.tn41akceteoog5c2",
-							"limitedReselection": true,
-							"selectionLimit": 1
-						}
-					],
-					"options": [],
-					"total": 0
-				},
-				"id": "O7WkxzZtR7DBPfNT",
+			"3EJ0qTSg5brlLPIF": {
+				"id": "3EJ0qTSg5brlLPIF",
+				"label": "",
 				"name": "Elemental Caretaker",
 				"img": "",
-				"type": "feature",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
 				"config": {
-					"features": {
+					"selectionType": "limited",
+					"spells": {
 						"base": [
-							{
-								"uuid": "Compendium.a5e.a5e-spells.Item.tn41akceteoog5c2",
-								"limitedReselection": true,
-								"selectionLimit": 1
-							}
+							"Compendium.a5e.a5e-spells.Item.tn41akceteoog5c2"
 						],
 						"options": [],
-						"total": 0
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "spell",
+						"recover": "",
+						"value": "longRest"
 					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			}
 		},
 		"prerequisite": "3 levels in druid, 3 levels in elementalist",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"folder": null,
-	"_id": "4nkvir8tue7pgp92",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796742514312,
+		"modifiedTime": 1796742663193,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "4nkvir8tue7pgp92"
 }

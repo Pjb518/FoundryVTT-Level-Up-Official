@@ -14,7 +14,7 @@
 			"requiresUnarmored": false
 		},
 		"actions": {},
-		"description": "<p>The darkness in your blood grows in intensity. You gain the following benefits:</p>\n<ul>\n<li>The range of your darkvision increases by 30 feet.</li>\n<li>Your darkvision can penetrate magical darkness.</li>\n<li>Half your rogue levels count as bloodblade levels for the purpose of the @UUID[Compendium.a5e-bloody-heretics.bloody-heretics.Item.BbgsRNQeqRZeGWfE]{Extra Attack} and @UUID[Compendium.a5e-bloody-heretics.bloody-heretics.Item.Rw64mkIKwTispsrX]{Sanguine Reach} features.</li>\n<li>Half your bloodblade levels count as rogue levels for the purpose of the @UUID[Compendium.a5e.a5e-class-features.Item.e5mepl86zsavxhrp]{Self-Preservation} feature.</li>\n<li>When you are below your maximum hit points, you are lightly obscured. If you are bloodied, the light level around you drops by one step, from bright light to dim light, from dim light to darkness, and from darkness to magical darkness.</li>\n<li>As long as you are in an area of dim light or darker, one-half of your bloodblade levels count as rogue levels for the purpose of determining your @UUID[Compendium.a5e.a5e-class-features.Item.4727pnvz5nwn3h23]{Sneak Attack} damage.</li>\n</ul>",
+		"description": "<p>The darkness in your blood grows in intensity. You gain the following benefits:</p><ul><li><p>The range of your darkvision increases by 30 feet.</p></li><li><p>Your darkvision can penetrate magical darkness.</p></li><li><p>Half your rogue levels count as bloodblade levels for the purpose of the @UUID[Compendium.a5e.a5e-class-features.Item.8djfxBFWl0kJQJXh]{Extra Attack} and @UUID[Compendium.a5e.a5e-class-features.Item.tOy0VItWjBKN1ase]{Sanguine Reach} features.</p></li><li><p>Half your bloodblade levels count as rogue levels for the purpose of the @UUID[Compendium.a5e.a5e-class-features.Item.e5mepl86zsavxhrp]{Self-Preservation} feature.</p></li><li><p>When you are below your maximum hit points, you are lightly obscured. If you are bloodied, the light level around you drops by one step, from bright light to dim light, from dim light to darkness, and from darkness to magical darkness.</p></li><li><p>As long as you are in an area of dim light or darker, one-half of your bloodblade levels count as rogue levels for the purpose of determining your @UUID[Compendium.a5e.a5e-class-features.Item.4727pnvz5nwn3h23]{Sneak Attack} damage.</p></li></ul>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "bloodyHeretics",
@@ -24,7 +24,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -35,13 +40,14 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "pJYvAcPWwkSkH9ub",
 				"label": "Bloody Shadow",
 				"bonus": "30",
 				"senses": {
 					"base": [
 						"darkvision"
-					]
+					],
+					"options": [],
+					"total": 0
 				},
 				"id": "pJYvAcPWwkSkH9ub",
 				"name": "Bloody Shadow",
@@ -56,9 +62,26 @@
 						"total": 0
 					},
 					"bonus": "30",
-					"context": {},
+					"context": {
+						"otherwiseBlind": false,
+						"default": true
+					},
 					"unit": "feet"
-				}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				},
+				"context": {
+					"otherwiseBlind": false,
+					"default": true
+				},
+				"unit": "feet"
 			}
 		},
 		"prerequisite": "Infused Skulker feat",
@@ -73,22 +96,26 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.13",
-		"createdTime": 1761555798329,
-		"modifiedTime": 1761555798329,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.4",
+		"createdTime": 1796676896372,
+		"modifiedTime": 1796676955441,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "ih49t8zM1HQp8Shp"
 }

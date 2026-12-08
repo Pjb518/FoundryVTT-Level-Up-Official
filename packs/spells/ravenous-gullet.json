@@ -9,7 +9,8 @@
 				"name": "Cast Spell",
 				"activation": {
 					"type": "minute",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {
 					"VgyrSxPXRhm9agWy": {
@@ -17,7 +18,9 @@
 						"default": true,
 						"mode": "variable",
 						"spellLevel": 2,
-						"points": 3
+						"points": 3,
+						"charges": 0,
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -28,24 +31,67 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "hour",
-					"value": 1
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"ckjaV9moaI8hsBqS": {
-						"range": "self"
+						"range": "self",
+						"unit": "",
+						"value": 0
 					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"effects": [],
+				"macro": "",
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			},
 			"4IRnPuFDVSVAQOzI": {
 				"name": "Gentle Expulsion",
 				"activation": {
 					"type": "bonusAction",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -56,17 +102,61 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			},
 			"Pxg70gaLgpIO5VcX": {
 				"name": "Violent Expulsion",
 				"activation": {
 					"type": "bonusAction",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -77,25 +167,63 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"ranges": {
 					"UGVUjRfoCfrEy56P": {
-						"range": "self"
+						"range": "self",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
 					"shape": "cone",
 					"quantity": 1,
 					"length": 15,
-					"placeTemplate": true
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			}
 		},
-		"description": "<p dir=\"ltr\">You magically expand and harden your insides to hold a tremendous amount of&hellip; whatever you can fit in your mouth.</p><p dir=\"ltr\">You may consume up to 5 gallons of objects you could swallow or liquid. You are unaffected by the presence of the objects in your body, allowing yourself to eat dirt, nails, coins, or poison. Chewing is optional; you could swallow a bunch of small stones, for example. For the next hour, you may either regurgitate a gallon&rsquo;s worth of objects or liquid whenever you wish. This expulsion can be gentle, allowing you to just spit something into your hand as a bonus action, or violent, allowing you to spray a 15&rsquo; cone of the swallowed substance as a bonus action. If the substance is normally damaging, it deals damage as usual (count as a hit from a single flask of something like @UUID[Compendium.a5e.a5e-adventuring-gear.Item.b0z0yz39b3qy3hdo]{Acid} or @UUID[Compendium.a5e.a5e-adventuring-gear.Item.4t0m2ttaca5hg2vi]{Alchemist's Fire).</p><p dir=\"ltr\">You may swallow multiple different things, but each takes up a gallon&rsquo;s worth of space, minimum. For example, you could swallow a gallon of holy water, a gallon of sand, a handful of pebbles, a single key, and 30 copper pieces.</p><p dir=\"ltr\">When the hour expires, you regurgitate anything remaining in your magical gullet at your feet.</p><p dir=\"ltr\"><strong id=\"docs-internal-guid-b800a299-7fff-5d74-8ba5-4b7bc1c24e46\">Cast at Higher Levels. </strong>The duration increases by an hour for each spell slot level above 2nd.</p>",
+		"description": "<p dir=\"ltr\">You magically expand and harden your insides to hold a tremendous amount of… whatever you can fit in your mouth.</p><p dir=\"ltr\">You may consume up to 5 gallons of objects you could swallow or liquid. You are unaffected by the presence of the objects in your body, allowing yourself to eat dirt, nails, coins, or poison. Chewing is optional; you could swallow a bunch of small stones, for example. For the next hour, you may either regurgitate a gallon’s worth of objects or liquid whenever you wish. This expulsion can be gentle, allowing you to just spit something into your hand as a bonus action, or violent, allowing you to spray a 15’ cone of the swallowed substance as a bonus action. If the substance is normally damaging, it deals damage as usual (count as a hit from a single flask of something like @UUID[Compendium.a5e.a5e-adventuring-gear.Item.b0z0yz39b3qy3hdo]{Acid} or @UUID[Compendium.a5e.a5e-adventuring-gear.Item.4t0m2ttaca5hg2vi]{Alchemist's Fire}.</p><p dir=\"ltr\">You may swallow multiple different things, but each takes up a gallon’s worth of space, minimum. For example, you could swallow a gallon of holy water, a gallon of sand, a handful of pebbles, a single key, and 30 copper pieces.</p><p dir=\"ltr\">When the hour expires, you regurgitate anything remaining in your magical gullet at your feet.</p><p dir=\"ltr\"><strong id=\"docs-internal-guid-b800a299-7fff-5d74-8ba5-4b7bc1c24e46\">Cast at Higher Levels. </strong>The duration increases by an hour for each spell slot level above 2nd.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "moarComplete",
@@ -105,6 +233,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -134,18 +267,25 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"effects": [],
 	"flags": {},
-	"_id": "oz6exc0kxs1yoxcf",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796671299497,
+		"modifiedTime": 1796671316086,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "oz6exc0kxs1yoxcf"
 }

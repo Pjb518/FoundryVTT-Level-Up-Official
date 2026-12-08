@@ -28,12 +28,15 @@
 						"wis",
 						"cha"
 					],
-					"total": 1
+					"total": 1,
+					"base": []
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"bonus": "1",
 				"label": "Default ASI",
@@ -61,14 +64,27 @@
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"oimswiSIFvUgUnzD": {
 				"grantType": "proficiency",
 				"keys": {
-					"total": 1
+					"total": 1,
+					"base": [],
+					"options": []
 				},
 				"proficiencyType": "skill",
 				"label": "Skill Proficiencies",
@@ -84,8 +100,19 @@
 						"base": [],
 						"options": []
 					},
-					"isExpertise": false
-				}
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"isExpertise": false
 			},
 			"WdJp5jC2kmQMMIH4": {
 				"grantType": "feature",
@@ -97,7 +124,9 @@
 							"limitedReselection": true,
 							"selectionLimit": 1
 						}
-					]
+					],
+					"options": [],
+					"total": 0
 				},
 				"id": "WdJp5jC2kmQMMIH4",
 				"name": "Background Feature",
@@ -117,7 +146,22 @@
 						],
 						"options": [],
 						"total": 0
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			},
 			"mgoVS6b2Xyz8DAZ5": {
@@ -132,10 +176,55 @@
 				"type": "item",
 				"config": {
 					"items": {
-						"base": [],
+						"base": [
+							{
+								"uuid": "Compendium.a5e.a5e-adventuring-gear.Item.jMGQXJv03fhC909o",
+								"quantityOverride": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-adventuring-gear.Item.z8L02F4LbnaQqu6V",
+								"quantityOverride": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-adventuring-gear.Item.XcSKurIkTXTX45la",
+								"quantityOverride": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-adventuring-gear.Item.Xx8EzUtqN3WPU8eq",
+								"quantityOverride": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-adventuring-gear.Item.ZwxO1YvbipCCtMz8",
+								"quantityOverride": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-adventuring-gear.Item.yd87og78egvpztx3",
+								"quantityOverride": 1
+							}
+						],
 						"options": [],
 						"total": 0
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				},
+				"items": {
+					"base": [],
+					"options": [],
+					"total": 0
 				}
 			},
 			"1b1Eqgz6984QX2Ht": {
@@ -154,25 +243,38 @@
 						"base": [],
 						"options": []
 					},
-					"isExpertise": false
-				}
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"keys": {
+					"base": [],
+					"options": [],
+					"total": 0
+				},
+				"isExpertise": false
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": []
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.4",
-		"createdTime": 1736543487548,
-		"modifiedTime": 1736543548993,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.4",
+		"createdTime": 1796744716083,
+		"modifiedTime": 1796744865330,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "tScbyvw8LJLDyRlO"
 }

@@ -25,36 +25,71 @@
 				},
 				"duration": {
 					"unit": "",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"jCPo2ccKTrVoHHQ9": {
-						"range": "fiveFeet"
+						"range": "fiveFeet",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
 					"quantity": 1,
-					"type": "creatureObject"
+					"type": "creatureObject",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"rolls": {
 					"1OupwW89ic3SqynJ": {
 						"bonus": "",
-						"critThreshold": "20",
+						"critThreshold": 20,
 						"type": "attack",
 						"attackType": "meleeWeaponAttack",
-						"ability": "default"
+						"ability": "default",
+						"proficient": true,
+						"default": true,
+						"label": ""
 					},
 					"nPSfNbMpv82sRu2s": {
 						"canCrit": true,
 						"damageType": "piercing",
 						"formula": "1d4 + @finesse.mod",
-						"name": "Dagger",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -65,17 +100,46 @@
 							"type": "custom",
 							"bonus": "15"
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
 					"dZdWY9UqbBwnJo1V": {
-						"type": "itemUses"
+						"type": "itemUses",
+						"quantity": 1,
+						"default": true,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
 					}
 				}
 			}
 		},
-		"description": "<p>This dagger carves through minds as easily as flesh. You gain a +3 bonus to attack and damage rolls made with this magic weapon.</p><p>Weapon attacks using <em>mindrazor </em>deal an extra [[/r 2d6 #psychic]] psychic damage against creatures. When you roll a natural 20 on an attack with this weapon, the target becomes confused for 1 minute. At theend of each of its turns, a confused creature makes a DC 15 Intelligence saving throw, ending the effect on itself on a success.</p><p>You can use an action to work <em>mindrazor </em>upon the memories of a restrained or incapacited creature within 5 feet (as @Compendium[a5e.a5e-spells.2gcyh1jcj71nbb1y]{Modify Memory} cast at 9th-level). Once you have used this property, you cannot do so again until you have finished a short rest.</p>",
+		"description": "<p>This dagger carves through minds as easily as flesh. You gain a +3 bonus to attack and damage rolls made with this magic weapon.</p><p>Weapon attacks using <em>mindrazor </em>deal an extra [[/r 2d6 #psychic]] psychic damage against creatures. When you roll a natural 20 on an attack with this weapon, the target becomes confused for 1 minute. At theend of each of its turns, a confused creature makes a DC 15 Intelligence saving throw, ending the effect on itself on a success.</p><p>You can use an action to work <em>mindrazor </em>upon the memories of a restrained or incapacited creature within 5 feet (as @UUID[Compendium.a5e.a5e-spells.Item.ptdq0aw2indq5e6w]{Modify Memory} cast at 9th-level). Once you have used this property, you cannot do so again until you have finished a short rest.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "trialsAndTreasures",
@@ -85,6 +149,11 @@
 			"per": "shortRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -125,13 +194,65 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "oawk2fkiqxxoal7i",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796671818299,
+		"modifiedTime": 1796671842753,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "oawk2fkiqxxoal7i"
 }

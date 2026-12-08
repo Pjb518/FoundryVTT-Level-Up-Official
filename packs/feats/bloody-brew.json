@@ -14,7 +14,7 @@
 			"requiresUnarmored": false
 		},
 		"actions": {},
-		"description": "<p>You have learned how to tap into the mystic power infusing your blood to further enhance your potent herb lore and potioncraft, often by mixing a small amount of your blood into them.</p>\n<ul>\n<li>Your Intelligence score increases by 1 to a maximum of 20.</li>\n<li>If your witch spellcasting modifier is not Intelligence, you may change it to Intelligence.</li>\n<li>You gain the @UUID[Compendium.a5e.a5e-class-features.Item.9xnbz4ye27kxob0y]{Witch&rsquo;s Brew} ability if you do not already have it. If you do, you may treat half your bloodblade levels as witch levels for the purpose of what potions you can make.</li>\n<li>You may treat half your witch levels as bloodblade levels for the purpose of the size of expertise die you gain to @UUID[Compendium.a5e-bloody-heretics.bloody-heretics.Item.eSbauOXs2C1ajtDf]{Blood Frenzy} saves from @UUID[Compendium.a5e-bloody-heretics.bloody-heretics.Item.48Ylu9lwmwAuhcF7]{Alchemical Balm}.</li>\n<li>You may exchange uses of Witch's Brew and Alchemical Balm for a use of the other ability. When using a use of Alchemical Balm to create a Witch's Brew potion, each potion takes 10 gold to create and costs 10 gold for basic options. If a potion would require witch level 13 it instead costs 20 gold, and if it would normally require witch level 17 it costs 40 gold. If using a use of Witch's Brew to create an Alchemical Balm, it does not cost any gold, but you must choose to do so over the course of a long rest when you prepare your other brews.</li>\n<li>You may freely take any bloodblade @UUID[Compendium.a5e-bloody-heretics.bloody-heretics.Item.o8OLFET0ceh9GSWy]{Esoteric Art} whenever you would gain a @UUID[Compendium.a5e.a5e-class-features.Item.vmkfr5u0neendp2v]{Magical Mystery}, or a Magical Mystery anytime you would gain an Esoteric Art, and add half your witch level to your bloodblade level for the purpose of Esoteric Arts and half your bloodblade level to your witch level for the purpose of Magical Mysteries.</li>\n</ul>",
+		"description": "<p>You have learned how to tap into the mystic power infusing your blood to further enhance your potent herb lore and potioncraft, often by mixing a small amount of your blood into them.</p><ul><li><p>Your Intelligence score increases by 1 to a maximum of 20.</p></li><li><p>If your witch spellcasting modifier is not Intelligence, you may change it to Intelligence.</p></li><li><p>You gain the @UUID[Compendium.a5e.a5e-class-features.Item.9xnbz4ye27kxob0y]{Witch’s Brew} ability if you do not already have it. If you do, you may treat half your bloodblade levels as witch levels for the purpose of what potions you can make.</p></li><li><p>You may treat half your witch levels as bloodblade levels for the purpose of the size of expertise die you gain to @UUID[Compendium.a5e.a5e-class-features.Item.Zy5SjEocWsJaxdiy]{Blood Frenzy} saves from @UUID[Compendium.a5e.a5e-class-features.Item.j4Ee1KxwsMPb8uv7]{Alchemical Balm}.</p></li><li><p>You may exchange uses of Witch's Brew and Alchemical Balm for a use of the other ability. When using a use of Alchemical Balm to create a Witch's Brew potion, each potion takes 10 gold to create and costs 10 gold for basic options. If a potion would require witch level 13 it instead costs 20 gold, and if it would normally require witch level 17 it costs 40 gold. If using a use of Witch's Brew to create an Alchemical Balm, it does not cost any gold, but you must choose to do so over the course of a long rest when you prepare your other brews.</p></li><li><p>You may freely take any bloodblade @UUID[Compendium.a5e.a5e-class-features.Item.R4sPaBcrsLZ2NtIF]{Esoteric Art} whenever you would gain a @UUID[Compendium.a5e.a5e-class-features.Item.vmkfr5u0neendp2v]{Magical Mystery}, or a Magical Mystery anytime you would gain an Esoteric Art, and add half your witch level to your bloodblade level for the purpose of Esoteric Arts and half your bloodblade level to your witch level for the purpose of Magical Mysteries.</p></li></ul>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "bloodyHeretics",
@@ -24,7 +24,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -35,7 +40,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "wLVnhricI36REy1b",
 				"label": "Bloody Brew",
 				"bonus": "1",
 				"abilities": {
@@ -72,6 +76,15 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"Ywx3RDQdxTj260Oo": {
@@ -79,7 +92,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": true,
-				"_id": "Ywx3RDQdxTj260Oo",
 				"label": "Bloody Brew",
 				"features": {
 					"base": [
@@ -88,7 +100,9 @@
 							"limitedReselection": true,
 							"selectionLimit": 1
 						}
-					]
+					],
+					"options": [],
+					"total": 0
 				},
 				"id": "Ywx3RDQdxTj260Oo",
 				"name": "Bloody Brew",
@@ -105,7 +119,22 @@
 						],
 						"options": [],
 						"total": 0
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			}
 		},
@@ -121,22 +150,26 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.13",
-		"createdTime": 1761555798329,
-		"modifiedTime": 1761555798329,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.4",
+		"createdTime": 1796676783615,
+		"modifiedTime": 1796676882665,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "FORJtcOateqeAyUL"
 }

@@ -25,59 +25,159 @@
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": ""
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"rolls": {
 					"iyhO84YNb7cfRW3M": {
 						"canCrit": false,
 						"damageType": "fire",
 						"formula": "6d6",
-						"name": "1 bead",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					},
 					"EsTNZ0L7WRlwiiOc": {
 						"canCrit": false,
 						"damageType": "fire",
 						"formula": "7d6",
-						"name": "2 beads",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					},
 					"Tp3rk2qKM4HH8zcn": {
 						"canCrit": false,
 						"damageType": "fire",
 						"formula": "8d6",
-						"name": "3 beads",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					},
 					"VnCSJ5EEa2WxZ3Pq": {
 						"canCrit": false,
 						"damageType": "fire",
 						"formula": "9d6",
-						"name": "4 beads",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					},
 					"onCOUgW7NqLp7E3A": {
 						"canCrit": false,
 						"damageType": "fire",
 						"formula": "10d6",
-						"name": "5 beads",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					},
 					"hfGcBxQQdfby7obb": {
 						"canCrit": false,
 						"damageType": "fire",
 						"formula": "11d6",
-						"name": "6 beads",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -88,17 +188,47 @@
 							"type": "custom",
 							"bonus": "15"
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
 					"JwtrXcF6wY9ABtRi": {
-						"type": "itemUses"
+						"type": "itemUses",
+						"quantity": 1,
+						"default": true,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
 					}
 				}
 			}
 		},
-		"description": "<p>This gorgeous necklace is affixed with [[/r 1d6+3 #beads]] beads that radiate power. You can use an action to hurl a bead up to 60 feet. When the bead lands it detonates as a 3rd-level @Compendium[a5e.a5e-spells.47oifxu4ytkf7alt]{Fireball} (save DC 15).</p><p>You can hurl multiple beads with the same action, increasing the spell level of the fireball by 1 for each bead beyond the first.</p>",
+		"description": "<p>This gorgeous necklace is affixed with [[/r 1d6+3 #beads]] beads that radiate power. You can use an action to hurl a bead up to 60 feet. When the bead lands it detonates as a 3rd-level @UUID[Compendium.a5e.a5e-spells.Item.n7vv8e7phkfc513j]{Fireball} (save DC 15).</p><p>You can hurl multiple beads with the same action, increasing the spell level of the fireball by 1 for each bead beyond the first.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "trialsAndTreasures",
@@ -108,6 +238,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -144,13 +279,65 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "ycpk1n22m9b47emg",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796673512221,
+		"modifiedTime": 1796673535646,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "ycpk1n22m9b47emg"
 }

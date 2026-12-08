@@ -51,6 +51,7 @@ export const productLines: Record<string, string> = {
 	multiclassersManual: "Multiclasser's Manual",
 	scs: 'Single-Class Synergy',
 	thematicToolkit: 'Thematic Toolkit',
+	web: 'Web Content',
 };
 
 export const products: Record<string, ProductEntry> = {
@@ -682,6 +683,18 @@ export const products: Record<string, ProductEntry> = {
 		moduleName: 'a5e-mmmv2',
 		moduleDeprecated: true,
 	},
+	necromancer: {
+		abbreviation: 'WEB',
+		affiliate: false,
+		category: 'premium',
+		publisher: 'enPublishing',
+		productLine: 'web',
+		systems: ['a5e'],
+		title: 'Necromancer',
+		url: 'https://a5esrd.com/s/a5e_srd_25_extras.pdf',
+		moduleName: 'a5e-necromancer',
+		moduleDeprecated: true,
+	},
 	obscureMedicinals: {
 		abbreviation: 'OM',
 		affiliate: true,
@@ -1157,6 +1170,18 @@ export const products: Record<string, ProductEntry> = {
 		title: "Voidrunner's Codex",
 		url: 'https://www.drivethrurpg.com/en/product/486863/level-up-voidrunner-s-codex-a5e?affiliate_id=1388381',
 		moduleName: 'a5e-voidrunners-codex',
+		moduleDeprecated: true,
+	},
+	warmage: {
+		abbreviation: 'WEB',
+		affiliate: false,
+		category: 'premium',
+		publisher: 'enPublishing',
+		productLine: 'web',
+		systems: ['a5e'],
+		title: 'Warmage',
+		url: 'https://a5esrd.com/s/a5e_srd_25_extras.pdf',
+		moduleName: 'a5e-warmage',
 		moduleDeprecated: true,
 	},
 	wielder: {

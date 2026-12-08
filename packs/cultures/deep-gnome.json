@@ -3,7 +3,7 @@
 	"type": "culture",
 	"img": "icons/environment/wilderness/cave-entrance-mountain-blue.webp",
 	"system": {
-		"description": "<p>Thriving in the darkest, most remote depths, deep gnomes excel when working in darkened or stealth conditions. In general deep gnomes tend to be thin and muscular, and typically bald. They have adapted to underground environments and are at home in the darkness, easily blending in against rocks and stonework. This cultural predilection for stealth manifests itself in magical abilities, including the power to blind others, change appearance, and even conceal themselves from divination magic.</p><p>With precious stones common in their communities, deep gnomes place great value on gems and many turn their hand to jewelcraft. Other than to trade for their wares, their society does not welcome outsiders. As such, most find deep gnomes to be unfriendly and humorless; within their own kind however, they show kindness and compassion. Hardworking, deep gnome settlements tend to revolve around mining and forging. Most of these towns and villages are carved out of great underground caverns, and many deep gnomes never leave them&mdash;several have grown to the size of cities.</p><p>Characters raised in the deep gnome culture share a variety of traits in common with one another.&nbsp;</p><p><strong><em>Superior Darkvision.</em></strong>&nbsp;The range of your darkvision increases to 120 feet. If you didn&rsquo;t have darkvision already, you instead gain darkvision to a range of 60 feet.</p><p><strong><em>Dark Gnome Magic.</em></strong> You can cast @UUID[Compendium.a5e.a5e-spells.vemj08hawvmf44ya]{disguise self} once per long rest. Once you reach 3rd level, you can cast @UUID[Compendium.a5e.a5e-spells.6q34ttse78toj5x0]{blindness/deafness} (blindness only) once per long rest. At 5th level, you can cast @UUID[Compendium.a5e.a5e-spells.yaoaihxyt4dlsysw]{nondetection} once per long rest. You don&rsquo;t need material components for these spells, and when casting them your&nbsp;spellcasting&nbsp;ability&nbsp;is Intelligence, Wisdom, or Charisma (whichever is highest).&nbsp;</p><p><strong><em>Subterranean Camouflage.</em></strong>&nbsp;You gain an expertise die on Stealth checks made to hide in rocky terrain.&nbsp;</p><p><strong><em>Languages.</em></strong> You can speak, read, write, and sign Common, Gnomish, and Undercommon.</p>",
+		"description": "<p>Thriving in the darkest, most remote depths, deep gnomes excel when working in darkened or stealth conditions. In general deep gnomes tend to be thin and muscular, and typically bald. They have adapted to underground environments and are at home in the darkness, easily blending in against rocks and stonework. This cultural predilection for stealth manifests itself in magical abilities, including the power to blind others, change appearance, and even conceal themselves from divination magic.</p><p>With precious stones common in their communities, deep gnomes place great value on gems and many turn their hand to jewelcraft. Other than to trade for their wares, their society does not welcome outsiders. As such, most find deep gnomes to be unfriendly and humorless; within their own kind however, they show kindness and compassion. Hardworking, deep gnome settlements tend to revolve around mining and forging. Most of these towns and villages are carved out of great underground caverns, and many deep gnomes never leave them&mdash;several have grown to the size of cities.</p><p>Characters raised in the deep gnome culture share a variety of traits in common with one another.&nbsp;</p><p><strong><em>Superior Darkvision.</em></strong>&nbsp;The range of your darkvision increases to 120 feet. If you didn&rsquo;t have darkvision already, you instead gain darkvision to a range of 60 feet.</p><p><strong><em>Dark Gnome Magic.</em></strong> You can cast @UUID[Compendium.a5e.a5e-spells.Item.vemj08hawvmf44ya]{disguise self} once per long rest. Once you reach 3rd level, you can cast @UUID[Compendium.a5e.a5e-spells.Item.6q34ttse78toj5x0]{blindness/deafness} (blindness only) once per long rest. At 5th level, you can cast @UUID[Compendium.a5e.a5e-spells.Item.yaoaihxyt4dlsysw]{nondetection} once per long rest. You don&rsquo;t need material components for these spells, and when casting them your&nbsp;spellcasting&nbsp;ability&nbsp;is Intelligence, Wisdom, or Charisma (whichever is highest).&nbsp;</p><p><strong><em>Subterranean Camouflage.</em></strong>&nbsp;You gain an expertise die on Stealth checks made to hide in rocky terrain.&nbsp;</p><p><strong><em>Languages.</em></strong> You can speak, read, write, and sign Common, Gnomish, and Undercommon.</p>",
 		"grants": {
 			"lS9NqYA9gqkhajIA": {
 				"grantType": "feature",
@@ -31,8 +31,6 @@
 					"options": [],
 					"total": 0
 				},
-				"_id": "lS9NqYA9gqkhajIA",
-				"default": true,
 				"img": "",
 				"id": "lS9NqYA9gqkhajIA",
 				"name": "Deep Gnome",
@@ -41,11 +39,6 @@
 				"config": {
 					"features": {
 						"base": [
-							{
-								"uuid": "Compendium.a5e.a5e-culture-features.Item.gru4gnz8i23bra7m",
-								"limitedReselection": true,
-								"selectionLimit": 1
-							},
 							{
 								"uuid": "Compendium.a5e.a5e-culture-features.Item.m5g8r2swwozic6r9",
 								"limitedReselection": true,
@@ -59,7 +52,22 @@
 						],
 						"options": [],
 						"total": 0
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			},
 			"cYyawXiDNXvg3Gth": {
@@ -92,25 +100,98 @@
 						"options": [],
 						"total": 0,
 						"traitType": "languages"
+					},
+					"upgradeResist": false,
+					"resistance": {
+						"bonus": 0,
+						"expertiseDice": 0,
+						"maxRoll": 20,
+						"minRoll": 1,
+						"rollMode": 0
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "trait",
+					"selected": [],
+					"upgraded": [],
+					"total": 0,
+					"traitType": "",
+					"resistanceIds": []
 				}
+			},
+			"qLJZOWPwO4dzJlFk": {
+				"id": "qLJZOWPwO4dzJlFk",
+				"label": "",
+				"name": "Superior Darkvision",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "senses",
+				"grantType": "senses",
+				"config": {
+					"senses": {
+						"base": [
+							"darkvision"
+						],
+						"options": [],
+						"total": 0
+					},
+					"bonus": "60",
+					"unit": "feet",
+					"context": {
+						"otherwiseBlind": false,
+						"default": true
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				},
+				"senses": {
+					"base": [],
+					"options": [],
+					"total": 0
+				},
+				"bonus": "",
+				"context": {
+					"otherwiseBlind": false,
+					"default": true
+				},
+				"unit": "feet"
 			}
 		},
 		"source": "adventurersGuide",
-		"actions": {},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"secretDescription": "",
+		"slug": "",
+		"tags": []
 	},
 	"effects": [],
 	"flags": {},
 	"folder": null,
-	"_id": "feabvjqfvqp5b2nc",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796742472641,
+		"modifiedTime": 1796742632930,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "feabvjqfvqp5b2nc"
 }

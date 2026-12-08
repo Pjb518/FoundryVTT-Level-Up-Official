@@ -4,7 +4,6 @@
 	"img": "icons/equipment/shield/heater-embossed-gold.webp",
 	"effects": [
 		{
-			"icon": "icons/svg/aura.svg",
 			"origin": "Item.4chrd3ttsqtxj5ow",
 			"flags": {
 				"a5e": {}
@@ -14,22 +13,22 @@
 			"_id": "4OZVMsZIy0Fa9ZhV",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "",
 			"statuses": [],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.4",
+				"createdTime": 1796671867510,
+				"modifiedTime": 1796671867510,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -39,10 +38,22 @@
 						"key": "system.traits.damageResistances",
 						"value": "radiant",
 						"priority": 100,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -67,26 +78,71 @@
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
 					"quantity": 1,
-					"type": ""
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"EPQfNkBb9t7yJs12": {
-						"type": "itemUses"
+						"type": "itemUses",
+						"quantity": 1,
+						"default": true,
+						"label": ""
 					}
 				},
-				"prompts": {}
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
-		"description": "<p>While you are attuned to this reflective shield and have it donned, you gain resistance to radiant damage. When you are the only target of a spell being cast by a creature you can see within 60 feet, you can use your reaction to cast @Compendium[a5e.a5e-spells.zi56ti8zfkqojtyu]{Counterspell} at a level equal to your proficiency bonus (minimum 3rd-level). On a success, instead of causing the spell to fail you can redirect it back at the caster at its original spell level, using the same spell attack bonus or spell save DC. The shield has 3 charges and regains [[/r 1d3 #charges]] charges each dawn.</p>",
+		"description": "<p>While you are attuned to this reflective shield and have it donned, you gain resistance to radiant damage. When you are the only target of a spell being cast by a creature you can see within 60 feet, you can use your reaction to cast @UUID[Compendium.a5e.a5e-spells.Item.zc250942nlox9vyk]{Counterspell} at a level equal to your proficiency bonus (minimum 3rd-level). On a success, instead of causing the spell to fail you can redirect it back at the caster at its original spell level, using the same spell attack bonus or spell save DC. The shield has 3 charges and regains [[/r 1d3 #charges]] charges each dawn.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "trialsAndTreasures",
@@ -96,6 +152,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -132,13 +193,65 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "4chrd3ttsqtxj5ow",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.4",
+		"createdTime": 1796671867510,
+		"modifiedTime": 1796671941673,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "4chrd3ttsqtxj5ow"
 }
