@@ -1,0 +1,218 @@
+{
+	"folder": null,
+	"name": "Commander",
+	"type": "feature",
+	"img": "icons/skills/social/diplomacy-peace-alliance.webp",
+	"system": {
+		"description": "<p>When you speak, even unruly crowds listen sometimes. You are a leader’s leader. You gain the following benefits:</p><ul><li><p>Your Strength, Wisdom, or Charisma score increases by 1, to a maximum of 20.</p></li><li><p>Choose two skill specialties from those available for Deception, Intimidation, or Persuasion and learn them. They do not count against your skill specialties known. You must be proficient with a skill to gain a specialty for it this way.</p></li><li><p>The range of your @UUID[Compendium.a5e.a5e-class-features.Item.cvkikpppbrw11411]{Mark Foe} feature increases by 10 feet.</p></li><li><p>Once per long rest, you can use the @UUID[Compendium.a5e.a5e-spells.Item.kk4zbky96t1rhkl1]{Mass Suggestion} spell without a spell slot or components. Charisma is your spellcasting ability score for this spell.</p></li><li><p>Choose a combat tradition other than Sanguine Knot that you know. You can use maneuvers from the selected tradition with your @UUID[Compendium.a5e.a5e-class-features.Item.5el685zm5ggve3sf]{Combat Directives} feature.</p></li></ul><p>Once you have taken this feat, you can no longer gain levels in non-marshal classes.</p>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {
+			"BncFRmNrmNbZzPz2": {
+				"grantType": "ability",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Commander",
+				"bonus": "1",
+				"context": {
+					"types": [
+						"base"
+					],
+					"requiresProficiency": false,
+					"default": true
+				},
+				"abilities": {
+					"total": 1,
+					"options": [
+						"str",
+						"wis",
+						"cha"
+					],
+					"base": []
+				},
+				"id": "BncFRmNrmNbZzPz2",
+				"name": "Commander",
+				"img": "",
+				"type": "ability",
+				"config": {
+					"abilities": {
+						"base": [],
+						"options": [
+							"str",
+							"wis",
+							"cha"
+						],
+						"total": 1
+					},
+					"bonus": "1",
+					"context": {
+						"types": [
+							"base"
+						],
+						"requiresProficiency": false,
+						"default": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				}
+			},
+			"3rNHCR4nvHeB9YgX": {
+				"id": "3rNHCR4nvHeB9YgX",
+				"label": "",
+				"name": "Commander",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "skillSpecialty",
+				"grantType": "skillSpecialty",
+				"config": {
+					"specialties": {
+						"base": [],
+						"options": [],
+						"total": 1
+					},
+					"skill": "acr",
+					"selectionType": "pool",
+					"pool": {
+						"count": 2,
+						"proficientOnly": true
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "skillSpecialty",
+					"selected": [],
+					"total": 0,
+					"skill": "",
+					"pool": []
+				},
+				"specialties": {
+					"base": [],
+					"options": [],
+					"total": 0
+				},
+				"skill": ""
+			},
+			"qYzeW3alXewdFwBI": {
+				"id": "qYzeW3alXewdFwBI",
+				"label": "",
+				"name": "Commander",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.kk4zbky96t1rhkl1"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "longRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
+		"prerequisite": "12 levels in marshal, Director feat, Leader feat, no levels in non-marshal classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"wis",
+			"cha"
+		],
+		"featClasses": [
+			"marshal",
+			"marshalrevised"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "third",
+		"hidden": false,
+		"synergy": "Director"
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796920064341,
+		"modifiedTime": 1796931290968,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "W98txXon0TQYHUGu"
+}

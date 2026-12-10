@@ -1207,6 +1207,18 @@ export const products: Record<string, ProductEntry> = {
 		moduleName: 'a5e-wielder',
 		moduleDeprecated: true,
 	},
+	singleClassSynergyFrontlineFury: {
+		abbreviation: 'SCS:FF',
+		affiliate: true,
+		category: 'premium',
+		publisher: 'purpleMartinGames',
+		productLine: 'scs',
+		systems: ['a5e'],
+		title: 'Single-Class Synergy, Volume 5: Frontline Fury',
+		url: 'https://www.drivethrurpg.com/en/product/540292/single-class-synergy-volume-5-frontline-fury-a5e?affiliate_id=1388381',
+		moduleName: 'a5e-frontline-fury',
+		moduleDeprecated: true,
+	},
 };
 
 export const generalModuleIncompatibilities: Record<

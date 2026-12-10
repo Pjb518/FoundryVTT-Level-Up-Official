@@ -13,10 +13,14 @@
 		"generate-wiki": "npx tsx ./build/generateWikiContent.ts",
 		"lint": "npx @biomejs/biome lint ./src/",
 		"lint-fix": "npx @biomejs/biome lint --write ./src/",
+		"migrate-module": "node ./build/moduleMigration/migrateModule.mjs",
 		"migrate-packs": "npx tsx ./build/migratePacks.ts",
 		"type-check": "tsc --noEmit"
 	},
 	"imports": {
+		"#build/*": "./build/*",
+		"#moduleMigration/*": "./build/moduleMigration/*",
+		"#migration/*": "./src/migration/*",
 		"#lib/*": "./lib/*",
 		"#data/*": "./src/dataModels/*",
 		"#documents/*": "./src/documents/*",

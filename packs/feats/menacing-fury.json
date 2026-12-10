@@ -1,0 +1,378 @@
+{
+	"folder": null,
+	"name": "Menacing Fury",
+	"type": "feature",
+	"img": "icons/skills/social/intimidation-impressing.webp",
+	"system": {
+		"description": "<p>Your rage is more fearsome than that of even other berserkers, stirring unease in those who witness it. You gain the following benefits:</p><ul><li><p>Your Strength, Dexterity, or Constitution increases by 1, to a maximum of 20.</p></li><li><p>Watching you rage is alarming. When you rage, hostile creatures within 30 feet of you who can see or hear you must make a Wisdom saving throw against your maneuver DC. Creatures with a CR lower than your level who fail their save are frightened for one minute. A creature can re-attempt this save at the end of each of its turns, ending the effect on a success. Creatures with a CR lower than your level that successfully save are rattled instead of frightened. Creatures with a CR equal to or higher than your level are rattled until the end of their next turn on a failed save and unaffected on a successful one. Succeed or fail, a creature that has been affected by this benefit is then immune to it for 24 hours.</p></li><li><p>You can ignore a level of fatigue and a level of strife while raging.</p></li><li><p>Choose a combat tradition from Adamant Mountain, Tempered Iron, or Tooth and Claw. If your berserker archetype has spellcasting, you can also choose Cutting Omen or Sanctified Steel. You gain proficiency with the chosen combat tradition and a maneuver of a degree you could learn from it. It does not count against your maneuvers known.</p></li></ul>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {
+			"H098zloM22UwdhDB": {
+				"name": "Menacing Fury",
+				"id": "",
+				"default": false,
+				"description": "<p>Watching you rage is alarming. When you rage, hostile creatures within 30 feet of you who can see or hear you must make a Wisdom saving throw against your maneuver DC. Creatures with a CR lower than your level who fail their save are frightened for one minute. A creature can re-attempt this save at the end of each of its turns, ending the effect on a success. Creatures with a CR lower than your level that successfully save are rattled instead of frightened. Creatures with a CR equal to or higher than your level are rattled until the end of their next turn on a failed save and unaffected on a successful one. Succeed or fail, a creature that has been affected by this benefit is then immune to it for 24 hours.</p>",
+				"descriptionOutputs": [
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "emanation",
+					"length": 0,
+					"height": 0,
+					"radius": 30,
+					"width": 0,
+					"isAura": true,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"DsLNp95MosWvORkm",
+					"XkJcuyAWaOa4eczp"
+				],
+				"macro": "",
+				"consumers": {},
+				"prompts": {
+					"s7mOtd9CmA9ESwRi": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "wis",
+						"saveDC": {
+							"type": "maneuver",
+							"bonus": ""
+						},
+						"onSave": "",
+						"label": ""
+					}
+				},
+				"ranges": {
+					"MSvsCQDFyqPMKHk4": {
+						"range": "self",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"rolls": {},
+				"target": {
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {
+			"0pXrZICpHNb5ACaK": {
+				"grantType": "ability",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Menacing Fury",
+				"bonus": "1",
+				"context": {
+					"types": [
+						"base"
+					],
+					"requiresProficiency": false,
+					"default": true
+				},
+				"abilities": {
+					"options": [
+						"str",
+						"dex",
+						"con"
+					],
+					"total": 1,
+					"base": []
+				},
+				"img": "",
+				"id": "0pXrZICpHNb5ACaK",
+				"name": "Menacing Fury",
+				"type": "ability",
+				"config": {
+					"abilities": {
+						"base": [],
+						"options": [
+							"str",
+							"dex",
+							"con"
+						],
+						"total": 1
+					},
+					"bonus": "1",
+					"context": {
+						"types": [
+							"base"
+						],
+						"requiresProficiency": false,
+						"default": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				}
+			},
+			"kGcil2h6jHp2EyQl": {
+				"grantType": "proficiency",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Menacing Fury",
+				"keys": {
+					"base": [],
+					"options": [
+						"adamantMountain",
+						"temperedIron",
+						"toothAndClaw",
+						"cuttingOmen",
+						"sanctifiedSteel"
+					],
+					"total": 1
+				},
+				"proficiencyType": "tradition",
+				"id": "kGcil2h6jHp2EyQl",
+				"name": "Menacing Fury",
+				"img": "",
+				"type": "proficiency",
+				"config": {
+					"keys": {
+						"base": [],
+						"options": [
+							{
+								"count": 1,
+								"candidates": [
+									"tradition:adamantMountain",
+									"tradition:temperedIron",
+									"tradition:toothAndClaw",
+									"tradition:cuttingOmen",
+									"tradition:sanctifiedSteel"
+								]
+							}
+						]
+					},
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"isExpertise": false
+			}
+		},
+		"prerequisite": "4 levels in berserker, no levels in non-berserker classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"dex",
+			"con"
+		],
+		"featClasses": [
+			"berserker"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "first",
+		"hidden": false,
+		"synergy": "Menacing Fury"
+	},
+	"effects": [
+		{
+			"name": "Frightened",
+			"img": "icons/skills/social/intimidation-impressing.webp",
+			"origin": "Item.jXmrflSMqaed6OZ3",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [
+					{
+						"key": "flags.a5e.effects.statusConditions",
+						"type": "custom",
+						"value": [
+							"frightened"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "DsLNp95MosWvORkm",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": 1,
+				"units": "minutes",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<ul><li><p>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</p></li><li><p>A frightened creature can't willingly move closer to the source of its fear.</p></li></ul>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.4",
+				"createdTime": 1796851971062,
+				"modifiedTime": 1796852328572,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		},
+		{
+			"name": "Rattled",
+			"img": "icons/skills/social/intimidation-impressing.webp",
+			"origin": "Item.jXmrflSMqaed6OZ3",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [
+					{
+						"key": "flags.a5e.effects.statusConditions",
+						"type": "custom",
+						"value": [
+							"rattled"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "XkJcuyAWaOa4eczp",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": 1,
+				"units": "rounds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<ul><li><p>A rattled creature cannot benefit from expertise dice.</p></li><li><p>A creature that is immune to being stunned is immune to being rattled.</p></li><li><p>A rattled creature cannot take reactions.</p></li></ul>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.4",
+				"createdTime": 1796852337600,
+				"modifiedTime": 1796852359797,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796851876326,
+		"modifiedTime": 1796853943285,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "jXmrflSMqaed6OZ3"
+}

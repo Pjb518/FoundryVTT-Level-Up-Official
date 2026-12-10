@@ -64,7 +64,12 @@
     const rollOutcome = await critTable.roll();
     const result = rollOutcome?.results?.[0];
     const description = await foundry.applications.ux.TextEditor.enrichHTML(
-      result?.text || "",
+      result?.description ?? "",
+      {
+        relativeTo: result,
+        rollData: actor?.getRollData() ?? {},
+        secrets: critTable.isOwner,
+      },
     );
 
     const chatData = {
@@ -78,7 +83,7 @@
         img: critTable?.img,
         tableName: critTable?.name,
         tableId: critTable.uuid,
-        resultTitle: result?.flags?.title,
+        resultTitle: result?.name,
       },
       type: "rollTableOutput",
     };

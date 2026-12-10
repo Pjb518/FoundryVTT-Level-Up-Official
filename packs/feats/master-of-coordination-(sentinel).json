@@ -1,0 +1,323 @@
+{
+	"name": "Master of Coordination (Sentinel)",
+	"type": "feature",
+	"img": "icons/skills/social/diplomacy-unity-alliance.webp",
+	"system": {
+		"description": "<p>You and your companion are like a single unit on the field of battle and off of it. You have honed your cooperation to a razor’s edge. You gain the following benefits:</p><ul><li><p>Your Strength, Constitution, or Charisma increases by 1, to a maximum of 20.</p></li><li><p>You can sense the general direction of your sentinel companion as long as you are on the same plane. If you two are separated or unable to see each other, this gives you advantage on all checks to find your sentinel companion.</p></li><li><p>Whenever you or your sentinel companion use an action or bonus reaction to heal the other (including spells, heritage features, and even administering healing potions), the target regains additional hit points equal to your proficiency bonus.</p></li><li><p>If you and your sentinel companion both deal damage to a creature in the same round, it must make a Constitution saving throw against your maneuver DC or suffer an additional 2d6 points of damage of one of the types you or your companion dealt it.</p></li><li><p>You learn a Sanguine Knot maneuver of a degree you could learn. It does not count against your maneuvers known.</p></li></ul><p>Once you have taken this feat, you cannot gain levels in non-sentinel classes.</p>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {
+			"aFE6MEAY8x15PEO0": {
+				"name": "Master of Coordination",
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"consumers": {},
+				"prompts": {
+					"OgM8FZTh8R5bRHWz": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "con",
+						"saveDC": {
+							"type": "maneuver",
+							"bonus": ""
+						},
+						"onSave": "",
+						"label": ""
+					}
+				},
+				"ranges": {},
+				"rolls": {
+					"uEwCtoy0e2SUALA1": {
+						"type": "damage",
+						"default": true,
+						"canCrit": false,
+						"critBonus": "",
+						"damageType": "",
+						"formula": "2d6",
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": "",
+						"die": {
+							"modifiers": []
+						}
+					}
+				},
+				"target": {
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				}
+			}
+		},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {
+			"tuW2Br3qc0TFqyO6": {
+				"grantType": "ability",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Master of Coordination",
+				"bonus": "1",
+				"context": {
+					"types": [
+						"base"
+					],
+					"requiresProficiency": false,
+					"default": true
+				},
+				"abilities": {
+					"total": 1,
+					"options": [
+						"str",
+						"con",
+						"cha"
+					],
+					"base": []
+				},
+				"img": "",
+				"id": "tuW2Br3qc0TFqyO6",
+				"name": "Master of Coordination",
+				"type": "ability",
+				"config": {
+					"abilities": {
+						"base": [],
+						"options": [
+							"str",
+							"con",
+							"cha"
+						],
+						"total": 1
+					},
+					"bonus": "1",
+					"context": {
+						"types": [
+							"base"
+						],
+						"requiresProficiency": false,
+						"default": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				}
+			},
+			"HH8NbbYL2teGEB2A": {
+				"grantType": "healing",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Master of Coordination",
+				"bonus": "@prof",
+				"id": "HH8NbbYL2teGEB2A",
+				"name": "Master of Coordination",
+				"img": "",
+				"type": "healing",
+				"config": {
+					"healingType": "healing",
+					"bonus": "@prof",
+					"context": {
+						"healingTypes": [
+							"healing"
+						],
+						"spellLevels": [],
+						"default": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				},
+				"healingType": "healing",
+				"context": {
+					"healingTypes": [
+						"healing"
+					],
+					"spellLevels": [],
+					"default": true
+				}
+			},
+			"Mb517COWZS9H3WAa": {
+				"id": "Mb517COWZS9H3WAa",
+				"label": "",
+				"name": "Master of Coordination",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "maneuver",
+				"grantType": "maneuver",
+				"config": {
+					"selectionType": "pool",
+					"maneuvers": {
+						"base": [],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {
+							"maneuverTraditions": {
+								"inclusive": [
+									"sanguineKnot"
+								],
+								"inclusiveMode": 0,
+								"exclusive": [],
+								"exclusiveMode": 0
+							}
+						}
+					},
+					"changes": null,
+					"consumerData": {
+						"type": "exertionDefault",
+						"exertionAmount": null,
+						"recover": "longRest",
+						"value": ""
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
+		"prerequisite": "12 levels in sentinel, Bondkeeper feat, Boon Companion feat, no levels in non-sentinel classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"con",
+			"cha"
+		],
+		"featClasses": [
+			"sentinel"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "third",
+		"hidden": false,
+		"synergy": "Bondkeeper"
+	},
+	"effects": [],
+	"folder": null,
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796931405518,
+		"modifiedTime": 1796931514113,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "vb4UdfauxutV4xaZ"
+}

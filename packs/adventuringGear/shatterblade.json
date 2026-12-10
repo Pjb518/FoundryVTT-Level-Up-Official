@@ -1,0 +1,259 @@
+{
+	"folder": null,
+	"name": "Shatterblade",
+	"type": "object",
+	"img": "icons/weapons/swords/sword-flanged-lightning.webp",
+	"system": {
+		"description": "<p>When you rage, damage increases to [[/r 1d10]] ([[/r 1d12]]) and whenever you score a critical hit, the target suffers [[/r 1d6]] ongoing slashing damage for the next minute until an action is spent to stop it as pieces of the blade break off and continue to work their way into the creature’s body. Additional critical hits against the target reset the duration but do not increase the damage.</p>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {
+			"bZ2YMsA0lmtvx5z6": {
+				"name": "Shatterblade",
+				"activation": {
+					"cost": 0,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": ""
+				},
+				"area": {
+					"shape": "",
+					"size": "",
+					"placeTemplate": false,
+					"quantity": 1
+				},
+				"target": {
+					"quantity": 1,
+					"type": "creatureObject",
+					"scaling": {}
+				},
+				"rolls": {
+					"sz34o0lZChAfzq92": {
+						"bonus": "",
+						"critThreshold": 20,
+						"type": "attack",
+						"attackType": "meleeWeaponAttack",
+						"ability": "default",
+						"proficient": true,
+						"default": true,
+						"label": ""
+					},
+					"avEzM2ldJEDhQEPF": {
+						"canCrit": true,
+						"damageType": "slashing",
+						"formula": "1d8 + @str.mod",
+						"type": "damage",
+						"label": "One-Handed",
+						"default": false,
+						"critBonus": "",
+						"scaling": {}
+					},
+					"I2YLTXoFuKJbZoVE": {
+						"canCrit": true,
+						"damageType": "slashing",
+						"formula": "1d10 + @str.mod",
+						"type": "damage",
+						"label": "Two-Handed",
+						"default": false,
+						"critBonus": "",
+						"scaling": {}
+					}
+				},
+				"consumers": {},
+				"prompts": {},
+				"id": "bZ2YMsA0lmtvx5z6",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/weapons/swords/sword-flanged-lightning.webp",
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0
+					}
+				}
+			},
+			"jLNQSbZwmH0d0UhP": {
+				"name": "Shatterblade (Raging)",
+				"activation": {
+					"cost": 0,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": ""
+				},
+				"area": {
+					"shape": "",
+					"size": "",
+					"placeTemplate": false
+				},
+				"target": {
+					"quantity": 1,
+					"type": "creatureObject",
+					"scaling": {}
+				},
+				"rolls": {
+					"sz34o0lZChAfzq92": {
+						"bonus": "",
+						"critThreshold": 20,
+						"type": "attack",
+						"attackType": "meleeWeaponAttack",
+						"ability": "default",
+						"proficient": true,
+						"default": true,
+						"label": ""
+					},
+					"avEzM2ldJEDhQEPF": {
+						"canCrit": true,
+						"damageType": "slashing",
+						"formula": "1d10 + @str.mod",
+						"type": "damage",
+						"label": "One-Handed",
+						"default": false,
+						"critBonus": "",
+						"scaling": {}
+					},
+					"I2YLTXoFuKJbZoVE": {
+						"canCrit": true,
+						"damageType": "slashing",
+						"formula": "1d12 + @str.mod",
+						"type": "damage",
+						"label": "Two-Handed",
+						"default": false,
+						"critBonus": "",
+						"scaling": {}
+					}
+				},
+				"consumers": {},
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/weapons/swords/sword-flanged-lightning.webp",
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0
+					}
+				}
+			}
+		},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0
+			}
+		},
+		"ammunitionProperties": [],
+		"armorCategory": "",
+		"armorMods": [],
+		"armorProperties": [],
+		"attuned": false,
+		"attunementHint": "",
+		"bulky": false,
+		"breakerProperties": [],
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerId": "",
+		"craftingComponents": "",
+		"damagedState": 0,
+		"defensiveProperties": "",
+		"energyProperties": "",
+		"equippedState": 0,
+		"flaws": [],
+		"items": {},
+		"implant": false,
+		"materialProperties": [],
+		"modPorts": "",
+		"mounted": [],
+		"objectType": "weapon",
+		"plotItem": false,
+		"price": {
+			"value": 300,
+			"denomination": "gp",
+			"special": ""
+		},
+		"proficient": false,
+		"quantity": 1,
+		"rarity": "mundane",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"requiresAttunement": false,
+		"shieldCategory": "",
+		"shieldProperties": [],
+		"supply": false,
+		"techLevel": "archaic",
+		"unidentified": false,
+		"unidentifiedDescription": "",
+		"unidentifiedName": "",
+		"versatile": "d10",
+		"weaponAugments": [],
+		"weaponProperties": [
+			"versatile"
+		],
+		"weight": 7
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"compendiumSource": null,
+		"duplicateSource": null,
+		"coreVersion": "12.343",
+		"systemId": "a5e",
+		"systemVersion": "1.0.13",
+		"createdTime": 1761008255847,
+		"modifiedTime": 1761008258576,
+		"lastModifiedBy": "Glw114cHAVexdKTu"
+	},
+	"_id": "isKwGsiV4zpAiu5l",
+	"sort": 300000
+}

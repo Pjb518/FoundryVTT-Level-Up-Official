@@ -28,7 +28,9 @@
   <hr class="a5e-rule a5e-rule--card" />
 
   <section class="description-block">
-    {@html description}
+    <div>
+      {@html description}
+    </div>
   </section>
 
   <hr class="a5e-rule a5e-rule--card" />

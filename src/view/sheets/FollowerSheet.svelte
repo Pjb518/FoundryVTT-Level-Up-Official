@@ -1,18 +1,18 @@
 <script lang="ts">
   import { setContext } from "svelte";
+  import type { FollowerSheetA5E } from "#documents/sheets/FollowerSheet.svelte.ts";
+  import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
+  import createItem from "#utils/createItem.ts";
   import { localize } from "#utils/localization/localize.ts";
+  import getUsesSummary, { getMaxUses } from "#utils/summaries/getUsesSummary.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
-  import getUsesSummary, { getMaxUses } from "#utils/summaries/getUsesSummary.ts";
-  import createItem from "#utils/createItem.ts";
+  import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
   import { toggleSheetLockedState } from "#utils/view/toggleSheetLockedState.ts";
+  import Editor from "#view/components/Editor.svelte";
   import ItemListActionButtons from "#view/sheets/components/ItemListActionButtons.svelte";
   import DropArea from "#view/snippets/DropArea.svelte";
   import Section from "#view/snippets/Section.svelte";
-  import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
-  import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
-  import Editor from "#view/components/Editor.svelte";
-  import type { FollowerSheetA5E } from "#documents/sheets/FollowerSheet.svelte.ts";
 
   type Props = {
     follower: Actor.OfType<"follower">;
@@ -62,18 +62,16 @@
   let system = $derived(follower.reactive.system);
   let editable = $derived(follower.isOwner);
   let sheetIsLocked = $derived(
-    !follower.isOwner
-      ? true
-      : (follower.reactive.flags?.a5e?.sheetIsLocked ?? true),
+    !follower.isOwner ? true : (follower.reactive.flags?.a5e?.sheetIsLocked ?? true),
   );
 
   setContext("actor", follower);
+  setContext("sheet", sheet);
   setContext("sheetIsLocked", () => sheetIsLocked);
 
   let features = $derived(
     [...follower.reactive.items].filter(
-      (i: any) =>
-        i.type === "feature" && i.system.featureType === "followerFeature",
+      (i: any) => i.type === "feature" && i.system.featureType === "followerFeature",
     ) as any[],
   );
 
@@ -107,9 +105,7 @@
     return type && experience ? `${type} (${experience})` : type || experience;
   });
 
-  let usesSummary = $derived(
-    topFeature ? getUsesSummary(topFeature.reactive) : "",
-  );
+  let usesSummary = $derived(topFeature ? getUsesSummary(topFeature.reactive) : "");
 
   let description = $state("");
 
@@ -252,11 +248,7 @@
                   src={reactiveFeature.img ?? "icons/svg/item-bag.svg"}
                   alt={reactiveFeature.name}
                 />
-                <img
-                  class="a5e-item__image--die"
-                  src="/icons/svg/d20.svg"
-                  alt="Roll"
-                />
+                <img class="a5e-item__image--die" src="/icons/svg/d20.svg" alt="Roll" />
               </button>
               <span class="a5e-follower-sheet__feature-name">
                 {reactiveFeature.name}
