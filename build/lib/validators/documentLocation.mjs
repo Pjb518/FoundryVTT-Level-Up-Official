@@ -1,4 +1,4 @@
-const LOCATION_RULES = {
+export const LOCATION_RULES = {
 	adventuringGear: { type: 'object' },
 	archetypes: { type: 'archetype' },
 	backgroundFeatures: { type: 'feature', featureTypes: ['background'] },

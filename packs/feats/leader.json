@@ -1,0 +1,218 @@
+{
+	"folder": null,
+	"name": "Leader",
+	"type": "feature",
+	"img": "icons/skills/social/diplomacy-peace-alliance.webp",
+	"system": {
+		"description": "<p>You have combined your status as a natural authority figure with actual leadership training and those around you look to you when things get desperate. You gain the following benefits:</p><ul><li><p>Your Strength, Intelligence, or Charisma score increases by 1, to a maximum of 20.</p></li><li><p>Choose two skill specialties from those available for Deception, Intimidation, or Persuasion and learn them. They do not count against your skill specialties known. You must be proficient with a skill to gain a specialty for it this way.</p></li><li><p>The range of your @UUID[Compendium.a5e.a5e-class-features.Item.cvkikpppbrw11411]{Mark Foe} feature increases by 10 feet.</p></li><li><p>Once per short rest, you can use the @UUID[Compendium.a5e.a5e-spells.Item.ml9ls27u9ncms8ko]{Suggestion} spell without a spell slot or components. Charisma is your spellcasting ability score for this spell. Additionally, you can use @UUID[Compendium.a5e.a5e-spells.Item.bs1zn1s8ewwa4tfx]{Command} from the Director feat a number of times per short rest equal to half your proficiency bonus.</p></li><li><p>Your Prestige score increases by 1.</p></li></ul>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {
+			"DS7Z4ouXMDapndLz": {
+				"grantType": "ability",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Leader",
+				"bonus": "1",
+				"context": {
+					"types": [
+						"base"
+					],
+					"requiresProficiency": false,
+					"default": true
+				},
+				"abilities": {
+					"total": 1,
+					"options": [
+						"str",
+						"int",
+						"cha"
+					],
+					"base": []
+				},
+				"id": "DS7Z4ouXMDapndLz",
+				"name": "Leader",
+				"img": "",
+				"type": "ability",
+				"config": {
+					"abilities": {
+						"base": [],
+						"options": [
+							"str",
+							"int",
+							"cha"
+						],
+						"total": 1
+					},
+					"bonus": "1",
+					"context": {
+						"types": [
+							"base"
+						],
+						"requiresProficiency": false,
+						"default": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				}
+			},
+			"PslGVsQSaKa1Ie3X": {
+				"id": "PslGVsQSaKa1Ie3X",
+				"label": "",
+				"name": "Leader",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "skillSpecialty",
+				"grantType": "skillSpecialty",
+				"config": {
+					"specialties": {
+						"base": [],
+						"options": [],
+						"total": 1
+					},
+					"skill": "acr",
+					"selectionType": "pool",
+					"pool": {
+						"count": 2,
+						"proficientOnly": true
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "skillSpecialty",
+					"selected": [],
+					"total": 0,
+					"skill": "",
+					"pool": []
+				},
+				"specialties": {
+					"base": [],
+					"options": [],
+					"total": 0
+				},
+				"skill": ""
+			},
+			"48CSUjHuS1sDRWXE": {
+				"id": "48CSUjHuS1sDRWXE",
+				"label": "",
+				"name": "Leader",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.ml9ls27u9ncms8ko"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
+		"prerequisite": "8 levels in marshal, Director feat, no levels in non-marshal classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"int",
+			"cha"
+		],
+		"featClasses": [
+			"marshal",
+			"marshalrevised"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "second",
+		"hidden": false,
+		"synergy": "Director"
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796919843841,
+		"modifiedTime": 1796931290967,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "x4PdZvmCXtk8yGtB"
+}

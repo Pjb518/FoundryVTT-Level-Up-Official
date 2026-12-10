@@ -1,0 +1,291 @@
+{
+	"folder": null,
+	"name": "Gunhand",
+	"type": "feature",
+	"img": "icons/weapons/guns/gun-pistol-wood.webp",
+	"system": {
+		"description": "<p>You have become an even better shot than you already were, and you have also gotten better at staying on the move in a fight. You gain the following benefits:</p><ul><li><p>Your Dexterity, Intelligence, or Wisdom increases by 1, to a maximum of 20.</p></li><li><p>Choose a second @UUID[Compendium.a5e.a5e-class-features.Item.NLonu2zN9M2eqp9x]{Fighting Style }from the list available to the gunslinger class. You gain the benefits of the chosen fighting style.</p></li><li><p>You gain proficiency with your choice of the Acrobatics or Athletics skill. If you are already proficient with both, choose one to gain an expertise die instead.</p></li><li><p>When you are wielding a firearm that is loaded and able to fire, you can make opportunity attacks against a creature that moves through a space within 10 feet of you with the firearm. You do not suffer disadvantage for making ranged attacks against adjacent creatures when making an opportunity attack this way.</p></li><li><p>You treat any firearm you wield as if its short and long ranges were increased by 20 and 40 feet, respectively. This replaces (and does not stack with) the bonus from Volleyer.</p></li></ul>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {
+			"FSVILIZ1XosJxTNi": {
+				"grantType": "ability",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Gunhand",
+				"bonus": "1",
+				"context": {
+					"types": [
+						"base"
+					],
+					"requiresProficiency": false,
+					"default": true
+				},
+				"abilities": {
+					"total": 1,
+					"options": [
+						"dex",
+						"int",
+						"wis"
+					],
+					"base": []
+				},
+				"img": "",
+				"id": "FSVILIZ1XosJxTNi",
+				"name": "Gunhand",
+				"type": "ability",
+				"config": {
+					"abilities": {
+						"base": [],
+						"options": [
+							"dex",
+							"int",
+							"wis"
+						],
+						"total": 1
+					},
+					"bonus": "1",
+					"context": {
+						"types": [
+							"base"
+						],
+						"requiresProficiency": false,
+						"default": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				}
+			},
+			"ROYlmtovoYRsoPOF": {
+				"grantType": "proficiency",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Gunhand",
+				"keys": {
+					"base": [],
+					"options": [
+						"acr",
+						"ath"
+					],
+					"total": 1
+				},
+				"proficiencyType": "skill",
+				"id": "ROYlmtovoYRsoPOF",
+				"name": "Gunhand",
+				"img": "",
+				"type": "proficiency",
+				"config": {
+					"keys": {
+						"base": [],
+						"options": [
+							{
+								"count": 1,
+								"candidates": [
+									"skill:acr",
+									"skill:ath"
+								]
+							}
+						]
+					},
+					"isExpertise": false,
+					"upgradeToExpertise": true
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"isExpertise": false
+			},
+			"9AOOg7NCjoiUEGcy": {
+				"id": "9AOOg7NCjoiUEGcy",
+				"label": "Fighting Style",
+				"name": "Gunhand",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "feature",
+				"grantType": "feature",
+				"config": {
+					"selectionType": "limited",
+					"features": {
+						"base": [],
+						"options": [
+							{
+								"uuid": "Compendium.a5e.a5e-class-features.Item.jaVJnfDvsi8Vfs0y",
+								"limitedReselection": true,
+								"selectionLimit": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-class-features.Item.EsSXycitVshVxPwK",
+								"limitedReselection": true,
+								"selectionLimit": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-class-features.Item.Zfqdf4U85Sni4kdN",
+								"limitedReselection": true,
+								"selectionLimit": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-class-features.Item.29C7m17ubJYKE5j9",
+								"limitedReselection": true,
+								"selectionLimit": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-class-features.Item.mSsnhlr1dGppl2gv",
+								"limitedReselection": true,
+								"selectionLimit": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-class-features.Item.9uGit7x5WLKjC7Lr",
+								"limitedReselection": true,
+								"selectionLimit": 1
+							},
+							{
+								"uuid": "Compendium.a5e.a5e-class-features.Item.v5WOyiZP732b8zj9",
+								"limitedReselection": true,
+								"selectionLimit": 1
+							}
+						],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				},
+				"features": {
+					"base": [],
+					"options": [
+						{
+							"uuid": "Compendium.a5e-martial-artistry.class-features.Item.X862fsTTEWF9lhSD",
+							"limitedReselection": true,
+							"selectionLimit": 1
+						},
+						{
+							"uuid": "Compendium.a5e-martial-artistry.class-features.Item.va23JUnlzMw99j4j",
+							"limitedReselection": true,
+							"selectionLimit": 1
+						},
+						{
+							"uuid": "Compendium.a5e-martial-artistry.class-features.Item.arRMOFTDE8wjhnJv",
+							"limitedReselection": true,
+							"selectionLimit": 1
+						},
+						{
+							"uuid": "Compendium.a5e-martial-artistry.class-features.Item.PpyldIuJXPwn6bme",
+							"limitedReselection": true,
+							"selectionLimit": 1
+						},
+						{
+							"uuid": "Compendium.a5e-martial-artistry.class-features.Item.X75EWlTaNMbtbJlv",
+							"limitedReselection": true,
+							"selectionLimit": 1
+						},
+						{
+							"uuid": "Compendium.a5e-martial-artistry.class-features.Item.Lo3fNYyrv4yPbtx5",
+							"limitedReselection": true,
+							"selectionLimit": 1
+						},
+						{
+							"uuid": "Compendium.a5e-martial-artistry.class-features.Item.hUl0WhHMydHYREOm",
+							"limitedReselection": true,
+							"selectionLimit": 1
+						}
+					],
+					"total": 1
+				}
+			}
+		},
+		"prerequisite": "8 levels in gunslinger, Volleyer feat, no levels in non-gunslinger classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"dex",
+			"int",
+			"wis"
+		],
+		"featClasses": [
+			"gunslinger"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "second",
+		"hidden": false,
+		"synergy": "Volleyer"
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796916771733,
+		"modifiedTime": 1796931290968,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "SwzUmwjhlhSdbAYm"
+}

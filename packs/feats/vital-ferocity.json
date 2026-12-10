@@ -1,0 +1,308 @@
+{
+	"folder": null,
+	"name": "Vital Ferocity",
+	"type": "feature",
+	"img": "icons/skills/wounds/blood-spurt-spray-red.webp",
+	"system": {
+		"description": "<p>Your mastery of the supernatural blood in your veins exceeds that of almost all other bloodblades, and just wounding you while you are in blood frenzy carries its own risks for the attacker. You gain the following benefits:</p><ul><li><p>Your Dexterity, Constitution, or Intelligence increases by 1, to a maximum of 20.</p></li><li><p>When you take piercing or slashing damage from an adjacent creature while in @UUID[Compendium.a5e.a5e-class-features.Item.Zy5SjEocWsJaxdiy]{Blood Frenzy}, the creature is splashed with magically-charged blood and suffers [[/r 1d8]] points of the same type of damage your @UUID[Compendium.a5e.a5e-class-features.Item.t4fBlBaiSejL8KVX]{Sanguine Transference} deals.</p></li><li><p>While you are in Blood Frenzy, your senses become preternaturally sharp. You can take the @UUID[Compendium.a5e.a5e-interactions.Item.dc1HUU3mHT3PlChY]{Search} action as a bonus action and you have advantage on Perception checks.</p></li><li><p>When your blood frenzy ends for any reason other than you dropping to 0 hit points, you immediately recover hit points equal to 2d8 + your Constitution modifier.</p></li></ul><p>Once you have taken this feat, you can no longer gain levels in non-bloodblade classes.</p>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {
+			"wvqloqmgeNn4ZgKn": {
+				"name": "Damage on Hit While Frenzied",
+				"id": "wvqloqmgeNn4ZgKn",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/skills/wounds/blood-spurt-spray-red.webp",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"consumers": {},
+				"prompts": {},
+				"ranges": {},
+				"rolls": {
+					"p33AOiLFixfXs1ca": {
+						"type": "damage",
+						"default": true,
+						"canCrit": true,
+						"critBonus": "",
+						"damageType": "",
+						"formula": "1d8",
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": "",
+						"die": {
+							"modifiers": []
+						}
+					}
+				},
+				"target": {
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				}
+			},
+			"b4fGmDaoFStkxZXp": {
+				"name": "Recovery After Frenzy",
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"consumers": {},
+				"prompts": {},
+				"ranges": {},
+				"rolls": {
+					"j76E8xv2a2McOEr3": {
+						"type": "healing",
+						"default": true,
+						"formula": "2d8 + @con.mod",
+						"healingType": "healing",
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": "",
+						"die": {
+							"modifiers": []
+						}
+					}
+				},
+				"target": {
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				}
+			}
+		},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {
+			"2z2YpT0AMyIKpo7P": {
+				"grantType": "ability",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Vital Ferocity",
+				"bonus": "1",
+				"abilities": {
+					"total": 1,
+					"options": [
+						"dex",
+						"con",
+						"int"
+					],
+					"base": []
+				},
+				"context": {
+					"types": [
+						"base"
+					],
+					"requiresProficiency": false,
+					"default": true
+				},
+				"id": "2z2YpT0AMyIKpo7P",
+				"name": "Vital Ferocity",
+				"img": "",
+				"type": "ability",
+				"config": {
+					"abilities": {
+						"base": [],
+						"options": [
+							"dex",
+							"con",
+							"int"
+						],
+						"total": 1
+					},
+					"bonus": "1",
+					"context": {
+						"types": [
+							"base"
+						],
+						"requiresProficiency": false,
+						"default": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				}
+			}
+		},
+		"prerequisite": "12 levels in bloodblade, Sanguine Dabbler feat, Essence Borrower feat, no levels in non-bloodblade classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"dex",
+			"con",
+			"int"
+		],
+		"featClasses": [
+			"bloodblade"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "third",
+		"hidden": false,
+		"synergy": "Sanguine Dabbler"
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796915463015,
+		"modifiedTime": 1796931290966,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "nanrRFdUh9K56BsU"
+}

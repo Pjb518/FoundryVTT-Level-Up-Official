@@ -1,0 +1,236 @@
+{
+	"folder": null,
+	"name": "Battle Syringe",
+	"type": "object",
+	"img": "icons/magic/fire/projectile-needles-salvo-red.webp",
+	"system": {
+		"description": "<p>When you score a critical hit or, if wielding it two-handed, on any hit, you can use your bonus action to drain fluids from the target. The target takes an additional 1d8 points of necrotic damage and you capture a pint of its blood or other vital fluids in the syringe. You cannot use this draining feature until you flush the fluids from the tube (can be done as a bonus action). Creatures without blood or similar vital fluids are immune to this additional necrotic damage.</p>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {
+			"D3oI79ka4DWCPTrM": {
+				"name": "Battle Syringe",
+				"activation": {
+					"cost": 0,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": ""
+				},
+				"area": {
+					"shape": "",
+					"size": "",
+					"placeTemplate": false,
+					"quantity": 1
+				},
+				"target": {
+					"quantity": 1,
+					"type": "creatureObject",
+					"scaling": {}
+				},
+				"rolls": {
+					"sz34o0lZChAfzq92": {
+						"bonus": "",
+						"critThreshold": 20,
+						"type": "attack",
+						"attackType": "meleeWeaponAttack",
+						"ability": "default",
+						"proficient": true,
+						"default": true,
+						"label": ""
+					},
+					"avEzM2ldJEDhQEPF": {
+						"canCrit": true,
+						"damageType": "piercing",
+						"formula": "1d6 + @finesse.mod",
+						"type": "damage",
+						"label": "One-Handed",
+						"default": false,
+						"critBonus": "",
+						"scaling": {}
+					},
+					"I2YLTXoFuKJbZoVE": {
+						"canCrit": true,
+						"damageType": "piercing",
+						"formula": "1d8 + @finesse.mod",
+						"type": "damage",
+						"label": "Two-Handed",
+						"default": false,
+						"critBonus": "",
+						"scaling": {}
+					}
+				},
+				"consumers": {},
+				"prompts": {},
+				"id": "D3oI79ka4DWCPTrM",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/fire/projectile-needles-salvo-red.webp",
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0
+					}
+				}
+			},
+			"JMcDFr5APF7vVD5T": {
+				"name": "Drain Fluids",
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "bonusAction",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": "0"
+				},
+				"effects": [],
+				"macro": "",
+				"consumers": {},
+				"prompts": {},
+				"ranges": {},
+				"rolls": {
+					"573ZJkaVNnnrwdQE": {
+						"type": "damage",
+						"default": true,
+						"canCrit": true,
+						"critBonus": "",
+						"damageType": "necrotic",
+						"formula": "1d8",
+						"scaling": {},
+						"label": ""
+					}
+				},
+				"target": {
+					"quantity": 1,
+					"scaling": {},
+					"type": "creatureObject"
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0
+					}
+				}
+			}
+		},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0
+			}
+		},
+		"ammunitionProperties": [],
+		"armorCategory": "",
+		"armorMods": [],
+		"armorProperties": [],
+		"attuned": false,
+		"attunementHint": "",
+		"bulky": false,
+		"breakerProperties": [],
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerId": "",
+		"craftingComponents": "",
+		"damagedState": 0,
+		"defensiveProperties": "medium",
+		"energyProperties": "",
+		"equippedState": 0,
+		"flaws": [],
+		"items": {},
+		"implant": false,
+		"materialProperties": [],
+		"modPorts": "",
+		"mounted": [],
+		"objectType": "weapon",
+		"plotItem": false,
+		"price": {
+			"value": 0,
+			"denomination": "gp",
+			"special": ""
+		},
+		"proficient": false,
+		"quantity": 1,
+		"rarity": "mundane",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"requiresAttunement": false,
+		"shieldCategory": "",
+		"shieldProperties": [],
+		"supply": false,
+		"techLevel": "archaic",
+		"unidentified": false,
+		"unidentifiedDescription": "",
+		"unidentifiedName": "",
+		"versatile": "d8",
+		"weaponAugments": [],
+		"weaponProperties": [
+			"finesse",
+			"defensive",
+			"versatile"
+		],
+		"weight": 0
+	},
+	"effects": [],
+	"flags": {},
+	"_stats": {
+		"compendiumSource": null,
+		"duplicateSource": null,
+		"coreVersion": "12.343",
+		"systemId": "a5e",
+		"systemVersion": "1.0.13",
+		"createdTime": 1761008347870,
+		"modifiedTime": 1761008347870,
+		"lastModifiedBy": "Glw114cHAVexdKTu"
+	},
+	"_id": "q6orML1sFjGUS97C",
+	"sort": 0
+}

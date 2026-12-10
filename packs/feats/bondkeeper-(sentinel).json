@@ -1,0 +1,233 @@
+{
+	"name": "Bondkeeper (Sentinel)",
+	"type": "feature",
+	"img": "icons/skills/social/diplomacy-unity-alliance.webp",
+	"system": {
+		"description": "<p>You and your companion make a better team than even most sentinels and their companions, and you coordinate your efforts especially well. You gain the following benefits:</p><ul><li><p>Your Strength, Constitution, or Charisma increases by 1, to a maximum of 20.</p></li><li><p>You gain proficiency with your choice of Deception, Intimidation, or Persuasion. If you are already proficient with all three, choose one to gain an expertise die instead.</p></li><li><p>Your sentinel companion becomes more versatile. Consult the list below - your sentinel companion gains two of the items from the list associated with its type.</p><ul><li><p><strong>Acolyte:</strong> Religion skill, medicine skill, medium armor and shields, @UUID[Compendium.a5e.a5e-spells.Item.eiek2vbzwijd0qac]{Thaumaturgy} cantrip</p></li><li><p><strong>Construct:</strong> Proficiency with one martial weapon (can be chosen twice), smith’s tools, proficiency with shields</p></li><li><p><strong>Cultist:</strong> Arcana skill, religion skill, @UUID[Compendium.a5e.a5e-spells.Item.z1ecx6kweubsvogl]{Otherworldliness} cantrip, alchemist’s supplies</p></li><li><p><strong>Fey:</strong> Deception skill, Persuasion skill, @UUID[Compendium.a5e.a5e-spells.Item.uyp8lageqgau1a4h]{Friends} cantrip, @UUID[Compendium.a5e.a5e-spells.Item.4oruofw2q7gso9hq]{Minor Illusion} cantrip</p></li><li><p><strong>Hedge Wizard:</strong> Arcana skill, Nature skill, @UUID[Compendium.a5e.a5e-spells.Item.5o1rvwzxmsh5ji9i]{Druidcraft} cantrip, alchemist’s supplies</p></li><li><p><strong>Hunter:</strong> Nature skill, Stealth skill, Survival skill, herbalism kit</p></li><li><p><strong>Apprentice Mage:</strong> Arcana skill, alchemist’s supplies, @UUID[Compendium.a5e.a5e-spells.Item.uy8he1yquaiym6y8]{Prestidigitation} cantrip, @UUID[Compendium.a5e.a5e-spells.Item.bqavvq6ju5ti8hr3]{Light} cantrip</p></li><li><p><strong>Scoundrel:</strong> Deception skill, Sleight of Hand skill, Stealth skill, thieves’ tools</p></li><li><p><strong>Squire:</strong> Smith’s tools, sewing kit, proficiency with one martial weapon, proficiency with heavy armor</p></li><li><p><strong>Undead:</strong> Religion skill, Intimidation skill, poisoner’s kit, proficiency with one martial weapon</p></li></ul></li><li><p>You and your sentinel companion each gain an expertise die on checks to stabilize the other.</p></li><li><p>You gain proficiency with the Sanguine Knot combat tradition or a different combat tradition available to the sentinel class if you are already proficient with it. You learn a Sanguine Knot maneuver of a degree you could learn. It does not count against your maneuvers known.</p></li></ul>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 0,
+			"max": "",
+			"per": "",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {
+			"wewdGnY0Rvdl2u65": {
+				"grantType": "ability",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Bondkeeper",
+				"bonus": "1",
+				"context": {
+					"types": [
+						"base"
+					],
+					"requiresProficiency": false,
+					"default": true
+				},
+				"abilities": {
+					"total": 1,
+					"options": [
+						"str",
+						"con",
+						"cha"
+					],
+					"base": []
+				},
+				"img": "",
+				"id": "wewdGnY0Rvdl2u65",
+				"name": "Bondkeeper",
+				"type": "ability",
+				"config": {
+					"abilities": {
+						"base": [],
+						"options": [
+							"str",
+							"con",
+							"cha"
+						],
+						"total": 1
+					},
+					"bonus": "1",
+					"context": {
+						"types": [
+							"base"
+						],
+						"requiresProficiency": false,
+						"default": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				}
+			},
+			"0m8yaXav4ioGvEjH": {
+				"grantType": "proficiency",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Skill Proficiency",
+				"keys": {
+					"base": [],
+					"options": [
+						"dec",
+						"itm",
+						"per"
+					],
+					"total": 1
+				},
+				"proficiencyType": "skill",
+				"img": "",
+				"isExpertise": false,
+				"id": "0m8yaXav4ioGvEjH",
+				"name": "Bondkeeper",
+				"type": "proficiency",
+				"config": {
+					"keys": {
+						"base": [
+							"tradition:sanguineKnot"
+						],
+						"options": [
+							{
+								"count": 1,
+								"candidates": [
+									"skill:dec",
+									"skill:itm",
+									"skill:per"
+								]
+							}
+						]
+					},
+					"isExpertise": false,
+					"upgradeToExpertise": true
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				}
+			},
+			"NQK29rWM0p5OOLee": {
+				"id": "NQK29rWM0p5OOLee",
+				"label": "",
+				"name": "Bondkeeper",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "maneuver",
+				"grantType": "maneuver",
+				"config": {
+					"selectionType": "pool",
+					"maneuvers": {
+						"base": [],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {
+							"maneuverTraditions": {
+								"inclusive": [
+									"sanguineKnot"
+								],
+								"inclusiveMode": 0,
+								"exclusive": [],
+								"exclusiveMode": 0
+							}
+						}
+					},
+					"changes": null,
+					"consumerData": {
+						"type": "exertionDefault",
+						"exertionAmount": null,
+						"recover": "longRest",
+						"value": ""
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
+		"prerequisite": "4 levels in sentinel, no levels in non-sentinel classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"con",
+			"cha"
+		],
+		"featClasses": [
+			"sentinel"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "first",
+		"hidden": false,
+		"synergy": "Bondkeeper"
+	},
+	"effects": [],
+	"folder": null,
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796930299265,
+		"modifiedTime": 1796931290964,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "zLyewraKEEqzd59j"
+}

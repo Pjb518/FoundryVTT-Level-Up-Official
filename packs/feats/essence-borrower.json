@@ -1,0 +1,251 @@
+{
+	"folder": null,
+	"name": "Essence Borrower",
+	"type": "feature",
+	"img": "icons/skills/wounds/blood-spurt-spray-red.webp",
+	"system": {
+		"description": "<p>You have learned to control your supernatural blood a little better and even to use it outside your body as an improvised munition. You gain the following benefits:</p><ul><li><p>When you enter blood frenzy, if the target of your frenzy is a creature that is friendly to you, you can make a second Wisdom save to pick another creature you can reach by moving up to half your movement speed instead. If you succeed on the save, you immediately move next to the new target. Any attacks of opportunity you provoke while moving to the new target have advantage, as defense is the furthest thing from your mind. On a failed save, you attack your original target as normal.</p></li><li><p>As part of a short rest, you can use @UUID[Compendium.a5e.a5e-adventuring-gear.Item.d8aj2xoatccd71ce]{Alchemist’s Supplies} and some of your supernatural blood to make a bomb. If you do, your hit point maximum is lowered by 2 until you finish a long rest. The bomb is a thrown weapon with a range of 60 feet and it deals [[/r 3d6]] points of the same type of damage as your @UUID[Compendium.a5e.a5e-class-features.Item.t4fBlBaiSejL8KVX]{Sanguine Transference}. The bombs made with this benefit last indefinitely, but you can only have a number of them equal to half your proficiency bonus in existence at a time. If you try to make an additional bomb when you are at your maximum, you still suffer the hit point reduction, but your oldest bomb turns into inert, worthless sludge. The bombs are tied to your essence and only work for you.</p></li><li><p>You gain proficiency with one of the following exotic weapons: battle syringe, flagellant’s scourge, or lotus-blade staff.</p></li><li><p>You gain proficiency with smith’s tools, or an expertise die if you are already proficient.</p></li></ul><p></p>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {
+			"jf93X3kKdmATBuDI": {
+				"name": "Essence Borrower",
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"wci0EhMqI8BncsKx"
+				],
+				"macro": "",
+				"consumers": {
+					"mTjUJPziI96jnIbl": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 1,
+			"max": "1",
+			"per": "shortRest",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {
+			"UiVNb9pt2uDcCb4C": {
+				"grantType": "proficiency",
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"label": "Essence Borrower",
+				"keys": {
+					"base": [
+						"smithsTools"
+					],
+					"options": [],
+					"total": 0
+				},
+				"proficiencyType": "tool",
+				"id": "UiVNb9pt2uDcCb4C",
+				"name": "Essence Borrower",
+				"img": "",
+				"type": "proficiency",
+				"config": {
+					"keys": {
+						"base": [
+							"tool:smithsTools"
+						],
+						"options": [
+							{
+								"count": 1,
+								"candidates": [
+									"weapon:battleSyringe",
+									"weapon:flagellantsScourge",
+									"weapon:lotusBladeStaff"
+								]
+							}
+						]
+					},
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"isExpertise": false
+			}
+		},
+		"prerequisite": "8 levels in bloodblade, Sanguine Dabbler feat, no levels in non-bloodblade classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"none"
+		],
+		"featClasses": [
+			"bloodblade"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "second",
+		"hidden": false,
+		"synergy": "Sanguine Dabbler"
+	},
+	"effects": [
+		{
+			"name": "Essence Borrower",
+			"img": "icons/skills/wounds/blood-spurt-spray-red.webp",
+			"origin": "Item.gA1sbXuuplMQgozU",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": true,
+				"changes": [
+					{
+						"key": "system.attributes.hp.max",
+						"type": "subtract",
+						"value": 2,
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "wci0EhMqI8BncsKx",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<p>Hit point maximum is lowered by 2 until you finish a long rest.</p>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.4",
+				"createdTime": 1796856728235,
+				"modifiedTime": 1796856776490,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796856457961,
+		"modifiedTime": 1796931290966,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "gA1sbXuuplMQgozU"
+}

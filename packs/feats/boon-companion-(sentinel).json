@@ -1,0 +1,423 @@
+{
+	"name": "Boon Companion (Sentinel)",
+	"type": "feature",
+	"img": "icons/skills/social/diplomacy-unity-alliance.webp",
+	"system": {
+		"description": "<p>You and your companion have practiced some teamwork tactics together and you are constantly learning from each other. You gain the following benefits:</p><ul><li><p>Your sentinel companion learns an additional language you know. </p></li><li><p>If you and your sentinel companion are within (5 x your proficiency bonus) feet of each other, you both gain an expertise die to Perception and Insight checks.</p></li><li><p>You and your sentinel companion have learned some reliable basic tactics you can use together in combat. At the start of each of your turns, choose one of the following options. It lasts until the beginning of your next turn:</p><ul><li><p><em><strong>Maneuvering:</strong></em> you and your sentinel companion each gain a 5-foot bonus to your movement speed. Additionally, you can both take the Dash action as a bonus action, and attacks of opportunity you provoke have disadvantage.</p></li><li><p><em><strong>Offense:</strong></em> Whenever you or your sentinel companion rolls damage, you can reroll a number of 1s on the initial damage roll equal to your proficiency bonus. You must keep the new roll(s), even if the result is 1 again.</p></li><li><p><em><strong>Dig in:</strong></em> you and your sentinel companion each gain a +1 bonus to your AC, but your speeds decrease by 10 feet. </p></li></ul></li></ul>",
+		"favorite": false,
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {
+				"schema": null
+			}
+		},
+		"secretDescription": "",
+		"source": "singleClassSynergyFrontlineFury",
+		"actions": {
+			"kjdtbFFODNsmuyET": {
+				"name": "Maneuvering",
+				"consumers": {
+					"slHz7h4k7SwQ7yiz": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "kjdtbFFODNsmuyET",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/skills/social/diplomacy-unity-alliance.webp",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"i61HPfLmtVzBduKJ"
+				],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				}
+			},
+			"1MopiaLbTEr3cmal": {
+				"name": "Offense",
+				"consumers": {
+					"lKs4shGIvW6gu2rG": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "1MopiaLbTEr3cmal",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/skills/social/diplomacy-unity-alliance.webp",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				}
+			},
+			"eTuE5ZnJchC8y1F8": {
+				"name": "Dig in",
+				"consumers": {
+					"uzyQJMEWj6uAOWhF": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"DR9gVFPgH79Za9v4"
+				],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				}
+			}
+		},
+		"ac": {
+			"baseFormula": "",
+			"formula": "",
+			"grantsDisadvantage": false,
+			"maxDex": 0,
+			"minStr": 0,
+			"mode": 2,
+			"requiresNoShield": false,
+			"requiresUnarmored": false
+		},
+		"uses": {
+			"value": 1,
+			"max": "1",
+			"per": "round",
+			"recharge": {
+				"formula": "",
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
+			}
+		},
+		"class": "",
+		"classes": "",
+		"concentration": false,
+		"featureType": "feat",
+		"grants": {},
+		"prerequisite": "8 levels in sentinel, Bondkeeper feat, no levels in non-sentinel classes at time of feat acquisition",
+		"requiresBloodied": false,
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"none"
+		],
+		"featClasses": [
+			"sentinel"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "second",
+		"hidden": false,
+		"synergy": "Bondkeeper"
+	},
+	"effects": [
+		{
+			"origin": "Item.TMNthvooFE69ufKr",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": true,
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {
+						"schema": null
+					}
+				},
+				"changes": [
+					{
+						"key": "system.attributes.movement.walk.distance",
+						"value": 5,
+						"priority": null,
+						"type": "add",
+						"phase": "initial"
+					}
+				]
+			},
+			"name": "Maneuvering",
+			"img": "icons/skills/social/diplomacy-unity-alliance.webp",
+			"_id": "i61HPfLmtVzBduKJ",
+			"type": "base",
+			"disabled": false,
+			"duration": {
+				"value": 1,
+				"units": "rounds",
+				"expiry": "turnStart",
+				"expired": false
+			},
+			"description": "<p>You and your sentinel companion each gain a 5-foot bonus to your movement speed. Additionally, you can both take the Dash action as a bonus action, and attacks of opportunity you provoke have disadvantage.</p>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"sort": 0,
+			"flags": {
+				"a5e": {
+					"duration": {
+						"type": "rounds",
+						"unit": "minutes"
+					}
+				}
+			},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.4",
+				"createdTime": 1796931299902,
+				"modifiedTime": 1796931299997,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			},
+			"folder": null,
+			"start": null,
+			"showIcon": 1
+		},
+		{
+			"origin": "Item.TMNthvooFE69ufKr",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": true,
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {
+						"schema": null
+					}
+				},
+				"changes": [
+					{
+						"key": "system.attributes.ac.changes.bonuses.value",
+						"value": 1,
+						"priority": null,
+						"type": "add",
+						"phase": "initial"
+					},
+					{
+						"key": "system.attributes.movement.walk.distance",
+						"value": 10,
+						"priority": null,
+						"type": "subtract",
+						"phase": "initial"
+					}
+				]
+			},
+			"name": "Dig in",
+			"img": "icons/skills/social/diplomacy-unity-alliance.webp",
+			"_id": "DR9gVFPgH79Za9v4",
+			"type": "base",
+			"disabled": false,
+			"duration": {
+				"value": 1,
+				"units": "rounds",
+				"expiry": "turnStart",
+				"expired": false
+			},
+			"description": "<p>You and your sentinel companion each gain a +1 bonus to your AC, but your speeds decrease by 10 feet.</p>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"sort": 0,
+			"flags": {
+				"a5e": {
+					"duration": {
+						"type": "rounds",
+						"unit": "minutes"
+					}
+				}
+			},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.4",
+				"createdTime": 1796931299902,
+				"modifiedTime": 1796931299998,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			},
+			"folder": null,
+			"start": null,
+			"showIcon": 1
+		}
+	],
+	"folder": null,
+	"flags": {},
+	"_stats": {
+		"coreVersion": "14.370",
+		"systemId": "a5e",
+		"systemVersion": "1.5.4",
+		"createdTime": 1796931299902,
+		"modifiedTime": 1796931360722,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "TMNthvooFE69ufKr"
+}
