@@ -12,6 +12,12 @@ class BaseDie extends terms.Die {
 		maximize: 'maximize',
 	};
 
+	override get expression(): string {
+		const { unexpandedNumber } = this.options;
+		if (unexpandedNumber === undefined) return super.expression;
+		return super.expression.replace(/^\d+/, String(unexpandedNumber));
+	}
+
 	async maximize(modifier: string) {
 		for (const r of this.results) {
 			if (r.result !== this.faces) {
@@ -65,6 +71,7 @@ class BaseDie extends terms.Die {
 		const adv = token.toLowerCase() === 'adv';
 		const size = this.number;
 		this._number = (count + 1) * size;
+		this.options.unexpandedNumber = size;
 		this.options.pending ??= {};
 		this.options.pending.rollMode = { adv, count, size };
 	}
@@ -110,6 +117,7 @@ class BaseDie extends terms.Die {
 
 declare namespace BaseDie {
 	interface Options extends terms.DiceTerm.Options {
+		unexpandedNumber?: number;
 		pending?: { rollMode?: { adv: boolean; count: number; size: number } };
 	}
 }

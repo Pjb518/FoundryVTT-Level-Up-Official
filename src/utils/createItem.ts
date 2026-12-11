@@ -32,26 +32,9 @@ function createInteraction(type) {
 }
 
 function createManuever(type) {
-  const system = {
+  return {
     degree: Number(type),
   };
-
-  // Add Exertion Consumer
-  const actions = {
-    [foundry.utils.randomID()]: {
-      name: "Execute",
-      consumers: {
-        [foundry.utils.randomID()]: {
-          resource: "exertion",
-          quantity: 1,
-          type: "resource",
-        },
-      },
-    },
-  };
-
-  system.actions = actions;
-  return system;
 }
 
 function createHacking() {
