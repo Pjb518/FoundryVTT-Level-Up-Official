@@ -158,6 +158,7 @@
 </button>
 
 <style lang="scss">
+  @use "../../scss/base/functions";
   .status-effects-container {
     display: grid;
     grid-template-columns: repeat(3, minmax(8em, 1fr));

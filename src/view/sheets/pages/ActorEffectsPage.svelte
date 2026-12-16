@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { scss } from "svelte-preprocess";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { createEffect } from "#utils/createActiveEffect.ts";
   import { filterEffects } from "#utils/view/filterEffects.ts";
