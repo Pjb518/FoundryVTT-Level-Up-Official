@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   type Props = {
     summaryData: Record<string, any>;
@@ -134,7 +133,7 @@
         {#if summaryData[field]}
           <li>
             <span class="a5e-summary__field-header">
-              {localize(label)}:
+              {_loc(label)}:
             </span>
             {summaryData[field]}
           </li>

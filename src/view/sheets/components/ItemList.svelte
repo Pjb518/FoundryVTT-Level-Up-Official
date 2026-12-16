@@ -3,7 +3,6 @@
   import { slide } from "svelte/transition";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import type { Action } from "#types/action.d.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import { getSummaryData } from "#utils/summaries/getSummaryData.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
   import Self from "./ItemList.svelte";
@@ -76,7 +75,7 @@
           relativeTo: item,
           rollData: actor?.getRollData(item) ?? {},
         },
-      )) ?? localize("A5E.NoDescription");
+      )) ?? _loc("A5E.NoDescription");
 
     return data;
   }
@@ -224,7 +223,7 @@
   <div class="description-wrapper" transition:slide|local>
     {#if !isGM && item.reactive.type === "object" && itemStore.unidentified}
       {@html itemStore.unidentifiedDescription ??
-        localize("A5E.NoUnidentifiedDescription")}
+        _loc("A5E.NoUnidentifiedDescription")}
     {:else}
       {#if Object.values(summaryData).some(Boolean)}
         <ItemSummary {summaryData} --margin-bottom="0.375rem" />

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
   import Checkbox from "#view/snippets/Checkbox.svelte";
@@ -151,12 +150,12 @@
           selected={damageBonus.damageType === "null" ||
             damageBonus.damageType === null}
         >
-          {localize("A5E.None") as string}
+          {_loc("A5E.None") as string}
         </option>
 
         {#each Object.entries(damageTypes) as [key, name] (key)}
           <option value={key} selected={damageBonus.damageType === key}>
-            {localize(name as string)}
+            {_loc(name as string)}
           </option>
         {/each}
       </select>

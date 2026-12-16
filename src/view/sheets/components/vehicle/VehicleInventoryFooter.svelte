@@ -2,7 +2,6 @@
   import { getContext } from "svelte";
   import evaluateMathExpression from "#utils/evaluateMathExpression.ts";
   import { getVehicleCapacity } from "#utils/getVehicleCapacity.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import ActorItemWeightTrack from "../actor/ActorItemWeightTrack.svelte";
@@ -34,9 +33,9 @@
   let totalSupply = $derived(actorStore.supply + supplyItems);
   let capacity = $derived(getVehicleCapacity(actor.reactive));
   let supplyTooltip = $derived(
-    `${localize("A5E.vehicle.maxSupply")}: ${capacity.supply}`,
+    `${_loc("A5E.vehicle.maxSupply")}: ${capacity.supply}`,
   );
-  let bulkyTooltip = $derived(`${localize("A5E.vehicle.maxBulky")}: ${capacity.bulky}`);
+  let bulkyTooltip = $derived(`${_loc("A5E.vehicle.maxBulky")}: ${capacity.bulky}`);
   let flags = $derived(actor.flags?.a5e ?? {});
 
   let currency: Record<string, number> = $derived(
@@ -116,7 +115,7 @@
           class="a5e-vehicle-footer__currency-label"
           for="{actor.id}-currency-{label}"
         >
-          {localize(label)}
+          {_loc(label)}
         </label>
 
         <input

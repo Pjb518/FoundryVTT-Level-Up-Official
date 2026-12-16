@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 import { constructRollFormula } from '../dice/constructRollFormula.ts';
 
 export default class HitDiceManager {
@@ -269,7 +268,7 @@ export default class HitDiceManager {
 			roll = await new CONFIG.Dice.BaseRoll(healFormula).roll();
 		} else roll = await new Roll(sizedFormula, this.#actor.getRollData()).roll();
 
-		const title = localize('A5E.hitDice.chatHeader', {
+		const title = _loc('A5E.hitDice.chatHeader', {
 			dieSize: dieSize.toUpperCase(),
 		});
 		const chatData = {

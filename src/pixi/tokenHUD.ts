@@ -1,6 +1,5 @@
 import { unmount } from 'svelte';
 import { getStaticId } from '#utils/getStaticId.ts';
-import { localize } from '#utils/localization/localize.ts';
 
 /**
  * Extends the Token HUD class to add system specific options

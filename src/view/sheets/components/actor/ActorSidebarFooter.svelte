@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     let actor: any = getContext("actor");
     let actorStore = $derived(actor.reactive.system);
@@ -32,7 +31,7 @@
 {#each footerFields as { label, value, tooltip }}
     <div class="a5e-details-box a5e-actor-footer__shield">
         <label for="" class="a5e-details-box__label">
-            {localize(label)}
+            {_loc(label)}
         </label>
 
         <input

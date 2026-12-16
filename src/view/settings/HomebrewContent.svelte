@@ -7,7 +7,6 @@
     normalizeHomebrewContent,
     removeConfigEntry,
   } from "#utils/applyHomebrewEntries.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import RadioGroup from "#view/snippets/RadioGroup.svelte";
   import Section from "#view/snippets/Section.svelte";
@@ -51,7 +50,7 @@
       const key = label.slugify({ strict: true });
 
       if (!key || existing.has(key.toLowerCase())) {
-        ui.notifications.warn(localize("A5E.settings.homebrewDuplicate", { label }));
+        ui.notifications.warn(_loc("A5E.settings.homebrewDuplicate", { label }));
         continue;
       }
 

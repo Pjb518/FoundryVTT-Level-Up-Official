@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 
 import fields = foundry.data.fields;
 import DataModel = foundry.abstract.DataModel;
@@ -197,7 +196,7 @@ export class AbilityCheckRollData extends DataModel<AbilityCheckRollData.Schema>
 		this.ability ??= 'str';
 
 		if (!this.label) {
-			const label = localize('A5E.rollLabels.specificAbilityCheck', {
+			const label = _loc('A5E.rollLabels.specificAbilityCheck', {
 				ability: CONFIG.A5E.abilities[this.ability],
 			});
 
@@ -268,7 +267,7 @@ export class DamageRollData extends DataModel<DamageRollData.Schema> {
 
 	prepareBaseData() {
 		if (!this.label) {
-			const label = localize('A5E.damage.labels.specific', {
+			const label = _loc('A5E.damage.labels.specific', {
 				damageType: CONFIG.A5E.damageTypes[this.damageType] ?? '',
 			});
 
@@ -319,7 +318,7 @@ export class GenericRollData extends DataModel<GenericRollData.Schema> {
 
 	prepareBaseData() {
 		if (!this.label) {
-			const label = localize('A5E.actions.labels.other');
+			const label = _loc('A5E.actions.labels.other');
 			this.defaultLabel = label;
 		}
 
@@ -364,7 +363,7 @@ export class HealingRollData extends DataModel<HealingRollData.Schema> {
 		this.healingType ??= 'healing';
 
 		if (!this.label) {
-			const label = localize(CONFIG.A5E.healingTypes[this.healingType] ?? '');
+			const label = _loc(CONFIG.A5E.healingTypes[this.healingType] ?? '');
 			this.defaultLabel = label;
 		}
 
@@ -413,7 +412,7 @@ export class SavingThrowRollData extends DataModel<SavingThrowRollData.Schema> {
 		this.ability ??= 'str';
 
 		if (!this.label) {
-			const label = localize('A5E.rollLabels.prompts.savingThrow', {
+			const label = _loc('A5E.rollLabels.prompts.savingThrow', {
 				ability: CONFIG.A5E.abilities[this.ability],
 			});
 
@@ -442,7 +441,7 @@ export class SkillCheckRollData extends DataModel<SkillCheckRollData.Schema> {
 		this.ability ??= 'dex';
 
 		if (!this.label) {
-			const label = localize('A5E.skillLabels.checks.skillSpecific', {
+			const label = _loc('A5E.skillLabels.checks.skillSpecific', {
 				skill: CONFIG.A5E.skills[this.skill],
 			});
 
@@ -470,7 +469,7 @@ export class ToolCheckRollData extends DataModel<ToolCheckRollData.Schema> {
 		this.tool ??= 'airVehicles';
 
 		if (!this.label) {
-			const label = localize('A5E.actions.labels.toolCheckSpecific', {
+			const label = _loc('A5E.actions.labels.toolCheckSpecific', {
 				tool: CONFIG.A5E.toolsFlattened[this.tool],
 			});
 

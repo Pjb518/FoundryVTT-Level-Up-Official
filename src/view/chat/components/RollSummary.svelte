@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { getExpertiseDieSize } from "#utils/getExpertiseDieSize.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import prepareRollTooltip from "#utils/view/cards/cardRollTooltips/prepareRollTooltip.ts";
 
   import DamageButtons from "./DamageButtons.svelte";
@@ -37,7 +36,7 @@
   function getRollModeLabel({ rollMode }) {
     if (!rollMode) return null;
 
-    return localize(
+    return _loc(
       rollMode === 1
         ? "A5E.rollLabels.modes.advantage"
         : "A5E.rollLabels.modes.disadvantage",
@@ -47,7 +46,7 @@
   function getExpertiseLabel({ expertiseDice }) {
     if (!expertiseDice) return null;
 
-    return localize("A5E.expertiseDie.dieSpecific", {
+    return _loc("A5E.expertiseDie.dieSpecific", {
       dieSize: getExpertiseDieSize(expertiseDice),
     });
   }

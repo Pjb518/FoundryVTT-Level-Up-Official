@@ -5,7 +5,6 @@ import { ContainerManager } from '#managers/ContainerManager.ts';
 import { ItemGrantsManager } from '#managers/ItemGrantsManager.ts';
 import { RollStateManager } from '#managers/RollStateManager.ts';
 import type { Action } from '#types/action.d.ts';
-import { localize } from '#utils/localization/localize.ts';
 import { getSummaryData } from '#utils/summaries/getSummaryData.ts';
 import ActionSelectionDialog from '#view/dialogs/action/ActionSelectionDialog.svelte';
 import { ActionActivationDialog } from '#view/dialogs/initializers/ActionActivationDialog.svelte.ts';
@@ -1730,7 +1729,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		if (this.system.featureType === 'driverFeature') {
 			if (this.actor && !this.actor.isVehicle()) {
-				ui.notifications.warn(localize('A5E.vehicle.driverFeatureWarning'));
+				ui.notifications.warn(_loc('A5E.vehicle.driverFeatureWarning'));
 				return false;
 			}
 		}
@@ -1859,7 +1858,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	) {
 		if (foundry.utils.getProperty(data, 'system.featureType') === 'driverFeature') {
 			if (this.actor && !this.actor.isVehicle()) {
-				ui.notifications.warn(localize('A5E.vehicle.driverFeatureWarning'));
+				ui.notifications.warn(_loc('A5E.vehicle.driverFeatureWarning'));
 				return false;
 			}
 		}

@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import { getMaxPreparedSpells } from "#utils/getMaxPreparedSpells.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";

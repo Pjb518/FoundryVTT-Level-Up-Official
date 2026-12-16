@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
 
   type Props = {
     conditionKey: string;
@@ -12,8 +11,8 @@
   let { conditionKey, icon, onUpdateConditionIcon }: Props = $props();
 
   function getConditionName() {
-    if (conditionKey === "dead") return localize("A5E.conditions.dead.name");
-    if (conditionKey === "concentration") return localize("A5E.SpellConcentration");
+    if (conditionKey === "dead") return _loc("A5E.conditions.dead.name");
+    if (conditionKey === "concentration") return _loc("A5E.SpellConcentration");
 
     return conditions[conditionKey] ?? conditionKey;
   }

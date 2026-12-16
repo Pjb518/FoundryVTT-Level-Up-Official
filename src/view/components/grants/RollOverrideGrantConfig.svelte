@@ -1,7 +1,6 @@
 <script lang="ts">
   import { setContext } from "svelte";
   import type { RollOverrideGrant } from "#data/item/Grants/RollOverrideGrant.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -85,7 +84,7 @@
   const rollModes = Object.entries(CONFIG.A5E.rollModes ?? {}).map(
     ([key, value]) => [
       CONFIG.A5E.ROLL_MODE[key.toUpperCase()],
-      localize(value as string),
+      _loc(value as string),
     ],
   );
 

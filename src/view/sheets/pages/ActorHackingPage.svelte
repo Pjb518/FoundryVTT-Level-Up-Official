@@ -3,7 +3,6 @@
 
     import { filterItems } from "#utils/view/filterItems.ts";
     import { usesRequired } from "#utils/view/usesRequired.ts";
-    import { localize } from "#utils/localization/localize.ts";
 
     import UtilityBar from "../../snippets/UtilityBar.svelte";
     import ItemCategory from "../components/ItemCategory.svelte";
@@ -49,7 +48,7 @@
 
 <section class="a5e-page-wrapper a5e-page-wrapper--item-list">
     <ItemCategory
-        label={localize("A5E.hacking.tab")}
+        label={_loc("A5E.hacking.tab")}
         {items}
         {showDescription}
         {showUses}

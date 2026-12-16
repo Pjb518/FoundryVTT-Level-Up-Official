@@ -1,7 +1,6 @@
 <script lang="ts">
   import { setContext } from "svelte";
 
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
@@ -156,13 +155,13 @@
               value={null}
               selected={selectedValue === "null" || selectedValue === null}
             >
-              {localize("A5E.None")}
+              {_loc("A5E.None")}
             </option>
           {/if}
 
           {#each Object.entries(configObject[grantType].selectTypes) as [key, name] (key)}
             <option value={key} selected={selectedValue === key}>
-              {localize(name as string)}
+              {_loc(name as string)}
             </option>
           {/each}
         </select>

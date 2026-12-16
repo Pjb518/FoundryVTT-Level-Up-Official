@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
 
@@ -45,7 +44,7 @@
     {#each footerFields as { label, name, value }}
       <div class="a5e-details-box a5e-actor-footer__shield">
         <label for="" class="a5e-details-box__label">
-          {localize(label)}
+          {_loc(label)}
         </label>
 
         <input

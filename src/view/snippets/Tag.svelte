@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   type Props = {
     active?: boolean;
@@ -126,7 +125,7 @@
       onTagToggleAux(value);
     }}
   >
-    {localize(label)}
+    {_loc(label)}
 
     {#if showIcon}
       <i class="{icon} tag__icon" aria-hidden="true"></i>

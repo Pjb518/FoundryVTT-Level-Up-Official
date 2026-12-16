@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { localize } from "#utils/localization/localize.ts";
 
     type Props = {
         headerButtons?: any[];
@@ -25,7 +24,7 @@
 <section class="a5e-section">
     {#if heading}
         <header class="a5e-section-header {headerClasses}">
-            <h3 class="a5e-section-header__heading">{localize(heading)}</h3>
+            <h3 class="a5e-section-header__heading">{_loc(heading)}</h3>
 
             {#if headerButtons.length}
                 <div class="a5e-section-header__button-wrapper">
@@ -44,9 +43,9 @@
                                 {#if htmlString}
                                     {@html htmlString}
                                 {:else if label}
-                                    {localize(label)}
+                                    {_loc(label)}
                                 {:else}
-                                    {localize("")}
+                                    {_loc("")}
                                 {/if}
                             </button>
                         {/if}
@@ -58,13 +57,13 @@
 
     <div class="a5e-section__body">
         {#if hint}
-            <small class="a5e-section__hint">{localize(hint)}</small>
+            <small class="a5e-section__hint">{_loc(hint)}</small>
         {/if}
 
         {#if showWarning}
             <small class="a5e-section__warning">
                 <i class="icon fa-solid fa-circle-exclamation"></i>
-                {localize(warning)}
+                {_loc(warning)}
             </small>
         {/if}
 

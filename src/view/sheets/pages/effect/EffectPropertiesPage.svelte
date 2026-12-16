@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
     import RadioGroup from "#view/snippets/RadioGroup.svelte";

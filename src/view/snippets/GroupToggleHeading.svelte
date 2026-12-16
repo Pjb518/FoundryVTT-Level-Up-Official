@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   import type {
     GroupSelectionState,
@@ -44,7 +43,7 @@
   }}
 >
   <i class={iconFor(state)} aria-hidden="true"></i>
-  {localize(label)}
+  {_loc(label)}
 </button>
 
 <style lang="scss">

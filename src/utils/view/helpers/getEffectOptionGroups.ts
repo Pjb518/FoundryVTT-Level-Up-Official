@@ -1,4 +1,3 @@
-import { localize } from "#utils/localization/localize.ts";
 
 export function getEffectOptionGroups(optionsList: any) {
   const options = Object.values(optionsList);
@@ -19,7 +18,7 @@ export function getEffectOptionGroups(optionsList: any) {
   const groups = options.map((option) => ({
     label: option.label as string,
     key: option.effectKey as string,
-    group: localize(
+    group: _loc(
       CONFIG.A5E.effectKeyGroups[groupMap[option.effectKey] ?? "other"]
         ?.label ?? "Other",
     ),

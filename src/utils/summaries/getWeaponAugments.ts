@@ -1,6 +1,5 @@
 import getEnergyProperties from "./getEnergyProperties";
 
-import { localize } from "#utils/localization/localize.ts";
 
 export default function getWeaponAugments(item) {
   const { weaponAugments } = CONFIG.A5E;
@@ -11,7 +10,7 @@ export default function getWeaponAugments(item) {
         case "energy":
           return getEnergyProperties(item);
         default:
-          return localize(weaponAugments[property]) ?? null;
+          return _loc(weaponAugments[property]) ?? null;
       }
     })
     .filter(Boolean);

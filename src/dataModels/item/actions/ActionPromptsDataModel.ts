@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 
 import fields = foundry.data.fields;
 import DataModel = foundry.abstract.DataModel;
@@ -119,7 +118,7 @@ export class AbilityCheckPromptData extends DataModel<AbilityCheckPromptData.Sch
 		this.ability ??= 'str';
 
 		if (!this.label) {
-			const label = localize('A5E.rollLabels.specificAbilityCheck', {
+			const label = _loc('A5E.rollLabels.specificAbilityCheck', {
 				ability: CONFIG.A5E.abilities[this.ability],
 			});
 
@@ -143,7 +142,7 @@ export class GenericPromptData extends DataModel<GenericPromptData.Schema> {
 
 	prepareBaseData() {
 		if (!this.label) {
-			const label = localize('A5E.actions.labels.other');
+			const label = _loc('A5E.actions.labels.other');
 			this.defaultLabel = label;
 		}
 
@@ -171,7 +170,7 @@ export class SkillCheckPromptData extends DataModel<SkillCheckPromptData.Schema>
 		this.ability ??= 'dex';
 
 		if (!this.label) {
-			const label = localize('A5E.skillLabels.checks.skillSpecific', {
+			const label = _loc('A5E.skillLabels.checks.skillSpecific', {
 				skill: CONFIG.A5E.skills[this.skill],
 			});
 
@@ -197,7 +196,7 @@ export class SavingThrowPromptData extends DataModel<SavingThrowPromptData.Schem
 		this.ability ??= 'str';
 
 		if (!this.label) {
-			const label = localize('A5E.rollLabels.prompts.savingThrow', {
+			const label = _loc('A5E.rollLabels.prompts.savingThrow', {
 				ability: CONFIG.A5E.abilities[this.ability],
 			});
 

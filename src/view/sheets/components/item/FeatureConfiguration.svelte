@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -14,7 +13,7 @@
         const parentClass = itemStore.classes;
 
         return (
-            localize(classes[parentClass] ?? classes5e[parentClass]) ||
+            _loc(classes[parentClass] ?? classes5e[parentClass]) ||
             parentClass
         );
     }
@@ -196,12 +195,12 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.features.typePrompt")}:
+                    {_loc("A5E.features.typePrompt")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {localize(featureTypes[itemStore.featureType]) ??
-                        localize("A5E.None")}
+                    {_loc(featureTypes[itemStore.featureType]) ??
+                        _loc("A5E.None")}
                 </dd>
             </div>
 
@@ -224,22 +223,22 @@
             {#if itemStore.featureType === "followerFeature"}
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.follower.type")}:
+                        {_loc("A5E.follower.type")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">
-                        {localize(followerTypes[itemStore.followerType]) ||
-                            localize("A5E.None")}
+                        {_loc(followerTypes[itemStore.followerType]) ||
+                            _loc("A5E.None")}
                     </dd>
                 </div>
 
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.follower.experienceType")}:
+                        {_loc("A5E.follower.experienceType")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">
-                        {localize(
+                        {_loc(
                             followerExperienceTypes[itemStore.experienceType],
                         )}
                     </dd>

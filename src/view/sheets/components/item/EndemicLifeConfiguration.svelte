@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -112,12 +111,12 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.objects.endemicLife.labels.type")}:
+                    {_loc("A5E.objects.endemicLife.labels.type")}:
                 </dt>
                 <dd class="a5e-dl-box__content">
                     {#if itemStore.endemicLifeProperties.type}
                         {#if itemStore.endemicLifeProperties.type !== "creature"}
-                            {localize(
+                            {_loc(
                                 endemicTypes[itemStore.endemicLifeProperties.type] ??
                                     itemStore.endemicLifeProperties.type,
                             )}
@@ -126,17 +125,17 @@
                                 itemStore.endemicLifeProperties.creatureType
                             ] ?? itemStore.endemicLifeProperties.creatureType}
                         {:else}
-                            {localize("A5E.objects.endemicLife.types.creature")}
+                            {_loc("A5E.objects.endemicLife.types.creature")}
                         {/if}
                     {:else}
-                        {localize("A5E.None")}
+                        {_loc("A5E.None")}
                     {/if}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.objects.endemicLife.labels.size")}:
+                    {_loc("A5E.objects.endemicLife.labels.size")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
@@ -144,55 +143,55 @@
                         {actorSizes[itemStore.endemicLifeProperties.size] ??
                             itemStore.endemicLifeProperties.size}
                     {:else}
-                        {localize("A5E.None")}
+                        {_loc("A5E.None")}
                     {/if}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.objects.endemicLife.labels.biomes")}:
+                    {_loc("A5E.objects.endemicLife.labels.biomes")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
                     {#if itemStore.endemicLifeProperties.biomes.length}
                         {itemStore.endemicLifeProperties.biomes
-                            .map((biome) => localize(biomes[biome]))
+                            .map((biome) => _loc(biomes[biome]))
                             .join(", ")}
                     {:else}
-                        {localize("A5E.None")}
+                        {_loc("A5E.None")}
                     {/if}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.objects.endemicLife.labels.regions")}:
+                    {_loc("A5E.objects.endemicLife.labels.regions")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
                     {#if itemStore.endemicLifeProperties.regions.length}
                         {itemStore.endemicLifeProperties.regions
-                            .map((region) => localize(regions[region]))
+                            .map((region) => _loc(regions[region]))
                             .join(", ")}
                     {:else}
-                        {localize("A5E.None")}
+                        {_loc("A5E.None")}
                     {/if}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.objects.endemicLife.labels.properties")}:
+                    {_loc("A5E.objects.endemicLife.labels.properties")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
                     {#if itemStore.endemicLifeProperties.properties.length}
                         {itemStore.endemicLifeProperties.properties
-                            .map((property) => localize(endemicProperties[property]))
+                            .map((property) => _loc(endemicProperties[property]))
                             .join(", ")}
                     {:else}
-                        {localize("A5E.None")}
+                        {_loc("A5E.None")}
                     {/if}
                 </dd>
             </div>

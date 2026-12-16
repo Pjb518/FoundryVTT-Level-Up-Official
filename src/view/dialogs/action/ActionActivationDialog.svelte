@@ -1,7 +1,6 @@
 <script lang="ts">
   import { setContext } from "svelte";
   import { ResourceConsumptionManager } from "#managers/ResourceConsumptionManager.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import showActivationDialogSection from "#utils/showActivationDialogSection.ts";
   import ConsumptionValidator from "#utils/validators/ConsumptionValidator.ts";
   import AttackRollSection from "#view/components/activationDialog/AttackRollSection.svelte";
@@ -336,7 +335,7 @@
       {:else}
         <i class="icon fa-solid fa-dice"></i>
       {/if}
-      {localize("A5E.actions.labels.dialogSubmitRoll")}
+      {_loc("A5E.actions.labels.dialogSubmitRoll")}
     </button>
   </Section>
 </form>

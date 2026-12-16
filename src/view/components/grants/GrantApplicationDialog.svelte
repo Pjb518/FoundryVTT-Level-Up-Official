@@ -4,7 +4,6 @@
 
   import type { Grant } from "#data/item/Grants/GrantsField.ts";
 
-  import { localize } from "#utils/localization/localize.ts";
   import prepareGrantsApplyData from "#utils/prepareGrantsApplyData.ts";
 
   import CheckboxGroup from "#view/snippets/CheckboxGroup.svelte";
@@ -318,7 +317,7 @@
 
     <small class="a5e-field-wrapper__hint">
       <i class="icon fa-solid fa-circle-info"> </i>
-      {localize("A5E.HintGrants")}
+      {_loc("A5E.HintGrants")}
     </small>
 
     <button

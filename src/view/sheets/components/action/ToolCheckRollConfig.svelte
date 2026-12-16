@@ -2,7 +2,6 @@
     import type { RollProps } from "./data.ts";
 
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
     import { prepareAbilityOptions } from "#utils/view/helpers/prepareAbilityOptions.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -73,7 +72,7 @@
     >
         {#each tools as [tool, label]}
             <option value={tool} selected={roll?.tool === tool}>
-                {localize(label as string)}
+                {_loc(label as string)}
             </option>
         {/each}
     </select>

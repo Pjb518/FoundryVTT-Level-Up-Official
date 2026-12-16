@@ -2,7 +2,6 @@
   import { getContext } from "svelte";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
 
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import Editor from "#view/components/Editor.svelte";
   import type { Tab } from "#view/navigation/data.ts";
@@ -69,7 +68,7 @@
     return [
       {
         classes: "a5e-resource__btn icon fas fa-dice",
-        tooltip: localize("A5E.details.rollHeightAndWeight"),
+        tooltip: _loc("A5E.details.rollHeightAndWeight"),
         handler: () => actor.rollHeightAndWeight(),
         htmlString: " ",
       },

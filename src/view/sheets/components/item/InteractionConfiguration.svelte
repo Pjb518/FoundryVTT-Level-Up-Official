@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -98,12 +97,12 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.interactions.type")}:
+                    {_loc("A5E.interactions.type")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {localize(interactionTypes[itemStore.interactionType]) ??
-                        localize("A5E.None")}
+                    {_loc(interactionTypes[itemStore.interactionType]) ??
+                        _loc("A5E.None")}
                 </dd>
             </div>
         </dl>

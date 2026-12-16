@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { localize } from "#utils/localization/localize.ts";
 
     import RadioGroup from "#view/snippets/RadioGroup.svelte";
 
@@ -17,7 +16,7 @@
 
     const options = rollModes.map(([key, value]) => [
         CONFIG.A5E.ROLL_MODE[key.toUpperCase()],
-        localize(value),
+        _loc(value),
     ]);
 
     let buttons = $derived(

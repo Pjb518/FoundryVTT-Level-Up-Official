@@ -1,6 +1,5 @@
 import type { Action } from "types/action";
 
-import { localize } from "#utils/localization/localize.ts";
 
 export default function getSavingThrowLabel(action: Action) {
   if (foundry.utils.isEmpty(action)) return "";
@@ -19,8 +18,8 @@ export default function getSavingThrowLabel(action: Action) {
       const ability = prompt.ability;
 
       if (onSave)
-        acc.push(`${localize(CONFIG.A5E.abilities[ability])} (${onSave})`);
-      else acc.push(`${localize(CONFIG.A5E.abilities[ability])}`);
+        acc.push(`${_loc(CONFIG.A5E.abilities[ability])} (${onSave})`);
+      else acc.push(`${_loc(CONFIG.A5E.abilities[ability])}`);
 
       return acc;
     }, [] as string[])

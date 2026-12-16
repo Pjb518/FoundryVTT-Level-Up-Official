@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import EffectList from "./EffectList.svelte";
 
@@ -41,7 +40,7 @@
         class:a5e-section-header--flat-bottom={[...effects].length}
     >
         <h3 class="a5e-section-header__heading">
-            {localize(label)}
+            {_loc(label)}
         </h3>
     </header>
 

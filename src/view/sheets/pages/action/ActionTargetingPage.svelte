@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 	import type { Action } from '#types/action.js';
-	import { localize } from '#utils/localization/localize.ts';
 	import updateDocumentDataFromField from '#utils/updateDocumentDataFromField.ts';
 
 	import { prepareScalingSummary } from '#utils/view/helpers/prepareScalingSummary.ts';
@@ -124,12 +123,12 @@
 				onchange={selectTarget}
 			>
 				<option value={null} selected={isEmpty(action?.target)}>
-					{localize("A5E.None")}
+					{_loc("A5E.None")}
 				</option>
 
 				{#each Object.entries(A5E.targetTypes) as [key, name] (key)}
 					<option value={key} selected={action?.target?.type === key}>
-						{localize(name as string)}
+						{_loc(name as string)}
 					</option>
 				{/each}
 			</select>

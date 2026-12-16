@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import getMaterialProperties from "#utils/summaries/getMaterialProperties.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
@@ -64,11 +63,11 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.objects.materialProperties")}:
+                    {_loc("A5E.objects.materialProperties")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {selectedMaterialProperties || localize("A5E.None")}
+                    {selectedMaterialProperties || _loc("A5E.None")}
                 </dd>
             </div>
 
@@ -77,7 +76,7 @@
                     <dt class="a5e-dl-box__header">Spacefaring Mod Port:</dt>
 
                     <dd class="a5e-dl-box__content">
-                        {itemStore.modPorts || localize("A5E.None")}
+                        {itemStore.modPorts || _loc("A5E.None")}
                     </dd>
                 </div>
             {/if}

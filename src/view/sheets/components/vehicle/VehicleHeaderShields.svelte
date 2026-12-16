@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
     let actor: any = getContext("actor");
@@ -26,7 +25,7 @@
                 class="a5e-vehicle-shield__label"
                 for="{actor.id}-{key}-value"
             >
-                {localize(label)}
+                {_loc(label)}
             </label>
 
             <div class="a5e-vehicle-shield__counter">
@@ -55,7 +54,7 @@
                     value={system[key].max}
                     placeholder="0"
                     disabled={sheetIsLocked()}
-                    aria-label="{localize(label)} (max)"
+                    aria-label="{_loc(label)} (max)"
                     onchange={({ currentTarget }) =>
                         update(currentTarget.name, Number(currentTarget.value))}
                     onclick={({ currentTarget }) => currentTarget.select()}

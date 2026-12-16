@@ -3,7 +3,6 @@
   import type { FollowerSheetA5E } from "#documents/sheets/FollowerSheet.svelte.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import createItem from "#utils/createItem.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import getUsesSummary, { getMaxUses } from "#utils/summaries/getUsesSummary.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
@@ -96,10 +95,10 @@
     if (!features.length) return "";
 
     const type = system.followerType
-      ? localize(CONFIG.A5E.followerTypes[system.followerType])
+      ? _loc(CONFIG.A5E.followerTypes[system.followerType])
       : "";
     const experience = system.experienceType
-      ? localize(CONFIG.A5E.followerExperienceTypes[system.experienceType])
+      ? _loc(CONFIG.A5E.followerExperienceTypes[system.experienceType])
       : "";
 
     return type && experience ? `${type} (${experience})` : type || experience;
@@ -133,7 +132,7 @@
     />
 
     <h3 class="a5e-follower-sheet__sidebar-heading">
-      {localize("A5E.follower.featureSummary")}
+      {_loc("A5E.follower.featureSummary")}
     </h3>
 
     <div class="a5e-follower-sheet__summary-box">
@@ -141,13 +140,13 @@
         {@html description}
       {:else}
         <p class="a5e-follower-sheet__empty">
-          {localize("A5E.NoDescription")}
+          {_loc("A5E.NoDescription")}
         </p>
       {/if}
     </div>
 
     <h3 class="a5e-follower-sheet__sidebar-heading">
-      {localize("A5E.follower.uses")}
+      {_loc("A5E.follower.uses")}
     </h3>
 
     <div class="a5e-follower-sheet__uses-row">
@@ -155,7 +154,7 @@
         {#if usesSummary}
           <p class="a5e-follower-sheet__uses">{usesSummary}</p>
         {:else}
-          <p class="a5e-follower-sheet__empty">{localize("A5E.None")}</p>
+          <p class="a5e-follower-sheet__empty">{_loc("A5E.None")}</p>
         {/if}
       </div>
 
@@ -180,7 +179,7 @@
           class="a5e-follower-sheet__name"
           type="text"
           value={follower.reactive.name}
-          placeholder={localize("A5E.Name")}
+          placeholder={_loc("A5E.Name")}
           spellcheck="false"
           autocomplete="off"
           disabled={!editable}

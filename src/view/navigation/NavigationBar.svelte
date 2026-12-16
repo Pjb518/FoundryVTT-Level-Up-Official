@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
 
-  import { localize } from "#utils/localization/localize.ts";
   import { toggleSheetLockedState } from "#utils/view/toggleSheetLockedState.ts";
 
   import type { Tab } from "./data.ts";
@@ -28,7 +27,7 @@
       class="a5e-nav__current-tab-label"
       class:a5e-nav__current-tab-label--active={name === currentTab.name}
     >
-      {localize(label!) || name}
+      {_loc(label!) || name}
     </span>
   {/each}
 

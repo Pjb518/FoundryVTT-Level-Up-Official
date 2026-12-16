@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import type { ConsumerProps } from "./data.ts";
@@ -64,7 +63,7 @@
     >
       {#each Object.entries(A5E.spellConsumerModes) as [value, label]}
         <option {value} selected={mode === value}>
-          {localize(label as string)}
+          {_loc(label as string)}
         </option>
       {/each}
     </select>
@@ -80,7 +79,7 @@
       >
         {#each Object.entries(A5E.spellLevels).slice(1) as [value, label]}
           <option value={Number(value)}>
-            {localize(label as string)}
+            {_loc(label as string)}
           </option>
         {/each}
       </select>

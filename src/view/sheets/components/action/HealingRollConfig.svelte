@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { getOrdinalNumber } from "#utils/getOrdinalNumber.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { prepareScalingSummary } from "#utils/view/helpers/prepareScalingSummary.ts";
   import RollScalingDialog from "#view/dialogs/action/RollScalingDialog.svelte";
@@ -179,7 +178,7 @@
     >
       {#each Object.entries(healingTypes) as [key, name] (key)}
         <option value={key} selected={roll.healingType === key}>
-          {localize(name as string)}
+          {_loc(name as string)}
         </option>
       {/each}
     </select>

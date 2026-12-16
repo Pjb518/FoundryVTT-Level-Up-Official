@@ -4,7 +4,6 @@
   import type { Action } from "#types/action.d.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import handleDeterministicInput from "#utils/handleDeterministicInput.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import AmmoConsumer from "#view/sheets/components/action/AmmoConsumer.svelte";
   import type { ActionComponentType } from "#view/sheets/components/action/data.ts";
@@ -96,8 +95,8 @@
       {
         classes: "add-button",
         handler: () => ActionsManager.addConsumer(item, [actionId, action], consumerType),
-        label: localize("A5E.buttons.addConsumer", {
-          type: localize(consumerConfig.buttonLabel ?? consumerConfig.singleLabel),
+        label: _loc("A5E.buttons.addConsumer", {
+          type: _loc(consumerConfig.buttonLabel ?? consumerConfig.singleLabel),
         }),
       },
     ]}
@@ -169,7 +168,7 @@
 
         {#each Object.entries(A5E.resourceRecoveryOptions) as [key, name]}
           <option value={key} selected={action.uses?.per === key}>
-            {localize(name as string)}
+            {_loc(name as string)}
           </option>
         {/each}
       </select>

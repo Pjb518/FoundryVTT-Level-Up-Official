@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 
 import getPsionicDisciplines from './getPsionicDisciplines.ts';
 import getSpellClassesLabel from './getSpellClassesLabel.ts';

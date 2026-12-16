@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -66,25 +65,25 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.ammunition.headings.properties")}:
+                    {_loc("A5E.ammunition.headings.properties")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {selectedAmmunitionProperties || localize("A5E.None")}
+                    {selectedAmmunitionProperties || _loc("A5E.None")}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.ammunition.headings.damageMode")}:
+                    {_loc("A5E.ammunition.headings.damageMode")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {localize(
+                    {_loc(
                         CONFIG.A5E.ammunitionDamageModes[
                             itemStore.ammunitionDamageMode
                         ],
-                    ) || localize("A5E.None")}
+                    ) || _loc("A5E.None")}
                 </dd>
             </div>
         </dl>

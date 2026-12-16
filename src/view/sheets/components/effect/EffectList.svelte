@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
   import { DeletionConfirmationDialog } from "#view/dialogs/initializers/DeletionConfirmationDialog.svelte.ts";
   import { itemControls } from "../../../../stores/itemControlsStore.svelte.ts";
 
@@ -111,7 +110,7 @@
     <img
       class="effect-image"
       src={effect?.reactive?.img ?? doc.reactive.img ?? "icons/svg/aura.svg"}
-      alt={effect?.reactive?.name ?? localize("A5E.effects.new")}
+      alt={effect?.reactive?.name ?? _loc("A5E.effects.new")}
     />
   </button>
 

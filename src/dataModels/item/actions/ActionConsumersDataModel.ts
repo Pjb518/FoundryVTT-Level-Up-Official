@@ -1,7 +1,6 @@
 import fields = foundry.data.fields;
 import DataModel = foundry.abstract.DataModel;
 
-import { localize } from '#utils/localization/localize.ts';
 import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
 
 // ======================================================

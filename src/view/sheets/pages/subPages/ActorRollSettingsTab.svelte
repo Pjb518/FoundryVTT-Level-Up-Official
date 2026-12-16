@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import Checkbox from "#view/snippets/Checkbox.svelte";
     import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
@@ -63,7 +62,7 @@
         />
 
         <label for="{actor.id}-death-save-threshold">
-            {localize("A5E.settings.deathSaveThreshold")}
+            {_loc("A5E.settings.deathSaveThreshold")}
         </label>
     </FieldWrapper>
 
@@ -89,7 +88,7 @@
         />
 
         <label for="{actor.id}-critical-hit-threshold-weapon">
-            {localize("A5E.settings.criticalHitThresholdWeapon")}
+            {_loc("A5E.settings.criticalHitThresholdWeapon")}
         </label>
     </FieldWrapper>
 
@@ -115,7 +114,7 @@
         />
 
         <label for="{actor.id}-critical-hit-threshold-spell">
-            {localize("A5E.settings.criticalHitThresholdSpell")}
+            {_loc("A5E.settings.criticalHitThresholdSpell")}
         </label>
     </FieldWrapper>
 </Section>

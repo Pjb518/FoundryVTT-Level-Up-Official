@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
   import Checkbox from "#view/snippets/Checkbox.svelte";
@@ -64,7 +63,7 @@
             value={key}
             selected={actor.system.attributes.senses[sense].unit === key}
           >
-            {localize(name as string)}
+            {_loc(name as string)}
           </option>
         {/each}
       </select>

@@ -1,7 +1,6 @@
 <script lang="ts">
     import type { Action } from "#types/action.js";
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import { getDeterministicBonus } from "../../../../dice/getDeterministicBonus.ts";
     import { updateAssociatedValues } from "#utils/view/updateAssociatedValues.ts";
@@ -109,7 +108,7 @@
 
             {#each Object.entries(A5E.abilityActivationTypes) as [value, label]}
                 <option {value} selected={action.activation?.type === value}>
-                    {localize(label as string)}
+                    {_loc(label as string)}
                 </option>
             {/each}
         </select>
@@ -178,7 +177,7 @@
 
             {#each Object.entries(A5E.timePeriods) as [value, label]}
                 <option {value} selected={action?.duration?.unit === value}>
-                    {localize(label as string)}
+                    {_loc(label as string)}
                 </option>
             {/each}
         </select>
