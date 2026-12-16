@@ -1,12 +1,21 @@
+import type { AnyObject } from 'fvtt-types/utils';
+
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 
 /**
  * Provides a dialog for creating documents that by default is modal and not resizable.
  */
-export class GenericConfigDialog extends SvelteApplicationMixin(
+export class GenericConfigDialog<Result = any> extends SvelteApplicationMixin(
 	foundry.applications.api.ApplicationV2,
 ) {
 	data: Record<string, any>;
+
+	document: any;
+
+	/** Resolves with the submitted results, or `null` if the dialog is closed without submitting. */
+	readonly promise: Promise<Result | null | undefined>;
+
+	#resolve!: (results: Result | null | undefined) => void;
 
 	protected root: any;
 
@@ -35,13 +44,13 @@ export class GenericConfigDialog extends SvelteApplicationMixin(
 		this.root = component;
 
 		this.promise = new Promise((resolve) => {
-			this.resolve = resolve;
+			this.#resolve = resolve;
 		});
 	}
 
 	static override DEFAULT_OPTIONS = {
 		classes: ['a5e-sheet a5e-sheet--dialog'],
-		position: { width: 420, height: 'auto' },
+		position: { width: 420, height: 'auto' as const },
 	};
 
 	override async _prepareContext() {
@@ -53,22 +62,16 @@ export class GenericConfigDialog extends SvelteApplicationMixin(
 	}
 
 	/** @inheritdoc */
-	override close(options) {
-		this.#resolvePromise(null);
+	override close(options?: foundry.applications.api.ApplicationV2.ClosingOptions) {
+		this.#resolve(null);
 		return super.close(options);
 	}
 
 	/**
 	 * Resolves the dialog's promise and closes it.
 	 */
-	override submit(results) {
-		this.#resolvePromise(results);
-		return super.close();
-	}
-
-	#resolvePromise(data) {
-		if (this.resolve) {
-			this.resolve(data);
-		}
+	override async submit(results?: Result | AnyObject): Promise<void> {
+		this.#resolve(results as Result | undefined);
+		await super.close();
 	}
 }

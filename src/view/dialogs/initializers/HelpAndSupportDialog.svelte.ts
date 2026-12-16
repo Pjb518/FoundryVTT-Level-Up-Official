@@ -22,7 +22,7 @@ export class HelpAndSupportDialog extends SvelteApplicationMixin(
 		classes: ['a5e-help-and-support-dialog'],
 		position: { width: 400, height: 'auto' },
 		window: { resizable: true },
-	};
+	} satisfies foundry.applications.api.ApplicationV2.DefaultOptions;
 
 	async _prepareContext() {
 		return { dialog: this };
