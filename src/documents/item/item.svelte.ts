@@ -245,7 +245,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	}
 
 	/** Get hit dice data for this class. TODO: Move to data model */
-	get hitDice() {
+	get hitDice(): { current: number; total: number; size: number } {
 		if (this.isType('class')) {
 			return {
 				current: this.totalHitDice - this.system.hp.hitDiceUsed,
