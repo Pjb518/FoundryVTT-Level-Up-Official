@@ -41,7 +41,6 @@ export class CompendiumBrowser extends SvelteApplicationMixin(
 		const width =
 			(options.position.width ?? CompendiumBrowser.DEFAULT_OPTIONS.position.width) * scale;
 
-		// @ts-expect-error
 		super({
 			classes: ['a5e-sheet', 'a5e-sheet--compendium-browser'],
 			position: {

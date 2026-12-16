@@ -1,4 +1,4 @@
-import { metadata } from './common';
+import { metadata } from './common.ts';
 
 const { fields } = foundry.data;
 

@@ -1,5 +1,5 @@
 /* eslint-disable no-param-reassign */
-import { MigrationBase } from '../MigrationBase';
+import { MigrationBase } from '../MigrationBase.ts';
 
 export class Migration018MigrateTraitProficiencyGrant extends MigrationBase {
 	static version = 0.018;

@@ -63,7 +63,6 @@ export default class HitDiceManager {
 
 	get bySize(): Record<string, { current: number; total: number }> {
 		if (this.#actor.type === 'character' && this.#automate) {
-			// @ts-expect-error
 			return Object.values(this.#actor.classes ?? {}).reduce(
 				(acc: Record<string, { current: number; total: number }>, cls: any) => {
 					// eslint-disable-next-line max-len
@@ -102,7 +101,6 @@ export default class HitDiceManager {
 			});
 		}
 
-		// @ts-expect-error
 		const classes = this.#actor.classes ?? ({} as any);
 		const updates: any[] = [];
 
@@ -319,7 +317,6 @@ export default class HitDiceManager {
 			const updates: any[] = [];
 			let recovered = 0;
 
-			// @ts-expect-error
 			const classes = Object.values(this.#actor.classes ?? {}).sort((a: any, b: any) => {
 				if (restoreLargest) return b.hitDice.size - a.hitDice.size;
 				return a.hitDice.size - b.hitDice.size;

@@ -21,7 +21,6 @@ export class GenericConfigDialog extends SvelteApplicationMixin(
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = (options.width ?? GenericConfigDialog.DEFAULT_OPTIONS.position.width) * scale;
 
-		// @ts-expect-error
 		super({
 			classes: ['a5e-sheet'],
 			position: {

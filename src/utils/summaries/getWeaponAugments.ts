@@ -1,4 +1,4 @@
-import getEnergyProperties from "./getEnergyProperties";
+import getEnergyProperties from "./getEnergyProperties.ts";
 
 
 export default function getWeaponAugments(item) {

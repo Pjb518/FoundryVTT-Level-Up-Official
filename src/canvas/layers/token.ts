@@ -49,7 +49,6 @@ class TokenLayerA5E extends TokenLayer {
 
 		line
 			.moveTo(closest.from.x, closest.from.y)
-			// @ts-expect-error
 			.lineStyle({
 				width: 6 * canvas.dimensions!.uiScale,
 				color: colors.outline,
@@ -58,7 +57,6 @@ class TokenLayerA5E extends TokenLayer {
 			})
 			.lineTo(closest.to.x, closest.to.y)
 			.moveTo(closest.from.x, closest.from.y)
-			// @ts-expect-error
 			.lineStyle({
 				width: 6 * canvas.dimensions!.uiScale,
 				color: colors.outline,

@@ -17,7 +17,6 @@ export class ModuleIncompatibilityDialog extends SvelteApplicationMixin(
 	root = Component;
 
 	constructor(activeIncompatibleModules: ActiveIncompatibleModules) {
-		//@ts-expect-error
 		super({
 			classes: ['a5e-sheet', 'a5e-sheet--announcement'],
 			position: { width: 540, height: 'auto' },

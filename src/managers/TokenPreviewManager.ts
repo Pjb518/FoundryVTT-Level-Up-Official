@@ -34,9 +34,7 @@ export default class TokenPreviewManager {
 			canvas.stage?.on('mousemove', this.events.move);
 			canvas.stage?.on('mousedown', this.events.confirm);
 			if (canvas.app) {
-				// @ts-expect-error
 				canvas.app.view.oncontextmenu = this.events.cancel;
-				// @ts-expect-error
 				canvas.app.view.onwheel = this.events.rotate;
 			}
 		});
@@ -46,9 +44,7 @@ export default class TokenPreviewManager {
 		canvas.stage?.off('mousemove', this.events.move);
 		canvas.stage?.off('mousedown', this.events.confirm);
 		if (canvas.app) {
-			// @ts-expect-error
 			canvas.app.view.oncontextmenu = null;
-			// @ts-expect-error
 			canvas.app.view.onwheel = null;
 		}
 
@@ -102,7 +98,6 @@ export default class TokenPreviewManager {
 
 		const { token } = this;
 		const interval = canvas.grid?.type === CONST.GRID_TYPES.GRIDLESS ? 0 : 2;
-		// @ts-expect-error
 		const destination = canvas.grid?.getSnappedPoint(
 			{ x: token.document.x, y: token.document.y },
 			{ mode: interval },
@@ -113,7 +108,6 @@ export default class TokenPreviewManager {
 		token.destroy();
 
 		this.events.resolve(
-			// @ts-expect-error
 			canvas.scene?.createEmbeddedDocuments('Token', [token.document.toObject()]),
 		);
 	}

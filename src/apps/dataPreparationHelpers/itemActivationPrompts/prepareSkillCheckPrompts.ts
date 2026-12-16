@@ -1,4 +1,4 @@
-import type { SkillCheckPromptData } from '../../../dataModels/item/actions/ActionPromptsDataModel';
+import type { SkillCheckPromptData } from '../../../dataModels/item/actions/ActionPromptsDataModel.ts';
 
 export default function prepareSkillCheckPrompts(
 	prompts: [string, SkillCheckPromptData][],
@@ -18,7 +18,6 @@ export default function prepareSkillCheckPrompts(
 			counts[prompt.skill] ??= 0;
 			counts[prompt.skill] += 1;
 
-			// @ts-expect-error
 			prompt.defaultLabel = `${label} #${counts[prompt.skill]}`;
 		}
 

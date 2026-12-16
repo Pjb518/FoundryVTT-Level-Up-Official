@@ -2639,7 +2639,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			sound: CONFIG.sounds.dice,
 			// @ts-expect-error
 			rolls: rolls.map(({ roll }) => roll),
-			// @ts-expect-error
 			rollMode: visibilityMode ?? game.settings.get('core', 'messageMode'),
 			system: {
 				actorId: this.uuid,
@@ -2662,7 +2661,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// @ts-expect-error
 		Hooks.callAll('a5e.rollAbilityCheck', this, hookData, rolls);
 
-		// @ts-expect-error
 		const finalRollMode = visibilityMode ?? game.settings.get('core', 'messageMode');
 		if (finalRollMode === 'gm') {
 			const gmUsers = game.users.filter((u) => u.isGM).map((u) => u.id);
@@ -2790,7 +2788,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			sound: CONFIG.sounds.dice,
 			// @ts-expect-error
 			rolls: rolls.map(({ roll }) => roll),
-			// @ts-expect-error
 			rollMode: visibilityMode ?? game.settings.get('core', 'messageMode'),
 			system: {
 				actorId: this.uuid,
@@ -2820,7 +2817,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			Hooks.callAll('a5e.rollSavingThrow', this, hookData, rolls);
 		}
 
-		// @ts-expect-error
 		const finalRollMode = visibilityMode ?? game.settings.get('core', 'messageMode');
 		if (finalRollMode === 'gm') {
 			const gmUsers = game.users.filter((u) => u.isGM).map((u) => u.id);
@@ -2939,7 +2935,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			sound: CONFIG.sounds.dice,
 			// @ts-expect-error
 			rolls: rolls.map(({ roll }) => roll),
-			// @ts-expect-error
 			rollMode: visibilityMode ?? game.settings.get('core', 'messageMode'),
 			system: {
 				actorId: this.uuid,
@@ -2963,7 +2958,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// @ts-expect-error
 		Hooks.callAll('a5e.rollSkillCheck', this, hookData, rolls);
 
-		// @ts-expect-error
 		const finalRollMode = visibilityMode ?? game.settings.get('core', 'messageMode');
 		if (finalRollMode === 'gm') {
 			const gmUsers = game.users.filter((u) => u.isGM).map((u) => u.id);

@@ -1,4 +1,4 @@
-import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel';
+import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel.ts';
 
 export default function getActionScalingModes(action: A5EActionData): Set<string> {
 	const scalableRolls = Object.values(action.rolls ?? {}).filter((r: BaseRoll) =>

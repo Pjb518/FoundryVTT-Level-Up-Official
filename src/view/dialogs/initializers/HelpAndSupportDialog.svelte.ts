@@ -8,7 +8,6 @@ export class HelpAndSupportDialog extends SvelteApplicationMixin(
 	root = Component;
 
 	constructor() {
-		// @ts-expect-error
 		super({
 			classes: ['a5e-help-and-support-dialog'],
 			position: { width: 400, height: 'auto' },

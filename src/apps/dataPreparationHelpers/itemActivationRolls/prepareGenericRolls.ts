@@ -12,7 +12,6 @@ export default function prepareGenericRolls(
 			const label = game.i18n.localize('A5E.actions.labels.other');
 			count += 1;
 
-			// @ts-expect-error
 			roll.defaultLabel = `${label} #${count}`;
 		}
 

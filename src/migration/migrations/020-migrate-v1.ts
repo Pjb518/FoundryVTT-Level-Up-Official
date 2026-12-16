@@ -1,4 +1,4 @@
-import { MigrationBase } from '../MigrationBase';
+import { MigrationBase } from '../MigrationBase.ts';
 
 export class Migration020MigrateToV1 extends MigrationBase {
 	static override version = 0.02;

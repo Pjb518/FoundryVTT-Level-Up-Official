@@ -16,7 +16,6 @@ export class DeletionConfirmationDialog extends SvelteApplicationMixin(
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = 420 * scale;
 
-		//@ts-expect-error
 		super({
 			classes: ['a5e-sheet', 'a5e-sheet--dialog'],
 			position: { width, height: 'auto' },

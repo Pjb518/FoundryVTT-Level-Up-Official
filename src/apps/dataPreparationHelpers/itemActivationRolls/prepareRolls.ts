@@ -1,13 +1,13 @@
-import type { ItemA5e } from '../../../documents/item/item';
+import type { ItemA5e } from '../../../documents/item/item.svelte.ts';
 
-import prepareAbilityChecks from './prepareAbilityChecks';
-import prepareAttackRolls from './prepareAttackRolls';
-import prepareDamageRolls from './prepareDamageRolls';
-import prepareGenericRolls from './prepareGenericRolls';
-import prepareHealingRolls from './prepareHealingRolls';
-import prepareSavingThrows from './prepareSavingThrows';
-import prepareSkillChecks from './prepareSkillChecks';
-import prepareToolChecks from './prepareToolChecks';
+import prepareAbilityChecks from './prepareAbilityChecks.ts';
+import prepareAttackRolls from './prepareAttackRolls.ts';
+import prepareDamageRolls from './prepareDamageRolls.ts';
+import prepareGenericRolls from './prepareGenericRolls.ts';
+import prepareHealingRolls from './prepareHealingRolls.ts';
+import prepareSavingThrows from './prepareSavingThrows.ts';
+import prepareSkillChecks from './prepareSkillChecks.ts';
+import prepareToolChecks from './prepareToolChecks.ts';
 
 const rollHandlerMap = {
 	abilityCheck: prepareAbilityChecks,

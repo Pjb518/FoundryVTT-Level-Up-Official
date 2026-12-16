@@ -8,7 +8,6 @@ export class HomebrewContent extends SvelteApplicationMixin(
   root = HomebrewContentComponent;
 
   constructor() {
-    //@ts-expect-error
     super({
       id: "a5e-homebrew-content",
       classes: ["a5e-sheet", "a5e-sheet--settings"],

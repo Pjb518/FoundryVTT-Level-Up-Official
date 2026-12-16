@@ -1,4 +1,4 @@
-import type { SavingThrowPromptData } from '../../../dataModels/item/actions/ActionPromptsDataModel';
+import type { SavingThrowPromptData } from '../../../dataModels/item/actions/ActionPromptsDataModel.ts';
 
 export default function prepareSavingThrowPrompts(
 	prompts: [string, SavingThrowPromptData][],
@@ -18,7 +18,6 @@ export default function prepareSavingThrowPrompts(
 			counts[prompt.ability] ??= 0;
 			counts[prompt.ability] += 1;
 
-			// @ts-expect-error
 			prompt.defaultLabel = `${label} #${counts[prompt.ability]}`;
 		}
 

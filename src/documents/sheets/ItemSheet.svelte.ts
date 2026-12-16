@@ -134,7 +134,6 @@ export default class ItemSheet extends SvelteApplicationMixin(
 		const document = (await fromUuid(uuid)) as Item;
 		if (!document) return;
 
-		// @ts-expect-error
 		if (document.type === 'spell') this.#onDropSpell(document as Item);
 	}
 

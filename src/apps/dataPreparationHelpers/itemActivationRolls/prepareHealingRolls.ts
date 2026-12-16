@@ -16,7 +16,6 @@ export default function prepareHealingRolls(
 			counts[roll.healingType] ??= 0;
 			counts[roll.healingType] += 1;
 
-			// @ts-expect-error
 			roll.defaultLabel = `${label} #${counts[roll.healingType]}`;
 		}
 		return [key, roll];

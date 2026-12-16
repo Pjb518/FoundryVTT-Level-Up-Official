@@ -881,14 +881,12 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		// Execute Macro
 		if (options.executeMacro) {
-			// @ts-expect-error
 			if (!(this.system.macro?.trim().length > 0)) {
 				ui.notifications?.error(`There is no macro configured for ${this.name}.`);
 				return chatCard;
 			}
 
 			try {
-				// @ts-expect-error
 				const { macro } = this.system;
 
 				const AsyncFunction = async function _() {}.constructor;

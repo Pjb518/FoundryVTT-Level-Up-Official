@@ -14,7 +14,6 @@ export default class ActiveEffectSheetA5e extends SvelteApplicationMixin(
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = ActiveEffectSheetA5e.DEFAULT_OPTIONS.position.width * scale;
 
-		// @ts-expect-error
 		super({
 			document: activeEffect.document,
 			classes: ['a5e-sheet', 'a5e-sheet--effect'],

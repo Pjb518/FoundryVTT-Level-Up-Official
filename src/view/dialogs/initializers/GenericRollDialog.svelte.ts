@@ -23,7 +23,6 @@ export default class GenericRollDialog extends SvelteApplicationMixin(
 		const width =
 			(dialogOptions.position.width ?? GenericRollDialog.DEFAULT_OPTIONS.position.width) * scale;
 
-		// @ts-expect-error
 		super({
 			classes: ['a5e-sheet'],
 			position: {

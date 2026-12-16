@@ -8,7 +8,6 @@ export class PremiumContentListDialog extends SvelteApplicationMixin(
 	root = Component;
 
 	constructor() {
-		// @ts-expect-error
 		super({
 			classes: ['a5e-premium-content-list-dialog'],
 			position: { width: 500, height: 'auto' },
