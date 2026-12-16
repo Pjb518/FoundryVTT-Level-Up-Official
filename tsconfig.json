@@ -1,7 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Svelte",
-  "_version": "4.0.0",
   "include": [
     "src/**/*",
     "types/**/*",
@@ -21,44 +19,10 @@
     "target": "ES2024",
     "types": [
       "fvtt-types",
-      "svelte"
+      "svelte",
+      "vite/client"
     ],
-    "paths": {
-      "#lib/*": [
-        "./lib/*"
-      ],
-      "#data/*": [
-        "./src/dataModels/*"
-      ],
-      "#documents/*": [
-        "./src/documents/*"
-      ],
-      "#managers/*": [
-        "./src/managers/*"
-      ],
-      "#stores/*": [
-        "./src/stores/*"
-      ],
-      "#types/*": [
-        "./types/*"
-      ],
-      "#utils/*": [
-        "./src/utils/*"
-      ],
-      "#view/*": [
-        "./src/view/*"
-      ]
-    },
-    /**
-      Svelte Preprocess cannot figure out whether you have a value or a type, so tell TypeScript
-      to enforce using `import type` instead of `import` for Types.
-     */
     "verbatimModuleSyntax": true,
-    /**
-      To have warnings/errors of the Svelte compiler at the correct position,
-      enable source maps by default.
-     */
-    "sourceMap": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "strict": true,

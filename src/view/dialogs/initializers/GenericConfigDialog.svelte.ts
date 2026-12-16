@@ -54,7 +54,7 @@ export class GenericConfigDialog extends SvelteApplicationMixin(
 	}
 
 	/** @inheritdoc */
-	close(options) {
+	override close(options) {
 		this.#resolvePromise(null);
 		return super.close(options);
 	}
@@ -62,7 +62,7 @@ export class GenericConfigDialog extends SvelteApplicationMixin(
 	/**
 	 * Resolves the dialog's promise and closes it.
 	 */
-	submit(results) {
+	override submit(results) {
 		this.#resolvePromise(results);
 		return super.close();
 	}

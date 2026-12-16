@@ -61,7 +61,7 @@ export default class GenericRollDialog extends SvelteApplicationMixin(
 	}
 
 	/** @inheritdoc */
-	close(options) {
+	override close(options) {
 		this.#resolvePromise(null);
 		return super.close(options);
 	}
@@ -72,7 +72,7 @@ export default class GenericRollDialog extends SvelteApplicationMixin(
 	 * @param {object} results
 	 * @returns
 	 */
-	submit(results) {
+	override submit(results) {
 		this.#resolvePromise(results);
 		return super.close();
 	}

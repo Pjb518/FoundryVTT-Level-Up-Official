@@ -41,7 +41,7 @@ export class ModuleIncompatibilityDialog extends SvelteApplicationMixin(
 	}
 
 	/** @inheritdoc */
-	close(options) {
+	override close(options) {
 		this.#resolvePromise(null);
 		return super.close(options);
 	}
@@ -50,7 +50,7 @@ export class ModuleIncompatibilityDialog extends SvelteApplicationMixin(
 	 * Resolves the dialog's promise and closes it.
 	 * @returns
 	 */
-	submit(results: any) {
+	override submit(results: any) {
 		this.#resolvePromise(results);
 		return super.close();
 	}

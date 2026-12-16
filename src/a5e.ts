@@ -1,4 +1,3 @@
-/// <reference types="vite/client" />
 import './scss/main.scss';
 
 import canvasInit from './hooks/canvasInit.ts';

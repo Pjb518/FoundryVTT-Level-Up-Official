@@ -27,7 +27,7 @@ export class PartyViewer extends SvelteApplicationMixin(
   }
 
   /** @inheritdoc */
-  close(options?: any) {
+  override close(options?: any) {
     game.a5e.dialogs.partyViewer = null;
     return super.close(options);
   }

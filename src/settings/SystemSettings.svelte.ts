@@ -65,7 +65,7 @@ export class SystemSettings extends SvelteApplicationMixin(foundry.applications.
 		});
 	}
 
-	submit(results) {
+	override submit(results) {
 		this.#resolvePromise(results);
 
 		if (results.reload) {

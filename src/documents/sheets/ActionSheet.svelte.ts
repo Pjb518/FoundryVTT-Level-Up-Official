@@ -40,7 +40,7 @@ export class ActionSheet extends SvelteApplicationMixin(foundry.applications.api
 		},
 	};
 
-	get title() {
+	override get title() {
 		const title = 'Action: ';
 		return `${title} ${this.action?.name || 'New Action'}`;
 	}

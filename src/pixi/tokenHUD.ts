@@ -66,7 +66,7 @@ export default class TokenHUDA5e extends foundry.applications.hud.TokenHUD {
 	/**
 	 * Destroy svelte components when the HUD is closed
 	 */
-	_onClose() {
+	override _onClose() {
 		super._onClose();
 
 		if (this._svelteComponent) {

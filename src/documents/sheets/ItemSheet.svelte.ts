@@ -71,7 +71,7 @@ export default class ItemSheet extends SvelteApplicationMixin(
 		};
 	}
 
-	async _onDropDocument(dragData: Record<string, any>) {
+	override async _onDropDocument(dragData: Record<string, any>) {
 		const types = ['archetype', 'background', 'class', 'culture', 'heritage'];
 		if (types.includes(this.item.type)) {
 			if (dragData.type === 'Grant') await this.#onDropGrant(dragData);
@@ -167,7 +167,7 @@ export default class ItemSheet extends SvelteApplicationMixin(
 		}
 	}
 
-	async _renderFrame(options) {
+	override async _renderFrame(options) {
 		const frame = await super._renderFrame(options);
 		if (!this.hasFrame) return frame;
 
