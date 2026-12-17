@@ -60,7 +60,6 @@ import performPreLocalization from '../utils/localization/performLocalization.js
 
 export default function init() {
 	CONFIG.A5E = A5E;
-	// CONFIG.ActiveEffect.documentClass = ActiveEffectA5e;
 	CONFIG.ActiveEffect.documentClass = ActiveEffectA5E;
 	CONFIG.Actor.documentClass = ActorA5E;
 	CONFIG.Actor.trackableAttributes = trackableAttributes;
