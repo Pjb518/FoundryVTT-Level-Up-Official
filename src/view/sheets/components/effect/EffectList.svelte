@@ -155,17 +155,17 @@
 					type="button"
 					class="a5e-button a5e-button--transparent effect-button effect-button--active-toggle"
 					data-tooltip={effect.isLocked
-						? 'Originating item is not equipped.'
+						? 'This effect is controlled by its item.'
 						: 'A5E.effects.toggleActiveState'}
 					data-tooltip-direction="UP"
 					aria-label="Toggle Active State"
-					onclick={() => effect.toggleActiveState()}
+					onclick={() => !effect.isLocked && effect.toggleActiveState()}
 				>
 					<i
 						class="fa-solid fa-circle-down"
-						class:fa-toggle-off={effect.isSuppressed}
-						class:fa-toggle-on={!effect.isSuppressed}
-						class:active={!effect.isSuppressed}
+						class:fa-toggle-off={!effect.active}
+						class:fa-toggle-on={effect.active}
+						class:active={effect.active}
 						class:locked={effect.isLocked}
 					></i>
 				</button>

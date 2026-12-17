@@ -193,6 +193,9 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	}
 
 	get isLocked() {
+		// Passive effects can always be disabled by hand; item state suppresses them separately
+		if (this.type === 'passive') return false;
+
 		if (!['Actor', 'ActorDelta', 'Token'].includes(this.parent.documentName)) return true;
 
 		if (this.type === 'onUse') return false;
