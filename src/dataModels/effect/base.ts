@@ -34,17 +34,7 @@ const changeField = () =>
 	});
 
 const baseSchema = () => ({
-	applyToSelf: new fields.BooleanField({
-		required: true,
-		nullable: false,
-		initial: false,
-	}),
 	changes: new fields.ArrayField(changeField()),
-	default: new fields.BooleanField({
-		required: true,
-		nullable: false,
-		initial: true,
-	}),
 	grants: new fields.SchemaField({
 		conditions: new fields.SetField(new fields.StringField({ required: true, blank: false })),
 		effects: new fields.SetField(

@@ -28,6 +28,12 @@ export class Migration028MigrateEffectTypes extends MigrationBase {
 			if (onActor && source.type === 'passive') source.type = 'base';
 		}
 
+		// applyToSelf and default only exist on onUse effects
+		if (source.type !== 'onUse') {
+			delete system.applyToSelf;
+			delete system.default;
+		}
+
 		// Foundry only allows a type change when system is fully replaced
 		if ('game' in globalThis) source.system = _replace(system);
 		else source.system = system;
