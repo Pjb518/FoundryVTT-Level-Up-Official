@@ -1872,10 +1872,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 					? game.a5e.activeEffects.options.npc.allOptions
 					: game.a5e.activeEffects.options.all.allOptions;
 
+		const rollData = this.getRollData() ?? {};
+		const dataByEffect = new Map<unknown, Record<string, unknown>>();
+
 		for (const effect of this.allApplicableEffects()) {
 			if (!effect.active) continue;
+			dataByEffect.set(effect, effect.system.getReplacementData(rollData));
 
-			for (const change of effect.system.changes) {
+			for (const change of effect.system.getChanges()) {
 				if (change.key === '') continue;
 				// Phase check
 				const effectConfig = effectOptions[change.key];
@@ -1889,6 +1893,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				const copy = foundry.utils.deepClone(change);
 				// @ts-expect-error
 				copy.effect = effect;
+				// Level changes are not prepared by the effect, so they may lack a priority.
+				copy.priority ??= ActiveEffect.CHANGE_TYPES[copy.type]?.defaultPriority ?? 0;
 
 				// Keep Token changes separate for later application
 				if (copy.key?.startsWith('@token.')) {
@@ -1912,7 +1918,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		// Apply all changes
 		const overrides = {};
-		const replacementData = this.getRollData() ?? {};
 
 		// TODO: Figure out why this fails on token npc
 		// this.overrides ??= {};
@@ -1920,7 +1925,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		for (const change of changes) {
 			// TODO: Adds support for `@original`
 			const result = ActiveEffect.applyChange(this, change, {
-				replacementData,
+				replacementData: dataByEffect.get(change.effect) ?? rollData,
 			});
 			if (foundry.utils.isPlainObject(result)) Object.assign(overrides, result);
 		}

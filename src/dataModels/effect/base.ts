@@ -2,42 +2,44 @@ import { migrationData } from '../common.ts';
 
 import fields = foundry.data.fields;
 
+/** Schema for a single effect change. Shared by `changes` and anything that stores change lists. */
+const changeField = () =>
+	new fields.SchemaField({
+		key: new fields.StringField({ required: true }),
+		// We can use this to get our custom types in
+		type: new fields.StringField({
+			required: true,
+			blank: false,
+			initial: 'add',
+		}),
+		value: new fields.AnyField({
+			required: true,
+			nullable: true,
+			serializable: true,
+			initial: '',
+		}),
+		phase: new fields.StringField({
+			required: true,
+			blank: false,
+			initial: 'initial',
+		}),
+		priority: new fields.NumberField(),
+		dataTarget: new fields.StringField({
+			required: true,
+			nullable: false,
+			blank: false,
+			choices: ['origin', 'target'],
+			initial: 'origin',
+		}),
+	});
+
 const baseSchema = () => ({
 	applyToSelf: new fields.BooleanField({
 		required: true,
 		nullable: false,
 		initial: false,
 	}),
-	changes: new fields.ArrayField(
-		new fields.SchemaField({
-			key: new fields.StringField({ required: true }),
-			// We can use this to get our custom types in
-			type: new fields.StringField({
-				required: true,
-				blank: false,
-				initial: 'add',
-			}),
-			value: new fields.AnyField({
-				required: true,
-				nullable: true,
-				serializable: true,
-				initial: '',
-			}),
-			phase: new fields.StringField({
-				required: true,
-				blank: false,
-				initial: 'initial',
-			}),
-			priority: new fields.NumberField(),
-			dataTarget: new fields.StringField({
-				required: true,
-				nullable: false,
-				blank: false,
-				choices: ['origin', 'target'],
-				initial: 'origin',
-			}),
-		}),
-	),
+	changes: new fields.ArrayField(changeField()),
 	default: new fields.BooleanField({
 		required: true,
 		nullable: false,
@@ -87,6 +89,16 @@ class A5EBaseData<
 		};
 	}
 
+	/** The changes this effect applies. Subtypes may add derived changes on top of the stored ones. */
+	getChanges(): this['changes'] {
+		return this.changes;
+	}
+
+	/** Data used to resolve `@` references in this effect's change values. */
+	getReplacementData(rollData: Record<string, unknown>): Record<string, unknown> {
+		return rollData;
+	}
+
 	static #validateType(type: string): boolean {
 		if (type.length < 3) throw new Error('must be at least three characters long');
 		if (!/^custom\.-?\d+$/.test(type) && !type.split('.').every((s) => /^[a-z0-9]+$/i.test(s))) {
@@ -99,4 +111,4 @@ class A5EBaseData<
 	}
 }
 
-export { A5EBaseData };
+export { A5EBaseData, changeField };
