@@ -109,6 +109,41 @@ export default function registerActiveEffectConfig() {
 		both: 'A5E.effects.applyTo.both',
 	};
 
+	const effectTriggerActions: Record<
+		string,
+		{
+			label: string;
+			handler: (
+				actor: any,
+				total: number,
+				context: { effect: any; trigger: any },
+			) => Promise<unknown>;
+		}
+	> = {
+		tempHp: {
+			label: 'A5E.effects.triggers.actions.tempHp',
+			handler: async (actor, total) => {
+				// Skips rolls that don't beat current temp HP
+				if (total <= (actor.system.attributes.hp.temp ?? 0)) return;
+				return actor.applyHealing(total, 'temporaryHealing');
+			},
+		},
+		healing: {
+			label: 'A5E.effects.triggers.actions.healing',
+			handler: async (actor, total) => actor.applyHealing(total),
+		},
+		damage: {
+			label: 'A5E.effects.triggers.actions.damage',
+			handler: async (actor, total, { trigger }) =>
+				actor.applyDamage(total, trigger.action.damageType),
+		},
+	};
+
+	const effectTriggerEvents = {
+		turnStart: 'A5E.effects.triggers.events.turnStart',
+		turnEnd: 'A5E.effects.triggers.events.turnEnd',
+	};
+
 	const EXPANDED_EFFECTS = new Set([
 		'system.attributes.spellDC',
 		'flags.a5e.effects.movement.allDistances',
@@ -140,6 +175,8 @@ export default function registerActiveEffectConfig() {
 		itemActiveEffectTypesPlural,
 		effectDurationTypes,
 		effectApplyTo,
+		effectTriggerActions,
+		effectTriggerEvents,
 		effectDurationUnits,
 		EXPANDED_EFFECTS,
 	};

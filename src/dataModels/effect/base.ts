@@ -2,7 +2,6 @@ import { migrationData } from '../common.ts';
 
 import fields = foundry.data.fields;
 
-/** Schema for a single effect change. Shared by `changes` and anything that stores change lists. */
 const changeField = () =>
 	new fields.SchemaField({
 		key: new fields.StringField({ required: true }),
@@ -28,8 +27,56 @@ const changeField = () =>
 			required: true,
 			nullable: false,
 			blank: false,
-			choices: ['origin', 'target'],
-			initial: 'origin',
+			choices: ['self', 'source'],
+			initial: 'source',
+		}),
+	});
+
+/** Falls back to these when CONFIG isn't loaded, e.g. during pack migrations. */
+const DEFAULT_TRIGGER_ACTIONS = ['tempHp', 'healing', 'damage'];
+
+const triggerField = () =>
+	new fields.SchemaField({
+		_id: new fields.DocumentIdField({ required: true, initial: () => foundry.utils.randomID() }),
+		event: new fields.StringField({
+			required: true,
+			nullable: false,
+			blank: false,
+			choices: ['turnStart', 'turnEnd'],
+			initial: 'turnStart',
+		}),
+
+		/** Picks whose turn fires turn events. */
+		whose: new fields.StringField({
+			required: true,
+			nullable: false,
+			blank: false,
+			choices: ['self', 'source'],
+			initial: 'self',
+		}),
+
+		action: new fields.SchemaField({
+			type: new fields.StringField({
+				required: true,
+				nullable: false,
+				blank: false,
+				choices: () =>
+					Object.keys(globalThis.CONFIG?.A5E?.effectTriggerActions ?? {}).length
+						? Object.keys(CONFIG.A5E.effectTriggerActions)
+						: DEFAULT_TRIGGER_ACTIONS,
+				initial: 'tempHp',
+			}),
+
+			formula: new fields.StringField({ required: true, nullable: false, initial: '' }),
+			damageType: new fields.StringField({ required: true, nullable: true, initial: null }),
+
+			dataTarget: new fields.StringField({
+				required: true,
+				nullable: false,
+				blank: false,
+				choices: ['self', 'source'],
+				initial: 'source',
+			}),
 		}),
 	});
 
@@ -54,6 +101,7 @@ const baseSchema = () => ({
 			initial: null,
 		}),
 	}),
+	triggers: new fields.ArrayField(triggerField()),
 });
 
 declare namespace A5EBaseData {
@@ -79,12 +127,11 @@ class A5EBaseData<
 		};
 	}
 
-	/** The changes this effect applies. Subtypes may add derived changes on top of the stored ones. */
+	/** Returns stored changes; subtypes add derived ones. */
 	getChanges(): this['changes'] {
 		return this.changes;
 	}
 
-	/** Data used to resolve `@` references in this effect's change values. */
 	getReplacementData(rollData: Record<string, unknown>): Record<string, unknown> {
 		return rollData;
 	}
@@ -101,4 +148,4 @@ class A5EBaseData<
 	}
 }
 
-export { A5EBaseData, changeField };
+export { A5EBaseData, changeField, triggerField };

@@ -1,3 +1,4 @@
+import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import { RestManager } from '#managers/RestManager.ts';
 
 class EncounterA5e extends Combat {
@@ -77,6 +78,8 @@ class EncounterA5e extends Combat {
 
 	/** @inheritdoc */
 	protected override async _onEndTurn(combatant, context) {
+		await EffectTriggerManager.dispatchTurnEvent('turnEnd', this, combatant, context);
+
 		if (!this.started || !context.skipped) return;
 		const roundOfLastTurnEnd = combatant.flags.a5e.roundOfLastTurnEnd;
 		const alreadyWent = typeof context.round === 'number' && roundOfLastTurnEnd === context.round;
@@ -88,6 +91,8 @@ class EncounterA5e extends Combat {
 		const alreadyWent =
 			typeof context.round === 'number' && combatant.roundOfLastTurnEnd === context.round;
 		if (!alreadyWent) await combatant.onStartTurn();
+
+		await EffectTriggerManager.dispatchTurnEvent('turnStart', this, combatant, context);
 
 		for (const other of this.combatants) {
 			if (combatant !== other && other.actor) {
