@@ -103,6 +103,12 @@ export default function registerActiveEffectConfig() {
 		hours: 'A5E.effects.durationUnits.plural.hours',
 	};
 
+	const effectApplyTo = {
+		targets: 'A5E.effects.applyTo.targets',
+		self: 'A5E.effects.applyTo.self',
+		both: 'A5E.effects.applyTo.both',
+	};
+
 	const EXPANDED_EFFECTS = new Set([
 		'system.attributes.spellDC',
 		'flags.a5e.effects.movement.allDistances',
@@ -133,6 +139,7 @@ export default function registerActiveEffectConfig() {
 		itemActiveEffectTypes,
 		itemActiveEffectTypesPlural,
 		effectDurationTypes,
+		effectApplyTo,
 		effectDurationUnits,
 		EXPANDED_EFFECTS,
 	};

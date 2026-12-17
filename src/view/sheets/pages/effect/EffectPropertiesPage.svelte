@@ -12,7 +12,7 @@
   // units = string
   // expiry = string
   // expired = boolean
-  let effect: ActiveEffect = getContext("effect");
+  let effect: ActiveEffect.Implementation = getContext("effect");
   let effectStore = $derived(effect.reactive.system);
   let duration = $derived(effect.reactive.duration);
 
@@ -30,13 +30,13 @@
         />
       </FieldWrapper>
 
-      <FieldWrapper>
-        <Checkbox
-          label="A5E.effects.applyToSelf"
-          checked={effectStore.applyToSelf ?? false}
-          onUpdateSelection={(value) => effect.update({ "system.applyToSelf": value })}
-        />
-      </FieldWrapper>
+      <RadioGroup
+        heading="A5E.effects.applyTo.label"
+        allowDeselect={false}
+        options={Object.entries(A5E.effectApplyTo)}
+        selected={effectStore.applyTo ?? "targets"}
+        onUpdateSelection={(value) => effect.update({ "system.applyTo": value })}
+      />
     </Section>
   {/if}
 

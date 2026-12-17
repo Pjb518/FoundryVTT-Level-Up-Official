@@ -331,7 +331,7 @@ class RollStateManager {
 		effectIds.forEach((uuid) => {
 			const effect = fromUuidSync(uuid) as ActiveEffect | undefined;
 			if (!effect) return;
-			if (!effect.system.applyToSelf) return;
+			if (effect.type !== 'onUse' || effect.system.applyTo === 'self') return;
 			// @ts-expect-error Will fix when effects are typed
 			effect.transferEffect(this.#actor);
 		});
