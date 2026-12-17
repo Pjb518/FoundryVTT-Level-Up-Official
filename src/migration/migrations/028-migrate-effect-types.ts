@@ -10,7 +10,7 @@ const LEGACY_EFFECT_TYPES: Record<string, string> = {
 export class Migration028MigrateEffectTypes extends MigrationBase {
 	static override version = 0.028;
 
-	override async updateEffect(source: any): Promise<void> {
+	override async updateEffect(source: any, parent?: any): Promise<void> {
 		// A missing type is Foundry's default, 'base'
 		const isBase = (source.type ?? 'base') === 'base';
 		const hasEffectType = !!source.system && 'effectType' in source.system;
@@ -22,6 +22,10 @@ export class Migration028MigrateEffectTypes extends MigrationBase {
 			// effectType was 'passive' by default when not set explicitly
 			const effectType = LEGACY_EFFECT_TYPES[rawType] ?? rawType ?? 'passive';
 			source.type = EFFECT_TYPES.has(effectType) ? effectType : 'passive';
+
+			// Passive effects can only live on items; always-on effects on actors stay 'base'
+			const onActor = Array.isArray(parent?.items);
+			if (onActor && source.type === 'passive') source.type = 'base';
 		}
 
 		// Foundry only allows a type change when system is fully replaced

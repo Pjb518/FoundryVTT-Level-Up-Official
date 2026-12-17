@@ -17,7 +17,9 @@ export async function createEffect(
 		origin: document.uuid,
 	} as Record<string, unknown>;
 
-	updateData.type = effectType === 'augmentation' ? 'augmentation' : 'passive';
+	// Passive effects can only live on items; effects created on an actor are 'base'
+	if (effectType === 'augmentation') updateData.type = 'augmentation';
+	else updateData.type = document.documentName === 'Item' ? 'passive' : 'base';
 
 	if (document.documentName === 'Item') {
 		updateData.transfer = false;
