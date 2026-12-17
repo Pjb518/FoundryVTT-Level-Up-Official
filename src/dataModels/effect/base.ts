@@ -29,12 +29,38 @@ const baseSchema = () => ({
 				initial: 'initial',
 			}),
 			priority: new fields.NumberField(),
+			dataTarget: new fields.StringField({
+				required: true,
+				nullable: false,
+				blank: false,
+				choices: ['origin', 'target'],
+				initial: 'origin',
+			}),
 		}),
 	),
 	default: new fields.BooleanField({
 		required: true,
 		nullable: false,
 		initial: true,
+	}),
+	grants: new fields.SchemaField({
+		conditions: new fields.SetField(new fields.StringField({ required: true, blank: false })),
+		effects: new fields.SetField(
+			new fields.DocumentUUIDField({ type: 'ActiveEffect', nullable: false }),
+		),
+		items: new fields.SetField(new fields.DocumentUUIDField({ type: 'Item', nullable: false })),
+	}),
+	origin: new fields.SchemaField({
+		actor: new fields.DocumentUUIDField({ type: 'Actor', nullable: true, initial: null }),
+		item: new fields.DocumentUUIDField({ type: 'Item', nullable: true, initial: null }),
+		action: new fields.StringField({ required: true, nullable: true, initial: null }),
+		effect: new fields.DocumentUUIDField({ type: 'ActiveEffect', nullable: true, initial: null }),
+		message: new fields.DocumentUUIDField({ type: 'ChatMessage', nullable: true, initial: null }),
+		behavior: new fields.DocumentUUIDField({
+			type: 'RegionBehavior',
+			nullable: true,
+			initial: null,
+		}),
 	}),
 });
 
