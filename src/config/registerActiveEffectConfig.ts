@@ -113,6 +113,8 @@ export default function registerActiveEffectConfig() {
 		string,
 		{
 			label: string;
+			/** Skips rolling `action.formula` when false, passing a total of 0. */
+			rollsFormula?: boolean;
 			handler: (
 				actor: any,
 				total: number,
@@ -137,11 +139,38 @@ export default function registerActiveEffectConfig() {
 			handler: async (actor, total, { trigger }) =>
 				actor.applyDamage(total, trigger.action.damageType),
 		},
+		save: {
+			label: 'A5E.effects.triggers.actions.save',
+			rollsFormula: false,
+			handler: async (actor, _total, { effect, trigger }) => {
+				const { ability, dc } = trigger.action;
+				if (!ability) return;
+
+				const card = await actor.rollSavingThrow(ability, { skipRollDialog: true });
+				const result = card?.rolls?.[0]?.total;
+
+				// Leaves the effect for manual handling when there's no DC to compare
+				if (dc == null || result == null || result < dc) return;
+				return effect.delete();
+			},
+		},
+		removeEffect: {
+			label: 'A5E.effects.triggers.actions.removeEffect',
+			rollsFormula: false,
+			handler: async (_actor, _total, { effect }) => effect.delete(),
+		},
 	};
 
 	const effectTriggerEvents = {
 		turnStart: 'A5E.effects.triggers.events.turnStart',
 		turnEnd: 'A5E.effects.triggers.events.turnEnd',
+	};
+
+	/** Lists events that remove an onUse effect, keyed by trigger event name. */
+	const effectRemoveOnEvents = {
+		longRest: 'A5E.effects.removeOn.longRest',
+		shortRest: 'A5E.effects.removeOn.shortRest',
+		combatEnd: 'A5E.effects.removeOn.combatEnd',
 	};
 
 	const EXPANDED_EFFECTS = new Set([
@@ -177,6 +206,7 @@ export default function registerActiveEffectConfig() {
 		effectApplyTo,
 		effectTriggerActions,
 		effectTriggerEvents,
+		effectRemoveOnEvents,
 		effectDurationUnits,
 		EXPANDED_EFFECTS,
 	};

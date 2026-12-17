@@ -33,7 +33,7 @@ const changeField = () =>
 	});
 
 /** Falls back to these when CONFIG isn't loaded, e.g. during pack migrations. */
-const DEFAULT_TRIGGER_ACTIONS = ['tempHp', 'healing', 'damage'];
+const DEFAULT_TRIGGER_ACTIONS = ['tempHp', 'healing', 'damage', 'save', 'removeEffect'];
 
 const triggerField = () =>
 	new fields.SchemaField({
@@ -69,6 +69,14 @@ const triggerField = () =>
 
 			formula: new fields.StringField({ required: true, nullable: false, initial: '' }),
 			damageType: new fields.StringField({ required: true, nullable: true, initial: null }),
+			ability: new fields.StringField({ required: true, nullable: false, initial: '' }),
+			dc: new fields.NumberField({
+				required: true,
+				nullable: true,
+				integer: true,
+				min: 1,
+				initial: null,
+			}),
 
 			dataTarget: new fields.StringField({
 				required: true,
@@ -79,6 +87,25 @@ const triggerField = () =>
 			}),
 		}),
 	});
+
+/** Builds an unstored trigger from other fields. */
+const derivedTrigger = (
+	_id: string,
+	event: string,
+	action: { type: string; ability?: string; dc?: number | null },
+) => ({
+	_id,
+	event,
+	whose: 'self',
+	action: {
+		formula: '',
+		damageType: null,
+		ability: '',
+		dc: null,
+		dataTarget: 'source',
+		...action,
+	},
+});
 
 const baseSchema = () => ({
 	changes: new fields.ArrayField(changeField()),
@@ -127,9 +154,14 @@ class A5EBaseData<
 		};
 	}
 
-	/** Returns stored changes; subtypes add derived ones. */
+	/** Returns stored changes, which subtypes extend. */
 	getChanges(): this['changes'] {
 		return this.changes;
+	}
+
+	/** Stored triggers plus those derived from subtype fields. */
+	get allTriggers(): this['triggers'] {
+		return this.triggers;
 	}
 
 	getReplacementData(rollData: Record<string, unknown>): Record<string, unknown> {
@@ -148,4 +180,4 @@ class A5EBaseData<
 	}
 }
 
-export { A5EBaseData, changeField, triggerField };
+export { A5EBaseData, changeField, derivedTrigger, triggerField };

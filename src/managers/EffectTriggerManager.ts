@@ -24,8 +24,10 @@ class EffectTriggerManager {
 			for (const effect of actor.allApplicableEffects() as Iterable<any>) {
 				if (!effect.active) continue;
 
-				for (const trigger of effect.system.triggers ?? []) {
+				for (const trigger of effect.system.allTriggers ?? []) {
 					if (trigger.event !== event) continue;
+					// Stops once an earlier trigger removed the effect
+					if (!effect.parent?.effects?.has(effect.id)) break;
 
 					const isTheirTurn =
 						trigger.whose === 'source'
@@ -51,6 +53,13 @@ class EffectTriggerManager {
 
 		const config = CONFIG.A5E.effectTriggerActions?.[trigger.action.type];
 		if (!config) return;
+
+		if (config.rollsFormula === false) {
+			await effect.setFlag('a5e', flagKey, fireKey);
+			await config.handler(actor, 0, { effect, trigger });
+
+			return;
+		}
 
 		const { formula, dataTarget } = trigger.action;
 		if (!formula) return;

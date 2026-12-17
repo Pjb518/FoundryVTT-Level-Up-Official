@@ -1,4 +1,4 @@
-import { A5EBaseData, changeField } from './base.ts';
+import { A5EBaseData, changeField, derivedTrigger } from './base.ts';
 
 import fields = foundry.data.fields;
 
@@ -102,6 +102,23 @@ class A5EConditionData extends A5EBaseData<
 		const fromLevels = applicable.flatMap((lvl) => levelChanges[lvl] ?? []);
 
 		return [...this.changes, ...fromLevels] as this['changes'];
+	}
+
+	/** Adds the save to end the condition and removal on damage. */
+	override get allTriggers(): this['triggers'] {
+		const derived: ReturnType<typeof derivedTrigger>[] = [];
+		const { ability, dc, timing } = this.save;
+
+		if (ability) {
+			const event = timing === 'startOfTurn' ? 'turnStart' : 'turnEnd';
+			derived.push(derivedTrigger('conditionSave', event, { type: 'save', ability, dc }));
+		}
+
+		if (this.removeOnDamage) {
+			derived.push(derivedTrigger('removeOnDamage', 'damageTaken', { type: 'removeEffect' }));
+		}
+
+		return [...this.triggers, ...derived] as this['triggers'];
 	}
 
 	/** Exposes the current level to change formulas as @conditionLevel. */
