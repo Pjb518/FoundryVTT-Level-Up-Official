@@ -187,7 +187,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		if (this.isSuppressed) return false;
 
 		// If not a passive effect then early return
-		if (this.system.effectType !== 'passive') return true;
+		if (this.type !== 'passive') return true;
 
 		const item = this.item;
 		if (!item || item.type !== 'object') return true;
@@ -210,7 +210,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	get isLocked() {
 		if (!['Actor', 'ActorDelta', 'Token'].includes(this.parent.documentName)) return true;
 
-		if (this.system.effectType === 'onUse') return false;
+		if (this.type === 'onUse') return false;
 
 		const { parentItem } = this;
 		if (!parentItem || parentItem?.type !== 'object') return false;
@@ -428,6 +428,19 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	}
 
 	static override _applyChangeCustom(targetDoc, change, current, delta, changes) {}
+
+	// -------------------------------------------------------
+	//  Static Methods
+	// -------------------------------------------------------
+	/** Status effects are always created as `condition` effects. */
+	protected static override async _fromStatusEffect(
+		statusId: string,
+		effectData: ActiveEffect.CreateData,
+		options?: ActiveEffect.ConstructionContext,
+	) {
+		effectData.type ??= 'condition';
+		return super._fromStatusEffect(statusId, effectData, options);
+	}
 
 	// -------------------------------------------------------
 	//  CRUD Methods

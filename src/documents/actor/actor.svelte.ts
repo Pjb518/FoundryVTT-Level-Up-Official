@@ -16,8 +16,8 @@ import AttackBonusConfigDialog from '#view/components/bonuses/AttackBonusConfigD
 import DamageBonusConfigDialog from '#view/components/bonuses/DamageBonusConfigDialog.svelte';
 import ExertionBonusConfigDialog from '#view/components/bonuses/ExertionBonusConfigDialog.svelte';
 import HealingBonusConfigDialog from '#view/components/bonuses/HealingBonusConfigDialog.svelte';
+import HitDiceBonusConfigDialog from '#view/components/bonuses/HitDiceBonusConfigDialog.svelte';
 import HitPointsBonusConfigDialog from '#view/components/bonuses/HitPointsBonusConfigDialog.svelte';
-import HitDiceBonusConfigDialog from "#view/components/bonuses/HitDiceBonusConfigDialog.svelte";
 import InitiativeBonusConfigDialog from '#view/components/bonuses/InitiativeBonusConfigDialog.svelte';
 import MovementBonusConfigDialog from '#view/components/bonuses/MovementBonusConfigDialog.svelte';
 import SensesBonusConfigDialog from '#view/components/bonuses/SensesBonusConfigDialog.svelte';
@@ -89,7 +89,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		damageVulnerabilities: DetailsConfigDialog,
 		exertionBonus: ExertionBonusConfigDialog,
 		healingBonus: HealingBonusConfigDialog,
-    hitDiceBonus: HitDiceBonusConfigDialog,
+		hitDiceBonus: HitDiceBonusConfigDialog,
 		hitPointsBonus: HitPointsBonusConfigDialog,
 		health: HitPointsConfigDialog,
 		initiative: InitiativeConfigDialog,
@@ -296,7 +296,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const effects: ActiveEffect[] = [];
 
 		for (const effect of this.allApplicableEffects()) {
-			if (effect.active && (effect.isTemporary || effect?.system?.effectType === 'onUse')) {
+			if (effect.active && (effect.isTemporary || effect.type === 'onUse')) {
 				// @ts-expect-error
 				effects.push(effect);
 			}
@@ -506,7 +506,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		for (const item of this.items) {
 			for (const effect of item.effects) {
-				if (effect.transfer || effect.system.effectType === 'passive') yield effect;
+				if (effect.transfer || effect.type === 'passive') yield effect;
 			}
 		}
 	}
@@ -2304,7 +2304,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	async rechargeGenericResource(this: Creature, resource: string) {
 		if (!this.system.resources[resource]) return;
 
-		// eslint-disable-next-line max-len
 		const max = getDeterministicBonus(this.system.resources[resource].max, this.getRollData()) ?? 0;
 		const current = this.system.resources[resource].value;
 		const formula = this.system.resources[resource]?.recharge?.formula || '1d6';
@@ -2441,7 +2440,11 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ================================================================= */
 
 	/** Modify based on actor type. */
-	override canUserModify(...[user, action, data]: Parameters<Actor['canUserModify']>): boolean {
+	override canUserModify<Action extends foundry.abstract.Document.Database.OperationAction>(
+		user: User.Implementation,
+		action: Action,
+		data?: foundry.abstract.Document.CanUserModifyData<'Actor', Action>,
+	): boolean {
 		const result = super.canUserModify(user, action, data);
 
 		if (this.isParty()) {
@@ -2744,15 +2747,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		this.rollSavingThrow(undefined, options);
 	}
 
-  async rollHitDice(this: Creature,
-                    dieSize: string | null = null,
-                    quantity = 1,
-                    heal = true,
-                    hitDiceType = heal ? 'healing' : 'other'
-                    ) {
-    const chatCard = await this.HitDiceManager?.rollHitDice(dieSize, quantity, heal, hitDiceType);
-    return chatCard;
-  }
+	async rollHitDice(
+		this: Creature,
+		dieSize: string | null = null,
+		quantity = 1,
+		heal = true,
+		hitDiceType = heal ? 'healing' : 'other',
+	) {
+		const chatCard = await this.HitDiceManager?.rollHitDice(dieSize, quantity, heal, hitDiceType);
+		return chatCard;
+	}
 
 	async rollSavingThrow(this: Creature, abilityKey?: string, options: SavingThrowRollOptions = {}) {
 		let dialogData: any;
@@ -3729,7 +3733,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				const effect = await ActiveEffect.implementation.fromStatusEffect(statusId);
 				effect.updateSource({
 					'system.changes': changes,
-					'system.effectType': 'condition',
 					...options.updates,
 				});
 				return ActiveEffect.implementation.create(effect, {
@@ -3749,7 +3752,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// Create a new effect unless the status effect is forced inactive
 		if (!active && active !== undefined) return undefined;
 		const effect = await ActiveEffect.implementation.fromStatusEffect(statusId);
-		effect.updateSource({ 'system.effectType': 'condition', ...options.updates });
+		if (options.updates) effect.updateSource(options.updates);
 		// @ts-expect-error
 		if (overlay) effect.updateSource({ 'flags.core.overlay': true });
 		return ActiveEffect.implementation.create(effect, {

@@ -369,7 +369,7 @@ class RestManager {
 		if (!game.settings.get('a5e', 'removeActiveEffectsOnLongRest')) return;
 
 		const effects = Array.from(this.#actor.effects)
-			.filter((e) => e.system.effectType === 'onUse')
+			.filter((e) => e.type === 'onUse')
 			.map((e) => e.id);
 
 		if (!effects.length) return;

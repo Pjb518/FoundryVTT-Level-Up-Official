@@ -31,11 +31,6 @@ const baseSchema = () => ({
 			priority: new fields.NumberField(),
 		}),
 	),
-	effectType: new fields.StringField({
-		required: true,
-		nullable: false,
-		initial: 'passive',
-	}),
 	default: new fields.BooleanField({
 		required: true,
 		nullable: false,
@@ -43,19 +38,23 @@ const baseSchema = () => ({
 	}),
 });
 
-declare namespace A5EBaseActiveEffectData {
+declare namespace A5EBaseData {
 	type Schema = DataSchema & ReturnType<typeof baseSchema> & ReturnType<typeof migrationData>;
 	type BaseData = Record<string, unknown>;
 	type DerivedData = Record<string, unknown>;
 }
 
-class A5EBaseActiveEffectData extends foundry.abstract.TypeDataModel<
-	A5EBaseActiveEffectData.Schema,
+class A5EBaseData<
+	Schema extends A5EBaseData.Schema = A5EBaseData.Schema,
+	BaseData extends A5EBaseData.BaseData = A5EBaseData.BaseData,
+	DerivedData extends A5EBaseData.DerivedData = A5EBaseData.DerivedData,
+> extends foundry.abstract.TypeDataModel<
+	Schema,
 	ActiveEffect.Implementation,
-	A5EBaseActiveEffectData.BaseData,
-	A5EBaseActiveEffectData.DerivedData
+	BaseData,
+	DerivedData
 > {
-	static override defineSchema(): A5EBaseActiveEffectData.Schema {
+	static override defineSchema(): A5EBaseData.Schema {
 		return {
 			...baseSchema(),
 			...migrationData(),
@@ -74,4 +73,4 @@ class A5EBaseActiveEffectData extends foundry.abstract.TypeDataModel<
 	}
 }
 
-export { A5EBaseActiveEffectData };
+export { A5EBaseData };

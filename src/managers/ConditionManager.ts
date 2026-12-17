@@ -123,7 +123,7 @@ class ConditionManager {
 
 	getActorConditions(actor: Actor) {
 		const effects = [...actor.effects];
-		return effects.filter((e) => e.system.effectType === 'condition');
+		return effects.filter((e) => e.type === 'condition');
 	}
 
 	/* ---------------------------------------------------------

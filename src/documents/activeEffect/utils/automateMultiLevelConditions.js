@@ -33,10 +33,7 @@ export default async function automateMultiLevelConditions(actor, data, userId) 
 		if (value === 0) return;
 
 		const newEffect = await ActiveEffect.implementation.fromStatusEffect(effect.id);
-		newEffect.updateSource({
-			'system.changes': changes,
-			'system.effectType': 'condition',
-		});
+		newEffect.updateSource({ 'system.changes': changes });
 		await ActiveEffect.implementation.create(newEffect, {
 			parent: actor,
 			keepId: true,

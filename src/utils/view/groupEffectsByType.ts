@@ -7,7 +7,7 @@ export function groupEffectsByType(effects: ActiveEffect[]) {
 
 	effects.forEach((effect) => {
 		// Skip conditions
-		if (effect.system.effectType === 'condition') return;
+		if (effect.type === 'condition') return;
 
 		if (!effect.active) categories.inactive.push(effect);
 		else categories.ongoing.push(effect);
