@@ -115,6 +115,7 @@ class EffectTriggerManager {
 
 		const config = CONFIG.A5E.effectTriggerActions?.[trigger.action.type];
 		if (!config) return;
+		if (config.requiresEffect && !EffectTriggerManager.#exists(effect)) return;
 
 		const markFired = async () => {
 			if (fireKey && EffectTriggerManager.#exists(effect)) {

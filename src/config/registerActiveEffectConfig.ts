@@ -114,6 +114,8 @@ export default function registerActiveEffectConfig() {
 			label: string;
 			/** Skips rolling action.formula when false, passing a total of 0. */
 			rollsFormula?: boolean;
+			/** Hides the action on events that fire after the effect is gone. */
+			requiresEffect?: boolean;
 			handler: (
 				actor: any,
 				total: number,
@@ -141,6 +143,7 @@ export default function registerActiveEffectConfig() {
 		save: {
 			label: 'A5E.effects.triggers.actions.save',
 			rollsFormula: false,
+			requiresEffect: true,
 			handler: async (actor, _total, { effect, trigger }) => {
 				const { ability, dc } = trigger.action;
 				if (!ability) return;
@@ -156,6 +159,7 @@ export default function registerActiveEffectConfig() {
 		removeEffect: {
 			label: 'A5E.effects.triggers.actions.removeEffect',
 			rollsFormula: false,
+			requiresEffect: true,
 			handler: async (_actor, _total, { effect }) => {
 				if (!effect.parent?.effects?.has(effect.id)) return;
 				return effect.delete();

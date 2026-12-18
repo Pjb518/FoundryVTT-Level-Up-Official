@@ -2,6 +2,7 @@
   import { getContext } from "svelte";
 
   const TURN_EVENTS = new Set(["turnStart", "turnEnd"]);
+  const EFFECT_GONE_EVENTS = new Set(["remove"]);
 
   function save(next: any[]) {
     // @ts-expect-error
@@ -19,6 +20,24 @@
   function updateTrigger(idx: number, path: string, value: unknown) {
     const next = foundry.utils.deepClone(triggers);
     foundry.utils.setProperty(next[idx], path, value);
+    save(next);
+  }
+
+  function actionsFor(event: string): [string, string][] {
+    if (!EFFECT_GONE_EVENTS.has(event)) return actions;
+    return actions.filter(([key]) => !A5E.effectTriggerActions[key]?.requiresEffect);
+  }
+
+  function updateEvent(idx: number, event: string) {
+    const next = foundry.utils.deepClone(triggers);
+    next[idx].event = event;
+
+    // Swaps out actions the new event can't run
+    const valid = actionsFor(event);
+    if (!valid.some(([key]) => key === next[idx].action?.type)) {
+      foundry.utils.setProperty(next[idx], "action.type", valid[0]?.[0]);
+    }
+
     save(next);
   }
 
@@ -93,7 +112,7 @@
               "A5E.effects.triggers.fields.event",
               trigger.event,
               events,
-              (v) => updateTrigger(idx, "event", v),
+              (v) => updateEvent(idx, v),
             )}
 
             {#if TURN_EVENTS.has(trigger.event)}
@@ -111,7 +130,7 @@
             {@render selectField(
               "A5E.effects.triggers.fields.action",
               action.type,
-              actions,
+              actionsFor(trigger.event),
               (v) => updateTrigger(idx, "action.type", v),
             )}
           </div>
@@ -122,6 +141,7 @@
                 <h3 class="a5e-trigger-field__heading">
                   {_loc("A5E.effects.triggers.fields.formula")}
                 </h3>
+
                 <input
                   class="a5e-input a5e-input--slim"
                   type="text"
@@ -165,6 +185,7 @@
                 <h3 class="a5e-trigger-field__heading">
                   {_loc("A5E.effects.triggers.fields.dc")}
                 </h3>
+
                 <input
                   class="a5e-input a5e-input--slim a5e-input--small"
                   type="number"
@@ -195,6 +216,7 @@
                 <h3 class="a5e-trigger-field__heading">
                   {_loc("A5E.effects.triggers.fields.macro")}
                 </h3>
+
                 <input
                   class="a5e-input a5e-input--slim"
                   type="text"
