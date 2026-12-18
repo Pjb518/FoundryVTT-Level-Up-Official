@@ -976,27 +976,49 @@
 	"A5E.effects": {
 		"triggers": {
 			"label": "Triggers",
+			"add": "Add Trigger",
+			"delete": "Delete Trigger",
+			"macroHint": "Drop a macro or paste its UUID",
+			"fields": {
+				"event": "Trigger",
+				"whose": "Whose Turn",
+				"action": "Action",
+				"formula": "Formula",
+				"dataTarget": "Roll Data",
+				"damageType": "Damage Type",
+				"ability": "Ability",
+				"dc": "DC",
+				"condition": "Condition",
+				"macro": "Macro"
+			},
+			"dataTarget": {
+				"self": "Affected Creature",
+				"source": "Source"
+			},
 			"actions": {
 				"tempHp": "Temporary Hit Points",
 				"healing": "Healing",
 				"damage": "Damage",
 				"save": "Saving Throw",
-				"removeEffect": "Remove Effect"
+				"removeEffect": "Remove Effect",
+				"grantCondition": "Grant Condition",
+				"macro": "Run Macro"
 			},
 			"events": {
 				"turnStart": "Start of Turn",
-				"turnEnd": "End of Turn"
+				"turnEnd": "End of Turn",
+				"apply": "Effect Applied",
+				"remove": "Effect Removed",
+				"damageTaken": "Damage Taken",
+				"shortRest": "Short Rest",
+				"longRest": "Long Rest",
+				"combatStart": "Start of Combat",
+				"combatEnd": "End of Combat"
 			},
 			"whose": {
 				"self": "Own Turn",
 				"source": "Source's Turn"
 			}
-		},
-		"removeOn": {
-			"label": "Remove On",
-			"longRest": "Long Rest",
-			"shortRest": "Short Rest",
-			"combatEnd": "End of Combat"
 		},
 		"applyTo": {
 			"label": "Apply To",
@@ -3030,6 +3052,7 @@
 		"biography": "Bio",
 		"containerProperties": "Container Properties",
 		"core": "Core",
+		"changes": "Changes",
 		"description": "Description",
 		"effects": "Effects",
 		"favoriteItems": "Favorites",
@@ -3056,6 +3079,7 @@
 		"spells": "Spells",
 		"spellConfiguration": "Spell Configuration",
 		"targeting": "Targeting",
+		"triggers": "Triggers",
 		"weaponProperties": "Weapon Properties"
 	},
 	"A5E.targets": {

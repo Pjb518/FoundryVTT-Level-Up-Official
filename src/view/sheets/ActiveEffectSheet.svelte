@@ -1,68 +1,70 @@
 <script lang="ts">
-	import { setContext } from 'svelte';
+  import { setContext } from "svelte";
 
-	import type { Tab } from '#view/navigation/data.ts';
-	import NavigationBar from '#view/navigation/NavigationBar.svelte';
-	import EffectSheetHeader from './components/effect/EffectSheetHeader.svelte';
-	import EffectChangesPage from './pages/effect/EffectChangesPage.svelte';
-	import EffectDescriptionPage from './pages/effect/EffectDescriptionPage.svelte';
-	import EffectPropertiesPage from './pages/effect/EffectPropertiesPage.svelte';
+  import type { Tab } from "#view/navigation/data.ts";
+  import NavigationBar from "#view/navigation/NavigationBar.svelte";
+  import EffectSheetHeader from "./components/effect/EffectSheetHeader.svelte";
+  import EffectChangesPage from "./pages/effect/EffectChangesPage.svelte";
+  import EffectDescriptionPage from "./pages/effect/EffectDescriptionPage.svelte";
+  import EffectPropertiesPage from "./pages/effect/EffectPropertiesPage.svelte";
+  import EffectTriggersPage from "./pages/effect/EffectTriggersPage.svelte";
 
-	type Props = {
-		document: ActiveEffect;
-		sheet: any;
-	};
+  type Props = {
+    document: ActiveEffect;
+    sheet: any;
+  };
 
-	function updateCurrentTab(name: string) {
-		const newTabName = name ?? 'description';
-		currentTab = tabs.find((tab) => tab.name === newTabName) ?? tabs[0];
-	}
+  function updateCurrentTab(name: string) {
+    const newTabName = name ?? "description";
+    currentTab = tabs.find((tab) => tab.name === newTabName) ?? tabs[0];
+  }
 
-	let { document, sheet }: Props = $props();
+  let { document, sheet }: Props = $props();
 
-	let effect = document;
+  let effect = document;
 
-	const tabs: Tab[] = $state([
-		{
-			name: 'description',
-			label: 'A5E.tabs.description',
-			icon: 'fa-solid fa-info-circle',
-			component: EffectDescriptionPage,
-		},
-		{
-			name: 'properties',
-			label: 'A5E.tabs.properties',
-			icon: 'fa-solid fa-cog',
-			component: EffectPropertiesPage,
-			display: effect.type === 'onUse',
-		},
-		{
-			name: 'effects',
-			label: 'A5E.tabs.effects',
-			icon: 'fa-solid fa-magic',
-			component: EffectChangesPage,
-		},
-	]);
+  const tabs: Tab[] = $state([
+    {
+      name: "description",
+      label: "A5E.tabs.description",
+      icon: "fa-solid fa-info-circle",
+      component: EffectDescriptionPage,
+    },
+    {
+      name: "properties",
+      label: "A5E.tabs.properties",
+      icon: "fa-solid fa-cog",
+      component: EffectPropertiesPage,
+      display: effect.type === "onUse",
+    },
+    {
+      name: "effects",
+      label: "A5E.tabs.changes",
+      icon: "fa-solid fa-magic",
+      component: EffectChangesPage,
+    },
+    {
+      name: "triggers",
+      label: "A5E.tabs.triggers",
+      icon: "fa-solid fa-bolt",
+      component: EffectTriggersPage,
+    },
+  ]);
 
-	let currentTab = $derived(tabs[0]);
+  let currentTab = $derived(tabs[0]);
 
-	setContext('effect', effect);
-	setContext('sheet', sheet);
+  setContext("effect", effect);
+  setContext("sheet", sheet);
 </script>
 
 <main class="a5e-effect-sheet">
-	<EffectSheetHeader />
+  <EffectSheetHeader />
 
-	<NavigationBar
-		{currentTab}
-		{tabs}
-		showLock={false}
-		onTabChange={updateCurrentTab}
-	/>
+  <NavigationBar {currentTab} {tabs} showLock={false} onTabChange={updateCurrentTab} />
 
-	<section class="a5e-effect-sheet__page">
-		<currentTab.component />
-	</section>
+  <section class="a5e-effect-sheet__page">
+    <currentTab.component />
+  </section>
 </main>
 
 <style lang="scss">

@@ -35,6 +35,10 @@ class EncounterA5e extends Combat {
 		super._onUpdate(changed, options, userId);
 		if (options.a5eRoundCard === 'started') {
 			this.#postChatCard('A5E.combat.chatCard.started', this.round || 1);
+
+			if (game.users.activeGM?.isSelf) {
+				EffectTriggerManager.dispatchCombatEvent('combatStart', this);
+			}
 		} else if (options.a5eRoundCard === 'round') {
 			this.#postChatCard(null, this.round);
 		}
@@ -43,7 +47,12 @@ class EncounterA5e extends Combat {
 	/** @inheritdoc */
 	protected override _onDelete(options, userId) {
 		super._onDelete(options, userId);
+
 		if (this.round) this.#postChatCard('A5E.combat.chatCard.ended', this.round);
+
+		if (this.started && game.users.activeGM?.isSelf) {
+			EffectTriggerManager.dispatchCombatEvent('combatEnd', this);
+		}
 	}
 
 	// -------------------------------------------

@@ -1,4 +1,5 @@
 import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { EffectTriggerManager } from './EffectTriggerManager.ts';
 
 const SHORT_REST_TRIGGERS = ['shortRest', 'recharge', 'round', 'turn', 'minute', 'hour'];
 
@@ -51,7 +52,6 @@ class RestManager {
 			this.#adjustInebriated();
 			this.#restoreHitDice();
 			this.#restoreHitPoints();
-			await this.#removeTemporaryActiveEffects();
 		}
 
 		// Consume supply
@@ -76,6 +76,12 @@ class RestManager {
 		// Update documents
 		await this.#actor.update(this.#updates.actor);
 		await this.#actor.updateEmbeddedDocuments('Item', this.#updates.items);
+
+		await EffectTriggerManager.dispatchActorEvent('shortRest', this.#actor);
+
+		if (this.#restType === 'long') {
+			await EffectTriggerManager.dispatchActorEvent('longRest', this.#actor);
+		}
 
 		// Generate Summary
 		let content = `${this.#actor.name} completed a ${this.#restType.capitalize()} rest!<br /> <br />`;
@@ -363,21 +369,6 @@ class RestManager {
 			updates['system.uses.value'] = maxUses;
 			this.#updates.items.push(updates);
 		});
-	}
-
-	async #removeTemporaryActiveEffects() {
-		if (!game.settings.get('a5e', 'removeActiveEffectsOnLongRest')) return;
-
-		const effects = Array.from(this.#actor.effects)
-			.filter((e) => e.type === 'onUse' && e.system.removeOn.has('longRest'))
-			.map((e) => e.id);
-
-		if (!effects.length) return;
-
-		await this.#actor.deleteEmbeddedDocuments('ActiveEffect', effects);
-
-		// Update Summary
-		this.#summary.push(`Removed ${effects.length} temporary active effects.`);
 	}
 
 	// -----------------------------------------------------------

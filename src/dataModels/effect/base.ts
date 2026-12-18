@@ -32,8 +32,8 @@ const changeField = () =>
 		}),
 	});
 
-/** Falls back to these when CONFIG isn't loaded, e.g. during pack migrations. */
-const DEFAULT_TRIGGER_ACTIONS = ['tempHp', 'healing', 'damage', 'save', 'removeEffect'];
+/** Reads choices from CONFIG.A5E lazily */
+const configKeys = (key: string) => () => Object.keys(CONFIG.A5E[key] ?? {});
 
 const triggerField = () =>
 	new fields.SchemaField({
@@ -42,11 +42,11 @@ const triggerField = () =>
 			required: true,
 			nullable: false,
 			blank: false,
-			choices: ['turnStart', 'turnEnd'],
+			choices: configKeys('effectTriggerEvents'),
 			initial: 'turnStart',
 		}),
 
-		/** Picks whose turn fires turn events. */
+		/** Picks whose turn fires turn events. Other events ignore it. */
 		whose: new fields.StringField({
 			required: true,
 			nullable: false,
@@ -60,16 +60,15 @@ const triggerField = () =>
 				required: true,
 				nullable: false,
 				blank: false,
-				choices: () =>
-					Object.keys(globalThis.CONFIG?.A5E?.effectTriggerActions ?? {}).length
-						? Object.keys(CONFIG.A5E.effectTriggerActions)
-						: DEFAULT_TRIGGER_ACTIONS,
+				choices: configKeys('effectTriggerActions'),
 				initial: 'tempHp',
 			}),
 
 			formula: new fields.StringField({ required: true, nullable: false, initial: '' }),
 			damageType: new fields.StringField({ required: true, nullable: true, initial: null }),
 			ability: new fields.StringField({ required: true, nullable: false, initial: '' }),
+			condition: new fields.StringField({ required: true, nullable: false, initial: '' }),
+			macro: new fields.DocumentUUIDField({ type: 'Macro', nullable: true, initial: null }),
 			dc: new fields.NumberField({
 				required: true,
 				nullable: true,
@@ -87,25 +86,6 @@ const triggerField = () =>
 			}),
 		}),
 	});
-
-/** Builds an unstored trigger from other fields. */
-const derivedTrigger = (
-	_id: string,
-	event: string,
-	action: { type: string; ability?: string; dc?: number | null },
-) => ({
-	_id,
-	event,
-	whose: 'self',
-	action: {
-		formula: '',
-		damageType: null,
-		ability: '',
-		dc: null,
-		dataTarget: 'source',
-		...action,
-	},
-});
 
 const baseSchema = () => ({
 	changes: new fields.ArrayField(changeField()),
@@ -159,25 +139,13 @@ class A5EBaseData<
 		return this.changes;
 	}
 
-	/** Stored triggers plus those derived from subtype fields. */
-	get allTriggers(): this['triggers'] {
-		return this.triggers;
-	}
-
 	getReplacementData(rollData: Record<string, unknown>): Record<string, unknown> {
 		return rollData;
 	}
-
-	static #validateType(type: string): boolean {
-		if (type.length < 3) throw new Error('must be at least three characters long');
-		if (!/^custom\.-?\d+$/.test(type) && !type.split('.').every((s) => /^[a-z0-9]+$/i.test(s))) {
-			throw new Error(
-				'A change type must either be a sequence of dot-delimited, alpha-numeric substrings or of the form' +
-					' "custom.{number}"',
-			);
-		}
-		return true;
-	}
 }
 
-export { A5EBaseData, changeField, derivedTrigger, triggerField };
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
+
+export { A5EBaseData, changeField, configKeys, triggerField };

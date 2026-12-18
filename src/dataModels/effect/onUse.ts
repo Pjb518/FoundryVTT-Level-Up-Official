@@ -1,11 +1,13 @@
-import { A5EBaseData, derivedTrigger } from './base.ts';
+import { A5EBaseData, triggerField } from './base.ts';
 
 import fields = foundry.data.fields;
 
-/** Falls back to these when CONFIG isn't loaded, e.g. during pack migrations. */
-const DEFAULT_REMOVE_ON_EVENTS = ['longRest', 'shortRest', 'combatEnd'];
-
 const onUseSchema = () => ({
+	/** Removes the effect on a long rest by default. */
+	triggers: new fields.ArrayField(triggerField(), {
+		initial: () => [triggerField().clean({ event: 'longRest', action: { type: 'removeEffect' } })],
+	}) as unknown as A5EBaseData.Schema['triggers'],
+
 	applyTo: new fields.StringField({
 		required: true,
 		nullable: false,
@@ -47,18 +49,6 @@ const onUseSchema = () => ({
 		initial: false,
 	}),
 
-	removeOn: new fields.SetField(
-		new fields.StringField({
-			required: true,
-			blank: false,
-			choices: () =>
-				Object.keys(globalThis.CONFIG?.A5E?.effectRemoveOnEvents ?? {}).length
-					? Object.keys(CONFIG.A5E.effectRemoveOnEvents)
-					: DEFAULT_REMOVE_ON_EVENTS,
-		}),
-		{ initial: ['longRest'] },
-	),
-
 	/** Removes the effect at 0 uses, with a null max meaning unlimited. */
 	uses: new fields.SchemaField({
 		value: new fields.NumberField({
@@ -94,17 +84,6 @@ class A5EOnUseData extends A5EBaseData<
 			...super.defineSchema(),
 			...onUseSchema(),
 		};
-	}
-
-	/** Adds removal on each `removeOn` event. */
-	override get allTriggers(): this['triggers'] {
-		const derived = [...this.removeOn].map((event) =>
-			derivedTrigger(`removeOn${event[0].toUpperCase()}${event.slice(1)}`, event, {
-				type: 'removeEffect',
-			}),
-		);
-
-		return [...this.triggers, ...derived] as this['triggers'];
 	}
 }
 

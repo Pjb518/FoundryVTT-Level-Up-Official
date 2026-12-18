@@ -1,4 +1,5 @@
 import { createSubscriber } from 'svelte/reactivity';
+import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import evaluateConditional from './utils/evaluateConditional.ts';
 
@@ -448,12 +449,14 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	override _onCreate(data, options, userId) {
 		super._onCreate(data, options, userId);
 		this.#handleSubConditions(data, userId, true);
+		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('apply', this);
 	}
 
 	override _onDelete(options, userId) {
 		super._onDelete(options, userId);
 
 		this, this.#handleSubConditions({}, userId, false);
+		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('remove', this);
 	}
 
 	#handleSubConditions(data, userId, active) {

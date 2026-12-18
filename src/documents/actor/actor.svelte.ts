@@ -5,6 +5,7 @@ import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
 import type { RollModeData } from '#data/fields/RollModeField.ts';
 import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
+import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import HitDiceManager from '#managers/HitDiceManager.ts';
 import { RestManager } from '#managers/RestManager.ts';
 import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
@@ -1974,7 +1975,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			prevHp: { value, temp },
 			damageRolls,
 		});
-		return this.update(updates);
+
+		const result = await this.update(updates);
+
+		if (totalDamage > 0) {
+			await EffectTriggerManager.dispatchActorEvent('damageTaken', this, { damage: totalDamage });
+		}
+
+		return result;
 	}
 
 	/**
@@ -2005,7 +2013,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			damage,
 			damageType,
 		});
-		return this.update(updates);
+
+		const result = await this.update(updates);
+
+		if (damage > 0) {
+			await EffectTriggerManager.dispatchActorEvent('damageTaken', this, { damage, damageType });
+		}
+
+		return result;
 	}
 
 	/** Apply Multiple healing at ones */

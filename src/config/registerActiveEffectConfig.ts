@@ -69,7 +69,6 @@ export default function registerActiveEffectConfig() {
 		unconscious: 'icons/svg/unconscious.svg',
 	};
 
-	// eslint-disable-next-line no-return-assign
 	Array.from(
 		{ length: 10 },
 		(_, i) =>
@@ -113,12 +112,12 @@ export default function registerActiveEffectConfig() {
 		string,
 		{
 			label: string;
-			/** Skips rolling `action.formula` when false, passing a total of 0. */
+			/** Skips rolling action.formula when false, passing a total of 0. */
 			rollsFormula?: boolean;
 			handler: (
 				actor: any,
 				total: number,
-				context: { effect: any; trigger: any },
+				context: { effect: any; trigger: any; extraData: Record<string, unknown> },
 			) => Promise<unknown>;
 		}
 	> = {
@@ -157,20 +156,41 @@ export default function registerActiveEffectConfig() {
 		removeEffect: {
 			label: 'A5E.effects.triggers.actions.removeEffect',
 			rollsFormula: false,
-			handler: async (_actor, _total, { effect }) => effect.delete(),
+			handler: async (_actor, _total, { effect }) => {
+				if (!effect.parent?.effects?.has(effect.id)) return;
+				return effect.delete();
+			},
+		},
+		grantCondition: {
+			label: 'A5E.effects.triggers.actions.grantCondition',
+			rollsFormula: false,
+			handler: async (actor, _total, { trigger }) => {
+				const { condition } = trigger.action;
+				if (!condition) return;
+				return actor.toggleStatusEffect(condition, { active: true });
+			},
+		},
+		macro: {
+			label: 'A5E.effects.triggers.actions.macro',
+			rollsFormula: false,
+			handler: async (actor, _total, { effect, trigger, extraData }) => {
+				const macro = trigger.action.macro ? await fromUuid(trigger.action.macro) : null;
+				if (!(macro instanceof Macro)) return;
+				return macro.execute({ actor, effect, trigger, ...extraData } as any);
+			},
 		},
 	};
 
 	const effectTriggerEvents = {
 		turnStart: 'A5E.effects.triggers.events.turnStart',
 		turnEnd: 'A5E.effects.triggers.events.turnEnd',
-	};
-
-	/** Lists events that remove an onUse effect, keyed by trigger event name. */
-	const effectRemoveOnEvents = {
-		longRest: 'A5E.effects.removeOn.longRest',
-		shortRest: 'A5E.effects.removeOn.shortRest',
-		combatEnd: 'A5E.effects.removeOn.combatEnd',
+		apply: 'A5E.effects.triggers.events.apply',
+		remove: 'A5E.effects.triggers.events.remove',
+		damageTaken: 'A5E.effects.triggers.events.damageTaken',
+		shortRest: 'A5E.effects.triggers.events.shortRest',
+		longRest: 'A5E.effects.triggers.events.longRest',
+		combatStart: 'A5E.effects.triggers.events.combatStart',
+		combatEnd: 'A5E.effects.triggers.events.combatEnd',
 	};
 
 	const EXPANDED_EFFECTS = new Set([
@@ -206,7 +226,6 @@ export default function registerActiveEffectConfig() {
 		effectApplyTo,
 		effectTriggerActions,
 		effectTriggerEvents,
-		effectRemoveOnEvents,
 		effectDurationUnits,
 		EXPANDED_EFFECTS,
 	};
