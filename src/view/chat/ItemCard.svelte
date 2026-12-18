@@ -119,6 +119,7 @@
       ...(data.flags?.a5e ?? {}),
       originItem: message.system.itemId ?? null,
     });
+    foundry.utils.setProperty(data, "flags.a5e.origin.message", message.uuid);
 
     canvas.regions.placeRegion(data);
   }
@@ -169,8 +170,15 @@
       return;
     }
 
+    const origin = {
+      actor: message.system.actorId,
+      item: message.system.itemId,
+      action: message.system.actionId,
+      message: message.uuid,
+    };
+
     tokenActors.forEach((actor) => {
-      effect.transferEffect(actor);
+      effect.transferEffect(actor, origin);
     });
   }
 

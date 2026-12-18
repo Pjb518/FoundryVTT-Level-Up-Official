@@ -160,6 +160,10 @@ class ApplyActiveEffectBehaviorType extends RegionBehaviorType<ApplyActiveEffect
 	/** Get Active Effects that should be created for the Actor. */
 	#getEffectsToCreate(actor: Actor.Implementation, effects: ActiveEffect[]): ActiveEffect[] {
 		const toCreate: ActiveEffect[] = [];
+		const storedOrigin = foundry.utils.getProperty(this.region ?? {}, 'flags.a5e.origin') ?? {};
+		const regionOrigin = Object.fromEntries(
+			Object.entries(storedOrigin).filter(([, value]) => value),
+		);
 
 		for (const effect of effects) {
 			const data = effect.toObject() as unknown as ActiveEffect;
@@ -175,6 +179,12 @@ class ApplyActiveEffectBehaviorType extends RegionBehaviorType<ApplyActiveEffect
 			}
 			data._stats.exportSource = null;
 			data.origin = this.behavior!.uuid;
+			data.system.origin = {
+				// @ts-expect-error
+				...effect.getOriginData(),
+				...regionOrigin,
+				behavior: this.behavior!.uuid,
+			};
 
 			toCreate.push(data);
 		}

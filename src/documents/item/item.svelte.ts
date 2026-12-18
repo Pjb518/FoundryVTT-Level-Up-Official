@@ -937,7 +937,8 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		if (!activationData) return null;
 
-		const { prompts, rolls, shapeData } = await rollStateManager.startWorkflow(activationData);
+		const { prompts, rolls, shapeData, effects } =
+			await rollStateManager.startWorkflow(activationData);
 
 		// TODO: Move the rest of this to workflow
 		const chatData = {
@@ -1005,6 +1006,11 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			activationData.visibilityMode ?? game.settings.get('core', 'messageMode'),
 		);
 		const chatCard = await ChatMessage.create(chatData);
+
+		await rollStateManager.handleEffects(
+			effects,
+			(chatCard as ChatMessage | undefined)?.uuid ?? null,
+		);
 
 		Hooks.callAll('a5e.itemActivate', this, {
 			actionId,

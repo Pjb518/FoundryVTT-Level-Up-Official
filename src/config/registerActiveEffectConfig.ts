@@ -168,10 +168,15 @@ export default function registerActiveEffectConfig() {
 		grantCondition: {
 			label: 'A5E.effects.triggers.actions.grantCondition',
 			rollsFormula: false,
-			handler: async (actor, _total, { trigger }) => {
+			handler: async (actor, _total, { effect, trigger }) => {
 				const { condition } = trigger.action;
 				if (!condition) return;
-				return actor.toggleStatusEffect(condition, { active: true });
+
+				const updates = effect
+					? { 'system.origin': { ...effect.system.origin, effect: effect.uuid } }
+					: undefined;
+
+				return actor.toggleStatusEffect(condition, { active: true, updates });
 			},
 		},
 		macro: {

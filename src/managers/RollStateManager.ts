@@ -286,6 +286,7 @@ class RollStateManager {
 			actor: this.#actor,
 			item: this.#item,
 			action: this.#action,
+			actionId: this.#actionId,
 			options: this.#options,
 
 			// State Data
@@ -321,19 +322,24 @@ class RollStateManager {
 		const validShape = eAManager.validateBaseTemplateData();
 		const shapeData = validShape ? eAManager.getShapeData() : null;
 
-		// Prepare effects
-		this.handleEffects(state.effects);
-
-		return { prompts, rolls, shapeData };
+		return { prompts, rolls, shapeData, effects: state.effects };
 	}
 
-	async handleEffects(effectIds: string[]) {
+	/** Applies self-targeted effects and concentration once the chat card exists */
+	async handleEffects(effectIds: string[], message: string | null = null) {
+		const origin = {
+			actor: this.#actor.uuid,
+			item: this.#item.uuid,
+			action: this.#actionId,
+			message,
+		};
+
 		effectIds.forEach((uuid) => {
 			const effect = fromUuidSync(uuid) as ActiveEffect | undefined;
 			if (!effect) return;
 			if (effect.type !== 'onUse' || effect.system.applyTo === 'targets') return;
 			// @ts-expect-error Will fix when effects are typed
-			effect.transferEffect(this.#actor);
+			effect.transferEffect(this.#actor, origin);
 		});
 
 		// Handle Concentration automation
@@ -354,6 +360,7 @@ class RollStateManager {
 			}
 
 			updates.origin = this.#item.uuid;
+			updates['system.origin'] = origin;
 
 			// Add concentration condition
 			this.#actor.toggleStatusEffect('concentration', { active: true, updates });

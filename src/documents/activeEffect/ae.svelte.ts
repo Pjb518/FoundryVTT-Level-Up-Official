@@ -480,10 +480,14 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 			const effect = CONFIG.statusEffects.find((e) => e.id === c);
 			if (!effect) return;
 
-			const newEffect = await actor.toggleStatusEffect(effect.id, { active });
-			if (!newEffect) return;
+			const updates = active
+				? {
+						'flags.a5e.source': statuses[0],
+						'system.origin': { ...this.system.origin, effect: this.uuid },
+					}
+				: undefined;
 
-			newEffect.update({ 'flags.a5e.source': statuses[0] });
+			await actor.toggleStatusEffect(effect.id, { active, updates });
 		});
 	}
 
@@ -508,6 +512,22 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		}
 	}
 
+	/** Builds `system.origin` for copies of this effect from its parent document */
+	getOriginData(): ActiveEffectA5E.OriginData {
+		const parent = this.parent;
+		const item = parent?.documentName === 'Item' ? parent : null;
+		const actor = item ? item.actor : parent?.documentName === 'Actor' ? parent : null;
+
+		return {
+			actor: actor?.uuid ?? null,
+			item: item?.uuid ?? null,
+			action: null,
+			effect: this.uuid,
+			message: null,
+			behavior: null,
+		};
+	}
+
 	async toggleActiveState() {
 		await this.update({ disabled: !this.disabled });
 	}
@@ -515,7 +535,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	/**
 	 *  Transfer effect to another document
 	 */
-	transferEffect(document) {
+	transferEffect(document, origin: Partial<ActiveEffectA5E.OriginData> = {}) {
 		if (!['Actor', 'ActorDelta', 'Token'].includes(document.documentName)) {
 			ui.notifications.error(
 				`Document of type ${document.documentName} is not supported by this operation.`,
@@ -524,6 +544,8 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 
 		const effectData = foundry.utils.deepClone(this.toObject());
 		effectData.origin = this.parent.uuid;
+		const overrides = Object.entries(origin).filter(([, value]) => value);
+		effectData.system.origin = { ...this.getOriginData(), ...Object.fromEntries(overrides) };
 
 		// Check if effect already exists
 		const effects =
@@ -567,11 +589,33 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		delete e1.flags?.a5e?.actionId;
 		delete e2.flags?.a5e?.actionId;
 
+		delete e1.system.origin;
+		delete e2.system.origin;
+
 		e1.system.changes.forEach((c) => delete c.priority);
 		e2.system.changes.forEach((c) => delete c.priority);
 
 		return foundry.utils.equals(e1, e2);
 	}
 }
+
+// ----------------------------------------------
+// Types
+// ----------------------------------------------
+
+declare namespace ActiveEffectA5E {
+	type OriginData = {
+		actor: string | null;
+		item: string | null;
+		action: string | null;
+		effect: string | null;
+		message: string | null;
+		behavior: string | null;
+	};
+}
+
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 
 export { ActiveEffectA5E };
