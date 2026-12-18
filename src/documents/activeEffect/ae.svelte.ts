@@ -554,7 +554,8 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 				: document.effects.contents;
 
 		for (const effect of effects) {
-			if (this.equals(effect)) {
+			// Match on template too, since source data may have been resolved into the copy
+			if (effect.system.origin?.effect === this.uuid || this.equals(effect)) {
 				effect.update({ disabled: false });
 				return;
 			}

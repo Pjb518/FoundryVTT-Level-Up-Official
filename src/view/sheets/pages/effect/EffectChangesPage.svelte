@@ -71,6 +71,7 @@
               onchangeKey={(value) => updateChange(idx, "key", value)}
               onchangePriority={(value) => updateChange(idx, "priority", value)}
               onchangeType={(value) => updateChange(idx, "type", value)}
+              onchangeDataTarget={(value) => updateChange(idx, "dataTarget", value)}
             />
           </div>
 

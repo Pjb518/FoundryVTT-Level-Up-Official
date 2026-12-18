@@ -142,6 +142,40 @@ class A5EBaseData<
 	getReplacementData(rollData: Record<string, unknown>): Record<string, unknown> {
 		return rollData;
 	}
+
+	protected override async _preCreate(
+		data: any,
+		options: any,
+		user: User.Stored,
+	): Promise<boolean | undefined> {
+		if ((await super._preCreate(data, options, user)) === false) return false;
+		this.#resolveSourceChanges();
+	}
+
+	/** Bakes source actor data into source changes when applied by another actor */
+	#resolveSourceChanges() {
+		const target = this.parent.parent;
+		const sourceUuid = this.origin.actor;
+		if (!(target instanceof Actor) || !sourceUuid || sourceUuid === target.uuid) return;
+
+		const source = fromUuidSync<Actor.Implementation>(sourceUuid);
+		if (typeof source?.getRollData !== 'function') return;
+
+		const rollData = source.getRollData();
+		let resolved = false;
+
+		const changes = this.changes.map((change) => {
+			const { value } = change;
+			if (change.dataTarget !== 'source' || typeof value !== 'string' || !value.includes('@')) {
+				return change;
+			}
+
+			resolved = true;
+			return { ...change, value: Roll.replaceFormulaData(value, rollData) };
+		});
+
+		if (resolved) this.parent.updateSource({ system: { changes } } as any);
+	}
 }
 
 // ----------------------------------------------
