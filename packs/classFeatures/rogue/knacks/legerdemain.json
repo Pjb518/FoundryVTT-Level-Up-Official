@@ -25,6 +25,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -36,7 +41,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "llyREuPO8XA8BjJQ",
 				"label": "Legerdemain",
 				"keys": {
 					"base": [],
@@ -53,14 +57,25 @@
 				"type": "expertiseDice",
 				"config": {
 					"keys": {
-						"base": [],
-						"options": [
+						"base": [
 							"slt"
 						],
+						"options": [],
 						"total": 0
 					},
 					"expertiseCount": 4,
 					"expertiseType": "skill"
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "expertiseDice",
+					"selected": [],
+					"total": 0,
+					"expertiseCount": 1,
+					"expertiseType": ""
 				}
 			},
 			"iKfxxdSNdmmdFqU1": {
@@ -68,15 +83,16 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "iKfxxdSNdmmdFqU1",
 				"label": "Legerdemain",
 				"items": {
 					"base": [
 						{
 							"uuid": "Compendium.a5e.a5e-adventuring-gear.Item.4DYPPIfbhHiqaN4a",
-							"quantity": 1
+							"quantityOverride": 0
 						}
-					]
+					],
+					"options": [],
+					"total": 0
 				},
 				"id": "iKfxxdSNdmmdFqU1",
 				"name": "Legerdemain",
@@ -92,7 +108,22 @@
 						],
 						"options": [],
 						"total": 0
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			}
 		},
@@ -100,21 +131,31 @@
 		"requiresBloodied": false,
 		"class": "",
 		"classes": "rogue",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.329",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.18",
-		"createdTime": 1721058885089,
-		"modifiedTime": 1721517620240,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797023570089,
+		"modifiedTime": 1797023625584,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "yGALKD9KvX9qX87b"
 }

@@ -13,7 +13,80 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
+		"actions": {
+			"YtAKZtiJCfFnNJlM": {
+				"name": "Godmind",
+				"consumers": {
+					"vLXVmMfGHVSQmLNO": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
 		"description": "<p>Your inborn psychic ability and the power granted by your divine patron have become like two sides of the same coin. You gain the following benefits:</p><ul><li><p>Your Wisdom score or your Intelligence score increases by +1, to a maximum of 20.</p></li><li><p>Your Esper levels count as cleric levels for the purpose of acquiring and using the @UUID[Compendium.a5e.a5e-class-features.Item.2jlxytgjvgjnafvr]{Providence} feature.</p></li><li><p>You may spend any number of dice from your Psychic Reservoir as if you had rolled a 1 on them to regain Cleric spell slots with total levels equal to the dice spent. For example, if you spent 3 psionic dice this way, you could recover a third level spell slot, three first level spell slots, or a second level spell slot and a first level spell slot. You cannot exceed your normal number of spell slots available at once for a level this way, and once you have used this benefit, you can’t do so again until you finish a long rest.</p></li><li><p>While your @UUID[Compendium.a5e.a5e-class-features.Item.rKYtSucPFAtDqTpj]{Psychic Focus} is active you gain an additional benefit based on your discipline:</p><ul><li><p><strong>Empathic</strong>: You have advantage on saves to disbelieve illusions.</p></li><li><p><strong>Kinesthetic</strong>: Your speed increases by 10 feet.</p></li><li><p><strong>Telepathic</strong>: Creatures attempting to read your mind must save against your spell save DC or take 2d8 radiant or necrotic damage (selected when you take this feat).</p></li><li><p><strong>Telekinetic</strong>: You may wield a spellcasting focus without needing a hand free.</p></li></ul></li></ul>",
 		"favorite": false,
 		"secretDescription": "",
@@ -26,6 +99,10 @@
 				"formula": "1d6",
 				"threshold": 6,
 				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -36,7 +113,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "RNdu3yHvRyNB8FWK",
 				"label": "Godmind",
 				"abilities": {
 					"base": [],
@@ -49,7 +125,9 @@
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"bonus": "1",
 				"id": "RNdu3yHvRyNB8FWK",
@@ -69,8 +147,19 @@
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
@@ -96,18 +185,22 @@
 		],
 		"featType": "third",
 		"hidden": false,
-		"synergy": "Psychic Philosopher"
+		"synergy": "Psychic Philosopher",
+		"slug": "",
+		"tags": [],
+		"followerType": "",
+		"experienceType": "inexperienced"
 	},
 	"effects": [],
 	"flags": {},
 	"folder": null,
 	"_stats": {
-		"coreVersion": "14.367",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.2.15",
-		"createdTime": 1789929685272,
-		"modifiedTime": 1790009108129,
-		"lastModifiedBy": "vbAVLNZDSHl8wu0T"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797028109281,
+		"modifiedTime": 1797028156505,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "od8p0xtk6lhyptma"
 }

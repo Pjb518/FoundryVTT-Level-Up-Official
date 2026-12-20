@@ -38,6 +38,11 @@
 					"per": "day",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -51,15 +56,35 @@
 				"img": "",
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"ranges": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			},
 			"mh6MWhaYJnbwo6I8": {
@@ -75,7 +100,6 @@
 						"default": true,
 						"resource": "namedResource",
 						"quantity": 1,
-						"restore": false,
 						"label": "",
 						"resourceSlug": "channel-divinity"
 					}
@@ -96,7 +120,8 @@
 					"YBN5EYp2b2H16bVm": {
 						"type": "effect",
 						"default": true,
-						"effectId": "NrMcf4r6QaZCHLy8"
+						"effectId": "NrMcf4r6QaZCHLy8",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -105,27 +130,49 @@
 					"per": "day",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"4RQYocbJ2tP8Y7MT": {
-						"range": "long"
+						"range": "long",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": 0,
+					"quantity": 1,
 					"type": "creature",
-					"scaling": {}
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"heard": false,
+					"otherText": "",
+					"seen": false
 				},
 				"img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
 				"description": "<p>You blast the target's mind, attempting to crush its intellect and sense of self. The target takes 4d6 psychic damage.</p><p>On a failed save, until the spell ends the creature's Intelligence and Charisma scores are both reduced to 1. The creature can't cast spells, activate magic items, understand language, or communicate in any intelligible way, but it is still able to recognize, follow, and even protect its allies.</p><p>At the end of every 30 days, the creature can repeat its saving throw against this spell, ending it on a success.</p><p><em>Greater restoration</em>, <em>heal</em>, or <em>wish</em> can also be used to end the spell.</p>",
@@ -138,7 +185,7 @@
 				"macro": ""
 			}
 		},
-		"description": "<p>At 17th level, you have mastered the pinnacle of your craft. Once per day, you may use your @UUID[Compendium.a5e.a5e-class-features.Item.9jRexTqxAQjW2snB]{Potent Brew} feature to create one @UUID[Compendium.a5e.a5e-adventuring-gear.Item.wrvoldjxwhogx3ea]{Healing Potion (Supreme)}. You may only create one, but unlike other potions created by your Potent Brew, it does not spoil.</p><p>Additionally, once per day you may expend one use of your Channel Divinity to cast the spell feeblemind. This also counts as a cleric spell for you and may be prepared alongside your spells as normal.</p>",
+		"description": "<p>At 17th level, you have mastered the pinnacle of your craft. Once per day, you may use your @UUID[Compendium.a5e.a5e-class-features.Item.9jRexTqxAQjW2snB]{Potent Brew} feature to create one @UUID[Compendium.a5e.a5e-adventuring-gear.Item.wrvoldjxwhogx3ea]{Healing Potion (Supreme)}. You may only create one, but unlike other potions created by your Potent Brew, it does not spoil.</p><p>Additionally, once per day you may expend one use of your Channel Divinity to cast the spell @UUID[Compendium.a5e.a5e-spells.Item.ipsx6ijee1qpy0jl]{Feeblemind}. This also counts as a cleric spell for you and may be prepared alongside your spells as normal.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "hearthAndHome",
@@ -148,7 +195,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -166,21 +218,25 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.10",
-		"createdTime": 1753649929589,
-		"modifiedTime": 1753649954603,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797110770394,
+		"modifiedTime": 1797110866088,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "Fz3B1LCdggmRjqcR"
 }

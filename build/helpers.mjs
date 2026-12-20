@@ -423,4 +423,36 @@ export function randomID(length = 16) {
 	return r.map((i) => chars[i]).join('');
 }
 
+/* -------------------------------------------- */
+
+/**
+ * Strip diacritics from a string, converting accented characters to their base equivalents.
+ * @param {string} text   The string to strip
+ * @return {string}       The string without diacritics
+ */
+export function stripDiacritics(text) {
+	return String(text ?? '')
+		.normalize('NFD')
+		.replace(/[̀-ͯ]/g, '');
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Transform any string into a url-viable slug string.
+ * @param {string} text                       The string to slugify
+ * @param {object} [options]                  Optional arguments which customize how the slugify operation is performed
+ * @param {string} [options.replacement="-"]  The replacement character to separate terms, default is '-'
+ * @param {boolean} [options.strict=false]    Replace all non-alphanumeric characters, or allow them? Default false
+ * @param {boolean} [options.lowercase=true]  Lowercase the string.
+ * @return {string}                           The slugified input string
+ */
+export function slugify(text, { replacement = '-', strict = false, lowercase = true } = {}) {
+	let slug = stripDiacritics(text).trim();
+	if (lowercase) slug = slug.toLowerCase();
+	slug = slug.replace(/\s+/g, replacement);
+	if (strict) slug = slug.replace(new RegExp(`[^a-zA-Z0-9${replacement}]`, 'g'), '');
+	return slug;
+}
+
 class Color extends Number {}

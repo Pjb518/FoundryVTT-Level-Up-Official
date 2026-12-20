@@ -15,33 +15,76 @@
 				},
 				"duration": {
 					"unit": "round",
-					"value": 1
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"e9azy8EOzmQeZK5M": {
-						"range": "Your weapon's normal range"
+						"range": "Your weapon's normal range",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature",
-					"shape": "",
-					"size": ""
+					"quantity": 1,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"DJRmduahjCkUdlCs": {
 						"quantity": 1,
 						"resource": "exertion",
 						"type": "resource",
-						"default": true
+						"default": true,
+						"resourceSlug": "",
+						"label": ""
 					}
 				},
-				"prompts": {}
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>Making haphazard shots to dissuade enemies, you force opponents onto the defensive by unleashing death from above so an ally can move into position.</p><p>Choose a number of creatures equal to your proficiency bonus that you can see within your weapon's normal range. Until the start of your next turn, a chosen creature's movement does not provoke opportunity attacks from creatures you can see as you pelt the area nearby with missiles.</p><p>For each opportunity attack a chosen creature would have otherwise provoked, you expend one piece of ammunition or thrown weapon.</p>",
@@ -54,6 +97,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -63,17 +111,23 @@
 		"isStance": false,
 		"prerequisite": "",
 		"tradition": "bitingZephyr",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": []
 	},
 	"folder": null,
-	"_id": "sd3r2tau4iaujskm",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797112286164,
+		"modifiedTime": 1797112302411,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "sd3r2tau4iaujskm"
 }

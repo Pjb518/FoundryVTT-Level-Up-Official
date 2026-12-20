@@ -15,17 +15,95 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
-		"description": "<p>Your vision shifts into a sickly yellow tint. Your muscles tense up and contract inside you, made twitchy as new sensory information floods your brain.</p><p>You gain the following benefits and powers while wearing the goblin mask:</p><ul><li><p><strong>Darkvision</strong>. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light.</p></li><li><p><strong>Goblin Tongue</strong>. You can speak, read, and write Goblin as a language.</p></li><li><p><strong>Nimble Escape</strong>. While wearing it, you can use an action to expend 1 of its charges to take the Disengage or Hide action as a bonus action during your turn. </p></li></ul><p>This mask has 5 charges. The mask regains 1d4 + 1 charges daily at sunrise.</p><p>If you expend the mask’s last charge, roll a d20. On a 1, the mask shrivels away and is destroyed.</p>",
+		"actions": {
+			"Y6cFAYLqXVnYUmDh": {
+				"name": "Nimble Escape",
+				"consumers": {
+					"6GzL9gpHzq1rIehz": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"description": "<p>Your vision shifts into a sickly yellow tint. Your muscles tense up and contract inside you, made twitchy as new sensory information floods your brain.</p><p>You gain the following benefits and powers while wearing the goblin mask:</p><ul><li><p><strong>Darkvision</strong>. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light.</p></li><li><p><strong>Goblin Tongue</strong>. You can speak, read, and write Goblin as a language.</p></li><li><p><strong>Nimble Escape</strong>. While wearing it, you can use an action to expend 1 of its charges to take the Disengage or Hide action as a bonus action during your turn.</p></li></ul><p>This mask has 5 charges. The mask regains 1d4 + 1 charges daily at sunrise.</p><p>If you expend the mask’s last charge, roll a d20. On a 1, the mask shrivels away and is destroyed.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "trialsAndTreasures",
 		"uses": {
 			"value": 5,
 			"max": "5",
-			"per": "day",
+			"per": "recharge",
 			"recharge": {
-				"formula": "1d6",
+				"formula": "1d4 + 1",
+				"threshold": 0,
+				"type": "formula"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -62,13 +140,65 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "cc4ttt3lwmhkjcds",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797020703158,
+		"modifiedTime": 1797021346854,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "cc4ttt3lwmhkjcds"
 }

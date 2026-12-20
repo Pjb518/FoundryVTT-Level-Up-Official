@@ -15,99 +15,7 @@
 		},
 		"secretDescription": "",
 		"source": "dastardlyDesertDeeds",
-		"actions": {
-			"Ikqn4SJIAwDs1jXu": {
-				"name": "Haste",
-				"activation": {
-					"cost": 1,
-					"type": "action",
-					"reactionTrigger": ""
-				},
-				"duration": {
-					"unit": "minute",
-					"value": "1",
-					"concentration": false
-				},
-				"ranges": {
-					"zy5OhYsb22xDETXf": {
-						"range": "short",
-						"unit": "",
-						"value": 0
-					}
-				},
-				"area": {
-					"shape": "none",
-					"quantity": 1,
-					"length": 0,
-					"height": 0,
-					"radius": 0,
-					"width": 0,
-					"isAura": false,
-					"behaviors": {},
-					"scaling": {}
-				},
-				"target": {
-					"quantity": 0,
-					"type": "creature",
-					"scaling": {
-						"config": {
-							"value": ""
-						},
-						"mode": ""
-					},
-					"heard": false,
-					"otherText": "",
-					"seen": false
-				},
-				"consumers": {
-					"Xq6JoJwk6HsVXsl3": {
-						"type": "itemUses",
-						"default": true,
-						"quantity": 1,
-						"label": ""
-					}
-				},
-				"prompts": {
-					"tKq7uG3dK0wDisd6": {
-						"type": "savingThrow",
-						"default": true,
-						"ability": "con",
-						"saveDC": {
-							"type": "spellcasting",
-							"bonus": ""
-						},
-						"onSave": "",
-						"label": ""
-					}
-				},
-				"effects": [
-					"nDrJBYuPhU4FkoiI"
-				],
-				"id": "",
-				"default": false,
-				"description": "",
-				"descriptionOutputs": [
-					"action"
-				],
-				"img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
-				"macro": "",
-				"rolls": {},
-				"uses": {
-					"value": 0,
-					"max": "",
-					"per": "",
-					"recharge": {
-						"formula": "",
-						"threshold": 0,
-						"type": "recoverAll"
-					},
-					"countdown": {
-						"size": 6,
-						"threshold": 6
-					}
-				}
-			}
-		},
+		"actions": {},
 		"ac": {
 			"baseFormula": "",
 			"formula": "",
@@ -119,9 +27,9 @@
 			"requiresUnarmored": false
 		},
 		"uses": {
-			"value": 1,
-			"max": "1",
-			"per": "day",
+			"value": 0,
+			"max": "",
+			"per": "",
 			"recharge": {
 				"formula": "",
 				"threshold": 0,
@@ -136,7 +44,49 @@
 		"classes": "",
 		"concentration": false,
 		"featureType": "feat",
-		"grants": {},
+		"grants": {
+			"o7ANbLv0WNajQGsC": {
+				"id": "o7ANbLv0WNajQGsC",
+				"label": "",
+				"name": "Black Raider Cohort (Spellcaster)",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.zhtyft34531a9nil"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": true,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "day",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "must have taken Raider Initiate previously, must be able to cast at least one spell",
 		"requiresBloodied": false,
 		"asi": [],
@@ -145,69 +95,20 @@
 		"hidden": false,
 		"synergy": "Black Raider Initiate",
 		"followerType": "",
-		"experienceType": "inexperienced"
+		"experienceType": "inexperienced",
+		"slug": "",
+		"tags": []
 	},
-	"effects": [
-		{
-			"origin": "Item.H2ulzn41dpvWy7DI",
-			"flags": {
-				"a5e": {
-					"duration": {
-						"unit": "minutes"
-					}
-				}
-			},
-			"transfer": false,
-			"name": "Hasted",
-			"_id": "nDrJBYuPhU4FkoiI",
-			"disabled": false,
-			"duration": {
-				"value": 60,
-				"units": "seconds",
-				"expiry": "turnStart",
-				"expired": false
-			},
-			"description": "<p>Until the spell ends, the target's Speed is doubled, it gains a +2 bonus to AC, it has advantage on Dexterity saving throws, and it gains one additional action on each of its turns. This action can be used to make a single weapon attack, or to take the Dash, Disengage, Hide, or Use an Object action.</p><p>When the spell ends, the target is tired and cannot move or take actions until after its next turn.</p>",
-			"statuses": [],
-			"_stats": {
-				"coreVersion": "14.368",
-				"systemId": "a5e",
-				"systemVersion": "1.4.7",
-				"lastModifiedBy": "vbAVLNZDSHl8wu0T",
-				"modifiedTime": 1792164815788,
-				"createdTime": 1792164815775
-			},
-			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"default": true,
-				"migrationData": {
-					"version": null,
-					"type": "",
-					"lastMigration": {
-						"schema": null
-					}
-				},
-				"changes": []
-			},
-			"img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
-			"type": "base",
-			"tint": "#ffffff",
-			"sort": 0,
-			"folder": null,
-			"start": null,
-			"showIcon": 1
-		}
-	],
+	"effects": [],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "14.368",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.4.7",
-		"createdTime": 1792164815775,
-		"modifiedTime": 1792164839212,
-		"lastModifiedBy": "vbAVLNZDSHl8wu0T"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797088284170,
+		"modifiedTime": 1797088353581,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "H2ulzn41dpvWy7DI"
 }

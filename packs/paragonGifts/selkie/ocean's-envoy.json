@@ -14,135 +14,99 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {
-			"NNL0SihbeleUZnDu": {
-				"name": "Water Breathing",
-				"activation": {
-					"cost": 1,
-					"type": "action",
-					"reactionTrigger": ""
-				},
-				"consumers": {
-					"yj35JYFrZafY0ULP": {
-						"type": "itemUses",
-						"default": true,
-						"quantity": 1
-					}
-				},
-				"rolls": {},
-				"prompts": {},
-				"uses": {
-					"value": 0,
-					"max": "",
-					"per": "",
-					"recharge": {
-						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
-						"threshold": 6
-					}
-				},
-				"duration": {
-					"unit": "hour",
-					"value": "24"
-				},
-				"ranges": {
-					"a6CxNEbCThRzlrAF": {
-						"range": "short"
-					}
-				},
-				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false,
-					"quantity": 1
-				},
-				"target": {
-					"quantity": "",
-					"type": "creature"
-				},
-				"img": "icons/magic/water/bubbles-air-water-blue.webp",
-				"effects": [
-					"9w3Kddq34HXwyhev"
-				]
-			}
-		},
+		"actions": {},
 		"description": "<p>You may cast @UUID[Compendium.a5e.a5e-spells.Item.ug1c28d5upbq19x4]{Water Breathing} once per long rest without a spell slot. When you cast this spell in this way, creatures you affect also gain a swim speed equal to their speed for the duration of the spell.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "secretsOfTheSelkies",
 		"uses": {
-			"value": 1,
-			"max": "1",
-			"per": "longRest",
+			"value": 0,
+			"max": "",
+			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "paragon",
-		"grants": {},
+		"grants": {
+			"OoviQg0ZfV1Mhv9N": {
+				"id": "OoviQg0ZfV1Mhv9N",
+				"label": "",
+				"name": "Ocean’s Envoy",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.ug1c28d5upbq19x4"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": true,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "longRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"effects": [
-		{
-			"icon": "icons/magic/water/wave-water-blue.webp",
-			"origin": "Item.60YEMIjWgFhXNJv4",
-			"flags": {
-				"a5e": {
-					"duration": {
-						"unit": "hours"
-					}
-				}
-			},
-			"transfer": false,
-			"name": "Water Breathing",
-			"_id": "9w3Kddq34HXwyhev",
-			"disabled": false,
-			"duration": {
-				"startTime": null,
-				"seconds": 86400,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
-			},
-			"description": "",
-			"statuses": [],
-			"folder": null,
-			"_stats": {
-				"coreVersion": "12",
-				"systemId": "a5e",
-				"systemVersion": "0.19.17"
-			},
-			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "system.attributes.movement.swim.distance",
-						"value": "@attributes.movement.walk.distance",
-						"priority": null,
-						"type": "override"
-					}
-				]
-			}
-		}
-	],
+	"effects": [],
 	"flags": {},
-	"_id": "1lpiy9qhd8j112qa",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797112232463,
+		"modifiedTime": 1797112627142,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "1lpiy9qhd8j112qa"
 }

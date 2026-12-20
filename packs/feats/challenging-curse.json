@@ -12,8 +12,89 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
-		"description": "<p>You can use a bonus action to place a curse on a creature you can see within 30 feet. The curse lasts for 1 minute, and ends early if the target dies, you die, or you become incapacitated. The curse has the following effects: </p><ul><li><p>When you deal damage against the cursed creature, it takes an additional 1d4 radiant damage. This bonus increases by 1d4 when you have 10 combined levels of herald and warlock, and again when you have 15 and 20 combined levels of herald and warlock.</p></li><li><p>You have a pool of challenge dice, which begins empty. Whenever the cursed creature targets something other than you or itself with an attack, spell, or other feature, add one challenge die to this pool. When you or a friendly creature within 30 feet of you makes an ability check or saving throw, you can spend a challenge die to add 1d4 to the roll. The pool disappears when you finish a short or long rest.</p></li></ul><p>Once you have used this feature, you can’t use it again until you finish a short or long rest.</p>",
+		"actions": {
+			"cnoY4sqdW5CLlo8J": {
+				"name": "Challenging Curse",
+				"consumers": {
+					"3SNBYZvehRybEQgV": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "bonusAction",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "minute",
+					"value": "1",
+					"concentration": false
+				},
+				"effects": [
+					"Ne0y617MkD0vjBAP"
+				],
+				"macro": "",
+				"prompts": {},
+				"ranges": {
+					"NKGVoJu3qUR62lAg": {
+						"range": "short",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": true,
+					"type": "creature"
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"description": "<p>You can use a bonus action to place a curse on a creature you can see within 30 feet. The curse lasts for 1 minute, and ends early if the target dies, you die, or you become incapacitated. The curse has the following effects:</p><ul><li><p>When you deal damage against the cursed creature, it takes an additional 1d4 radiant damage. This bonus increases by 1d4 when you have 10 combined levels of herald and warlock, and again when you have 15 and 20 combined levels of herald and warlock.</p></li><li><p>You have a pool of challenge dice, which begins empty. Whenever the cursed creature targets something other than you or itself with an attack, spell, or other feature, add one challenge die to this pool. When you or a friendly creature within 30 feet of you makes an ability check or saving throw, you can spend a challenge die to add 1d4 to the roll. The pool disappears when you finish a short or long rest.</p></li></ul><p>Once you have used this feature, you can’t use it again until you finish a short or long rest.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "thematicToolkitJudgeJuryAndExecutioner",
@@ -23,6 +104,11 @@
 			"per": "shortRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -32,20 +118,77 @@
 		"prerequisite": "Double-Sworn feat",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"img": "icons/magic/control/energy-stream-link-spiral-blue.webp",
-	"effects": [],
+	"effects": [
+		{
+			"name": "Challenging Curse",
+			"img": "icons/magic/control/energy-stream-link-spiral-blue.webp",
+			"origin": "Item.q1jfi7nd6qdz7dyf",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "Ne0y617MkD0vjBAP",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<p>The curse has the following effects:</p><ul><li><p>When you deal damage against the cursed creature, it takes an additional 1d4 radiant damage. This bonus increases by 1d4 when you have 10 combined levels of herald and warlock, and again when you have 15 and 20 combined levels of herald and warlock.</p></li><li><p>You have a pool of challenge dice, which begins empty. Whenever the cursed creature targets something other than you or itself with an attack, spell, or other feature, add one challenge die to this pool. When you or a friendly creature within 30 feet of you makes an ability check or saving throw, you can spend a challenge die to add 1d4 to the roll. The pool disappears when you finish a short or long rest.</p></li></ul>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.5",
+				"createdTime": 1797027514827,
+				"modifiedTime": 1797027521597,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
 	"flags": {},
 	"folder": null,
-	"_id": "q1jfi7nd6qdz7dyf",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797027472144,
+		"modifiedTime": 1797027569952,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "q1jfi7nd6qdz7dyf"
 }

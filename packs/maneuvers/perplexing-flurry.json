@@ -15,36 +15,71 @@
 				},
 				"duration": {
 					"unit": "round",
-					"value": 1
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"oQcXBIDKgQpOzqoK": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
+					"quantity": 1,
 					"type": "creature",
-					"shape": "",
-					"size": ""
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"rolls": {
 					"dx7vxmmJESh4Lp6f": {
 						"bonus": "",
 						"critThreshold": 20,
-						"type": "attack"
+						"type": "attack",
+						"ability": "default",
+						"attackType": "meleeWeaponAttack",
+						"proficient": true,
+						"default": true,
+						"label": ""
 					},
 					"37HXnK9W9RZ6SFdP": {
 						"canCrit": true,
 						"damageType": "piercing",
 						"formula": "1d4 + @dex.mod",
-						"name": "",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
@@ -52,10 +87,36 @@
 						"quantity": 1,
 						"resource": "exertion",
 						"type": "resource",
-						"default": true
+						"default": true,
+						"resourceSlug": "",
+						"label": ""
 					}
 				},
-				"prompts": {}
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>A rain of short, sharp strikes disorients your enemy.</p><p>When you activate this maneuver, you take the Attack action and make a weapon attack, as well as any additional attacks granted by Extra Attack. As long as all of your attacks on your turn are melee weapon attacks that target the same creature, that creature has disadvantage on attack rolls against you until the start of your next turn.</p>",
@@ -68,6 +129,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -77,17 +143,23 @@
 		"isStance": false,
 		"prerequisite": "",
 		"tradition": "mistAndShade",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": []
 	},
 	"folder": null,
-	"_id": "jdnx2j98gij96eg8",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797112325128,
+		"modifiedTime": 1797112340910,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "jdnx2j98gij96eg8"
 }

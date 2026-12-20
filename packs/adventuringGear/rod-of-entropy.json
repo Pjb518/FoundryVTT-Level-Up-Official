@@ -19,53 +19,148 @@
 			"ZdX1rqHn29jj57xS": {
 				"name": "Rod of Entropy",
 				"activation": {
-					"cost": "",
+					"cost": 0,
 					"type": "",
 					"reactionTrigger": ""
 				},
 				"duration": {
 					"unit": "",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false,
-					"quantity": 1
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
 					"quantity": 1,
-					"type": "creatureObject"
+					"type": "creatureObject",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"rolls": {
 					"4loQUAEZaCc8RC8h": {
 						"bonus": "1",
-						"critThreshold": "20",
+						"critThreshold": 20,
 						"type": "attack",
 						"attackType": "meleeWeaponAttack",
-						"ability": "default"
+						"ability": "default",
+						"proficient": true,
+						"default": true,
+						"label": ""
 					},
 					"3DTZ2lWFlQONwpTn": {
 						"canCrit": true,
 						"damageType": "bludgeoning",
 						"formula": "1d4 + @str.mod + 1",
-						"name": "Club",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					},
 					"5tU8gPNMYNdvmipl": {
 						"type": "damage",
 						"default": true,
 						"damageType": "necrotic",
-						"formula": "1d6"
+						"formula": "1d6",
+						"canCrit": true,
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": ""
 					}
 				},
 				"consumers": {},
-				"prompts": {}
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			},
 			"d9o9XDuOXRkR4FsM": {
 				"name": "Entropy Cone",
-				"activation": {},
-				"consumers": {},
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"consumers": {
+					"igj5bClm5rgkILnX": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": "Soft Materials"
+					},
+					"EARBwq19a1o5JClu": {
+						"type": "itemUses",
+						"default": false,
+						"quantity": 2,
+						"label": "Hard Organic Materials"
+					},
+					"lx0py23GbQsGLfA8": {
+						"type": "itemUses",
+						"default": false,
+						"quantity": 3,
+						"label": "Medium or Smaller Stone Objects"
+					}
+				},
 				"rolls": {
 					"CGW2AXOOAZQCF1Ya": {
 						"type": "damage",
@@ -74,11 +169,20 @@
 							"mode": "itemUses",
 							"formula": "3d8",
 							"config": {
-								"value": "3d8"
+								"value": "3d8",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
 							}
 						},
 						"formula": "3d8",
-						"damageType": "necrotic"
+						"damageType": "necrotic",
+						"canCrit": true,
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -90,7 +194,8 @@
 							"type": "custom",
 							"bonus": "15"
 						},
-						"onSave": "halves damage"
+						"onSave": "halves damage",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -99,6 +204,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -106,7 +216,41 @@
 					"shape": "cone",
 					"quantity": 1,
 					"length": 15,
-					"placeTemplate": true
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			}
 		},
@@ -117,9 +261,14 @@
 		"uses": {
 			"value": 3,
 			"max": "3",
-			"per": "day",
+			"per": "recharge",
 			"recharge": {
-				"formula": "1d6",
+				"formula": "1d3",
+				"threshold": 0,
+				"type": "formula"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -158,13 +307,65 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "hnj3pu99k6nk49zp",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797022816953,
+		"modifiedTime": 1797022927377,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "hnj3pu99k6nk49zp"
 }

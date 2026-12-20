@@ -14,8 +14,85 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
-		"description": "",
+		"actions": {
+			"tC9toY4nOd6QZBQx": {
+				"name": "Evolving Overwhelming Insight",
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"lRXl0Lo5A15McO1h"
+				],
+				"macro": "",
+				"consumers": {
+					"B6JvXshJqT0DNQDq": {
+						"type": "resource",
+						"default": true,
+						"resource": "namedResource",
+						"quantity": 1,
+						"resourceSlug": "sorcery-points",
+						"label": ""
+					}
+				},
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"description": "<p>When you cast a spell of 1st-level or higher that deals psychic damage, you can spend 1 sorcery point to enhance your senses with magical power. You gain Truesight to a range of 60 feet for a number of rounds equal to the spell level (minimum 1).</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "thematicToolkitCarryTheDarkness",
@@ -25,6 +102,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -33,18 +115,84 @@
 		"grants": {},
 		"prerequisite": "",
 		"requiresBloodied": false,
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"classes": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"effects": [],
+	"effects": [
+		{
+			"name": "Evolving Overwhelming Insight",
+			"img": "icons/magic/perception/eye-slit-pink.webp",
+			"origin": "Item.q300ru35z6ijo3i6",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": true,
+				"changes": [
+					{
+						"key": "system.attributes.senses.blindsight.distance",
+						"type": "override",
+						"value": "60",
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "lRXl0Lo5A15McO1h",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<p>Gain Truesight to a range of 60 feet for a number of rounds equal to the spell level (minimum 1).</p>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.5",
+				"createdTime": 1797088733886,
+				"modifiedTime": 1797088758965,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
 	"flags": {},
-	"_id": "q300ru35z6ijo3i6",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797088532381,
+		"modifiedTime": 1797088763906,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "q300ru35z6ijo3i6"
 }

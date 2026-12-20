@@ -23,8 +23,8 @@
 					"reactionTrigger": ""
 				},
 				"consumers": {
-					"hCLrdfYdQYihNzd7": {
-						"type": "actionUses",
+					"UTfAlp7YYtMADCmh": {
+						"type": "itemUses",
 						"default": true,
 						"quantity": 1,
 						"label": ""
@@ -46,7 +46,8 @@
 					"VnkHsgQ6Ywt9r9IW": {
 						"type": "effect",
 						"default": true,
-						"effectId": "Y0LX5LYMgQvgYMxj"
+						"effectId": "Y0LX5LYMgQvgYMxj",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -55,19 +56,31 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"ranges": {
 					"mrs7iCDPeUKvrNG7": {
-						"range": "self"
+						"range": "self",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
 					"shape": "emanation",
 					"quantity": 1,
 					"radius": 5,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"id": "",
 				"default": false,
@@ -79,14 +92,23 @@
 				"img": "",
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
 				}
 			}
 		},
@@ -100,7 +122,12 @@
 			"per": "longRest",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"ammunitionProperties": [],
@@ -159,11 +186,39 @@
 		"repairTools": [],
 		"supply": false,
 		"techLevel": "archaic",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"contentsOnly": false,
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true
 	},
 	"effects": [
 		{
-			"origin": "Item.0eArYypJYRbjuNiD",
+			"origin": "Item.FHTjKZOJNqAIfaDA",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -195,39 +250,36 @@
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "rounds",
+				"expiry": "turnStart",
+				"expired": false
 			},
-			"description": "<p>A flash of brilliant light, sparkling spell effects, or sudden exposure to sunlight—all of these could result in a creature being dazzled.<br />•    A dazzled creature has disadvantage on ability checks that require sight.<br />•    A dazzled creature cannot take reactions.<br />•    Creatures that are immune to being blinded are immune to being dazzled.<br />•    If this condition is inflicted by nonmagical environmental means (such as initial exposure to sunlight after being underground for an extended period of time), it persists for 1 round before dissipating.</p>",
+			"description": "<p>A flash of brilliant light, sparkling spell effects, or sudden exposure to sunlight—all of these could result in a creature being dazzled.<br>•    A dazzled creature has disadvantage on ability checks that require sight.<br>•    A dazzled creature cannot take reactions.<br>•    Creatures that are immune to being blinded are immune to being dazzled.<br>•    If this condition is inflicted by nonmagical environmental means (such as initial exposure to sunlight after being underground for an extended period of time), it persists for 1 round before dissipating.</p>",
 			"tint": "#ffffff",
 			"statuses": [],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.10",
-				"createdTime": null,
-				"modifiedTime": 1753650190672,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797019389160,
+				"modifiedTime": 1797019389186,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		}
 	],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.10",
-		"createdTime": 1753650190556,
-		"modifiedTime": 1753650190556,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797019389160,
+		"modifiedTime": 1797021346872,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "FHTjKZOJNqAIfaDA"
 }

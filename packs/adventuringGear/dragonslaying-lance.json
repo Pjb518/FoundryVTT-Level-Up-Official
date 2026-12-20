@@ -30,20 +30,33 @@
 				},
 				"ranges": {
 					"RjWc8HI1YBgADuzH": {
-						"range": "10ft."
+						"range": "10ft.",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": 0,
-					"type": "creature",
+					"quantity": 1,
+					"type": "",
 					"heard": false,
 					"otherText": "",
-					"scaling": {},
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
 					"seen": false
 				},
 				"rolls": {
@@ -63,9 +76,20 @@
 						"formula": "1d12 + @str.mod + 3",
 						"type": "damage",
 						"critBonus": "",
-						"scaling": {},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
 						"default": true,
-						"label": ""
+						"label": "",
+						"die": {
+							"modifiers": []
+						}
 					},
 					"m4amIktFqpYDJFUr": {
 						"canCrit": true,
@@ -73,9 +97,20 @@
 						"formula": "3d6",
 						"type": "damage",
 						"critBonus": "",
-						"scaling": {},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
 						"default": true,
-						"label": ""
+						"label": "",
+						"die": {
+							"modifiers": []
+						}
 					}
 				},
 				"consumers": {},
@@ -98,6 +133,10 @@
 						"formula": "",
 						"threshold": 0,
 						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
 					}
 				}
 			}
@@ -114,6 +153,10 @@
 				"formula": "1d6",
 				"threshold": 6,
 				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"ammunitionProperties": [],
@@ -184,16 +227,33 @@
 		"repairTools": [],
 		"supply": false,
 		"techLevel": "archaic",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"slug": "",
+		"tags": [],
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"contentsOnly": false,
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true
 	},
 	"folder": null,
 	"_stats": {
-		"coreVersion": "14.367",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.2.8",
-		"createdTime": 1788702853725,
-		"modifiedTime": 1788702876531,
-		"lastModifiedBy": "vbAVLNZDSHl8wu0T"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797018916040,
+		"modifiedTime": 1797018932761,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "4f4n4yrwdmo241a3"
 }

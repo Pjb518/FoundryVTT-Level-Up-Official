@@ -15,33 +15,76 @@
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": 1
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"PnnlQC4yhWzTYJVR": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
+					"quantity": 1,
 					"type": "creature",
-					"shape": "",
-					"size": ""
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"6xnLEWTzcq0LeNwi": {
 						"quantity": 1,
 						"resource": "exertion",
 						"type": "resource",
-						"default": true
+						"default": true,
+						"resourceSlug": "",
+						"label": ""
 					}
 				},
-				"prompts": {}
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>Sometimes a good diversion is presented to you and though a foe might bloody you, your light fingers find opportunity in the exchange.</p><p>When a creature hits you with a melee attack, you can use your reaction to make a Sleight of Hand check against it.</p>",
@@ -54,6 +97,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -63,17 +111,23 @@
 		"isStance": false,
 		"prerequisite": "",
 		"tradition": "mistAndShade",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": []
 	},
 	"folder": null,
-	"_id": "1tlg3vkknnt70t9y",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797112307453,
+		"modifiedTime": 1797112319296,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "1tlg3vkknnt70t9y"
 }

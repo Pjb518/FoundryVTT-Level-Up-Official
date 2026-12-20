@@ -17,35 +17,178 @@
 			"requiresUnarmored": false
 		},
 		"actions": {},
-		"description": "<p>You know the chill touch cantrip. Once you reach 3rd level, you can cast bane once per long rest. At 5th level, you can cast mental grip once per long rest. You don’t need material components for these spells, and your spellcasting ability for them is Intelligence, Wisdom, or Charisma (whichever is highest).</p>",
+		"description": "<p>You know the @UUID[Compendium.a5e.a5e-spells.Item.bpkked98u8mb2q3w]{Chill Touch} cantrip. Once you reach 3rd level, you can cast @UUID[Compendium.a5e.a5e-spells.Item.o94b50tj959v55mm]{Bane} once per long rest. At 5th level, you can cast @UUID[Compendium.a5e.a5e-spells.Item.zse6t0dtr3hwfy9m]{Mental Grip} once per long rest. You don’t need material components for these spells, and your spellcasting ability for them is Intelligence, Wisdom, or Charisma (whichever is highest).</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "moarComplete",
 		"uses": {
-			"value": 1,
-			"max": "1",
-			"per": "longRest",
+			"value": 0,
+			"max": "",
+			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "culture",
-		"grants": {},
+		"grants": {
+			"SMBltgVW6RAJVGej": {
+				"id": "SMBltgVW6RAJVGej",
+				"label": "",
+				"name": "Cantrip",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.bpkked98u8mb2q3w"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "spell",
+						"recover": "",
+						"value": "longRest"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			},
+			"8QxlAARKgGL4cgF3": {
+				"id": "8QxlAARKgGL4cgF3",
+				"label": "",
+				"name": "3rd Level",
+				"img": "",
+				"flags": {},
+				"level": 3,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.o94b50tj959v55mm"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "longRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			},
+			"2jg7TUcphfQTlktO": {
+				"id": "2jg7TUcphfQTlktO",
+				"label": "",
+				"name": "5th Level",
+				"img": "",
+				"flags": {},
+				"level": 5,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.zse6t0dtr3hwfy9m"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "longRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"_id": "g2hevdf9w8d1pn1f",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797023794546,
+		"modifiedTime": 1797024015257,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "g2hevdf9w8d1pn1f"
 }

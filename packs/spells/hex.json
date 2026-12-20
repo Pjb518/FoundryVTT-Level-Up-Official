@@ -5,10 +5,11 @@
 	"system": {
 		"actions": {
 			"LxysSpqqHErmv69r": {
-				"name": "Cast Spell",
+				"name": "Hex",
 				"activation": {
 					"type": "bonusAction",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {
 					"JjZFTzeGNF0SLhq0": {
@@ -16,7 +17,9 @@
 						"default": true,
 						"mode": "variable",
 						"spellLevel": 1,
-						"points": 2
+						"points": 2,
+						"charges": 0,
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -27,21 +30,37 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "hour",
-					"value": 1,
+					"value": "1",
 					"concentration": true
 				},
 				"target": {
 					"type": "creature",
-					"quantity": 1
+					"quantity": 1,
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"ranges": {
 					"7sv3LAJzBCoDfDHq": {
-						"range": "long"
+						"range": "long",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"effects": [
@@ -51,19 +70,44 @@
 					"evxYEHGqKyKRQKuu",
 					"D8xsm6iUVLplKKnW",
 					"s6Xr2H2q3DyRZyvg"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": ""
 			}
 		},
 		"description": "<p>You levy a mild&nbsp;curse&nbsp;on a creature you can see within range. When you cast this spell, choose an ability score. During the duration, that creature has&nbsp;disadvantage&nbsp;on ability checks of that type. Additionally, whenever you hit that creature with an attack it takes an additional 1d6 necrotic damage.</p><p>When the target is reduced to 0 hit points, you can spend a bonus action on your next turn to move the curse to another creature you can see within range. Remove curse can end this spell.</p><p><strong>Cast at Higher Levels.</strong> When cast at 3rd or 4th level, this spell&rsquo;s duration is&nbsp;concentration&nbsp;up to 8 hours. At 5th level or higher its duration is concentration up to 24 hours.</p>",
 		"favorite": false,
 		"secretDescription": "",
-		"source": "adventurersGuide",
+		"source": "a5eTools",
 		"uses": {
 			"value": 0,
 			"max": "",
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -90,15 +134,18 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"effects": [
 		{
-			"icon": "icons/magic/unholy/hand-claw-fire-blue.webp",
 			"origin": "Item.txfmzymj9oqqr0ag",
 			"flags": {
 				"a5e": {
@@ -112,21 +159,21 @@
 			"_id": "QZx83srhPHoLszt4",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 0,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 0,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>During the duration, that creature has disadvantage on ability checks of that type. Additionally, whenever you hit that creature with an attack it takes an additional 1d6 necrotic damage.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028661818,
+				"modifiedTime": 1797028661818,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -134,15 +181,27 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/unholy/hand-claw-fire-blue.webp",
 			"origin": "Item.txfmzymj9oqqr0ag",
 			"flags": {
 				"a5e": {
@@ -156,21 +215,21 @@
 			"_id": "DOxKTtj5UR8VTiyZ",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 0,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 0,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>During the duration, that creature has disadvantage on ability checks of that type. Additionally, whenever you hit that creature with an attack it takes an additional 1d6 necrotic damage.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028661818,
+				"modifiedTime": 1797028661818,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -178,15 +237,27 @@
 				"changes": [
 					{
 						"key": "system.abilities.dex.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/unholy/hand-claw-fire-blue.webp",
 			"origin": "Item.txfmzymj9oqqr0ag",
 			"flags": {
 				"a5e": {}
@@ -196,21 +267,21 @@
 			"_id": "ZZDnBjcD2tIiA3Qm",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>During the duration, that creature has disadvantage on ability checks of that type. Additionally, whenever you hit that creature with an attack it takes an additional 1d6 necrotic damage.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028661818,
+				"modifiedTime": 1797028661818,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -218,15 +289,27 @@
 				"changes": [
 					{
 						"key": "system.abilities.con.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/unholy/hand-claw-fire-blue.webp",
 			"origin": "Item.txfmzymj9oqqr0ag",
 			"flags": {
 				"a5e": {}
@@ -236,21 +319,21 @@
 			"_id": "evxYEHGqKyKRQKuu",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>During the duration, that creature has disadvantage on ability checks of that type. Additionally, whenever you hit that creature with an attack it takes an additional 1d6 necrotic damage.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028661818,
+				"modifiedTime": 1797028661818,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -258,15 +341,27 @@
 				"changes": [
 					{
 						"key": "system.abilities.int.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/unholy/hand-claw-fire-blue.webp",
 			"origin": "Item.txfmzymj9oqqr0ag",
 			"flags": {
 				"a5e": {}
@@ -276,21 +371,21 @@
 			"_id": "D8xsm6iUVLplKKnW",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>During the duration, that creature has disadvantage on ability checks of that type. Additionally, whenever you hit that creature with an attack it takes an additional 1d6 necrotic damage.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028661818,
+				"modifiedTime": 1797028661818,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -298,15 +393,27 @@
 				"changes": [
 					{
 						"key": "system.abilities.wis.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/unholy/hand-claw-fire-blue.webp",
 			"origin": "Item.txfmzymj9oqqr0ag",
 			"flags": {
 				"a5e": {}
@@ -316,21 +423,21 @@
 			"_id": "s6Xr2H2q3DyRZyvg",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>During the duration, that creature has disadvantage on ability checks of that type. Additionally, whenever you hit that creature with an attack it takes an additional 1d6 necrotic damage.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028661818,
+				"modifiedTime": 1797028661818,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -338,20 +445,36 @@
 				"changes": [
 					{
 						"key": "system.abilities.cha.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"folder": null,
 	"flags": {},
-	"_id": "txfmzymj9oqqr0ag",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797028661818,
+		"modifiedTime": 1797028673810,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "txfmzymj9oqqr0ag"
 }
