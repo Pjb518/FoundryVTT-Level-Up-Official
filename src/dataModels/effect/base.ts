@@ -190,15 +190,28 @@ class A5EBaseData<
 			});
 		}
 
-		const effectData = (await Promise.all([...effects].map((uuid) => fromUuid(uuid))))
-			.filter((effect) => effect instanceof ActiveEffect && effect.type !== 'passive')
-			.map((effect) => {
-				const data = (effect as ActiveEffect).toObject() as any;
-				delete data._id;
-				data.system.origin = origin;
-				foundry.utils.setProperty(data, 'flags.a5e.grantedBy', grantedBy);
-				return data;
-			});
+		const effectData: any[] = [];
+
+		for (const uuid of effects) {
+			const effect = await fromUuid(uuid);
+
+			if (!(effect instanceof ActiveEffect)) {
+				ui.notifications?.warn(`Granted effect "${uuid}" could not be found.`);
+				continue;
+			}
+
+			if (effect.type === 'passive') {
+				ui.notifications?.warn(`Passive effect "${effect.name}" can't be granted.`);
+				continue;
+			}
+
+			const data = effect.toObject() as any;
+			delete data._id;
+			data.system.origin = origin;
+			foundry.utils.setProperty(data, 'flags.a5e.grantedBy', grantedBy);
+
+			effectData.push(data);
+		}
 
 		if (effectData.length) {
 			await actor.createEmbeddedDocuments('ActiveEffect', effectData, {
@@ -206,13 +219,21 @@ class A5EBaseData<
 			} as any);
 		}
 
-		const itemData = (await Promise.all([...items].map((uuid) => fromUuid(uuid))))
-			.filter((item) => item instanceof Item)
-			.map((item) => {
-				const data = game.items!.fromCompendium(item as any) as any;
-				foundry.utils.setProperty(data, 'flags.a5e.grantedBy', grantedBy);
-				return data;
-			});
+		const itemData: any[] = [];
+
+		for (const uuid of items) {
+			const item = await fromUuid(uuid);
+
+			if (!(item instanceof Item)) {
+				ui.notifications?.warn(`Granted item "${uuid}" could not be found.`);
+				continue;
+			}
+
+			const data = game.items!.fromCompendium(item as any) as any;
+			foundry.utils.setProperty(data, 'flags.a5e.grantedBy', grantedBy);
+
+			itemData.push(data);
+		}
 
 		if (itemData.length) await actor.createEmbeddedDocuments('Item', itemData);
 	}
