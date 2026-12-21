@@ -101,6 +101,24 @@ class A5EConditionData extends A5EBaseData<
 		return [...this.changes, ...fromLevels] as this['changes'];
 	}
 
+	/** Resolves source formulas in the level changes as well. */
+	protected override _resolveSourceData(rollData: Record<string, unknown>) {
+		super._resolveSourceData(rollData);
+
+		let resolved = false;
+
+		const levelChanges = Object.fromEntries(
+			Object.entries(this.level.levelChanges).map(([level, changes]) => {
+				const next = this._resolveChanges(changes as any[], rollData);
+
+        if (next) resolved = true;
+				return [level, next ?? changes];
+			}),
+		);
+
+		if (resolved) this.parent.updateSource({ system: { level: { levelChanges } } } as any);
+	}
+
 	/** Exposes the current level to change formulas as @conditionLevel. */
 	override getReplacementData(rollData: Record<string, unknown>): Record<string, unknown> {
 		if (!this.hasLevels) return rollData;

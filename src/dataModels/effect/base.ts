@@ -179,15 +179,12 @@ class A5EBaseData<
 		const depth = (options?.a5eGrantDepth ?? 0) + 1;
 		if (depth > 5) return;
 
-		const grantedBy = this.parent.uuid;
+		const grantedBy = this.parent.uuid as string;
 		const origin = { ...this.origin, effect: grantedBy };
 		const { conditions, effects, items } = this.grants;
 
 		for (const statusId of conditions) {
-			await (actor as any).toggleStatusEffect(statusId, {
-				active: true,
-				updates: { 'system.origin': origin, 'flags.a5e.grantedBy': grantedBy },
-			});
+			await this.#grantCondition(actor, statusId, origin, grantedBy);
 		}
 
 		const effectData: any[] = [];
@@ -238,15 +235,71 @@ class A5EBaseData<
 		if (itemData.length) await actor.createEmbeddedDocuments('Item', itemData);
 	}
 
-	/** Deletes everything this effect granted from the owning actor */
+	/**
+	 * Grants a condition, sharing it with other granting effects.
+	 */
+	async #grantCondition(
+		actor: Actor.Implementation,
+		statusId: string,
+		origin: Record<string, unknown>,
+		grantedBy: string,
+	) {
+		const manager = game.a5e.ConditionManager;
+		const condition = manager.conditions.get(statusId);
+
+		if (!condition) {
+			ui.notifications?.warn(`Granted condition "${statusId}" could not be found.`);
+			return;
+		}
+
+		const leveled = manager.isLeveled(statusId);
+		const existing = actor.effects.get(condition._id);
+
+		if (!existing) {
+			const updates = { 'system.origin': origin, 'flags.a5e.grantedBy': [grantedBy] };
+
+			if (leveled) await (actor as any).changeConditionLevel(statusId, 1, { updates });
+			else await (actor as any).toggleStatusEffect(statusId, { active: true, updates });
+
+			return;
+		}
+
+		const granters = A5EBaseData.#getGranters(existing);
+
+		// Conditions applied directly stay untouched, unless they stack
+		if (!leveled && !granters.length) return;
+
+		if (leveled && !(await (actor as any).changeConditionLevel(statusId, 1))) return;
+
+		await A5EBaseData.#setGranters(actor.effects.get(condition._id), [
+			...new Set([...granters, grantedBy]),
+		]);
+	}
+
+	/** Removes this effect from its granted documents, deleting those with no other granter */
 	async #removeGrants() {
 		const actor = this.#getGrantTarget();
 		if (!actor) return;
 
-		const grantedBy = this.parent.uuid;
-		const isGranted = (doc: any) => doc.getFlag('a5e', 'grantedBy') === grantedBy;
+		const grantedBy = this.parent.uuid as string;
+		const isGranted = (doc: any) => A5EBaseData.#getGranters(doc).includes(grantedBy);
 
-		const effectIds = actor.effects.filter(isGranted).map((effect) => effect.id!);
+		const effectIds: string[] = [];
+
+		for (const effect of actor.effects.filter(isGranted)) {
+			const remaining = A5EBaseData.#getGranters(effect).filter((uuid) => uuid !== grantedBy);
+			const status = effect.statuses.first();
+
+			if (effect.type === 'condition' && (effect.system as any).hasLevels && status) {
+				await (actor as any).changeConditionLevel(status, -1);
+				await A5EBaseData.#setGranters(actor.effects.get(effect.id!), remaining);
+			} else if (remaining.length) {
+				await A5EBaseData.#setGranters(effect, remaining);
+			} else {
+				effectIds.push(effect.id!);
+			}
+		}
+
 		if (effectIds.length) await actor.deleteEmbeddedDocuments('ActiveEffect', effectIds);
 
 		const itemIds = actor.items.filter(isGranted).map((item) => item.id!);
@@ -262,10 +315,23 @@ class A5EBaseData<
 		const source = fromUuidSync<Actor.Implementation>(sourceUuid);
 		if (typeof source?.getRollData !== 'function') return;
 
-		const rollData = source.getRollData();
+		this._resolveSourceData(source.getRollData());
+	}
+
+	/** Resolves source formulas in the stored data, which subtypes extend. */
+	protected _resolveSourceData(rollData: Record<string, unknown>) {
+		const changes = this._resolveChanges(this.changes, rollData);
+		if (changes) this.parent.updateSource({ system: { changes } } as any);
+	}
+
+	/** Returns changes with source formulas resolved, or null when none needed it. */
+	protected _resolveChanges<T extends { value?: unknown; dataTarget?: string }>(
+		changes: T[],
+		rollData: Record<string, unknown>,
+	): T[] | null {
 		let resolved = false;
 
-		const changes = this.changes.map((change) => {
+		const result = changes.map((change) => {
 			const { value } = change;
 			if (change.dataTarget !== 'source' || typeof value !== 'string' || !value.includes('@')) {
 				return change;
@@ -275,7 +341,20 @@ class A5EBaseData<
 			return { ...change, value: Roll.replaceFormulaData(value, rollData) };
 		});
 
-		if (resolved) this.parent.updateSource({ system: { changes } } as any);
+		return resolved ? result : null;
+	}
+
+	/** Reads the uuids of the effects that granted a document, including the legacy single value. */
+	static #getGranters(doc: any): string[] {
+		const value = doc.getFlag('a5e', 'grantedBy');
+		if (!value) return [];
+
+		return Array.isArray(value) ? value : [value];
+	}
+
+	/** Writes the uuids of the effects that granted a document. */
+	static async #setGranters(doc: any, granters: string[]) {
+		await doc?.update({ 'flags.a5e.grantedBy': granters });
 	}
 }
 
