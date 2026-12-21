@@ -4,7 +4,6 @@
 	"img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
 			"origin": "Item.glwtxuy2d9lv118h",
 			"flags": {
 				"a5e": {}
@@ -14,13 +13,10 @@
 			"_id": "XmnbNrYSr8Cs83YZ",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -28,9 +24,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797205159883,
+				"modifiedTime": 1797205159883,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -38,15 +37,29 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"stunned\"]",
+						"value": [
+							"stunned"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
 			"origin": "Item.glwtxuy2d9lv118h",
 			"flags": {
 				"a5e": {
@@ -61,13 +74,10 @@
 			"_id": "3RDhoMrcJ50CBCD3",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": 1,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "turns",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -75,9 +85,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797205159883,
+				"modifiedTime": 1797205159883,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -85,15 +98,29 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
+						"value": [
+							"rattled"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
 			"origin": "Item.glwtxuy2d9lv118h",
 			"flags": {
 				"a5e": {
@@ -108,13 +135,10 @@
 			"_id": "wIrEeKizn1i910qR",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": 1,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "turns",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -122,9 +146,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797205159883,
+				"modifiedTime": 1797205159883,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -132,21 +159,36 @@
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
-						"value": "0.5",
+						"value": 0.5,
 						"priority": null,
-						"type": "multiply"
+						"type": "multiply",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
+						"value": [
+							"blinded"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
 			"origin": "Item.glwtxuy2d9lv118h",
 			"flags": {
 				"a5e": {
@@ -161,13 +203,10 @@
 			"_id": "8vWJ5oGL42EGzvLe",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": 1,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "turns",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -175,9 +214,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797205159883,
+				"modifiedTime": 1797205159883,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -185,18 +227,34 @@
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
-						"value": "0.5",
+						"value": 0.5,
 						"priority": null,
-						"type": "multiply"
+						"type": "multiply",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"deafened\"]",
+						"value": [
+							"deafened"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -211,21 +269,39 @@
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"sJyh5TGx4D3EIPxZ": {
-						"range": "medium"
+						"range": "medium",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"prompts": {
 					"J8g1bt6u4ULWfpzv": {
@@ -235,7 +311,9 @@
 							"type": "custom",
 							"bonus": ""
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
@@ -243,7 +321,10 @@
 						"mode": "variable",
 						"spellLevel": 8,
 						"points": 11,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"effects": [
@@ -251,7 +332,31 @@
 					"3RDhoMrcJ50CBCD3",
 					"wIrEeKizn1i910qR",
 					"8vWJ5oGL42EGzvLe"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>You utter a powerful word that stuns a target with 150 hit points or less. At the end of the target's turn, it makes a Constitution saving throw to end the effect. If the target has more than 150 hit points, it is instead rattled until the end of its next turn.</p><p><em><strong>Rare:&nbsp;</strong></em><strong>Maiming Power Word Stun.&nbsp; </strong>When a&nbsp;target succeeds on its saving throw, its movement&nbsp;is halved and it is either blinded or deafened (your&nbsp;choice) until the end of its next turn.</p>",
@@ -264,7 +369,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -295,17 +405,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "glwtxuy2d9lv118h",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797205159883,
+		"modifiedTime": 1797886776938,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "glwtxuy2d9lv118h"
 }

@@ -4,7 +4,6 @@
 	"img": "icons/magic/unholy/hand-light-green.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/unholy/hand-light-green.webp",
 			"origin": "Item.hspbv9emhrtoulnf",
 			"flags": {
 				"a5e": {
@@ -18,13 +17,10 @@
 			"_id": "uSWdUVo1KS5blnPN",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, a d4 is subtracted from attack rolls and saving throws made by a target.</p><p><strong>Rare: Unnerving Bane</strong>. Targets affected by this spell are rattled.</p>",
 			"statuses": [
@@ -32,9 +28,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797886517839,
+				"modifiedTime": 1797886517839,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -42,42 +41,113 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.abilities",
-						"value": "{\"label\":\"\",\"formula\":\"-1d4\",\"damageType\":\"\",\"context\":{\"types\":[\"save\"]},\"default\":true,\"img\":\"icons/svg/upgrade.svg\"}",
+						"value": {
+							"label": "",
+							"formula": "-1d4",
+							"damageType": "",
+							"context": {
+								"types": [
+									"save"
+								]
+							},
+							"default": true,
+							"img": "icons/svg/upgrade.svg"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.attacks",
-						"value": "{\"context\":{\"attackTypes\":[\"meleeSpellAttack\"]},\"formula\":\"-1d4\",\"label\":\"Melee Spell Attack\",\"img\":\"icons/svg/upgrade.svg\",\"default\":true}",
+						"value": {
+							"context": {
+								"attackTypes": [
+									"meleeSpellAttack"
+								]
+							},
+							"formula": "-1d4",
+							"label": "Melee Spell Attack",
+							"img": "icons/svg/upgrade.svg",
+							"default": true
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.attacks",
-						"value": "{\"context\":{\"attackTypes\":[\"meleeWeaponAttack\"]},\"formula\":\"-1d4\",\"label\":\"Melee Weapon Attack\",\"img\":\"icons/svg/upgrade.svg\",\"default\":true}",
+						"value": {
+							"context": {
+								"attackTypes": [
+									"meleeWeaponAttack"
+								]
+							},
+							"formula": "-1d4",
+							"label": "Melee Weapon Attack",
+							"img": "icons/svg/upgrade.svg",
+							"default": true
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.attacks",
-						"value": "{\"context\":{\"attackTypes\":[\"rangedSpellAttack\"]},\"formula\":\"-1d4\",\"label\":\"Ranged Spell Attack\",\"img\":\"icons/svg/upgrade.svg\",\"default\":true}",
+						"value": {
+							"context": {
+								"attackTypes": [
+									"rangedSpellAttack"
+								]
+							},
+							"formula": "-1d4",
+							"label": "Ranged Spell Attack",
+							"img": "icons/svg/upgrade.svg",
+							"default": true
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.attacks",
-						"value": "{\"context\":{\"attackTypes\":[\"rangedWeaponAttack\"]},\"formula\":\"-1d4\",\"label\":\"Ranged Weapon Attack\",\"img\":\"icons/svg/upgrade.svg\",\"default\":true}",
+						"value": {
+							"context": {
+								"attackTypes": [
+									"rangedWeaponAttack"
+								]
+							},
+							"formula": "-1d4",
+							"label": "Ranged Weapon Attack",
+							"img": "icons/svg/upgrade.svg",
+							"default": true
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
+						"value": [
+							"rattled"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -97,17 +167,34 @@
 				},
 				"ranges": {
 					"xyMvemGTNfU7I92l": {
-						"range": "short"
+						"range": "short",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 3,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"prompts": {
 					"ZWyxNWG55CWKpim6": {
@@ -117,7 +204,9 @@
 							"type": "spellcasting",
 							"bonus": ""
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
@@ -125,12 +214,39 @@
 						"mode": "variable",
 						"spellLevel": 1,
 						"points": 2,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"effects": [
 					"uSWdUVo1KS5blnPN"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>The senses of the targets are filled with phantom energies that make them more vulnerable and less capable. Until the spell ends, a d4 is subtracted from attack rolls and saving throws made by a target.</p><p><strong><em>Cast at Higher Levels.</em></strong> You target an additional creature for each slot level above 1st.</p><hr class=\"a5e-rule u-my-md\"><p><strong>Rare: Unnerving Bane</strong>. Targets affected by this spell are rattled.</p>",
@@ -143,7 +259,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [],
@@ -167,17 +288,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "hspbv9emhrtoulnf",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797886517839,
+		"modifiedTime": 1797886776923,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "hspbv9emhrtoulnf"
 }

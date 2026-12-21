@@ -4,7 +4,6 @@
 	"img": "icons/magic/air/fog-gas-smoke-dense-white.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/air/fog-gas-smoke-dense-white.webp",
 			"origin": "Item.y4vmyqfeede94imc",
 			"flags": {
 				"a5e": {
@@ -18,21 +17,21 @@
 			"_id": "d7zjOFHwtMtfNE8u",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 3600,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 3600,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>The target, along with anything it's wearing and carrying, becomes a hovering, wispy cloud. In this form, it can't attack, use or drop objects, talk, or cast spells.</p><p>As a cloud, the target's base Speed is 0 and it gains a flying speed of 10 feet. It can enter another creature's space, and can pass through small holes and cracks, but not through liquid. It is resistant to nonmagical damage, has advantage on Strength, Dexterity, and Constitution saving throws, and can't fall.</p><p>The spell ends if the creature drops to 0 hit points.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797202457680,
+				"modifiedTime": 1797202457680,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -40,42 +39,62 @@
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.attributes.movement.fly.distance",
-						"value": "10",
+						"value": 10,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.damageResistances",
-						"value": "[\"Nonmagical damage\"]",
+						"value": [
+							"Nonmagical damage"
+						],
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.dex.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.con.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -95,30 +114,74 @@
 				},
 				"ranges": {
 					"NgkcXKhTQRA9FSoL": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "One willing creature that is not incorporeal",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"AtLQrtmaDAiO11A3": {
 						"mode": "variable",
 						"spellLevel": 3,
 						"points": 5,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {},
 				"effects": [
 					"d7zjOFHwtMtfNE8u"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>The target, along with anything it's wearing and carrying, becomes a hovering, wispy cloud. In this form, it can't attack, use or drop objects, talk, or cast spells.</p><p>As a cloud, the target's base Speed is 0 and it gains a flying speed of 10 feet. It can enter another creature's space, and can pass through small holes and cracks, but not through liquid. It is resistant to nonmagical damage, has advantage on Strength, Dexterity, and Constitution saving throws, and can't fall.</p><p>The spell ends if the creature drops to 0 hit points.</p><p><strong><em>Cast at Higher Levels.</em></strong> The target's fly speed increases by 10 feet for each slot level above 3rd.</p>",
@@ -131,7 +194,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -165,17 +233,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "y4vmyqfeede94imc",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797202457680,
+		"modifiedTime": 1797886776947,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "y4vmyqfeede94imc"
 }

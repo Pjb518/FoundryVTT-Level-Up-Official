@@ -4,7 +4,7 @@
 	"img": "icons/magic/life/heart-cross-strong-flame-green.webp",
 	"effects": [
 		{
-			"origin": "Item.rbGCItzxcFRQ0XPv",
+			"origin": "Item.lerdhtm0vvewj71u",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -17,25 +17,20 @@
 			"_id": "6u56Hj8envIvY4Uy",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 28800,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 28800,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, each target increases its hit point maximum and current hit points by 5.</p><p><strong>Rare: Fortifying Aid.</strong> Once per round each target gains an expertise die on its first saving throw made to resist or end a condition.</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": null,
-				"modifiedTime": 1726568361659,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797179973299,
+				"modifiedTime": 1797179973327,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/life/heart-cross-strong-flame-green.webp",
 			"type": "base",
@@ -45,15 +40,24 @@
 				"changes": [
 					{
 						"key": "system.attributes.hp.max",
-						"value": "5",
+						"value": 5,
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		}
 	],
 	"flags": {},
@@ -68,28 +72,49 @@
 				},
 				"duration": {
 					"unit": "hour",
-					"value": "8"
+					"value": "8",
+					"concentration": false
 				},
 				"ranges": {
 					"LshCr1jx9bCk4s8G": {
-						"range": "medium"
+						"range": "medium",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 3,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"LoUfI9wlulz24SnK": {
 						"mode": "variable",
 						"spellLevel": 2,
 						"points": 3,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {},
@@ -102,14 +127,45 @@
 							"mode": "spellLevel",
 							"formula": "5",
 							"config": {
-								"value": "5"
+								"value": "5",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
 							}
-						}
+						},
+						"die": {
+							"modifiers": []
+						},
+						"healingType": "healing",
+						"label": ""
 					}
 				},
 				"effects": [
 					"6u56Hj8envIvY4Uy"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>You draw upon divine power, imbuing the targets with fortitude. Until the spell ends, each target increases its hit point maximum and current hit points by 5.</p><p><strong><em>Cast at Higher Levels.</em></strong> The granted hit points increase by an additional 5 for each slot level above 2nd.</p><hr class=\"a5e-rule u-my-md\"><p><strong>Rare: Fortifying Aid.</strong> Once per round each target gains an expertise die on its first saving throw made to resist or end a condition. </p>",
@@ -122,7 +178,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [],
@@ -147,20 +208,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.25",
-		"createdTime": 1726568304708,
-		"modifiedTime": 1726568356229,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797179973299,
+		"modifiedTime": 1797886776950,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "lerdhtm0vvewj71u"
 }

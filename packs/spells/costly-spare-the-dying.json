@@ -4,7 +4,6 @@
 	"img": "icons/magic/life/heart-cross-green.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/life/heart-cross-green.webp",
 			"origin": "Item.3b5jvxp0kdcpfa97",
 			"flags": {
 				"a5e": {
@@ -18,13 +17,10 @@
 			"_id": "l0pWhtSp1kS8lQq9",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 86400,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 86400,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -32,9 +28,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797116549351,
+				"modifiedTime": 1797116549351,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -42,12 +41,27 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
+						"value": [
+							"rattled"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -62,28 +76,60 @@
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"sALHEG0ktMEBuOJH": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "One living creature with 0 hit points",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {},
 				"rolls": {
 					"Ly0GwAyN2QkV5dBf": {
 						"type": "healing",
 						"default": true,
-						"formula": "1"
+						"formula": "1",
+						"die": {
+							"modifiers": []
+						},
+						"healingType": "healing",
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -96,7 +142,30 @@
 				},
 				"effects": [
 					"l0pWhtSp1kS8lQq9"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>A jolt of healing energy flows through the target and it becomes stable.</p><p><em><strong>Rare:&nbsp;</strong></em><strong>Costly Spare the Dying.&nbsp;</strong>For the&nbsp;next 3 rounds, at the start of its turn the target&nbsp;rolls 1d20, regaining 1 hit point on a result of 20.&nbsp;Whether or not it regains any hit points, for the&nbsp;next 24 hours the target is rattled.</p>",
@@ -109,7 +178,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -138,17 +212,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "3b5jvxp0kdcpfa97",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797116549351,
+		"modifiedTime": 1797886776957,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "3b5jvxp0kdcpfa97"
 }

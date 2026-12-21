@@ -15,33 +15,77 @@
 				},
 				"duration": {
 					"unit": "permanent",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"bHde3v6Z15EJeN9h": {
-						"range": "short"
+						"range": "short",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
 					"shape": "circle",
-					"size": "",
-					"placeTemplate": true,
 					"quantity": 1,
-					"radius": 30
+					"radius": 30,
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
 					"quantity": 1,
-					"type": "object"
+					"type": "object",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"AY1xsYRYSLucdpOS": {
 						"mode": "variable",
 						"spellLevel": 2,
 						"points": 3,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
-				"prompts": {}
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			},
 			"XlCgOhxrxbtFsppd": {
 				"name": "Vicious Mockery",
@@ -56,15 +100,23 @@
 						"canCrit": false,
 						"damageType": "psychic",
 						"formula": "1d6",
-						"name": "",
 						"type": "damage",
 						"scaling": {
 							"mode": "cantrip",
 							"formula": "1d6",
 							"config": {
-								"value": "1d6"
+								"value": "1d6",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
 							}
-						}
+						},
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -75,7 +127,9 @@
 							"type": "spellcasting",
 							"bonus": ""
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"uses": {
@@ -84,32 +138,59 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"wovAVIgaqdMIxS71": {
-						"range": "medium"
+						"range": "medium",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"img": "icons/magic/sonic/scream-wail-shout-teal.webp",
 				"description": "<p>You verbally insult or mock the target so viciously its mind is seared. As long as the target hears you (understanding your words is not required) it takes 1d6 psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn.</p><p>The spell's damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).</p>",
 				"descriptionOutputs": [
 					"action"
-				]
+				],
+				"id": "",
+				"default": false,
+				"effects": [],
+				"macro": ""
 			}
 		},
 		"description": "<p>The target is imbued with a spoken message of 25 words or fewer which it speaks when a trigger condition you choose is met. The message may take up to 10 minutes to convey.</p><p>When your trigger condition is met, a magical mouth appears on the object and recites the message in the same voice and volume as you used when instructing it. If the object chosen has a mouth (for example, a painted portrait) this is where the mouth appears.</p><p>You may choose upon casting whether the message is a single event, or whether it repeats every time the trigger condition is met.</p><p>The trigger condition must be based upon audio or visual cues within 30 feet of the object, and may be highly detailed or as broad as you choose.</p><p>For example, the trigger could be when any attack action is made within range, or when the first spring shoot breaks ground within range.</p><p><em><strong>Rare:&nbsp;</strong></em><strong>Mocking Magic Mouth. </strong>As long as&nbsp;you also know the @UUID[Compendium.a5e.a5e-spells.Item.ohrkuqnbaeutcwox]{Vicious Mockery} cantrip, when you cast this spell with a trigger that is&nbsp;a single event you can choose to cast vicious&nbsp;mockery through the magical mouth.</p>",
@@ -122,7 +203,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -152,17 +238,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "bj3zycd9456kpkpi",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797205655493,
+		"modifiedTime": 1797886776936,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "bj3zycd9456kpkpi"
 }
