@@ -149,7 +149,87 @@ class A5EBaseData<
 		user: User.Stored,
 	): Promise<boolean | undefined> {
 		if ((await super._preCreate(data, options, user)) === false) return false;
+
 		this.#resolveSourceChanges();
+	}
+
+	protected override _onCreate(data: any, options: any, userId: string) {
+		super._onCreate(data, options, userId);
+		if (game.user?.id === userId) this.#applyGrants(options);
+	}
+
+	protected override _onDelete(options: any, userId: string) {
+		super._onDelete(options, userId);
+		if (game.user?.id === userId) this.#removeGrants();
+	}
+
+	/** Returns the actor that receives grants, or null when this effect can't grant */
+	#getGrantTarget(): Actor.Implementation | null {
+		const actor = this.parent.parent;
+		if (!(actor instanceof Actor) || this.parent.type === 'passive') return null;
+		return actor as Actor.Implementation;
+	}
+
+	/** Creates granted conditions, effects and items on the owning actor */
+	async #applyGrants(options: any) {
+		const actor = this.#getGrantTarget();
+		if (!actor) return;
+
+		// Stops effects that grant each other from looping
+		const depth = (options?.a5eGrantDepth ?? 0) + 1;
+		if (depth > 5) return;
+
+		const grantedBy = this.parent.uuid;
+		const origin = { ...this.origin, effect: grantedBy };
+		const { conditions, effects, items } = this.grants;
+
+		for (const statusId of conditions) {
+			await (actor as any).toggleStatusEffect(statusId, {
+				active: true,
+				updates: { 'system.origin': origin, 'flags.a5e.grantedBy': grantedBy },
+			});
+		}
+
+		const effectData = (await Promise.all([...effects].map((uuid) => fromUuid(uuid))))
+			.filter((effect) => effect instanceof ActiveEffect && effect.type !== 'passive')
+			.map((effect) => {
+				const data = (effect as ActiveEffect).toObject() as any;
+				delete data._id;
+				data.system.origin = origin;
+				foundry.utils.setProperty(data, 'flags.a5e.grantedBy', grantedBy);
+				return data;
+			});
+
+		if (effectData.length) {
+			await actor.createEmbeddedDocuments('ActiveEffect', effectData, {
+				a5eGrantDepth: depth,
+			} as any);
+		}
+
+		const itemData = (await Promise.all([...items].map((uuid) => fromUuid(uuid))))
+			.filter((item) => item instanceof Item)
+			.map((item) => {
+				const data = game.items!.fromCompendium(item as any) as any;
+				foundry.utils.setProperty(data, 'flags.a5e.grantedBy', grantedBy);
+				return data;
+			});
+
+		if (itemData.length) await actor.createEmbeddedDocuments('Item', itemData);
+	}
+
+	/** Deletes everything this effect granted from the owning actor */
+	async #removeGrants() {
+		const actor = this.#getGrantTarget();
+		if (!actor) return;
+
+		const grantedBy = this.parent.uuid;
+		const isGranted = (doc: any) => doc.getFlag('a5e', 'grantedBy') === grantedBy;
+
+		const effectIds = actor.effects.filter(isGranted).map((effect) => effect.id!);
+		if (effectIds.length) await actor.deleteEmbeddedDocuments('ActiveEffect', effectIds);
+
+		const itemIds = actor.items.filter(isGranted).map((item) => item.id!);
+		if (itemIds.length) await actor.deleteEmbeddedDocuments('Item', itemIds);
 	}
 
 	/** Bakes source actor data into source changes when applied by another actor */

@@ -6,6 +6,7 @@
   import EffectSheetHeader from "./components/effect/EffectSheetHeader.svelte";
   import EffectChangesPage from "./pages/effect/EffectChangesPage.svelte";
   import EffectDescriptionPage from "./pages/effect/EffectDescriptionPage.svelte";
+  import EffectGrantsPage from "./pages/effect/EffectGrantsPage.svelte";
   import EffectPropertiesPage from "./pages/effect/EffectPropertiesPage.svelte";
   import EffectTriggersPage from "./pages/effect/EffectTriggersPage.svelte";
 
@@ -48,6 +49,13 @@
       label: "A5E.tabs.triggers",
       icon: "fa-solid fa-bolt",
       component: EffectTriggersPage,
+    },
+    {
+      name: "grants",
+      label: "A5E.tabs.grants",
+      icon: "fa-solid fa-gift",
+      component: EffectGrantsPage,
+      display: effect.type !== "passive",
     },
   ]);
 
