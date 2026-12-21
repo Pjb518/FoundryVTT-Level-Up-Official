@@ -422,12 +422,19 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	// -------------------------------------------------------
 	//  Static Methods
 	// -------------------------------------------------------
-	/** Status effects are always created as `condition` effects. */
+	/** Builds status effects from the condition definition as condition effects. */
 	protected static override async _fromStatusEffect(
 		statusId: string,
 		effectData: ActiveEffect.CreateData,
 		options?: ActiveEffect.ConstructionContext,
 	) {
+		const condition = game.a5e.ConditionManager?.get(statusId);
+
+		if (condition) {
+			const { id, ...source } = condition;
+			effectData = foundry.utils.mergeObject(source, effectData, { inplace: false });
+		}
+
 		effectData.type ??= 'condition';
 		return super._fromStatusEffect(statusId, effectData, options);
 	}
@@ -449,14 +456,12 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 
 	override _onCreate(data, options, userId) {
 		super._onCreate(data, options, userId);
-		this.#handleSubConditions(data, userId, true);
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('apply', this);
 	}
 
 	override _onDelete(options, userId) {
 		super._onDelete(options, userId);
 
-		this, this.#handleSubConditions({}, userId, false);
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('remove', this);
 		if (this.statuses.has('concentration') && game.users.activeGM?.isSelf) {
 			this.#endConcentrationEffects();
@@ -477,46 +482,16 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 			const ids = candidate.effects
 				.filter((effect) => {
 					if (effect.type !== 'onUse' || !effect.system.endsWithConcentration) return false;
+
 					const origin = effect.system.origin;
 					if (message) return origin.message === message;
-					return origin.actor === actor && origin.item === item && origin.action === action;
+
+          return origin.actor === actor && origin.item === item && origin.action === action;
 				})
 				.map((effect) => effect.id);
 
 			if (ids.length) candidate.deleteEmbeddedDocuments('ActiveEffect', ids);
 		}
-	}
-
-	#handleSubConditions(data, userId, active) {
-		if (game.user.id !== userId) return;
-
-		const statuses = data.statuses ?? [...(this?.statuses ?? [])];
-		const subConditions = new Set();
-
-		statuses.forEach((statusId) => {
-			const statusEffect = CONFIG.statusEffects.find((e) => e.id === statusId);
-			if (!statusEffect) return;
-
-			subConditions.add(...(statusEffect?.statuses ?? []));
-		});
-
-		if (!subConditions.size) return;
-		const actor = this.parent;
-		if (!actor) return;
-
-		subConditions.forEach(async (c) => {
-			const effect = CONFIG.statusEffects.find((e) => e.id === c);
-			if (!effect) return;
-
-			const updates = active
-				? {
-						'flags.a5e.source': statuses[0],
-						'system.origin': { ...this.system.origin, effect: this.uuid },
-					}
-				: undefined;
-
-			await actor.toggleStatusEffect(effect.id, { active, updates });
-		});
 	}
 
 	// -------------------------------------------------------
