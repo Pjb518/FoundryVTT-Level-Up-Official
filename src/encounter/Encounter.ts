@@ -90,7 +90,7 @@ class EncounterA5e extends Combat {
 		await EffectTriggerManager.dispatchTurnEvent('turnEnd', this, combatant, context);
 
 		if (!this.started || !context.skipped) return;
-		const roundOfLastTurn = combatant.flags.a5e.roundOfLastTurn;
+		const roundOfLastTurn = combatant.flags.a5e?.roundOfLastTurn;
 		const alreadyWent = typeof context.round === 'number' && roundOfLastTurn === context.round;
 		if (!alreadyWent) return combatant.onEndTurn({ round: context.round });
 	}
@@ -98,7 +98,7 @@ class EncounterA5e extends Combat {
 	/** @inheritdoc */
 	protected override async _onStartTurn(combatant, context) {
 		const alreadyWent =
-			typeof context.round === 'number' && combatant.flags.a5e.roundOfLastTurn === context.round;
+			typeof context.round === 'number' && combatant.flags.a5e?.roundOfLastTurn === context.round;
 		if (!alreadyWent) await combatant.onStartTurn();
 
 		await EffectTriggerManager.dispatchTurnEvent('turnStart', this, combatant, context);

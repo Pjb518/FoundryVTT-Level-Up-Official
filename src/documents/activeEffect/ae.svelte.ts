@@ -444,7 +444,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 			return false;
 		}
 
-		super._preCreate(data, options, user);
+		return super._preCreate(data, options, user);
 	}
 
 	override _onCreate(data, options, userId) {
