@@ -1,134 +1,110 @@
-import { getStaticId } from '#utils/getStaticId.ts';
-
-export interface Condition {
-	_id: string;
-	id: string;
-	name: string;
-	description: string;
-	duration: unknown;
-	img: string;
-	statuses: string[];
-	stackable: boolean;
-	changes: any[];
-	enriched: string;
-}
-
 class ConditionManager {
-	#conditions: Map<string, Condition>;
+	#conditions = new Map<string, Condition>();
 
-	#ready: boolean;
+	#ready = false;
 
-	constructor() {
-		this.#conditions = new Map();
-		this.#ready = false;
-	}
+	// Setup
 
-	/* ---------------------------------------------------------
-    Setup
-	--------------------------------------------------------- */
-
+	/** Builds the condition map from the bundled definitions. */
 	init() {
-		const conditions = Object.keys(CONFIG.A5E.conditions);
+		const customIcons = game.settings.get('a5e', 'customConditionIcons') ?? {};
 
-		const customIcons = game.settings.get('a5e', 'customConditionIcons') as Record<string, string>;
+		const sources = foundry.utils.deepClone(CONDITION_SOURCES) as ConditionSource[];
 
-		conditions.forEach(async (c) => {
-			const _id = getStaticId(c);
+		for (const source of sources) {
+			const id = source.statuses[0];
+			const condition: Condition = { ...source, id };
 
-			const id = c;
-			const name = CONFIG.A5E.conditions[id];
-			const img = customIcons[id] || CONFIG.A5E.conditionIconsDefault[id];
-			const description = CONFIG.A5E.conditionDescriptions[id];
-			const statuses = CONFIG.A5E.conditionLinkedConditions[id] ?? [];
-			const stackable = CONFIG.A5E.conditionStackableConditions[id];
-			const changes = CONFIG.A5E.conditionChanges[id] ?? [];
-			const duration = {
-				units: null,
-				expiry: null,
-				value: null,
-				expired: null,
-			};
+			if (customIcons[id]) condition.img = customIcons[id];
 
-			const data = {
-				_id,
-				id,
-				name,
-				img,
-				description,
-				duration,
-				statuses,
-				stackable,
-				changes,
-			} as Condition;
-
-			// Add an enriched version of the condition to the data
-			// try {
-			//   console.log("Here");
-			//   data.enriched =
-			//     (await foundry.applications.ux?.TextEditor?.implementation?.enrichHTML?.(
-			//       `[[/condition condition=${id}]]`,
-			//     )) || `[[/condition condition=${id}]]`;
-			// } catch (_error) {
-			//   console.error(_error);
-			//   data.enriched =
-			//     await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-			//       `[[/condition condition=${id}]]`,
-			//     );
-			// }
-
-			this.#conditions.set(id, data);
-		});
-
-		// Setup exhaustion
-		const replaceFatigue = game.settings.get('a5e', 'replaceFatigueAndStrife');
-
-		if (replaceFatigue) {
-			this.#conditions.delete('strife');
-			const fatigue = this.#conditions.get('fatigue')!;
-
-			fatigue.description = CONFIG.A5E.conditionDescriptions['exhaustion'];
-			fatigue.name = CONFIG.A5E.conditions['exhaustion'];
-			fatigue.statuses = [];
-			fatigue.changes = [];
-			this.#conditions.set('fatigue', fatigue);
+			this.#conditions.set(id, condition);
 		}
 
+		this.#applyFatigueReplacement();
 		this.#ready = true;
 	}
 
+	/** Serves exhaustion under the fatigue status id and drops strife when replacing. */
+	#applyFatigueReplacement() {
+		const exhaustion = this.#conditions.get('exhaustion');
+		const fatigue = this.#conditions.get('fatigue');
+		this.#conditions.delete('exhaustion');
+
+		if (!game.settings.get('a5e', 'replaceFatigueAndStrife')) return;
+		if (!exhaustion || !fatigue) return;
+
+		this.#conditions.delete('strife');
+
+		this.#conditions.set('fatigue', {
+			...exhaustion,
+			_id: fatigue._id,
+			id: 'fatigue',
+			img: fatigue.img,
+			statuses: ['fatigue'],
+		});
+	}
+
+	/** Replaces the core status effects with the conditions, sorted by name. */
 	configureStatusEffects() {
 		if (!this.#ready) throw Error('Conditions are not ready yet.');
 
-		const statusEffects = [...this.#conditions.values()].sort((a, b) => {
-			const aid = a.name !== undefined ? _loc(a.name) : a.id || a;
-			const bid = b.name !== undefined ? _loc(b.name) : b.id || b;
-
-			return aid > bid ? 1 : aid < bid ? -1 : 0;
-		});
+		const statusEffects = [...this.#conditions.values()].sort((a, b) =>
+			a.name.localeCompare(b.name),
+		);
 
 		CONFIG.statusEffects.length = 0;
-		CONFIG.statusEffects.push(...statusEffects);
+		CONFIG.statusEffects.push(...(statusEffects as any[]));
 	}
 
-	/* ---------------------------------------------------------
-	   Getters
-	--------------------------------------------------------- */
+	// Getters
+
+	/** The live condition map keyed by status id. */
 	get conditions() {
 		return this.#conditions;
 	}
 
+	/** Returns a copy of the condition so callers can't change the shared definition. */
 	get(conditionId: string): Condition | undefined {
-		return this.#conditions.get(conditionId);
+		const condition = this.#conditions.get(conditionId);
+		return condition ? foundry.utils.deepClone(condition) : undefined;
 	}
 
+	/** Whether the condition has levels. */
+	isLeveled(conditionId: string): boolean {
+		const level = this.#conditions.get(conditionId)?.system.level;
+		return !!level && level.levelType !== 'none';
+	}
+
+	/** Returns the highest level of a condition, or null when uncapped or unleveled. */
+	getMaxLevel(conditionId: string): number | null {
+		return this.#conditions.get(conditionId)?.system.level?.max ?? null;
+	}
+
+	/** Maps condition ids to their display names. */
+	getNames(): Record<string, string> {
+		return Object.fromEntries([...this.#conditions].map(([id, c]) => [id, c.name]));
+	}
+
+	/** Returns the condition effects on an actor. */
 	getActorConditions(actor: Actor) {
-		const effects = [...actor.effects];
-		return effects.filter((e) => e.type === 'condition');
+		return [...actor.effects].filter((e) => e.type === 'condition');
 	}
-
-	/* ---------------------------------------------------------
-    Complex Condition Helpers
-	--------------------------------------------------------- */
 }
+
+// Types
+
+type ConditionSource = ActiveEffect.CreateData & {
+	_id: string;
+	name: string;
+	img: string;
+	statuses: string[];
+	system: Record<string, any>;
+};
+
+type Condition = ConditionSource & { id: string };
+
+export type { Condition, ConditionSource };
+
+// Exports
 
 export { ConditionManager };

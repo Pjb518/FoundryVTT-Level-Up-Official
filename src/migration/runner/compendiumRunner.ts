@@ -81,7 +81,7 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 			const effect = foundry.utils.deepClone(source);
 
 			for (const migration of this.migrations) {
-				await migration?.updateEffect?.(effect, null);
+				await migration?.updateEffect?.(effect as any, null as any);
 			}
 
 			return foundry.utils.mergeObject(source, effect, {
