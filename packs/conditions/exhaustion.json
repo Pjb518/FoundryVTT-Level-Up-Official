@@ -1,0 +1,67 @@
+{
+	"_id": "exhaustion000000",
+	"name": "Exhaustion",
+	"img": "systems/a5e/assets/fatigue.svg",
+	"type": "condition",
+	"description": "",
+	"statuses": [
+		"exhaustion"
+	],
+	"system": {
+		"changes": [],
+		"grants": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": 6,
+			"levelType": "additive",
+			"levelChanges": {
+				"1": [
+					{
+						"key": "flags.a5e.effects.rollMode.abilityCheck.all",
+						"value": -1,
+						"type": "override"
+					}
+				],
+				"2": [
+					{
+						"key": "flags.a5e.effects.movement.allDistances",
+						"value": 0.5,
+						"type": "multiply"
+					}
+				],
+				"3": [
+					{
+						"key": "flags.a5e.effects.rollMode.savingThrow.all",
+						"value": -1,
+						"type": "override"
+					},
+					{
+						"key": "flags.a5e.effects.rollMode.attack.all",
+						"value": -1,
+						"type": "override"
+					}
+				],
+				"4": [
+					{
+						"key": "system.attributes.hp.max",
+						"value": "0.5",
+						"type": "multiply"
+					}
+				],
+				"5": [
+					{
+						"key": "flags.a5e.effects.movement.allDistances",
+						"value": 0,
+						"type": "override"
+					}
+				]
+			}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

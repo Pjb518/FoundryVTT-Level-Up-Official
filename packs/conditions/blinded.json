@@ -1,0 +1,37 @@
+{
+	"_id": "blinded000000000",
+	"name": "Blinded",
+	"img": "icons/svg/blind.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>A blinded creature can't see and it automatically fails ability checks that require sight.</li><li>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</li></ul>",
+	"statuses": [
+		"blinded"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.rollMode.attack.all",
+				"value": -1,
+				"type": "override"
+			},
+			{
+				"key": "flags.a5e.effects.grants.rollMode.attack.all",
+				"value": 1,
+				"type": "override"
+			}
+		],
+		"grants": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

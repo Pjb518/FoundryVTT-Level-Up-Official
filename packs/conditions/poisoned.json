@@ -1,0 +1,37 @@
+{
+	"_id": "poisoned00000000",
+	"name": "Poisoned",
+	"img": "icons/svg/poison.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>A poisoned creature has disadvantage on attack rolls and ability checks.</li></ul>",
+	"statuses": [
+		"poisoned"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.rollMode.attack.all",
+				"value": -1,
+				"type": "override"
+			},
+			{
+				"key": "flags.a5e.effects.rollMode.abilityCheck.all",
+				"value": -1,
+				"type": "override"
+			}
+		],
+		"grants": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

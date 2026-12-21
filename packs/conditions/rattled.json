@@ -1,0 +1,32 @@
+{
+	"_id": "rattled000000000",
+	"name": "Rattled",
+	"img": "systems/a5e/assets/rattled.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>A rattled creature cannot benefit from expertise dice.</li><li>A creature that is immune to being stunned is immune to being rattled.</li><li>A rattled creature cannot take reactions.</li></ul>",
+	"statuses": [
+		"rattled"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.expertiseDice",
+				"value": 0,
+				"type": "override"
+			}
+		],
+		"grants": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

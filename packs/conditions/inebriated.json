@@ -1,0 +1,41 @@
+{
+	"_id": "inebriated000000",
+	"name": "Inebriated",
+	"img": "systems/a5e/assets/inebriated.svg",
+	"type": "condition",
+	"description": "",
+	"statuses": [
+		"inebriated"
+	],
+	"system": {
+		"changes": [],
+		"grants": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": 5,
+			"levelType": "additive",
+			"levelChanges": {
+				"3": [
+					{
+						"key": "system.abilities.dex.value",
+						"value": -2,
+						"type": "add"
+					}
+				],
+				"4": [
+					{
+						"key": "flags.a5e.effects.rollMode.abilityCheck.cha",
+						"value": -1,
+						"type": "override"
+					}
+				]
+			}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

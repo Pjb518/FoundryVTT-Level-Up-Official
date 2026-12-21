@@ -1,0 +1,34 @@
+{
+	"_id": "stunned000000000",
+	"name": "Stunned",
+	"img": "icons/svg/daze.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>A stunned creature is incapacitated (see the condition), can't move, and can speak only falteringly.</li><li>The creature automatically fails Strength and Dexterity saving throws.</li><li>Attack rolls against the creature have advantage.</li><li>A creature that is immune to being stunned is immune to being rattled.</li></ul>",
+	"statuses": [
+		"stunned"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.grants.rollMode.attack.all",
+				"value": 1,
+				"type": "override"
+			}
+		],
+		"grants": {
+			"conditions": [
+				"incapacitated"
+			],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

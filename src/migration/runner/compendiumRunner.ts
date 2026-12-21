@@ -6,8 +6,18 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 		return 'system' in doc && doc.system && 'items' in doc && Array.isArray(doc.items);
 	}
 
+	#isEffect(doc: Record<string, any>): boolean {
+		return 'statuses' in doc && 'system' in doc && !('items' in doc);
+	}
+
 	#isItem(doc: Record<string, any>): boolean {
-		return 'system' in doc && doc.system && !this.#isActor(doc) && !('text' in doc);
+		return (
+			'system' in doc &&
+			doc.system &&
+			!this.#isActor(doc) &&
+			!this.#isEffect(doc) &&
+			!('text' in doc)
+		);
 	}
 
 	#isJournal(doc: Record<string, any>): boolean {
@@ -62,6 +72,19 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 			);
 
 			return foundry.utils.mergeObject(source, update, {
+				inplace: false,
+				performDeletions: true,
+			});
+		}
+
+		if (this.#isEffect(source)) {
+			const effect = foundry.utils.deepClone(source);
+
+			for (const migration of this.migrations) {
+				await migration?.updateEffect?.(effect, null);
+			}
+
+			return foundry.utils.mergeObject(source, effect, {
 				inplace: false,
 				performDeletions: true,
 			});

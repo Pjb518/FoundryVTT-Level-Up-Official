@@ -1,0 +1,37 @@
+{
+	"_id": "encumbered000000",
+	"name": "Encumbered",
+	"img": "systems/a5e/assets/encumbered.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>An encumbered creature's Speed is reduced to 5 ft.</li></ul>",
+	"statuses": [
+		"encumbered"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.movement.allDistances",
+				"value": {
+					"comparisonOperator": "==",
+					"comparisonValue": "0",
+					"positiveValue": "0",
+					"negativeValue": "5"
+				},
+				"type": "conditional"
+			}
+		],
+		"grants": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

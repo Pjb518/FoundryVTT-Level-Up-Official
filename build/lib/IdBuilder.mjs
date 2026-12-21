@@ -13,6 +13,7 @@ export default class IdBuilder {
     this.ids = {
       Actor: new Set(),
       Item: new Set(),
+      Effect: new Set(),
       Journal: new Set(),
       RollTable: new Set()
     };
@@ -133,10 +134,11 @@ export default class IdBuilder {
 
   /**
    * @param {any} doc
-   * @returns { "Actor" | "Item" | "Journal" | "RollTable" | null}
+   * @returns { "Actor" | "Item" | "Effect" | "Journal" | "RollTable" | null}
    */
   static documentType(doc) {
     if (IdBuilder.#isActor(doc)) return 'Actor';
+    if (IdBuilder.#isEffect(doc)) return 'Effect';
     if (IdBuilder.#isItem(doc)) return 'Item';
     if (IdBuilder.#isJournal(doc)) return 'Journal';
     if (IdBuilder.#isRollTable(doc)) return 'RollTable';
@@ -177,6 +179,14 @@ export default class IdBuilder {
    */
   static #isActor(doc) {
     return ('system' in doc && doc.system && 'items' in doc && Array.isArray(doc.items));
+  }
+
+  /**
+   * @param {any} doc
+   * @returns {boolean}
+   */
+  static #isEffect(doc) {
+    return 'statuses' in doc && 'system' in doc && !('items' in doc);
   }
 
   /**

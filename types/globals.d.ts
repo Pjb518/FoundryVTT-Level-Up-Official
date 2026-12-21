@@ -12,6 +12,9 @@ import type A5eGame from '../src/interfaces/A5eGame.interface';
 import type { ThemeSettings } from '../src/settings/ThemeSettings.svelte.ts';
 
 declare global {
+	/** Condition effect definitions from packs/conditions, injected at build time */
+	const CONDITION_SOURCES: ActiveEffect.CreateData[];
+
 	/** Alias for foundry.data.fields.DataSchema used in TypeDataModel schema declarations */
 	type DataSchema = foundry.data.fields.DataSchema;
 
