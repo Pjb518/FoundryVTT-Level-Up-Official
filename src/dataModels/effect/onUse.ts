@@ -85,6 +85,14 @@ class A5EOnUseData extends A5EBaseData<
 			...onUseSchema(),
 		};
 	}
+
+	protected override _onUpdate(changed: any, options: any, userId: string) {
+		super._onUpdate(changed, options, userId);
+		if (game.user?.id !== userId || !(this.parent.parent instanceof Actor)) return;
+
+		const { value, max } = this.uses;
+		if (max != null && value != null && value <= 0) this.parent.delete();
+	}
 }
 
 export { A5EOnUseData };

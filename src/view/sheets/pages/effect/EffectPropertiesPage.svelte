@@ -16,7 +16,12 @@
   let effectStore = $derived(effect.reactive.system);
   let duration = $derived(effect.reactive.duration);
 
+  let durationFromAction = $derived(
+    effect.type === "onUse" && effectStore.durationSource === "action",
+  );
+
   const { A5E } = CONFIG;
+  const localize = (key: string) => game.i18n.localize(key);
 </script>
 
 <div class="a5e-page-wrapper a5e-page-wrapper--scrollable">
@@ -26,7 +31,9 @@
         <Checkbox
           label="A5E.effects.default"
           checked={effectStore.default ?? true}
-          onUpdateSelection={(value) => effect.update({ "system.default": value })}
+          onUpdateSelection={(value) =>
+            // @ts-expect-error
+            effect.update({ "system.default": value })}
         />
       </FieldWrapper>
 
@@ -35,8 +42,65 @@
         allowDeselect={false}
         options={Object.entries(A5E.effectApplyTo)}
         selected={effectStore.applyTo ?? "targets"}
-        onUpdateSelection={(value) => effect.update({ "system.applyTo": value })}
+        onUpdateSelection={(value) =>
+          // @ts-expect-error
+          effect.update({ "system.applyTo": value })}
       />
+
+      <RadioGroup
+        heading="A5E.effects.durationSource.label"
+        allowDeselect={false}
+        options={Object.entries(A5E.effectDurationSource)}
+        selected={effectStore.durationSource ?? "effect"}
+        onUpdateSelection={(value) =>
+          // @ts-expect-error
+          effect.update({ "system.durationSource": value })}
+      />
+
+      <FieldWrapper>
+        <Checkbox
+          label="A5E.effects.endsWithConcentration"
+          checked={effectStore.endsWithConcentration ?? false}
+          onUpdateSelection={(value) =>
+            // @ts-expect-error
+            effect.update({ "system.endsWithConcentration": value })}
+        />
+      </FieldWrapper>
+
+      <FieldWrapper
+        heading="A5E.effects.uses.label"
+        hint="A5E.effects.uses.unlimited"
+        --a5e-field-wrapper-direction="row"
+      >
+        <input
+          class="a5e-input a5e-input--slim a5e-input--small"
+          type="number"
+          min="0"
+          placeholder={localize("A5E.effects.uses.value")}
+          value={effectStore.uses?.value ?? ""}
+          onchange={({ currentTarget }) =>
+            effect.update({
+              // @ts-expect-error
+              "system.uses.value":
+                currentTarget.value === "" ? null : Number(currentTarget.value),
+            })}
+        />
+
+        /
+
+        <input
+          class="a5e-input a5e-input--slim a5e-input--small"
+          type="number"
+          min="1"
+          placeholder={localize("A5E.effects.uses.max")}
+          value={effectStore.uses?.max ?? ""}
+          onchange={({ currentTarget }) => {
+            const max = currentTarget.value === "" ? null : Number(currentTarget.value);
+            // @ts-expect-error
+            effect.update({ "system.uses.max": max, "system.uses.value": max });
+          }}
+        />
+      </FieldWrapper>
     </Section>
   {/if}
 
@@ -50,6 +114,7 @@
       <input
         class="a5e-input a5e-input--slim a5e-input--small"
         type="number"
+        disabled={durationFromAction}
         value={duration.value ?? 0}
         onchange={({ currentTarget }) => {
           updateDocumentDataFromField(
@@ -62,6 +127,7 @@
 
       <select
         class="a5e-input a5e-input--slim a5e-input--fit"
+        disabled={durationFromAction}
         onchange={({ currentTarget }) =>
           updateDocumentDataFromField(effect, "duration.units", currentTarget.value)}
       >

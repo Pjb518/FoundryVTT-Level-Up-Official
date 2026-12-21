@@ -1,6 +1,7 @@
 import { createSubscriber } from 'svelte/reactivity';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
+import getActionDuration from '#utils/getActionDuration.ts';
 import evaluateConditional from './utils/evaluateConditional.ts';
 
 import fields = foundry.data.fields;
@@ -457,6 +458,33 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 
 		this, this.#handleSubConditions({}, userId, false);
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('remove', this);
+		if (this.statuses.has('concentration') && game.users.activeGM?.isSelf) {
+			this.#endConcentrationEffects();
+		}
+	}
+
+	/** Deletes effects bound to this concentration effect's cast */
+	#endConcentrationEffects() {
+		const { actor, item, action, message } = this.system.origin ?? {};
+		if (!actor) return;
+
+		const actors = new Set<any>(game.actors.contents);
+		for (const token of canvas.scene?.tokens ?? []) {
+			if (token.actor) actors.add(token.actor);
+		}
+
+		for (const candidate of actors) {
+			const ids = candidate.effects
+				.filter((effect) => {
+					if (effect.type !== 'onUse' || !effect.system.endsWithConcentration) return false;
+					const origin = effect.system.origin;
+					if (message) return origin.message === message;
+					return origin.actor === actor && origin.item === item && origin.action === action;
+				})
+				.map((effect) => effect.id);
+
+			if (ids.length) candidate.deleteEmbeddedDocuments('ActiveEffect', ids);
+		}
 	}
 
 	#handleSubConditions(data, userId, active) {
@@ -535,7 +563,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	/**
 	 *  Transfer effect to another document
 	 */
-	transferEffect(document, origin: Partial<ActiveEffectA5E.OriginData> = {}) {
+	async transferEffect(document, origin: Partial<ActiveEffectA5E.OriginData> = {}) {
 		if (!['Actor', 'ActorDelta', 'Token'].includes(document.documentName)) {
 			ui.notifications.error(
 				`Document of type ${document.documentName} is not supported by this operation.`,
@@ -547,6 +575,19 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		const overrides = Object.entries(origin).filter(([, value]) => value);
 		effectData.system.origin = { ...this.getOriginData(), ...Object.fromEntries(overrides) };
 
+		if (this.type === 'onUse') {
+			// @ts-expect-error Will fix when effects are typed
+			if (this.system.durationSource === 'action') {
+				const { item, action } = effectData.system.origin;
+				const duration = getActionDuration((fromUuidSync(item) as any)?.actions?.get(action));
+				// @ts-expect-error Will fix when effects are typed
+				if (duration) effectData.duration = { ...effectData.duration, ...duration };
+			}
+
+			// @ts-expect-error Will fix when effects are typed
+			if (this.system.uses.max != null) effectData.system.uses.value = this.system.uses.max;
+		}
+
 		// Check if effect already exists
 		const effects =
 			document.documentName === 'Token'
@@ -556,18 +597,23 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		for (const effect of effects) {
 			// Match on template too, since source data may have been resolved into the copy
 			if (effect.system.origin?.effect === this.uuid || this.equals(effect)) {
-				effect.update({ disabled: false });
-				return;
+				const refreshed: Record<string, unknown> = {
+					disabled: false,
+					'system.origin': effectData.system.origin,
+				};
+				if (effectData.duration) refreshed.duration = effectData.duration;
+				if (effectData.system.uses) refreshed['system.uses'] = effectData.system.uses;
+				return effect.update(refreshed);
 			}
 		}
 
 		if (document.isParty() || document.actor?.isParty()) {
 			const members = document.members ?? document.actor.members ?? [];
-			members.forEach((a) => {
-				a.createEmbeddedDocuments('ActiveEffect', [effectData]);
-			});
+			await Promise.all(
+				members.map((a) => a.createEmbeddedDocuments('ActiveEffect', [effectData])),
+			);
 		} else {
-			document.createEmbeddedDocuments('ActiveEffect', [effectData]);
+			await document.createEmbeddedDocuments('ActiveEffect', [effectData]);
 		}
 	}
 

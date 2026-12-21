@@ -1,5 +1,6 @@
 import type { ActionActivationOptions } from '#documents/item/data.ts';
 import { computeSaveDC } from '#utils/computeSaveDC.ts';
+import getActionDuration from '#utils/getActionDuration.ts';
 import getAttackAbility from '#utils/getAttackAbility.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
 import type {
@@ -334,13 +335,13 @@ class RollStateManager {
 			message,
 		};
 
-		effectIds.forEach((uuid) => {
+		for (const uuid of effectIds) {
 			const effect = fromUuidSync(uuid) as ActiveEffect | undefined;
-			if (!effect) return;
-			if (effect.type !== 'onUse' || effect.system.applyTo === 'targets') return;
+			if (!effect) continue;
+			if (effect.type !== 'onUse' || effect.system.applyTo === 'targets') continue;
 			// @ts-expect-error Will fix when effects are typed
-			effect.transferEffect(this.#actor, origin);
-		});
+			await effect.transferEffect(this.#actor, origin);
+		}
 
 		// Handle Concentration automation
 		if (this.#action.requiresConcentration) {
@@ -351,12 +352,10 @@ class RollStateManager {
 
 			// Construct Updates
 			const updates: Record<string, any> = {};
-			const duration = this.#action.duration;
-			// @ts-expect-error
-			const validUnit = CONST.ACTIVE_EFFECT_DURATION_UNITS.includes(`${duration.unit}s`);
-			if (duration.value && validUnit) {
+			const duration = getActionDuration(this.#action);
+			if (duration) {
 				updates['duration.value'] = duration.value;
-				updates['duration.units'] = `${duration.unit}s`;
+				updates['duration.units'] = duration.units;
 			}
 
 			updates.origin = this.#item.uuid;

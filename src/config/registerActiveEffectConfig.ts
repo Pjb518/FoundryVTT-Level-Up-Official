@@ -108,6 +108,11 @@ export default function registerActiveEffectConfig() {
 		both: 'A5E.effects.applyTo.both',
 	};
 
+	const effectDurationSource = {
+		effect: 'A5E.effects.durationSource.effect',
+		action: 'A5E.effects.durationSource.action',
+	};
+
 	const effectTriggerActions: Record<
 		string,
 		{
@@ -163,6 +168,17 @@ export default function registerActiveEffectConfig() {
 			handler: async (_actor, _total, { effect }) => {
 				if (!effect.parent?.effects?.has(effect.id)) return;
 				return effect.delete();
+			},
+		},
+		consumeUse: {
+			label: 'A5E.effects.triggers.actions.consumeUse',
+			rollsFormula: false,
+			requiresEffect: true,
+			handler: async (_actor, _total, { effect }) => {
+				const { value, max } = effect.system.uses;
+				if (max == null || !effect.parent?.effects?.has(effect.id)) return;
+				if (value <= 1) return effect.delete();
+				return effect.update({ 'system.uses.value': value - 1 });
 			},
 		},
 		grantCondition: {
@@ -233,6 +249,7 @@ export default function registerActiveEffectConfig() {
 		itemActiveEffectTypesPlural,
 		effectDurationTypes,
 		effectApplyTo,
+		effectDurationSource,
 		effectTriggerActions,
 		effectTriggerEvents,
 		effectDurationUnits,
