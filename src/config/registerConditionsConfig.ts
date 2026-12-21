@@ -123,8 +123,17 @@ export default function registerConditionsConfig() {
     "strife",
   ]);
 
+  /** Condition ids whose level is mirrored in system.attributes. */
+  const conditionLevelAttributes = [
+    "corruption",
+    "fatigue",
+    "inebriated",
+    "strife",
+  ] as const;
+
   return {
     conditions,
+    conditionLevelAttributes,
     conditionDescriptions,
     conditionDefaultImages,
     conditionLinkedConditions,

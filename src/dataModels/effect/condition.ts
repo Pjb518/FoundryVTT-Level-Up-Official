@@ -67,6 +67,22 @@ class A5EConditionData extends A5EBaseData<
 		return this.level.levelType !== 'none';
 	}
 
+	/** Sets the level of an effect. */
+	async setLevel(level: number, updates: Record<string, unknown> = {}) {
+		const effect = this.parent as ActiveEffect.Implementation;
+		const { max } = this.level;
+		const next = Math.min(Math.floor(level), max ?? Infinity);
+
+		if (next <= 0) {
+			await effect.delete();
+			return false;
+		}
+
+		if (next === this.level.value && !Object.keys(updates).length) return effect;
+
+		return effect.update({ ...updates, 'system.level.value': next } as any);
+	}
+
 	/** Stored changes plus the changes granted by the current level. */
 	override getChanges(): this['changes'] {
 		if (!this.hasLevels) return this.changes;

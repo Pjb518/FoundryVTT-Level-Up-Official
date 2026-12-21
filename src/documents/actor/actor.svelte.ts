@@ -45,7 +45,6 @@ import { MigrationRunnerBase } from '../../migration/runner/base.ts';
 import displayCascadingNumbers from '../../utils/displayCascadingNumbers.js';
 import { ActiveEffectA5E } from '../activeEffect/ae.svelte.ts';
 import automateHpConditions from '../activeEffect/utils/automateHpConditions.js';
-import automateMultiLevelConditions from '../activeEffect/utils/automateMultiLevelConditions.js';
 import { generateExpandedChanges } from '../activeEffect/utils/generateExpandedChanges.ts';
 import { ActorInventory } from './ActorInventory.ts';
 import type {
@@ -650,9 +649,26 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			bonuses: { components: [], value: 0 },
 		};
 
+		this.#mirrorConditionLevels();
+
 		// Call Sub Methods
 		if (this.type === 'character') this.prepareCharBaseData();
 		if (this.type === 'npc') this.prepareNPCBaseData();
+	}
+
+	/** Copies condition effect levels into the legacy `system.attributes` values. */
+	#mirrorConditionLevels(this: Creature) {
+		const conditions = game.a5e?.ConditionManager?.conditions;
+		if (!conditions) return;
+
+		for (const id of CONFIG.A5E.conditionLevelAttributes) {
+			const condition = conditions.get(id);
+			if (!condition) continue;
+
+			const effect = this.effects.get(condition._id);
+			(this.system.attributes as any)[id] =
+				effect?.type === 'condition' ? (effect.system as any).level.value : 0;
+		}
 	}
 
 	prepareCharBaseData(this: Actor.OfType<'character'>) {
@@ -3658,6 +3674,67 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	/** ================================================================= */
+	// Conditions
+	/** ================================================================= */
+
+	/** Sets a condition to a level, creating the effect at 1 and deleting it at 0. */
+	async setConditionLevel(
+		statusId: string,
+		level: number,
+		{ updates = {} }: { updates?: Record<string, unknown> } = {},
+	): Promise<ActiveEffect.Implementation | false | undefined> {
+		const manager = game.a5e.ConditionManager;
+		const condition = manager.conditions.get(statusId);
+
+		if (!condition) {
+			throw new Error(`Invalid condition ID "${statusId}" provided to Actor#setConditionLevel`);
+		}
+
+		const next = Math.min(Math.floor(level), manager.getMaxLevel(statusId) ?? Infinity);
+		const find = () => this.effects.get(condition._id) as ActiveEffect.Implementation | undefined;
+
+		if (next <= 0) {
+			await find()?.delete();
+			return false;
+		}
+
+		const existing = find();
+		if (existing) return (existing.system as any).setLevel(next, updates);
+
+		const effect = await ActiveEffect.implementation.fromStatusEffect(statusId);
+		effect.updateSource({ 'system.level.value': next, ...updates } as any);
+
+		// Another call may have created it while the source was built
+		const created = find();
+		if (created) return (created.system as any).setLevel(next, updates);
+
+		return ActiveEffect.implementation.create(effect, { parent: this, keepId: true }) as any;
+	}
+
+	/** Raises or lowers a condition level by a delta, staying within 0 and its max. */
+	async changeConditionLevel(
+		statusId: string,
+		delta: number,
+		options: { updates?: Record<string, unknown> } = {},
+	) {
+		const manager = game.a5e.ConditionManager;
+		const condition = manager.conditions.get(statusId);
+
+		if (!condition) {
+			throw new Error(`Invalid condition ID "${statusId}" provided to Actor#changeConditionLevel`);
+		}
+
+		const effect = this.effects.get(condition._id);
+		const current = effect?.type === 'condition' ? (effect.system as any).level.value : 0;
+		const max = manager.getMaxLevel(statusId) ?? Infinity;
+
+    if (delta > 0 && current >= max) return undefined;
+		if (delta < 0 && current <= 0) return undefined;
+
+		return this.setConditionLevel(statusId, current + delta, options);
+	}
+
+	/** ================================================================= */
 	// Functionality Patches
 	/** ================================================================= */
 	// @ts-expect-error
@@ -3674,6 +3751,13 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const status = CONFIG.statusEffects.find((e) => e.id === statusId);
 		if (!status)
 			throw new Error(`Invalid status ID "${statusId}" provided to Actor#toggleStatusEffect`);
+
+		// Leveled conditions step up or down instead of toggling
+		if (game.a5e.ConditionManager.isLeveled(statusId)) {
+			return this.changeConditionLevel(statusId, active === false ? -1 : 1, {
+				updates: options.updates,
+			});
+		}
 
 		const existing: string[] = [];
 		const existingEffects: ActiveEffect[] = [];
@@ -3697,68 +3781,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 					existingEffects.push(effect);
 					existing.push(effect.id);
 				}
-			}
-		}
-
-		// Handle multi-leveled effects
-		if (['corruption', 'fatigue', 'exhaustion', 'inebriated', 'strife'].includes(statusId)) {
-			const delta = active ? 1 : -1;
-			const currLevel = (this.system as any).attributes[statusId];
-			const maxLevel = CONFIG.A5E.multiLevelConditionsMaxLevel[statusId] ?? 7;
-			if (delta === 1 && currLevel >= maxLevel) return undefined;
-			if (delta === -1 && currLevel <= 0) return undefined;
-
-			const changeKey =
-				statusId === 'fatigue' && game.settings.get('a5e', 'replaceFatigueAndStrife')
-					? 'exhaustion'
-					: statusId;
-
-			const changes = Object.entries(CONFIG.A5E.multiLevelConditions[changeKey] ?? {}).reduce(
-				(acc, [level, change]) => {
-					if (level > currLevel + delta) return acc;
-					// @ts-expect-error
-					acc.push(...change);
-					return acc;
-				},
-				[] as any[],
-			);
-
-			// Update actor values
-			const actorValue = active ? Math.min(currLevel + 1, maxLevel) : Math.max(currLevel - 1, 0);
-
-			this.update(
-				{
-					[`system.attributes.${statusId}`]: actorValue,
-				},
-				// @ts-expect-error
-				{ fromCondition: true },
-			);
-
-			// Delete Existing effect
-			if (existing.length && currLevel === 1 && !active) {
-				await this.deleteEmbeddedDocuments('ActiveEffect', existing);
-				return false;
-			}
-
-			// Update the existing effect
-			if (existing.length && currLevel > 0) {
-				const effect = existingEffects[0];
-				// @ts-expect-error
-				const doc = await effect.update({ 'system.changes': changes });
-				return doc;
-			}
-
-			// Create a new effect
-			if (active) {
-				const effect = await ActiveEffect.implementation.fromStatusEffect(statusId);
-				effect.updateSource({
-					'system.changes': changes,
-					...options.updates,
-				});
-				return ActiveEffect.implementation.create(effect, {
-					parent: this,
-					keepId: true,
-				});
 			}
 		}
 
@@ -4005,13 +4027,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 	/** @inheritdoc */
 	override async _preUpdate(...[changed, options, user]: Parameters<Actor['_preUpdate']>) {
-		// This should happen before super takes place
-		if (['character', 'npc'].includes('this.type')) {
-			// @ts-expect-error
-			if (!options.fromCondition) {
-				automateMultiLevelConditions(this, foundry.utils.deepClone(changed), user.id);
-			}
-		}
+		const levels = this.isCreature() ? this.#extractConditionLevels(changed, options, user) : {};
 
 		await super._preUpdate(changed, options, user);
 
@@ -4019,6 +4035,28 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (this.isCreature()) this._preUpdateCreature(changed, options, user);
 		if (this.isParty()) this._preUpdateParty(changed, options, user);
 		if (this.isVehicle()) this._preUpdateVehicle(changed, options, user);
+
+		for (const [id, level] of Object.entries(levels)) this.setConditionLevel(id, level);
+	}
+
+	/** Removes condition attribute writes from an update and returns them as levels. */
+	#extractConditionLevels(
+		changed: Record<string, any>,
+		options: Record<string, any>,
+		user: User.Implementation,
+	) {
+		const attributes = changed.system?.attributes;
+		const levels: Record<string, number> = {};
+		if (!attributes || options.fromCondition) return levels;
+
+		for (const id of CONFIG.A5E.conditionLevelAttributes) {
+			if (!(id in attributes)) continue;
+			if (!game.a5e.ConditionManager.conditions.has(id)) continue;
+			if (game.user.id === user.id) levels[id] = Number(attributes[id]) || 0;
+			delete attributes[id];
+		}
+
+		return levels;
 	}
 
 	/** ---------------------------------- */
