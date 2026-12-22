@@ -15,7 +15,80 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
+		"actions": {
+			"KGE1Em8DoUSC2t3z": {
+				"name": "Legerdemain Gloves",
+				"consumers": {
+					"uMMigU1UF6EegHFP": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
 		"description": "<p>Stage magic may not be as impressive as true wizardry but it can still delight an audience and that’s where these supple gray leather gloves got their start, but con artists and thieves find uses for them as well. While wearing both of these gloves, once per minute you can teleport an item, up to the size of a dagger, from one hand to the other.</p><p>The gloves can teleport an item a longer distance, but their magic is forever exhausted in the process. When you wear one glove and another creature within 120 feet wears the other, you can teleport an item up to the size of a dagger into the hand of the creature wearing the other glove. If you do, the gloves dry and crack, losing their magic and becoming mundane items.</p>",
 		"favorite": false,
 		"secretDescription": "",
@@ -26,6 +99,11 @@
 			"per": "minute",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -62,13 +140,65 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "tm0vzvu5pwgc3hw5",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797021356148,
+		"modifiedTime": 1797021375514,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "tm0vzvu5pwgc3hw5"
 }

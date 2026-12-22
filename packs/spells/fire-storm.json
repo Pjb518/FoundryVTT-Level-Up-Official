@@ -15,17 +15,18 @@
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"udlVGLQZCk8mnm8f": {
-						"range": "long"
+						"range": "long",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
 					"shape": "cube",
-					"size": "",
-					"placeTemplate": false,
 					"quantity": 10,
 					"width": 10,
 					"scaling": {
@@ -33,26 +34,48 @@
 						"formula": {
 							"quantity": "1"
 						}
-					}
+					},
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creatureObject"
+					"quantity": 1,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"rolls": {
 					"6BAVrcUqNVJPTtGZ": {
 						"canCrit": false,
 						"damageType": "fire",
 						"formula": "7d10",
-						"name": "",
 						"type": "damage",
 						"scaling": {
 							"mode": "spellLevel",
 							"formula": "1d10",
 							"config": {
-								"value": "1d10"
+								"value": "1d10",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
 							}
-						}
+						},
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -63,7 +86,9 @@
 							"type": "spellcasting",
 							"bonus": ""
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
@@ -71,7 +96,34 @@
 						"mode": "variable",
 						"spellLevel": 7,
 						"points": 10,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
 					}
 				}
 			}
@@ -86,7 +138,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -116,17 +173,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "1ueqga5yu55bntti",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797179175637,
+		"modifiedTime": 1797886776951,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "1ueqga5yu55bntti"
 }

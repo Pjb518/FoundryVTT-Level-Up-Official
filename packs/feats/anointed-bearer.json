@@ -24,6 +24,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -42,12 +47,15 @@
 						"wis",
 						"cha"
 					],
-					"total": 1
+					"total": 1,
+					"base": []
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"id": "HtYvhNrZm0AMpL1D",
 				"name": "Anointed Bearer",
@@ -68,27 +76,56 @@
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
 		"prerequisite": "3 levels of cleric, 3 levels of wielder",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"int",
+			"wis",
+			"cha"
+		],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"folder": null,
-	"_id": "xdjnpmd886w3zie4",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109025676,
+		"modifiedTime": 1797109373320,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "xdjnpmd886w3zie4"
 }

@@ -24,6 +24,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -42,12 +47,15 @@
 						"int",
 						"wis",
 						"cha"
-					]
+					],
+					"base": []
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"id": "G39QKmozZdySDh1R",
 				"name": "Choosing One",
@@ -68,23 +76,48 @@
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
 		"prerequisite": "Mantle Taker feat",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"int",
+			"wis",
+			"cha"
+		],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"icon": "icons/sundries/misc/key-jeweled-gold-purple.webp",
 			"origin": "Item.r0lqncdep5nkk1ly",
 			"flags": {
 				"a5e": {}
@@ -94,21 +127,21 @@
 			"_id": "zrqctINIZ4wCn6KJ",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>You are immune to the selected damage type when you are wearing your Bonded Artifact.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797109137482,
+				"modifiedTime": 1797109137482,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -116,15 +149,29 @@
 				"changes": [
 					{
 						"key": "system.traits.damageImmunities",
-						"value": "[\"radiant\"]",
+						"value": [
+							"radiant"
+						],
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		},
 		{
-			"icon": "icons/sundries/misc/key-jeweled-gold-purple.webp",
 			"origin": "Item.r0lqncdep5nkk1ly",
 			"flags": {
 				"a5e": {}
@@ -134,21 +181,21 @@
 			"_id": "GXb8g59AMezl1O6w",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>You are immune to the selected damage type when you are wearing your Bonded Artifact.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797109137482,
+				"modifiedTime": 1797109137482,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -156,20 +203,38 @@
 				"changes": [
 					{
 						"key": "system.traits.damageImmunities",
-						"value": "[\"necrotic\"]",
+						"value": [
+							"necrotic"
+						],
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
 	"folder": null,
-	"_id": "r0lqncdep5nkk1ly",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109137482,
+		"modifiedTime": 1797109373318,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "r0lqncdep5nkk1ly"
 }

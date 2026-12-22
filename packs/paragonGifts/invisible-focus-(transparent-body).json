@@ -16,12 +16,20 @@
 		},
 		"actions": {
 			"R1w6QzzeCTxPn0MC": {
-				"name": "Use Feature",
+				"name": "Invisible Focus",
 				"activation": {
 					"type": "action",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
-				"consumers": {},
+				"consumers": {
+					"Gl8wR16E1p4TLUrt": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
 				"rolls": {},
 				"prompts": {},
 				"uses": {
@@ -30,19 +38,56 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"target": {
 					"type": "self",
-					"quantity": 1
+					"quantity": 1,
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"effects": [
 					"L67R4G68jsmTcvuU"
 				],
 				"duration": {
-					"concentration": true
-				}
+					"concentration": true,
+					"unit": "minute",
+					"value": "1"
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": "",
+				"ranges": {}
 			}
 		},
 		"description": "<p>You can use an action to focus, spreading your transparent qualities to your equipment and any items you are carrying. You become&nbsp;invisible</span>&nbsp;for 1 minute or until you lose&nbsp;concentration&nbsp;(as if concentrating on a spell). Once you have used this trait, you can&rsquo;t use it again until you finish a&nbsp;<span>short or long rest.</p>",
@@ -55,6 +100,11 @@
 			"per": "shortRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -64,15 +114,25 @@
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"icon": "icons/creatures/slimes/slime-movement-pseudopods-blue.webp",
 			"origin": "Item.4qtrm4k61zvspiy2",
 			"flags": {
 				"a5e": {
@@ -86,13 +146,10 @@
 			"_id": "L67R4G68jsmTcvuU",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -100,9 +157,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797089080843,
+				"modifiedTime": 1797089080843,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": true,
@@ -110,19 +170,37 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"invisible\"]",
+						"value": [
+							"invisible"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		}
 	],
 	"flags": {},
-	"_id": "4qtrm4k61zvspiy2",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797089080843,
+		"modifiedTime": 1797089114699,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "4qtrm4k61zvspiy2"
 }

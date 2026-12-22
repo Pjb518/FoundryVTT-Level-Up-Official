@@ -1,22 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
-import { parseArgs } from 'node:util';
 import IdBuilder from './lib/IdBuilder.mjs';
 import Pack from './lib/Pack.mjs';
 
-// npm run build:compendia -- --validate
-const { values: args } = parseArgs({
-	options: { validate: { type: 'boolean', default: false } },
-});
-
-if (args.validate) {
-	const { default: Validator } = await import('./lib/Validator.mjs');
-	const ok = new Validator().run();
-	process.exitCode = ok ? 0 : 1;
-} else {
-	await build();
-}
+await build();
 
 async function build() {
 	console.log('[INFO] - Starting build process.');

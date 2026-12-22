@@ -15,98 +15,6 @@
 			"requiresUnarmored": false
 		},
 		"actions": {
-			"u21DS7DJn8Jj8akG": {
-				"name": "Fire Storm",
-				"activation": {
-					"cost": 1,
-					"type": "action",
-					"reactionTrigger": ""
-				},
-				"consumers": {
-					"DJJNNuh9YrV7RXMB": {
-						"type": "actionUses",
-						"default": true,
-						"quantity": 1,
-						"label": ""
-					}
-				},
-				"rolls": {
-					"6BAVrcUqNVJPTtGZ": {
-						"canCrit": false,
-						"damageType": "fire",
-						"formula": "7d10",
-						"type": "damage",
-						"scaling": {
-							"mode": "spellLevel",
-							"formula": "1d10",
-							"config": {
-								"value": "1d10"
-							}
-						},
-						"critBonus": "",
-						"default": true,
-						"label": ""
-					}
-				},
-				"prompts": {
-					"YAKi6hUl8KKWjFRq": {
-						"ability": "dex",
-						"onSave": "Half damage",
-						"saveDC": {
-							"type": "int",
-							"bonus": ""
-						},
-						"type": "savingThrow",
-						"default": true,
-						"label": ""
-					}
-				},
-				"uses": {
-					"value": 1,
-					"max": "1",
-					"per": "longRest",
-					"recharge": {
-						"formula": "1d6",
-						"threshold": 6
-					}
-				},
-				"duration": {
-					"unit": "instantaneous",
-					"value": ""
-				},
-				"ranges": {
-					"udlVGLQZCk8mnm8f": {
-						"range": "long"
-					}
-				},
-				"area": {
-					"shape": "cube",
-					"size": "",
-					"placeTemplate": false,
-					"quantity": 10,
-					"width": 10,
-					"scaling": {
-						"mode": "spellLevel",
-						"formula": {
-							"quantity": "1"
-						}
-					}
-				},
-				"target": {
-					"quantity": 0,
-					"type": "creatureObject",
-					"scaling": {}
-				},
-				"img": "icons/magic/fire/projectile-beams-salvo-red.webp",
-				"description": "<p>Flames roar, dealing 7d10 fire damage to creatures and objects in the area and igniting unattended flammable objects. If you choose, plant life in the area is unaffected. This spell's area consists of a contiguous group of ten 10-foot cubes in an arrangement you choose, with each cube adjacent to at least one other cube.</p><p><strong><em>Cast at Higher Levels.</em></strong> The damage increases by 1d10 for each slot level above 7th.</p>",
-				"descriptionOutputs": [
-					"action"
-				],
-				"id": "",
-				"default": false,
-				"effects": [],
-				"macro": ""
-			},
 			"kH3tfNH1jsI77Z9D": {
 				"name": "Angelic Aspect",
 				"activation": {
@@ -127,7 +35,8 @@
 					"hd3GZZXPfvm69PaK": {
 						"type": "effect",
 						"default": true,
-						"effectId": ""
+						"effectId": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -136,6 +45,11 @@
 					"per": "longRest",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -149,15 +63,35 @@
 				],
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"ranges": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			},
 			"TdWKiRnMUgAqKgFk": {
@@ -176,6 +110,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -189,15 +128,35 @@
 				"img": "",
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"ranges": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			}
 		},
@@ -211,12 +170,59 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "class",
-		"grants": {},
+		"grants": {
+			"y8NwIcsfdtpLGrKR": {
+				"id": "y8NwIcsfdtpLGrKR",
+				"label": "",
+				"name": "Blood of the Seraph",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.1ueqga5yu55bntti"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": true,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "longRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"class": "",
@@ -229,15 +235,19 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"origin": "Item.5Mgml3oVzcKNZBcL",
+			"origin": "Item.qWt1dSuxft1JsROw",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -267,45 +277,43 @@
 						"key": "system.attributes.movement.fly.distance",
 						"value": "@attributes.movement.walk.distance + 60",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
 				]
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>A pair of spectral, angelic wings to appear on your back, granting you a fly speed equal to your Speed. These wings last a number of rounds equal to your Constitution modifier. If you are still airborne when this effect ends, you are incapacitated, or you drop to 0 hit points, you fall at a rate of 30 feet per round.</p>",
 			"tint": "#ffffff",
 			"statuses": [],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.343",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.13",
-				"createdTime": null,
-				"modifiedTime": 1761553707393,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797110613413,
+				"modifiedTime": 1797110613432,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		}
 	],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.13",
-		"createdTime": 1761553707209,
-		"modifiedTime": 1761553707209,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797110613413,
+		"modifiedTime": 1797110680127,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "qWt1dSuxft1JsROw"
 }

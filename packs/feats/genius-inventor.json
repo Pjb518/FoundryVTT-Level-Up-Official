@@ -14,8 +14,81 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
-		"description": "<p>Your extensive general studies and keen intellect augment your inventiveness and vice versa.&nbsp;You gain the following benefits:</p><ul><li>Your Intelligence increases by +1, to a maximum of 20.</li><li>Whenever you finish a short rest, as long as you have access to your tools of artifice, you can repair a single spell invention, restoring it to working order as if you had finished a long rest.</li><li>You learn the Timely Tool Savant trick if you do not already know it, or another trick of your choice if you do. The new trick does not count against your tricks known.</li></ul>",
+		"actions": {
+			"mj9g3gH6OZ7JyTci": {
+				"name": "Genius Inventor",
+				"consumers": {
+					"FlaUEvQ3Zy47igP2": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"description": "<p>Your extensive general studies and keen intellect augment your inventiveness and vice versa. You gain the following benefits:</p><ul><li><p>Your Intelligence increases by +1, to a maximum of 20.</p></li><li><p>Whenever you finish a short rest, as long as you have access to your tools of artifice, you can repair a single spell invention, restoring it to working order as if you had finished a long rest.</p></li><li><p>You learn the @UUID[Compendium.a5e.a5e-class-features.Item.9ly511dfzv55b1hy]{Timely Tool} Savant trick if you do not already know it, or another trick of your choice if you do. The new trick does not count against your tricks known.</p></li></ul>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "thematicToolkitHazardousKnowledge",
@@ -25,24 +98,140 @@
 			"per": "shortRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "feat",
-		"grants": {},
+		"grants": {
+			"MYLE4oJurLO4uHyE": {
+				"id": "MYLE4oJurLO4uHyE",
+				"label": "",
+				"name": "Genius Inventor",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "ability",
+				"grantType": "ability",
+				"config": {
+					"abilities": {
+						"base": [
+							"int"
+						],
+						"options": [],
+						"total": 0
+					},
+					"bonus": "1",
+					"context": {
+						"types": [
+							"base"
+						],
+						"requiresProficiency": false,
+						"default": true
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				},
+				"abilities": {
+					"base": [],
+					"options": [],
+					"total": 0
+				},
+				"bonus": "",
+				"context": {
+					"types": [
+						"check",
+						"save"
+					],
+					"requiresProficiency": false,
+					"default": true
+				}
+			},
+			"uFPzYoIGPPq2054t": {
+				"id": "uFPzYoIGPPq2054t",
+				"label": "",
+				"name": "Genius Inventor",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "feature",
+				"grantType": "feature",
+				"config": {
+					"selectionType": "limited",
+					"features": {
+						"base": [
+							{
+								"uuid": "Compendium.a5e.a5e-class-features.Item.9ly511dfzv55b1hy",
+								"limitedReselection": true,
+								"selectionLimit": 1
+							}
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				},
+				"features": {
+					"base": [],
+					"options": [],
+					"total": 0
+				}
+			}
+		},
 		"prerequisite": "Artificer level 3, Savant level 3",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"int"
+		],
+		"class": "",
+		"featClasses": [
+			"artificer",
+			"savant"
+		],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"icon": "icons/magic/life/cross-yellow-green.webp",
 			"origin": "Item.zk90itemlwpob2zy",
 			"flags": {
 				"a5e": {}
@@ -52,21 +241,21 @@
 			"_id": "BbT9B6hQ6pM0rj0x",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797027943578,
+				"modifiedTime": 1797027943578,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -76,17 +265,33 @@
 						"key": "system.abilities.int.value",
 						"value": "",
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
-	"_id": "zk90itemlwpob2zy",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797027943578,
+		"modifiedTime": 1797028101319,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "zk90itemlwpob2zy"
 }

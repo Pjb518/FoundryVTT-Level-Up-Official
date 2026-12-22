@@ -76,11 +76,12 @@ async function migrateModule() {
 	let buildResult = null;
 	let validation = null;
 	if (!isDryRun) {
-		writeMigratedFiles(documentChanges, editedFiles);
-		buildResult = runCompendiumBuild();
-		validation = readValidationFindings(
-			documentChanges.preparedDocuments.map(({ placement }) => placement.targetRelativePath),
+		const writtenRelativePaths = documentChanges.preparedDocuments.map(
+			({ placement }) => placement.targetRelativePath,
 		);
+		writeMigratedFiles(documentChanges, editedFiles);
+		buildResult = runCompendiumBuild(writtenRelativePaths);
+		validation = readValidationFindings(writtenRelativePaths);
 	}
 
 	const report = createMigrationReport({

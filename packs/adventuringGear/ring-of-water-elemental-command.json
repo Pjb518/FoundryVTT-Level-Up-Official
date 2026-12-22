@@ -15,17 +15,618 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
-		"description": "<p>This ring is attuned to one of the four Elemental Planes, as determined by the Narrator. While wearing this ring, you have advantage on attack rolls against elementals from the linked plane, and they have disadvantage on attack rolls against you. You can also expend 2 of the ring’s charges to cast dominate monster on an elemental native to the linked plane. The ring imparts additional benefits based on the linked plane.</p><p>The ring has 5 charges and regains 1d4+1 charges at dawn. Spells cast from the ring have a save DC of 17. </p><hr class=\"a5e-rule u-my-md\"><p><strong><em>Ring of Water Elemental Command.</em></strong> You can speak and understand Aquan. While wearing this ring, you can stand on and move across any liquid surface as if it were solid ground.</p><p>If you help kill a water elemental while attuned to the ring, you gain the following:<br>• The ability to breathe underwater and have a swimming speed equal to your Speed.<br>• The ability to cast the following spells by expending the necessary charges: create or destroy water (1 charge), ice storm (2 charges), control water (3 charges), wall<br>of ice (3 charges).</p>",
+		"actions": {
+			"3M5uwvWg5kwFTVvk": {
+				"name": "Create or Destroy Water",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "instantaneous",
+					"value": "",
+					"concentration": false
+				},
+				"ranges": {
+					"BCPJgwGZeAxhCo5p": {
+						"range": "short",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "cube",
+					"width": 30,
+					"scaling": {
+						"mode": "spellLevel",
+						"formula": {
+							"quantity": "1",
+							"width": "5"
+						}
+					},
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {}
+				},
+				"target": {
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"consumers": {
+					"zNMflu06K6ewmZQV": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/water/projectiles-ice-explosion.webp",
+				"effects": [],
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			},
+			"rAwdCZmPdNAZQaij": {
+				"name": "Ice Storm",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "instantaneous",
+					"value": "",
+					"concentration": false
+				},
+				"ranges": {
+					"iFYGK2988TCHUQdW": {
+						"range": "300 feet",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "cylinder",
+					"radius": 20,
+					"height": 40,
+					"quantity": 1,
+					"length": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"target": {
+					"quantity": 1,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"rolls": {
+					"RJswfwUMum6hRBet": {
+						"canCrit": false,
+						"damageType": "bludgeoning",
+						"formula": "2d8",
+						"type": "damage",
+						"label": "Bludgeoning",
+						"scaling": {
+							"mode": "spellLevel",
+							"formula": "1d8",
+							"config": {
+								"value": "1d8",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							}
+						},
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"default": true
+					},
+					"FlHzinZS5Uyzm5ZA": {
+						"canCrit": false,
+						"damageType": "cold",
+						"formula": "4d6",
+						"type": "damage",
+						"label": "Cold",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true
+					}
+				},
+				"prompts": {
+					"oAJZGHaZp40FpkkC": {
+						"ability": "dex",
+						"onSave": "Half damage",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
+					}
+				},
+				"consumers": {
+					"JlOslYdqJKlVZpzL": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 2,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/water/projectiles-ice-faceted-shard-salvo-blue.webp",
+				"effects": [],
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			},
+			"BNTtL2JvEyaFyMGb": {
+				"name": "Control Water",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "minute",
+					"value": "10",
+					"concentration": false
+				},
+				"ranges": {
+					"Cvo60JfsbyQBIYQf": {
+						"range": "long",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "cube",
+					"width": 100,
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"target": {
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"rolls": {
+					"a5qRWlso77nIsNTS": {
+						"type": "damage",
+						"default": true,
+						"label": "In Whirlpool",
+						"canCrit": false,
+						"formula": "2d8",
+						"damageType": "bludgeoning",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						}
+					}
+				},
+				"consumers": {
+					"w7hrY0edWpeuVKl8": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 3,
+						"label": ""
+					}
+				},
+				"prompts": {
+					"XZd3lx0yU373nmT2": {
+						"type": "skillCheck",
+						"default": true,
+						"skill": "ath",
+						"ability": "none",
+						"label": "Pulled Towards Whirlpool"
+					},
+					"UBMZZx5HZvdZgy6g": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "str",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"label": "In Whirlpool",
+						"onSave": "Half damage and isn't pulled"
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/water/pseudopod-swirl-blue.webp",
+				"effects": [],
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			},
+			"7hpqp7oFjaTKOlwM": {
+				"name": "Subsequent Turns (Control Water)",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "minute",
+					"value": "10",
+					"concentration": false
+				},
+				"ranges": {
+					"Cvo60JfsbyQBIYQf": {
+						"range": "long",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "cube",
+					"width": 100,
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"target": {
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"rolls": {
+					"a5qRWlso77nIsNTS": {
+						"type": "damage",
+						"default": true,
+						"label": "In Whirlpool",
+						"canCrit": false,
+						"formula": "2d8",
+						"damageType": "bludgeoning",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						}
+					}
+				},
+				"consumers": {},
+				"prompts": {
+					"XZd3lx0yU373nmT2": {
+						"type": "skillCheck",
+						"default": true,
+						"skill": "ath",
+						"ability": "none",
+						"label": "Pulled Towards Whirlpool"
+					},
+					"UBMZZx5HZvdZgy6g": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "str",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"label": "In Whirlpool",
+						"onSave": "Half damage and isn't pulled"
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/water/pseudopod-swirl-blue.webp",
+				"effects": [],
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			},
+			"l8MWQAFWdjqJj3qI": {
+				"name": "Wall of Ice",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "minute",
+					"value": "10",
+					"concentration": true
+				},
+				"ranges": {
+					"sGv0obecUlbqTrOQ": {
+						"range": "long",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"target": {
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"rolls": {
+					"pv2qK4SfPHUHrUH1": {
+						"canCrit": false,
+						"damageType": "cold",
+						"formula": "10d6",
+						"type": "damage",
+						"scaling": {
+							"mode": "spellLevel",
+							"formula": "2d6",
+							"config": {
+								"value": "2d6",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							}
+						},
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"default": true,
+						"label": ""
+					},
+					"39lnnyf5cJDzoqBR": {
+						"type": "damage",
+						"default": true,
+						"label": "Frigid Air",
+						"formula": "5d6",
+						"damageType": "cold",
+						"canCrit": false,
+						"scaling": {
+							"mode": "spellLevel",
+							"formula": "1d6",
+							"config": {
+								"value": "1d6",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							}
+						},
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						}
+					}
+				},
+				"consumers": {
+					"3bbD3ZTRSWjFkIYE": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 3,
+						"label": ""
+					}
+				},
+				"prompts": {
+					"zgFjUsM7FFu3GnPS": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "dex",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "Half damage",
+						"label": ""
+					},
+					"zsp7qzM7iYPcuejU": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "con",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"onSave": "Half damage",
+						"label": "Frigid Air"
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/water/barrier-ice-crystal-wall-faceted.webp",
+				"effects": [],
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"description": "<p>This ring is attuned to one of the four Elemental Planes, as determined by the Narrator. While wearing this ring, you have advantage on attack rolls against elementals from the linked plane, and they have disadvantage on attack rolls against you. You can also expend 2 of the ring’s charges to cast dominate monster on an elemental native to the linked plane. The ring imparts additional benefits based on the linked plane.</p><p>The ring has 5 charges and regains 1d4+1 charges at dawn. Spells cast from the ring have a save DC of 17.</p><hr class=\"a5e-rule u-my-md\"><p><em><strong>Ring of Water Elemental Command.</strong></em> You can speak and understand Aquan. While wearing this ring, you can stand on and move across any liquid surface as if it were solid ground.</p><p>If you help kill a water elemental while attuned to the ring, you gain the following:<br>• The ability to breathe underwater and have a swimming speed equal to your Speed.<br>• The ability to cast the following spells by expending the necessary charges: @UUID[Compendium.a5e.a5e-spells.Item.6na38wnae58eief3]{Create or Destroy Water} (1 charge), @UUID[Compendium.a5e.a5e-spells.Item.nolt36wjo8dxxuik]{Ice Storm} (2 charges), @UUID[Compendium.a5e.a5e-spells.Item.3xgx2cprxhoocscj]{Control Water} (3 charges), @UUID[Compendium.a5e.a5e-spells.Item.ayutqhkyombboux8]{Wall of Ice} (3 charges).</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "trialsAndTreasures",
 		"uses": {
 			"value": 5,
 			"max": "5",
-			"per": "",
+			"per": "recharge",
 			"recharge": {
-				"formula": "1d6",
+				"formula": "1d4 + 1",
+				"threshold": 0,
+				"type": "formula"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -62,13 +663,65 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "qeyyh0zxzmadiocy",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797022314433,
+		"modifiedTime": 1797022611515,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "qeyyh0zxzmadiocy"
 }

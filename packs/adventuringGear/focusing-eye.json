@@ -2,7 +2,56 @@
 	"name": "Focusing Eye",
 	"type": "object",
 	"img": "icons/commodities/biological/eye-lizard-orange.webp",
-	"effects": [],
+	"effects": [
+		{
+			"origin": "Item.xBW7oCOiFXiPeFo4",
+			"flags": {
+				"a5e": {
+					"duration": {
+						"unit": "minutes"
+					}
+				}
+			},
+			"transfer": false,
+			"name": "Detect Thoughts",
+			"_id": "3e6wIq1C7N6oTYpr",
+			"disabled": false,
+			"duration": {
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
+			},
+			"description": "<p>As an action until the spell ends, you can probe a creature's mind to read its thoughts by focusing on one creature you can see within range. The creature makes a Wisdom saving throw. Creatures with an Intelligence score of 3 or less or that don't speak any languages are unaffected. On a failed save, you learn the creature's surface thoughts —what is most on its mind in that moment. On a successful save, you fail to read the creature's thoughts and can't attempt to probe its mind for the duration. Conversation naturally shapes the course of a creature's thoughts and what it is thinking about may change based on questions verbally directed at it.</p>\n<p>Once you have read a creature's surface thoughts, you can use an action to probe deeper into its mind. The creature makes a second Wisdom saving throw. On a successful save, you fail to read the creature's deeper thoughts and the spell ends. On a failure, you gain insight into the creature's motivations, emotional state, and something that looms large in its mind.</p>\n<p>The creature then becomes aware you are probing its mind and can use an action to make an Intelligence check contested by your Intelligence check, ending the spell if it succeeds.</p>\n<p>Additionally, you can use an action to scan for thinking creatures within range that you can't see.</p>\n<p>Once you detect the presence of a thinking creature, so long as it remains within range you can attempt to read its thoughts as described above (even if you can't see it).</p>\n<p>The spell penetrates most barriers but is blocked by 2 feet of stone, 2 inches of common metal, or a thin sheet of lead.</p>",
+			"statuses": [],
+			"folder": null,
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.5",
+				"createdTime": 1797020222253,
+				"modifiedTime": 1797020222253,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			},
+			"system": {
+				"applyToSelf": true,
+				"effectType": "onUse",
+				"changes": [],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
+		}
+	],
 	"flags": {},
 	"system": {
 		"ac": {
@@ -15,17 +64,193 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
-		"description": "<p><strong>(Patron Token)</strong></p><p>This thumb-sized opal is carved to resemble an open eye.</p><p>As an action, you can affix it to your forehead where it remains in place until you use another action to remove it.</p><p>While you wear the eye, you gain an expertise die on Insight checks you make while speaking telepathically with another creature.</p><p>You can use an action to expend 2 charges and cast <em>detect thoughts</em> on any creature with whom you have communicated telepathically during the last 24 hours, regardless of your distance from the creature.</p><p>Alternatively, you can expend 3 charges to cast <em>clairvoyance </em>centered on the creature’s current location.</p><hr class=\"a5e-rule u-my-md\"><p>The eye has 3 charges and regains 1 charge each dusk.</p><p>When you expend the eye’s last charge, it permanently affixes to your forehead but otherwise becomes a normal opal.</p>",
+		"actions": {
+			"rfv5jZuhxotQv9TJ": {
+				"name": "Detect Thoughts",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "minute",
+					"value": "1",
+					"concentration": true
+				},
+				"ranges": {
+					"Gf8heOwD2w09GpQp": {
+						"range": "30-foot radius",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"target": {
+					"quantity": 0,
+					"type": "self",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"prompts": {
+					"3GWjXp1FnEVgTOJr": {
+						"ability": "wis",
+						"onSave": "Special",
+						"saveDC": {
+							"type": "spellcasting",
+							"bonus": ""
+						},
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
+					}
+				},
+				"consumers": {
+					"pFwudZ01MH0i1QGZ": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 2,
+						"label": ""
+					}
+				},
+				"effects": [
+					"3e6wIq1C7N6oTYpr"
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/perception/third-eye-blue-red.webp",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			},
+			"jemeS5pfcGuV6xtu": {
+				"name": "Clairvoyance",
+				"activation": {
+					"cost": 10,
+					"type": "minute",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "minute",
+					"value": "10",
+					"concentration": true
+				},
+				"ranges": {
+					"bwjQraHVyhBDroPZ": {
+						"range": "1 mile",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"target": {
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"consumers": {
+					"jdLBqoO1cfreQkpr": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 3,
+						"label": ""
+					}
+				},
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+				"effects": [],
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"description": "<p><strong>(Patron Token)</strong></p><p>This thumb-sized opal is carved to resemble an open eye.</p><p>As an action, you can affix it to your forehead where it remains in place until you use another action to remove it.</p><p>While you wear the eye, you gain an expertise die on Insight checks you make while speaking telepathically with another creature.</p><p>You can use an action to expend 2 charges and cast @UUID[Compendium.a5e.a5e-spells.Item.4rgo85d49qwancup]{Detect Thoughts} on any creature with whom you have communicated telepathically during the last 24 hours, regardless of your distance from the creature.</p><p>Alternatively, you can expend 3 charges to cast @UUID[Compendium.a5e.a5e-spells.Item.usz7we3sepg9tv9d]{Clairvoyance}<em> </em>centered on the creature’s current location.</p><hr class=\"a5e-rule u-my-md\"><p>The eye has 3 charges and regains 1 charge each dusk.</p><p>When you expend the eye’s last charge, it permanently affixes to your forehead but otherwise becomes a normal opal.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "trialsAndTreasures",
 		"uses": {
 			"value": 3,
 			"max": "3",
-			"per": "",
+			"per": "recharge",
 			"recharge": {
-				"formula": "1d6",
+				"formula": "1",
+				"threshold": 0,
+				"type": "formula"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -62,13 +287,65 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "9j2hbyrr6vrd8fwc",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797019967553,
+		"modifiedTime": 1797021346860,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "9j2hbyrr6vrd8fwc"
 }

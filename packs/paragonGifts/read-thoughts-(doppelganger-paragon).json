@@ -16,12 +16,20 @@
 		},
 		"actions": {
 			"rrfwvdq5CkpjlFi8": {
-				"name": "Use Feature",
+				"name": "Read Thoughts",
 				"activation": {
 					"type": "action",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
-				"consumers": {},
+				"consumers": {
+					"1Vq5mcngtmEvFtLY": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
 				"rolls": {},
 				"prompts": {},
 				"uses": {
@@ -30,25 +38,62 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"ranges": {
 					"YP6OR36lAbzpGuC1": {
-						"range": "medium"
+						"range": "medium",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"target": {
 					"type": "creature",
-					"quantity": 1
+					"quantity": 1,
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"duration": {
 					"unit": "round",
-					"value": 1
+					"value": "1",
+					"concentration": false
 				},
 				"effects": [
 					"ymyGIoZWqY6Catga"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"macro": ""
 			}
 		},
 		"description": "<p>As an action, you can magically read the surface thoughts of one creature within 60 feet that you can see. Additionally, until the end of your next turn, you have&nbsp;advantage</span>&nbsp;on&nbsp;attack rolls&nbsp;and Deception, Insight, Intimidation, and Persuasion checks against the creature. You can use this trait a number of times equal to your proficiency bonus. You regain any expended uses when you finish a&nbsp;<span>long rest .</p>",
@@ -56,11 +101,16 @@
 		"secretDescription": "",
 		"source": "dungeonDelversGuide",
 		"uses": {
-			"value": 1,
+			"value": 0,
 			"max": "@prof",
 			"per": "longRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -70,15 +120,25 @@
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"icon": "icons/magic/perception/third-eye-blue-red.webp",
 			"origin": "Item.cxgzlooxmdk9pn2k",
 			"flags": {
 				"a5e": {
@@ -93,21 +153,21 @@
 			"_id": "ymyGIoZWqY6Catga",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "rounds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797089198652,
+				"modifiedTime": 1797089198652,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": true,
@@ -115,43 +175,63 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.rollMode.attack.all",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.skills.ins.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.skills.dec.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.skills.per.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.skills.itm.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
-	"_id": "cxgzlooxmdk9pn2k",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797089198652,
+		"modifiedTime": 1797089325153,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "cxgzlooxmdk9pn2k"
 }

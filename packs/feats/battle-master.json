@@ -33,7 +33,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"class": "",
@@ -46,7 +51,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "mke7hL7gE0d6L0hT",
 				"label": "Ability Score Increase",
 				"bonus": "1",
 				"context": {
@@ -67,7 +71,7 @@
 				},
 				"img": "",
 				"id": "mke7hL7gE0d6L0hT",
-				"name": "Ability Score Increase",
+				"name": "Battle Master",
 				"type": "ability",
 				"config": {
 					"abilities": {
@@ -77,7 +81,7 @@
 							"dex",
 							"con"
 						],
-						"total": 0
+						"total": 1
 					},
 					"bonus": "1",
 					"context": {
@@ -87,6 +91,15 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"HLzCU6A07vkpdWMV": {
@@ -94,7 +107,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "HLzCU6A07vkpdWMV",
 				"keys": {
 					"base": [],
 					"options": [
@@ -149,7 +161,17 @@
 							}
 						]
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"y0ArO4BhX5ToMANK": {
@@ -157,7 +179,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "y0ArO4BhX5ToMANK",
 				"label": "Improvised Weapon Proficiency",
 				"keys": {
 					"base": [
@@ -179,7 +200,17 @@
 						],
 						"options": []
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"L17gIfoITRx0NuiO": {
@@ -187,7 +218,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "L17gIfoITRx0NuiO",
 				"label": "Exertion Bonus",
 				"bonus": "1",
 				"img": "",
@@ -200,6 +230,15 @@
 					"exertionType": "bonus",
 					"bonus": "1",
 					"poolType": "none"
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "exertion",
+					"exertionType": "",
+					"bonusId": ""
 				}
 			},
 			"JRbi7e9rKC2PnDAo": {
@@ -207,7 +246,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "JRbi7e9rKC2PnDAo",
 				"label": "Combat Traditions",
 				"keys": {
 					"base": [],
@@ -285,8 +323,19 @@
 							}
 						]
 					},
-					"isExpertise": false
-				}
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"isExpertise": false
 			}
 		},
 		"prerequisite": "4 levels in fighter, no levels in non-fighter classes at the time of feat acquisition",
@@ -301,21 +350,21 @@
 		],
 		"featType": "first",
 		"synergy": "Battle Master",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"hidden": false
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "13.351",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.1.7",
-		"createdTime": 1776271371743,
-		"modifiedTime": 1776271392396,
-		"lastModifiedBy": "xGHZVfC6qnAgOB1d"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797090944500,
+		"modifiedTime": 1797107775779,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "5BO3shD3Mxba2V5j"
 }

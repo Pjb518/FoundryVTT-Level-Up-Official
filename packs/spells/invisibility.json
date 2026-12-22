@@ -4,7 +4,6 @@
 	"img": "icons/magic/light/explosion-star-glow-silhouette.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/light/explosion-star-glow-silhouette.webp",
 			"origin": "Item.4eidicv0lyqevtwd",
 			"flags": {
 				"a5e": {
@@ -18,24 +17,24 @@
 			"_id": "o1qvWrwid36w8yeW",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 3600,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "hours",
+				"expiry": "turnStart",
+				"expired": false
 			},
-			"description": "",
+			"description": "<ul><li><p>An invisible creature is impossible to see without the aid of magic or a special sense (it gains no benefits from this condition against creatures still able to see it).</p></li><li><p>An invisible creature is heavily obscured for the purpose of hiding.</p></li><li><p>An invisible creature's location can be detected by noises it makes or tracks it leaves.</p></li><li><p>Attack rolls against an invisible creature are made with disadvantage.</p></li><li><p>An invisible creature makes attack rolls with advantage.</p></li></ul>",
 			"statuses": [
 				"invisible"
 			],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028469184,
+				"modifiedTime": 1797028544212,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -43,12 +42,26 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"invisible\"]",
+						"value": [
+							"invisible"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/magic/light/explosion-star-glow-silhouette.webp",
+			"type": "base",
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -68,13 +81,21 @@
 				},
 				"ranges": {
 					"njg9gnRa30ArNRv0": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
 					"quantity": 1,
@@ -85,20 +106,50 @@
 						"config": {
 							"value": "1"
 						}
-					}
+					},
+					"heard": false,
+					"otherText": "",
+					"seen": false
 				},
 				"consumers": {
 					"DRrTTB0zIu3uhw9q": {
 						"mode": "variable",
 						"spellLevel": 2,
 						"points": 3,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {},
 				"effects": [
 					"o1qvWrwid36w8yeW"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>You wreathe a creature in an illusory veil, making it invisible. Anything the target is carrying or wearing is also invisible as long as it remains in the target's possession. The spell's effects end for a target that attacks or casts a spell.</p><p><strong><em>Cast at Higher Levels.</em></strong> Target one additional creature for each slot level above 2nd.</p>",
@@ -111,7 +162,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -144,17 +200,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "4eidicv0lyqevtwd",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797028469184,
+		"modifiedTime": 1797028551536,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "4eidicv0lyqevtwd"
 }

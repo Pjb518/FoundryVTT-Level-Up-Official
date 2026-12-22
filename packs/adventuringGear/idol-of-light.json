@@ -14,16 +14,282 @@
 			"requiresUnarmored": false
 		},
 		"actions": {
-			"LUY7bIrWqXA6Zw2X": {
-				"name": "Blinding Light Flare",
-				"activation": {
-					"type": "bonusAction",
-					"cost": 1
+			"2IY13ZTOg6VFOr7C": {
+				"name": "Resistance",
+				"consumers": {
+					"6yGkSp6t6QqF5GKH": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
 				},
-				"consumers": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "reaction",
+					"reactionTrigger": "Take radiant or necrotic damage"
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"JbCdsWyHptB8kaBD",
+					"utIDxlYv4H25RvgS"
+				],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
 				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			},
+			"ZbqKtrje6O114yXL": {
+				"name": "Daylight",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "minute",
+					"value": "10",
+					"concentration": false
+				},
+				"ranges": {
+					"kwYKtO7uzyc2k5SQ": {
+						"range": "medium",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "sphere",
+					"radius": 60,
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"target": {
+					"quantity": 0,
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"consumers": {
+					"TN4bcaO3xPlxjFya": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 2,
+						"label": ""
+					}
+				},
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/light/beam-strike-orange-gold.webp",
+				"effects": [],
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			},
+			"laWXdAHRngtiybsv": {
+				"name": "Dispel Magic",
+				"activation": {
+					"cost": 1,
+					"type": "action",
+					"reactionTrigger": ""
+				},
+				"duration": {
+					"unit": "instantaneous",
+					"value": "",
+					"concentration": false
+				},
+				"ranges": {
+					"TBb5HLRP8RqIxjlD": {
+						"range": "long",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"area": {
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"target": {
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "One creature, object, or magical effect",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"consumers": {
+					"1k6CTjKmifyamSuz": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 3,
+						"label": ""
+					}
+				},
+				"prompts": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/lightning/bolt-strike-explosion-blue.webp",
+				"effects": [],
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			},
+			"FoX7iVWUGzjOyNX0": {
+				"name": "Blinding Light",
+				"consumers": {
+					"8yXChqpKJqV6YKeF": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 4,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "bonusAction",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "emanation",
+					"length": 0,
+					"height": 0,
+					"radius": 30,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"tQ6wta3jpgNuThID"
+				],
+				"macro": "",
 				"prompts": {
-					"XRcRs4Rod7NzN43Z": {
+					"U1tmnE5XTrRezNFc": {
 						"type": "savingThrow",
 						"default": true,
 						"ability": "con",
@@ -31,35 +297,62 @@
 							"type": "custom",
 							"bonus": "13"
 						},
-						"onSave": "not get blinded lol"
+						"onSave": "",
+						"label": ""
 					}
+				},
+				"ranges": {
+					"QplggdUSMsvYQhSh": {
+						"range": "self",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				},
 				"uses": {
 					"value": 0,
 					"max": "",
 					"per": "",
 					"recharge": {
-						"formula": "1d6",
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
-					}
-				},
-				"ranges": {
-					"3w509ECUfsm3h1lR": {
-						"range": "short"
 					}
 				}
 			}
 		},
-		"description": "<p>This glass idol resembles a humanoid woman with a set of iridescent butterfly wings and a crystalline crown. The idol sheds bright light in a 10-foot radius and dim light for an additional 10 feet at all times. It has 10 charges and regains 1d6 + 4 charges each day if exposed to the light of dawn. You can expend the idol&rsquo;s charges to produce the following effects:</p><ul><li>When you take radiant or necrotic damage, you can use your reaction to expend 1 charge and gain&nbsp;resistance</span>&nbsp;to that damage type for the next minute or until you use this property again.</li><li>As an action, you can expend 2 charges to make the idol shed light, as if by the @UUID[Compendium.a5e.a5e-spells.Item.ew3qtw0gvzelrmgg]{Daylight}<em>&nbsp;</em>spell, for 10 minutes.</li><li>As an action, you can expend 3 charges to cast @UUID[Compendium.a5e.a5e-spells.Item.hms9kdl2qoqjjrs4]{Dispel Magic}, targeting an illusion or necromancy spell. You can increase the spell slot level by one for each additional charge you expend.</li><li>As a bonus action, you can expend 4 charges to cause the idol to flare with blinding light. Creatures you choose within 30 feet must succeed on a DC 13 Constitution&nbsp;saving throw</span>&nbsp;or be&nbsp;<span>blinded&nbsp;until the end of your next turn. Undead make the save with&nbsp;<span>disadvantage&nbsp;.</li></ul>",
+		"description": "<p>This glass idol resembles a humanoid woman with a set of iridescent butterfly wings and a crystalline crown. The idol sheds bright light in a 10-foot radius and dim light for an additional 10 feet at all times. It has 10 charges and regains 1d6 + 4 charges each day if exposed to the light of dawn. You can expend the idol’s charges to produce the following effects:</p><ul><li><p>When you take radiant or necrotic damage, you can use your reaction to expend 1 charge and gain resistance to that damage type for the next minute or until you use this property again.</p></li><li><p>As an action, you can expend 2 charges to make the idol shed light, as if by the @UUID[Compendium.a5e.a5e-spells.Item.ew3qtw0gvzelrmgg]{Daylight}<em> </em>spell, for 10 minutes.</p></li><li><p>As an action, you can expend 3 charges to cast @UUID[Compendium.a5e.a5e-spells.Item.hms9kdl2qoqjjrs4]{Dispel Magic}, targeting an illusion or necromancy spell. You can increase the spell slot level by one for each additional charge you expend.</p></li><li><p>As a bonus action, you can expend 4 charges to cause the idol to flare with blinding light. Creatures you choose within 30 feet must succeed on a DC 13 Constitution saving throw or be <span>blinded until the end of your next turn. Undead make the save with disadvantage .</span></p></li></ul>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "dungeonDelversGuide",
 		"uses": {
 			"value": 10,
 			"max": "10",
-			"per": "day",
+			"per": "recharge",
 			"recharge": {
-				"formula": "1d6",
+				"formula": "1d6 + 4",
+				"threshold": 0,
+				"type": "formula"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -96,15 +389,224 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"capacity": {
+			"type": "weight",
+			"value": 0,
+			"weightlessContents": false
+		},
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
-	"effects": [],
+	"effects": [
+		{
+			"name": "Radiant Resistance",
+			"img": "icons/magic/light/swords-light-glowing-white.webp",
+			"origin": "Item.ni4xjkvqyg4djetp",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": true,
+				"changes": [
+					{
+						"key": "system.traits.damageResistances",
+						"type": "add",
+						"value": [
+							"radiant"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": false,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "JbCdsWyHptB8kaBD",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": 1,
+				"units": "minutes",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<p>Gain resistance to that damage type for the next minute or until you use this property again.</p>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.5",
+				"createdTime": 1797021102494,
+				"modifiedTime": 1797021140782,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		},
+		{
+			"name": "Necrotic Resistance",
+			"img": "icons/magic/light/swords-light-glowing-white.webp",
+			"origin": "Item.ni4xjkvqyg4djetp",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": true,
+				"changes": [
+					{
+						"key": "system.traits.damageResistances",
+						"type": "add",
+						"value": [
+							"necrotic"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": false,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "utIDxlYv4H25RvgS",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": 1,
+				"units": "minutes",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<p>Gain resistance to that damage type for the next minute or until you use this property again.</p>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.5",
+				"createdTime": 1797021143008,
+				"modifiedTime": 1797021154643,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		},
+		{
+			"name": "Blinded",
+			"img": "icons/magic/light/swords-light-glowing-white.webp",
+			"origin": "Item.ni4xjkvqyg4djetp",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [
+					{
+						"key": "flags.a5e.effects.statusConditions",
+						"type": "custom",
+						"value": [
+							"blinded"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "tQ6wta3jpgNuThID",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": 1,
+				"units": "rounds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<ul><li><p>A blinded creature can't see and it automatically fails ability checks that require sight.</p></li><li><p>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</p></li></ul>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.5",
+				"createdTime": 1797021312905,
+				"modifiedTime": 1797021336698,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
 	"folder": null,
 	"flags": {},
-	"_id": "ni4xjkvqyg4djetp",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797020969224,
+		"modifiedTime": 1797021346852,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "ni4xjkvqyg4djetp"
 }

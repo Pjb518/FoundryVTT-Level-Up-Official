@@ -4,7 +4,6 @@
 	"img": "icons/magic/unholy/strike-hand-glow-pink.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/unholy/strike-hand-glow-pink.webp",
 			"origin": "Item.fc5sng9j3brgpx1m",
 			"flags": {
 				"a5e": {
@@ -19,21 +18,21 @@
 			"_id": "aHHw3LCmuzbvEUjG",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "rounds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797113404634,
+				"modifiedTime": 1797113404634,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": true,
@@ -43,10 +42,23 @@
 						"key": "system.attributes.ac.changes.bonuses.value",
 						"value": "+5[Shield]",
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"folder": null,
@@ -63,52 +75,6 @@
 			"requiresUnarmored": false
 		},
 		"actions": {
-			"ivmGOSueSNINyBE7": {
-				"name": "Mage Hand",
-				"activation": {
-					"cost": 1,
-					"type": "action",
-					"reactionTrigger": ""
-				},
-				"consumers": {},
-				"rolls": {},
-				"prompts": {},
-				"uses": {
-					"value": 0,
-					"max": "",
-					"per": "",
-					"recharge": {
-						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
-						"threshold": 6
-					}
-				},
-				"duration": {
-					"unit": "minute",
-					"value": "1"
-				},
-				"ranges": {
-					"jTIF5jsoF1Um2nVk": {
-						"range": "short"
-					}
-				},
-				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false,
-					"quantity": 1
-				},
-				"target": {
-					"quantity": "",
-					"type": "none"
-				},
-				"img": "icons/magic/unholy/strike-hand-glow-pink.webp",
-				"description": "<p>A faintly shimmering phantasmal hand appears at a point you choose within range. It remains until you dismiss it as an action, or until you move more than 30 feet from it.</p><p>You can use an action to control the hand and direct it to do any of the following:</p><ul><li>manipulate an object.</li><li>open an unlocked container or door.</li><li>stow or retrieve items from unlocked containers.</li></ul><p>The hand cannot attack, use magic items, or carry more than 10 pounds.</p>",
-				"descriptionOutputs": [
-					"action"
-				]
-			},
 			"g64jBijoVdo3afXb": {
 				"name": "Jump",
 				"activation": {
@@ -121,12 +87,16 @@
 						"mode": "variable",
 						"spellLevel": 1,
 						"points": 2,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					},
 					"i7vpoljuxgW0wUNB": {
 						"type": "itemUses",
 						"default": true,
-						"quantity": 1
+						"quantity": 1,
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -137,28 +107,49 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": "1"
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"rqpKjJHeJXipDb7C": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"img": "icons/skills/movement/feet-winged-sandals-tan.webp",
 				"description": "<p>You imbue a target with the ability to make impossible leaps. The target's jump distances increase 15 feet vertically and 30 feet horizontally.</p><p><strong><em>Cast at Higher Levels.</em></strong> Each of the target's jump distances increase by 5 feet for each slot level above 1st.</p>",
@@ -167,7 +158,10 @@
 				],
 				"effects": [
 					"2W9PQWxEgXjiODIn"
-				]
+				],
+				"id": "",
+				"default": false,
+				"macro": ""
 			},
 			"bFel1O8RT2D5CFOc": {
 				"name": "Shield",
@@ -181,12 +175,16 @@
 						"mode": "variable",
 						"spellLevel": 1,
 						"points": 2,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					},
 					"hkgsqtbPjFWgb2me": {
 						"type": "itemUses",
 						"default": true,
-						"quantity": 1
+						"quantity": 1,
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -197,28 +195,49 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "round",
-					"value": "1"
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"cbSCCrMm0w21q3jj": {
-						"range": "self"
+						"range": "self",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "self"
+					"quantity": 0,
+					"type": "self",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
 				"description": "<p>You create a shimmering arcane barrier between yourself and an oncoming attack. Until the spell ends, you gain a +5 bonus to your AC (including against the triggering attack) and any magic missile targeting you is harmlessly deflected.</p>",
@@ -228,10 +247,13 @@
 				"effects": [
 					"3JSn5GwbNdSgD0oS",
 					"aHHw3LCmuzbvEUjG"
-				]
+				],
+				"id": "",
+				"default": false,
+				"macro": ""
 			}
 		},
-		"description": "<p>You know the mage hand cantrip, and when you cast it the hand is invisible. Once you reach 3rd level, once per long rest you can cast either jump or shield. At 5th level, once per long rest you can cast either detect thoughts or misty step. Your spellcasting ability for these spells is your choice of Constitution, Intelligence, Wisdom, or Charisma.</p>",
+		"description": "<p>You know the @UUID[Compendium.a5e.a5e-spells.Item.mocigztrqyoks506]{Mage Hand} cantrip, and when you cast it the hand is invisible. Once you reach 3rd level, once per long rest you can cast either @UUID[Compendium.a5e.a5e-spells.Item.ieyjztbqemom7ups]{Jump} or @UUID[Compendium.a5e.a5e-spells.Item.nlto7z4j14ips45w]{Shield}. At 5th level, once per long rest you can cast either @UUID[Compendium.a5e.a5e-spells.Item.4rgo85d49qwancup]{Detect Thoughts} or @UUID[Compendium.a5e.a5e-spells.Item.ijh0tu0wgpsp7v6n]{Misty Step}. Your spellcasting ability for these spells is your choice of Constitution, Intelligence, Wisdom, or Charisma.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "moarComplete",
@@ -241,25 +263,86 @@
 			"per": "longRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "heritage",
-		"grants": {},
+		"grants": {
+			"R7Dyx5TZjmATyXZ5": {
+				"id": "R7Dyx5TZjmATyXZ5",
+				"label": "",
+				"name": "Interdimensional Psionics",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.mocigztrqyoks506"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "spell",
+						"recover": "",
+						"value": "longRest"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"_id": "fc5sng9j3brgpx1m",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797113404634,
+		"modifiedTime": 1797113609623,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "fc5sng9j3brgpx1m"
 }

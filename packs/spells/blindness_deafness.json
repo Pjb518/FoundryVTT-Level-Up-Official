@@ -4,7 +4,6 @@
 	"img": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
 			"origin": "Item.6q34ttse78toj5x0",
 			"flags": {
 				"a5e": {
@@ -14,28 +13,28 @@
 				}
 			},
 			"transfer": false,
-			"name": "Blindness",
+			"name": "Blinded",
 			"_id": "tey9cUNf8o3CHPA6",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "minutes",
+				"expiry": "turnStart",
+				"expired": false
 			},
-			"description": "",
+			"description": "<ul><li><p>A blinded creature can't see and it automatically fails ability checks that require sight.</p></li><li><p>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</p></li></ul>",
 			"statuses": [
 				"blinded"
 			],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028557853,
+				"modifiedTime": 1797028618214,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -43,15 +42,28 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
+						"value": [
+							"blinded"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": false,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+			"type": "base",
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/sonic/explosion-shock-sound-wave.webp",
 			"origin": "Item.6q34ttse78toj5x0",
 			"flags": {
 				"a5e": {
@@ -61,26 +73,26 @@
 				}
 			},
 			"transfer": false,
-			"name": "Deafness",
+			"name": "Deafened",
 			"_id": "0lA7vqfoDvlNfBe1",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "minutes",
+				"expiry": "turnStart",
+				"expired": false
 			},
-			"description": "",
+			"description": "<ul><li><p>A deafened creature can't hear and automatically fails ability checks that require hearing.</p></li></ul>",
 			"statuses": [],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797028557853,
+				"modifiedTime": 1797028637986,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -88,19 +100,33 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"deafened\"]",
+						"value": [
+							"deafened"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": false,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+			"type": "base",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
 	"system": {
 		"actions": {
 			"k3OmeV0X53SUgbLi": {
-				"name": "Cast Spell",
+				"name": "Blindness/Deafness",
 				"activation": {
 					"cost": 1,
 					"type": "action",
@@ -108,21 +134,39 @@
 				},
 				"duration": {
 					"unit": "minute",
-					"value": "1"
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"0ED6qw7JTnK0eUXP": {
-						"range": "short"
+						"range": "short",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"prompts": {
 					"2Uy4qFMQYTPJeGXX": {
@@ -132,7 +176,9 @@
 							"type": "spellcasting",
 							"bonus": ""
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
@@ -140,13 +186,40 @@
 						"mode": "variable",
 						"spellLevel": 2,
 						"points": 3,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"effects": [
 					"tey9cUNf8o3CHPA6",
 					"0lA7vqfoDvlNfBe1"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>Until the spell ends, the target is blinded or deafened (your choice). At the end of each of its turns the target can repeat its saving throw, ending the spell on a success.</p><p><strong><em>Cast at Higher Levels.</em></strong> You target one additional creature for each slot level above 2nd.</p>",
@@ -159,7 +232,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -192,17 +270,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "6q34ttse78toj5x0",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797028557853,
+		"modifiedTime": 1797028642534,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "6q34ttse78toj5x0"
 }

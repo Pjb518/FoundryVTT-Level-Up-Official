@@ -24,7 +24,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -35,7 +40,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "jY0e4r2C3Pkgrgkf",
 				"label": "Intuitive Warrior",
 				"bonus": "1",
 				"context": {
@@ -66,7 +70,7 @@
 							"dex",
 							"int"
 						],
-						"total": 0
+						"total": 1
 					},
 					"bonus": "1",
 					"context": {
@@ -76,6 +80,15 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"T6SxvB4grcEerajJ": {
@@ -83,7 +96,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "T6SxvB4grcEerajJ",
 				"label": "Intuitive Warrior",
 				"keys": {
 					"base": [
@@ -105,7 +117,17 @@
 						],
 						"options": []
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"whTAYh4EMoRYjRaQ": {
@@ -113,7 +135,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "whTAYh4EMoRYjRaQ",
 				"label": "Intuitive Warrior",
 				"specialties": {
 					"base": [],
@@ -139,7 +160,23 @@
 						],
 						"total": 1
 					},
-					"skill": "ins"
+					"skill": "ins",
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"proficientOnly": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "skillSpecialty",
+					"selected": [],
+					"total": 0,
+					"skill": "",
+					"pool": []
 				}
 			}
 		},
@@ -155,22 +192,30 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"dex",
+			"int"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.14",
-		"createdTime": 1766440213728,
-		"modifiedTime": 1766440213728,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091138749,
+		"modifiedTime": 1797107775778,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "ZAEcUCZCOwmSkZQi"
 }

@@ -17,13 +17,33 @@
 		"actions": {
 			"bDVql2G6TLUI5cnz": {
 				"name": "Additional Elemental Damage",
-				"activation": {},
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
 				"consumers": {},
 				"rolls": {
 					"TgsUzrtTpm14U2Fi": {
 						"type": "damage",
 						"default": true,
-						"formula": "1d4"
+						"formula": "1d4",
+						"canCrit": true,
+						"critBonus": "",
+						"damageType": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": ""
 					}
 				},
 				"prompts": {},
@@ -33,15 +53,53 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"description": "<p>Your attacks with unarmed strikes and adept weapons deal an additional d4 damage of a type your Elemental Blast can deal. If you can deal multiple types of damage with Elemental Blast, you can choose the type of damage each attack deals when it hits.</p>",
 				"descriptionOutputs": [
 					"action"
-				]
+				],
+				"id": "",
+				"default": false,
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			}
 		},
 		"description": "<p>Your self-mastery and elemental mastery are now one and the same. You channel your element with the ease and frequency of breathing. You gain the following benefits:</p><ul><li>Your Dexterity, Intelligence, Wisdom, or Charisma score increases by 1, to a maximum of 20.</li><li>Your elementalist levels count as adept levels for the purpose of determining what Focus Feature options you can select. You must have the Extra Attack feature to select Additional Attack, however.</li><li>You can use exertion points interchangeably with spell points when casting elementalist spells. You cannot use spell points as a substitute for exertion, however.</li><li>Your attacks with unarmed strikes and adept weapons deal an additional d4 damage of a type your Elemental Blast can deal. If you can deal multiple types of damage with Elemental Blast, you can choose the type of damage each attack deals when it hits.</li></ul>",
@@ -54,6 +112,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -72,12 +135,15 @@
 						"int",
 						"wis",
 						"cha"
-					]
+					],
+					"base": []
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"id": "WCfQ24vbUvcla6l1",
 				"name": "Ability Score Increase",
@@ -99,26 +165,57 @@
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
-				}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
+				},
+				"bonus": ""
 			}
 		},
 		"prerequisite": "Elemental Aspirant feat",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"dex",
+			"int",
+			"wis",
+			"cha"
+		],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
-	"_id": "o5x1b6owedagv232",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109178448,
+		"modifiedTime": 1797109373318,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "o5x1b6owedagv232"
 }

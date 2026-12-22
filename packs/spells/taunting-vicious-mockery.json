@@ -4,7 +4,6 @@
 	"img": "icons/magic/sonic/scream-wail-shout-teal.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/sonic/scream-wail-shout-teal.webp",
 			"origin": "Item.tswykmhxmqgqw0ar",
 			"flags": {
 				"a5e": {
@@ -19,21 +18,21 @@
 			"_id": "VZWerjXTPrFvHKDb",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "rounds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>On a failed saving throw the target has disadvantage on all attack rolls next round, and if it makes an attack it can only target you (it can take other actions, but if the target takes the Attack action or casts a spell that includes a spell attack, that attack must be against you). Persuasion checks you make against the target have disadvantage, even after the spell’s duration ends.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797885887557,
+				"modifiedTime": 1797885887557,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -41,19 +40,32 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.rollMode.attack.all",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
 	"system": {
 		"actions": {
 			"Q3Ts07ycwHan15js": {
-				"name": "Cast Spell",
+				"name": "Taunting Vicious Mockery",
 				"activation": {
 					"cost": 1,
 					"type": "action",
@@ -61,36 +73,62 @@
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"wovAVIgaqdMIxS71": {
-						"range": "medium"
+						"range": "medium",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"rolls": {
 					"3mVtkEN5WEN31cOO": {
 						"canCrit": false,
 						"damageType": "psychic",
 						"formula": "1d6",
-						"name": "",
 						"type": "damage",
 						"scaling": {
 							"mode": "cantrip",
 							"formula": "1d6",
 							"config": {
-								"value": "1d6"
+								"value": "1d6",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
 							}
-						}
+						},
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -101,13 +139,38 @@
 							"type": "spellcasting",
 							"bonus": ""
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {},
 				"effects": [
 					"VZWerjXTPrFvHKDb"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>You verbally insult or mock the target so viciously its mind is seared. As long as the target hears you (understanding your words is not required) it takes 1d6 psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn.</p><p>The spell's damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).</p><p><em><strong>Rare:&nbsp;</strong></em><strong>Taunting Vicious Mockery.&nbsp;</strong>Your&nbsp;amazingly effective insults and mockeries also&nbsp;entertain others&mdash;even the target&rsquo;s allies. On a&nbsp;failed saving throw the target has disadvantage&nbsp;on all attack rolls next round, and if it makes an&nbsp;attack it can only target you (it can take other&nbsp;actions, but if the target takes the Attack action&nbsp;or casts a spell that includes a spell attack, that&nbsp;attack must be against you). Persuasion checks&nbsp;you make against the target have disadvantage,&nbsp;even after the spell&rsquo;s duration ends.</p>",
@@ -120,7 +183,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -148,17 +216,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "tswykmhxmqgqw0ar",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797885887557,
+		"modifiedTime": 1797886776925,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "tswykmhxmqgqw0ar"
 }

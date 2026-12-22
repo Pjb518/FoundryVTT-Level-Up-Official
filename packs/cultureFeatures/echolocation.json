@@ -2,7 +2,7 @@
 	"folder": null,
 	"name": "Echolocation",
 	"type": "feature",
-	"img": "icons/svg/item-bag.svg",
+	"img": "icons/magic/sonic/explosion-shock-sound-wave.webp",
 	"system": {
 		"ac": {
 			"baseFormula": "",
@@ -25,6 +25,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -34,15 +39,25 @@
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"icon": "icons/svg/item-bag.svg",
 			"origin": "Item.xe49va0c6ujowws1",
 			"flags": {
 				"a5e": {}
@@ -52,21 +67,21 @@
 			"_id": "sWv1kQNA2rxfrcIo",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797088088621,
+				"modifiedTime": 1797088088621,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -74,25 +89,42 @@
 				"changes": [
 					{
 						"key": "system.attributes.senses.blindsight.distance",
-						"value": "60",
+						"value": 60,
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					},
 					{
 						"key": "system.attributes.senses.blindsight.otherwiseBlind",
-						"value": "true",
+						"value": true,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
-	"_id": "xe49va0c6ujowws1",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797088088621,
+		"modifiedTime": 1797088152843,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "xe49va0c6ujowws1"
 }

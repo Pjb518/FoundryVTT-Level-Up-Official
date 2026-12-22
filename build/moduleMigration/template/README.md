@@ -44,4 +44,4 @@ Class features and archetypes count as duplicates only within the same class fol
 
 ## Report
 
-The report is printed and saved to `build/reports/module-migration-<module id>.json`. Validator errors mean the run exits with code 1. The files are still written, so fix the listed documents and run `npm run build:compendia -- --validate` again.
+The report is printed and saved to `build/reports/module-migration-<module id>.json`. Validator errors mean the run exits with code 1. The files are still written, so fix the listed documents and run `npm run validation -- --files-from build/reports/validation-targets.json` again to check just the migrated files. Validation also fixes some issues by itself (see `build/validation/README.md`); when it does, the compendia are built again so the packs include the fixes.

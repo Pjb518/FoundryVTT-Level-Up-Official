@@ -23,6 +23,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -34,7 +39,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "rT4A4LnxQjgXsDMv",
 				"label": "Challenging Curse",
 				"features": {
 					"base": [
@@ -62,7 +66,22 @@
 						],
 						"options": [],
 						"total": 0
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			},
 			"yWNwd5UWSiLBUYlN": {
@@ -70,37 +89,51 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "yWNwd5UWSiLBUYlN",
 				"abilities": {
 					"options": [
 						"cha"
-					]
+					],
+					"base": [],
+					"total": 0
 				},
 				"bonus": "1",
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"label": "+1 Cha",
 				"id": "yWNwd5UWSiLBUYlN",
-				"name": "+1 Cha",
+				"name": "Double-Sworn",
 				"img": "",
 				"type": "ability",
 				"config": {
 					"abilities": {
-						"base": [],
-						"options": [
+						"base": [
 							"cha"
 						],
+						"options": [],
 						"total": 0
 					},
 					"bonus": "1",
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
@@ -116,23 +149,29 @@
 			}
 		},
 		"class": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"cha"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"img": "icons/magic/movement/abstract-ribbons-red-orange.webp",
 	"effects": [],
 	"flags": {},
 	"folder": null,
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.10",
-		"createdTime": 1754778674441,
-		"modifiedTime": 1754778683995,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091023927,
+		"modifiedTime": 1797107775779,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "1lya6k43wy58a1dw"
 }

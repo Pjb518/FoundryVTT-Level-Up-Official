@@ -25,7 +25,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -43,12 +48,16 @@
 						"str",
 						"dex",
 						"cha"
-					]
+					],
+					"base": [],
+					"total": 0
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"id": "eRl3Fp5u181KfzAl",
 				"name": "Machinator",
@@ -62,14 +71,25 @@
 							"dex",
 							"cha"
 						],
-						"total": 0
+						"total": 1
 					},
 					"bonus": "1",
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
@@ -77,21 +97,35 @@
 		"requiresBloodied": false,
 		"classes": "",
 		"class": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"dex",
+			"cha"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.27",
-		"createdTime": 1727703048025,
-		"modifiedTime": 1728405216755,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091209765,
+		"modifiedTime": 1797107775777,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "Fu1NxHSw4BP0BX5Z"
 }

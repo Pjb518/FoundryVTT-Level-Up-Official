@@ -2,7 +2,60 @@
 	"name": "Mighty Roar",
 	"type": "feature",
 	"img": "icons/creatures/abilities/lion-roar-yellow.webp",
-	"effects": [],
+	"effects": [
+		{
+			"name": "Frightened",
+			"img": "icons/creatures/abilities/lion-roar-yellow.webp",
+			"origin": "Item.xsxolfmis9gs4h3d",
+			"transfer": false,
+			"system": {
+				"effectType": "onUse",
+				"applyToSelf": false,
+				"changes": [
+					{
+						"key": "flags.a5e.effects.statusConditions",
+						"type": "custom",
+						"value": [
+							"frightened"
+						],
+						"phase": "initial",
+						"priority": 0
+					}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "HbxDon5Lk8Fgw6AR",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": 1,
+				"units": "minutes",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<ul><li><p>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</p></li><li><p>A frightened creature can't willingly move closer to the source of its fear.</p></li></ul>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.5",
+				"createdTime": 1797091981308,
+				"modifiedTime": 1797092004754,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
+			}
+		}
+	],
 	"folder": null,
 	"flags": {
 		"a5e": {
@@ -20,8 +73,101 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
-		"description": "<p>Channeling your strength and pride, you can drive away enemies with a mighty roar. You gain the following benefits:</p>\n<p><strong>Mighty Roar.</strong> You can unleash your mighty roar as a bonus action. Enemy creatures who can hear you within 10 feet must make a Wisdom saving throw (DC 8 + your proficiency bonus + either your Constitution or Charisma modifier) or become frightened of you for 1 minute. Creatures that succeed at this save cannot be affected again by it for 24 hours. Once you use this trait, you can&rsquo;t use it again until you finish a short or long rest.</p>\n",
+		"actions": {
+			"jUURcii6QeitjvI6": {
+				"name": "Mighty Roar",
+				"consumers": {
+					"mx45NeSFdcPI4mFN": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "bonusAction",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "emanation",
+					"length": 0,
+					"height": 0,
+					"radius": 10,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"HbxDon5Lk8Fgw6AR"
+				],
+				"macro": "",
+				"prompts": {
+					"hcqsLRY00xL0qMBB": {
+						"type": "savingThrow",
+						"default": true,
+						"ability": "wis",
+						"saveDC": {
+							"type": "custom",
+							"bonus": "max(@con.mod,@con.mod) + 8 + @prof"
+						},
+						"onSave": "",
+						"label": ""
+					}
+				},
+				"ranges": {
+					"omUj4RlDxcs6wkcL": {
+						"range": "self",
+						"unit": "",
+						"value": 0
+					}
+				},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"description": "<p>Channeling your strength and pride, you can drive away enemies with a mighty roar. You gain the following benefits:</p><p><strong>Mighty Roar.</strong> You can unleash your mighty roar as a bonus action. Enemy creatures who can hear you within 10 feet must make a Wisdom saving throw (DC 8 + your proficiency bonus + either your Constitution or Charisma modifier) or become frightened of you for 1 minute. Creatures that succeed at this save cannot be affected again by it for 24 hours. Once you use this trait, you can’t use it again until you finish a short or long rest.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "moarComplete",
@@ -31,6 +177,11 @@
 			"per": "shortRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -40,16 +191,30 @@
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"_id": "xsxolfmis9gs4h3d",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091876891,
+		"modifiedTime": 1797092014778,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "xsxolfmis9gs4h3d"
 }

@@ -25,7 +25,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -42,12 +47,16 @@
 					"options": [
 						"str",
 						"dex"
-					]
+					],
+					"base": [],
+					"total": 0
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"id": "RVLl0bPVVOc12YS5",
 				"name": "Shadow Warrior",
@@ -60,14 +69,25 @@
 							"str",
 							"dex"
 						],
-						"total": 0
+						"total": 1
 					},
 					"bonus": "1",
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
@@ -75,21 +95,34 @@
 		"requiresBloodied": false,
 		"classes": "",
 		"class": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"dex"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.27",
-		"createdTime": 1727703048025,
-		"modifiedTime": 1728052460496,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091462617,
+		"modifiedTime": 1797107775777,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "RFg4ya4nBSZHXx2d"
 }

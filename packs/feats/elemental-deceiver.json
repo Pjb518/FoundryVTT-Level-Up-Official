@@ -19,7 +19,8 @@
 				"name": "Elemental Deception",
 				"activation": {
 					"type": "action",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {
 					"PGfEqi5extRGRqsv": {
@@ -27,7 +28,9 @@
 						"default": true,
 						"mode": "pointsOnly",
 						"spellLevel": 1,
-						"points": 4
+						"points": 4,
+						"charges": 0,
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -38,8 +41,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -49,31 +55,61 @@
 				"description": "<p>If you have multiple elemental affinities, you can spend an action and 4 spell points to make a 30-foot cube of one of your elements appear as another, disguising stone pillars as open air, bodies of water or empty holes as solid ground, a roaring fire as unburnt stone, etc.</p>",
 				"duration": {
 					"unit": "",
-					"value": 1
+					"value": "1",
+					"concentration": false
 				},
 				"area": {
 					"shape": "cube",
 					"quantity": 1,
-					"width": 30
+					"width": 30,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"id": "",
+				"default": false,
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			},
 			"iEepuJtUqARyESO5": {
 				"name": "Elemental Denaturing (30ft cube)",
 				"activation": {
 					"type": "action",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {
 					"iq3aDne3kEdQ9iID": {
 						"type": "resource",
 						"default": true,
 						"resource": "exertion",
-						"quantity": 1
+						"quantity": 1,
+						"resourceSlug": "",
+						"label": ""
 					},
 					"XQhKZq4RWfUHieIz": {
 						"type": "itemUses",
 						"default": true,
-						"quantity": 1
+						"quantity": 1,
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -84,8 +120,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -95,17 +134,44 @@
 				"description": "<p>As an action you can spend 1 point of exertion to &ldquo;denature&rdquo; a 10-foot cube of an element you have affinity with and can see within 60 feet of you.</p><ul><li>Earthen or stone ground crumbles into quicksand and loses its fertility; plants cannot be grown in the soil and it becomes difficult terrain.</li><li>Fire continues to burn, but no longer gives off any heat, consuming its fuel at the same ambient temperature as the surrounding environment.</li><li>Water becomes non-potable and normally-buoyant objects sink to the bottom of it.</li><li>Air becomes still and loses its oxygen content. A creature in the cube must hold its breath or begin suffocating. This also extinguishes any open flames.<br><br>These changes have no fixed duration, but mixing the denatured element with unaffected elements of its type dissipates the denatured element harmlessly. For example, a 5-foot section of a larger fire will slowly return to heat as the surrounding fire warms it (though if the entire fire is contained in the cube, it will not), barren sand can be harmlessly mixed into fertile soil, and air and water currents will harmlessly dissipate denatured elements of their type. Left unattended, a denatured area is absorbed by the surrounding environment and vanishes after 1d4 hours unless sealed in a container or otherwise prevented from co-mingling with the normal element of its type.</li></ul>",
 				"img": "icons/magic/air/wind-vortex-swirl-red.webp",
 				"duration": {
-					"unit": "special"
+					"unit": "special",
+					"value": "0",
+					"concentration": false
 				},
 				"area": {
 					"shape": "cube",
 					"quantity": 1,
-					"width": 30
+					"width": 30,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"ranges": {
 					"cFbWXWjm9TjuoYAh": {
-						"range": "medium"
+						"range": "medium",
+						"unit": "",
+						"value": 0
 					}
+				},
+				"id": "",
+				"default": false,
+				"effects": [],
+				"macro": "",
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			}
 		},
@@ -119,6 +185,11 @@
 			"per": "longRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -137,12 +208,15 @@
 						"wis",
 						"cha"
 					],
-					"total": 1
+					"total": 1,
+					"base": []
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"bonus": "1",
 				"id": "rOjeLnHx1cxGjpzt",
@@ -165,26 +239,56 @@
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
 		"prerequisite": "Elemental Trickster feat",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"dex",
+			"int",
+			"wis",
+			"cha"
+		],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
-	"_id": "xhlziapidq91ondy",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109258132,
+		"modifiedTime": 1797109373318,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "xhlziapidq91ondy"
 }

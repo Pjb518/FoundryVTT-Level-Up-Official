@@ -27,7 +27,6 @@
 						"default": true,
 						"resource": "exertion",
 						"quantity": 1,
-						"restore": false,
 						"label": "",
 						"resourceSlug": ""
 					}
@@ -40,6 +39,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -53,15 +57,35 @@
 				"img": "",
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"ranges": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			},
 			"fZha4FxHvd7autJ4": {
@@ -80,8 +104,19 @@
 						"formula": "1d10",
 						"damageType": "force",
 						"critBonus": "",
-						"scaling": {},
-						"label": ""
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": "",
+						"die": {
+							"modifiers": []
+						}
 					}
 				},
 				"prompts": {
@@ -99,7 +134,8 @@
 					"ekmt8oUs2SNDoHsJ": {
 						"type": "effect",
 						"default": true,
-						"effectId": "ZytNCfjY9FLfX8Zq"
+						"effectId": "ZytNCfjY9FLfX8Zq",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -108,6 +144,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -121,15 +162,35 @@
 				"img": "",
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"ranges": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			}
 		},
@@ -143,7 +204,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -154,7 +220,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "CqXNCHncAZJJ2Rjv",
 				"label": "Pact Warrior",
 				"bonus": "1",
 				"abilities": {
@@ -197,6 +262,15 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"r1hgoHM2fRrDr9Sn": {
@@ -204,15 +278,12 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "r1hgoHM2fRrDr9Sn",
 				"label": "Pact Warrior",
 				"features": {
 					"total": 1,
 					"options": [
 						{
 							"uuid": "Compendium.a5e.a5e-feats.Item.CXUoDkRqRaEK5sXx",
-							"name": "Warring Blaster",
-							"img": "icons/environment/wilderness/wall-ruins.webp",
 							"limitedReselection": true,
 							"selectionLimit": 1
 						},
@@ -221,7 +292,8 @@
 							"limitedReselection": true,
 							"selectionLimit": 1
 						}
-					]
+					],
+					"base": []
 				},
 				"id": "r1hgoHM2fRrDr9Sn",
 				"name": "Pact Warrior",
@@ -243,7 +315,22 @@
 							}
 						],
 						"total": 1
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			}
 		},
@@ -259,15 +346,22 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"spellcasting"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"origin": "Item.mO2ZzXjXsHohOIgV",
+			"origin": "Item.rxozMUREwfgFSvA0",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -298,21 +392,21 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
+						"value": [
+							"rattled"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
 				]
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": 1,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "turns",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<ul>\n<li>A rattled creature cannot benefit from expertise dice.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
@@ -321,27 +415,27 @@
 			],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.343",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.14",
-				"createdTime": null,
-				"modifiedTime": 1766513342104,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797109436965,
+				"modifiedTime": 1797109436987,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"showIcon": 2,
+			"start": null
 		}
 	],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.14",
-		"createdTime": 1766513342063,
-		"modifiedTime": 1766513359413,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109436965,
+		"modifiedTime": 1797109444285,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "rxozMUREwfgFSvA0"
 }
