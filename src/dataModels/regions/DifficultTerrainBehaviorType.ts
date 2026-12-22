@@ -62,7 +62,7 @@ class DifficultTerrainBehaviorType extends RegionBehaviorType<DifficultTerrainBe
 	}
 
 	/** @inheritdoc */
-	_getTerrainEffects(token: TokenDocument.Implementation, segment) {
+	override _getTerrainEffects(token: TokenDocument.Implementation, segment) {
 		if (token.disposition === CONST.TOKEN_DISPOSITIONS.SECRET) return [];
 
 		if (this.ignoredDispositions.has(token.disposition)) return [];

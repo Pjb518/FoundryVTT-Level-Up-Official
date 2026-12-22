@@ -8,7 +8,6 @@ export class PremiumContentListDialog extends SvelteApplicationMixin(
 	root = Component;
 
 	constructor() {
-		// @ts-expect-error
 		super({
 			classes: ['a5e-premium-content-list-dialog'],
 			position: { width: 500, height: 'auto' },
@@ -23,7 +22,7 @@ export class PremiumContentListDialog extends SvelteApplicationMixin(
 		classes: ['a5e-premium-content-list-dialog'],
 		position: { width: 500, height: 'auto' },
 		window: { resizable: true },
-	};
+	} satisfies foundry.applications.api.ApplicationV2.DefaultOptions;
 
 	async _prepareContext() {
 		return { dialog: this };

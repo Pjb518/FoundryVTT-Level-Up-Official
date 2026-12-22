@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
   import FieldWrapper from "../../snippets/FieldWrapper.svelte";
   import Skill from "../components/Skill.svelte";
@@ -79,7 +78,7 @@
       <dl class="a5e-skill-specialties">
         {#each Object.entries(skills) as [skillKey, skill]}
           {@const specialties = getSkillSpecialties(skillKey, skill)}
-          {@const skillName = localize(A5E.skills[skillKey])}
+          {@const skillName = _loc(A5E.skills[skillKey])}
 
           {#if specialties.length}
             <dt class="a5e-skill-specialties__skill">

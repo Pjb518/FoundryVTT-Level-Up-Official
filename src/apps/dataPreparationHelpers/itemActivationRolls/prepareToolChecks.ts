@@ -21,7 +21,6 @@ export default function prepareToolChecks(
 			counts[roll.tool] ??= 0;
 			counts[roll.tool] += 1;
 
-			// @ts-expect-error
 			roll.defaultLabel = `${label} #${counts[roll.tool]}`;
 		}
 

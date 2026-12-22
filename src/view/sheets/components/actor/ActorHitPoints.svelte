@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
 
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -65,7 +64,7 @@
   <div class="a5e-actor-hp-config__container">
     <button type="button" class="a5e-button" onclick={() => actor.configureHealth()}>
       <i class="fa-solid fa-gear"></i>
-      {localize("A5E.hitPoints.configurationTooltip")}
+      {_loc("A5E.hitPoints.configurationTooltip")}
     </button>
   </div>
 {/if}

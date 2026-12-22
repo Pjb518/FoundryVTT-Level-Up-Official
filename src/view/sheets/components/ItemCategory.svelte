@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
 
   import ItemList from "./ItemList.svelte";
   import ItemListSpellSlots from "./ItemListSpellSlots.svelte";
@@ -145,9 +144,9 @@
             {/if}
 
             {#if type === "favorites"}
-              {localize(label)}
+              {_loc(label)}
             {:else}
-              {localize(
+              {_loc(
                 (A5E[type] ?? {})[label] ??
                   (label === "uncategorized" ? "A5E.Uncategorized" : label),
               )}
@@ -159,19 +158,19 @@
           {/if}
 
           {#if type === "spellLevels" && showArtifactCharges}
-            {localize("A5E.spells.spellcasting.artifactChargesCost", {
+            {_loc("A5E.spells.spellcasting.artifactChargesCost", {
               cost: A5E.WIELDER_ARTIFACT_CHARGES[level]?.charges ?? 0,
             })}
           {/if}
 
           <!-- {#if type === "spellLevels" && showSpellInventions}
-                        {localize("A5E.SpellInventionsCost", {
+                        {_loc("A5E.SpellInventionsCost", {
                             cost: 1,
                         })}
                     {/if} -->
 
           {#if type === "spellLevels" && showSpellPoints}
-            {localize("A5E.spells.spellcasting.pointsCost", {
+            {_loc("A5E.spells.spellcasting.pointsCost", {
               cost: A5E.spellLevelCost[level],
             })}
           {/if}

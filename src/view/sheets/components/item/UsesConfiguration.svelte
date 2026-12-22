@@ -2,7 +2,6 @@
   import { getContext } from "svelte";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import handleDeterministicInput from "#utils/handleDeterministicInput.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import Checkbox from "#view/snippets/Checkbox.svelte";
 
@@ -99,7 +98,7 @@
 
           {#each Object.entries(resourceRecoveryOptions) as [key, name]}
             <option value={key} selected={itemStore.uses.per === key}>
-              {localize(name as string)}
+              {_loc(name as string)}
             </option>
           {/each}
         </select>
@@ -194,7 +193,7 @@
     <dl class="a5e-dl-box">
       <div class="a5e-dl-box__section">
         <dt class="a5e-dl-box__header">
-          {localize("A5E.consumers.uses.title")}:
+          {_loc("A5E.consumers.uses.title")}:
         </dt>
 
         <dd
@@ -204,7 +203,7 @@
             : null}
           data-tooltip-direction="UP"
         >
-          {usesSummary || localize("A5E.None")}
+          {usesSummary || _loc("A5E.None")}
         </dd>
       </div>
     </dl>

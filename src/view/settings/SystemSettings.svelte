@@ -1,7 +1,6 @@
 <script lang="ts">
   import { setContext } from "svelte";
   import { SvelteMap } from "svelte/reactivity";
-  import { localize } from "#utils/localization/localize.ts";
   import type { Tab } from "#view/navigation/data.ts";
 
   import NavigationBar from "#view/navigation/NavigationBar.svelte";
@@ -146,7 +145,7 @@
         <i class="fa-solid fa-check"></i>
       {/if}
 
-      {localize("A5E.SaveSubmit")}
+      {_loc("A5E.SaveSubmit")}
     </button>
   </section>
 </main>

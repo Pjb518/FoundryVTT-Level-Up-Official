@@ -6,8 +6,8 @@ import type {
 	QuantityConsumerData,
 	ResourceConsumerData,
 	SpellConsumerData,
-} from '../../../dataModels/item/actions/ActionConsumersDataModel';
-import type { ItemA5e } from '../../../documents/item/item';
+} from '../../../dataModels/item/actions/ActionConsumersDataModel.ts';
+import type { ItemA5e } from '../../../documents/item/item.svelte.ts';
 
 export interface ConsumerHandlerReturnType {
 	actionUses?: [string, ActionUsesConsumerData];

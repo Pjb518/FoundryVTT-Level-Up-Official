@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 import type { MigrationBase } from '../MigrationBase.ts';
 import { MigrationRunnerBase } from './base.ts';
 
@@ -580,7 +579,7 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 			if (!['Actor', 'Item'].includes(pack.documentName)) continue;
 
 			ui.notifications.info(
-				localize('A5E.migration.compendium.starting', {
+				_loc('A5E.migration.compendium.starting', {
 					packName: pack.metadata.label,
 				}),
 			);
@@ -588,7 +587,7 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 			console.info(`A5E | Migrating ${pack.index.size} documents in ${pack.metadata.id}.`);
 			await this.runCompendiumMigration(migrations, pack, options);
 			ui.notifications.info(
-				localize('A5E.migration.compendium.finished', {
+				_loc('A5E.migration.compendium.finished', {
 					packName: pack.metadata.label,
 				}),
 			);

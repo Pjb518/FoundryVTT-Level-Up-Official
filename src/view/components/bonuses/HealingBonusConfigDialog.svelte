@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -138,12 +137,12 @@
           selected={healingBonus.healingType === "null" ||
             healingBonus.healingType === null}
         >
-          {localize("A5E.None")}
+          {_loc("A5E.None")}
         </option>
 
         {#each Object.entries(healingTypes) as [key, name] (key)}
           <option value={key} selected={healingBonus.healingType === key}>
-            {localize(name as string)}
+            {_loc(name as string)}
           </option>
         {/each}
       </select>

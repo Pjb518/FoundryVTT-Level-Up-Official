@@ -1,4 +1,4 @@
-import type { GenericPromptData } from '../../../dataModels/item/actions/ActionPromptsDataModel';
+import type { GenericPromptData } from '../../../dataModels/item/actions/ActionPromptsDataModel.ts';
 
 export default function prepareGenericRollPrompts(
 	prompts: [string, GenericPromptData][],
@@ -12,7 +12,6 @@ export default function prepareGenericRollPrompts(
 			const label = game.i18n.localize('A5E.actions.labels.other');
 			count += 1;
 
-			// @ts-expect-error
 			prompt.defaultLabel = `${label} #${count}`;
 		}
 

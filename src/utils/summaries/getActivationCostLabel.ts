@@ -1,5 +1,4 @@
 import type { Action } from 'types/action';
-import { localize } from '#utils/localization/localize.ts';
 
 export default function getActivationCostLabel(item: ActionItem, action: Action) {
 	if (foundry.utils.isEmpty(action)) return '';
@@ -11,9 +10,9 @@ export default function getActivationCostLabel(item: ActionItem, action: Action)
 
 	if (activation.type === 'reaction') {
 		if (activation.reactionTrigger) {
-			activationLabel = `${localize('A5E.actions.headings.activation.reaction')} (${activation.reactionTrigger})`;
+			activationLabel = `${_loc('A5E.actions.headings.activation.reaction')} (${activation.reactionTrigger})`;
 		} else {
-			activationLabel = localize('A5E.actions.headings.activation.reaction');
+			activationLabel = _loc('A5E.actions.headings.activation.reaction');
 		}
 	} else if (activation.cost === 0 || activation.cost > 1) {
 		activationLabel = `${activation.cost} ${CONFIG.A5E.abilityActivationTypesPlural[activation.type]}`;

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
   type Props = {
@@ -26,7 +25,7 @@
 
   const conditions = Object.entries(CONFIG.A5E.conditions)
     .filter(([id]) => !/^generic\d+$/.test(id))
-    .map(([id, name]) => [id, localize(name as string)])
+    .map(([id, name]) => [id, _loc(name as string)])
     .sort((a, b) => a[1].localeCompare(b[1]));
 
   // With `data` the component edits a standalone map (e.g. an effect change value),
@@ -84,25 +83,25 @@
   <header
     class="a5e-section-header a5e-section-header--flat-bottom resistance-table__header"
   >
-    <h3 class="a5e-section-header__heading">{localize(`${columns}.condition`)}</h3>
+    <h3 class="a5e-section-header__heading">{_loc(`${columns}.condition`)}</h3>
 
     <h3 class="a5e-section-header__heading a5e-section-header__heading--center">
-      {localize(`${columns}.advDis`)}
+      {_loc(`${columns}.advDis`)}
     </h3>
 
     <h3 class="a5e-section-header__heading a5e-section-header__heading--center">
-      {localize(`${columns}.expertise`)}
+      {_loc(`${columns}.expertise`)}
     </h3>
 
     <h3 class="a5e-section-header__heading a5e-section-header__heading--center">
-      {localize(`${columns}.bonus`)}
+      {_loc(`${columns}.bonus`)}
     </h3>
 
     <button
       type="button"
       class="a5e-section-header__button"
-      aria-label={localize(`${columns}.add`)}
-      data-tooltip={localize(`${columns}.add`)}
+      aria-label={_loc(`${columns}.add`)}
+      data-tooltip={_loc(`${columns}.add`)}
       data-tooltip-direction="UP"
       onclick={addRow}
     >
@@ -134,7 +133,7 @@
               </option>
             {/each}
 
-            <option value={CUSTOM}>{localize(`${columns}.custom`)}</option>
+            <option value={CUSTOM}>{_loc(`${columns}.custom`)}</option>
           </select>
         {/if}
 
@@ -145,10 +144,10 @@
         >
           <option value="0" selected={!data.rollMode}></option>
           <option value="1" selected={data.rollMode === 1}>
-            {localize(`${columns}.advantage`)}
+            {_loc(`${columns}.advantage`)}
           </option>
           <option value="-1" selected={data.rollMode === -1}>
-            {localize(`${columns}.disadvantage`)}
+            {_loc(`${columns}.disadvantage`)}
           </option>
         </select>
 
@@ -177,7 +176,7 @@
         <button
           type="button"
           class="resistance-table__delete"
-          aria-label={localize(`${columns}.delete`)}
+          aria-label={_loc(`${columns}.delete`)}
           onclick={() => deleteRow(id)}
         >
           <i class="fa-solid fa-trash"></i>

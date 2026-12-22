@@ -1,6 +1,5 @@
 import { createSubscriber } from "svelte/reactivity";
 
-import { localize } from "#utils/localization/localize.ts";
 
 import castType from "../../utils/castType";
 import evaluateConditional from "./utils/evaluateConditional";
@@ -639,7 +638,7 @@ export default class ActiveEffectA5e extends ActiveEffect {
   async duplicateEffect(actionId = null) {
     const owningDocument = this.parent;
     const newEffect = foundry.utils.duplicate(this);
-    newEffect.name = `${localize(newEffect.name)} (Copy)`;
+    newEffect.name = `${_loc(newEffect.name)} (Copy)`;
 
     if (!owningDocument) return;
 
@@ -860,7 +859,7 @@ export default class ActiveEffectA5e extends ActiveEffect {
         if (appliedChange === null && !applyObject.effect.isSuppressed) {
           if (!nextPhase) {
             ui.notifications.error(
-              localize("A5E.notifications.effects.invalidChange"),
+              _loc("A5E.notifications.effects.invalidChange"),
             );
             return;
           }
@@ -903,7 +902,7 @@ export default class ActiveEffectA5e extends ActiveEffect {
    */
   static createDefaultEffect(parentDocument) {
     const data = {
-      name: localize("A5E.effects.new"),
+      name: _loc("A5E.effects.new"),
       icon: this.FALLBACK_IMG,
       flags: { a5e: { sort: 0 } },
     };

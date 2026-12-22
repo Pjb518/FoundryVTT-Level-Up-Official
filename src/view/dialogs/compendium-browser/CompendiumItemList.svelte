@@ -2,7 +2,6 @@
   import { fade } from "svelte/transition";
 
   import getDocumentSourceTooltip from "#utils/getDocumentSourceTooltip.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import { constructFilters } from "./utils/constructFilters.ts";
   import { getDetailsLabel } from "./utils/getDetailsLabel.ts";
@@ -249,7 +248,7 @@
               data-tooltip="A5E.spells.components.vocalized"
               data-tooltip-direction="UP"
             >
-              {localize("A5E.spells.components.vocalizedAbbr")}
+              {_loc("A5E.spells.components.vocalizedAbbr")}
             </span>
           {/if}
 
@@ -259,7 +258,7 @@
               data-tooltip="A5E.spells.components.seen"
               data-tooltip-direction="UP"
             >
-              {localize("A5E.spells.components.seenAbbr")}
+              {_loc("A5E.spells.components.seenAbbr")}
             </span>
           {/if}
 
@@ -269,7 +268,7 @@
               data-tooltip="A5E.spells.components.material"
               data-tooltip-direction="UP"
             >
-              {localize("A5E.spells.components.materialAbbr")}
+              {_loc("A5E.spells.components.materialAbbr")}
             </span>
           {/if}
 
@@ -279,7 +278,7 @@
               data-tooltip="A5E.SpellConcentration"
               data-tooltip-direction="UP"
             >
-              {localize("A5E.spells.concentrationAbbr")}
+              {_loc("A5E.spells.concentrationAbbr")}
             </span>
           {/if}
 
@@ -289,7 +288,7 @@
               data-tooltip="A5E.spells.ritual"
               data-tooltip-direction="UP"
             >
-              {localize("A5E.spells.ritualAbbr")}
+              {_loc("A5E.spells.ritualAbbr")}
             </span>
           {/if}
         </ul>

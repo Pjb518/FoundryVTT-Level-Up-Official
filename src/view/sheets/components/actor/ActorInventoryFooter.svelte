@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import evaluateMathExpression from "#utils/evaluateMathExpression.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import ActorItemWeightTrack from "./ActorItemWeightTrack.svelte";
@@ -200,7 +199,7 @@
   <!-- Implants -->
   {#if showVRCImplants}
     <FieldWrapper
-      heading={localize("A5E.objects.implant")}
+      heading={_loc("A5E.objects.implant")}
       --a5e-field-wrapper-direction="row"
       --a5e-field-wrapper-item-alignment="center"
       --a5e-field-wrapper-gap="0.5rem"
@@ -245,7 +244,7 @@
           class="a5e-actor-sheet-footer__flex-container__label"
           for="{actor.id}-currency-{label}"
         >
-          {localize(label)}
+          {_loc(label)}
         </label>
 
         <input

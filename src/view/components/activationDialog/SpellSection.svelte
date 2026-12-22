@@ -2,7 +2,6 @@
   import { getContext } from "svelte";
   import { ResourceConsumptionManager } from "#managers/ResourceConsumptionManager.ts";
   import type { RollStateManager } from "#managers/RollStateManager.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import Checkbox from "#view/snippets/Checkbox.svelte";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
@@ -75,14 +74,14 @@
 
   function getConsumeHeading(type: string) {
     if (spellData.consume === "artifactCharge") {
-      return `${localize("A5E.spells.level")} (${spellData.charges} charges)`;
+      return `${_loc("A5E.spells.level")} (${spellData.charges} charges)`;
     }
 
     if (spellData.consume === "spellPoint") {
-      return `${localize("A5E.spells.level")} (${spellData.points} points)`;
+      return `${_loc("A5E.spells.level")} (${spellData.points} points)`;
     }
 
-    return localize("A5E.spells.level");
+    return _loc("A5E.spells.level");
   }
 
   function getBaseSpellLevel(): number {

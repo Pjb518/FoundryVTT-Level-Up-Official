@@ -2,7 +2,6 @@
   import { getContext } from "svelte";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getExpertiseDieSize } from "#utils/getExpertiseDieSize.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import { replaceHyphenWithMinusSign } from "#utils/replaceHyphenWithMinusSign.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
   import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
@@ -140,7 +139,7 @@
     {#if flags?.showPassiveScores ?? true}
       <span
         class="skill__passive"
-        data-tooltip={localize("A5E.skillLabels.passiveScore", {
+        data-tooltip={_loc("A5E.skillLabels.passiveScore", {
           skill: skills[skillKey],
         })}
         data-tooltip-direction="UP"
@@ -154,10 +153,10 @@
     <button
       type="button"
       class="a5e-button a5e-button--config icon fas fa-cog"
-      aria-label={localize("A5E.skillLabels.configurationTooltip", {
+      aria-label={_loc("A5E.skillLabels.configurationTooltip", {
         skill: skills[skillKey],
       })}
-      data-tooltip={localize("A5E.skillLabels.configurationTooltip", {
+      data-tooltip={_loc("A5E.skillLabels.configurationTooltip", {
         skill: skills[skillKey],
       })}
       data-tooltip-direction="UP"

@@ -1,5 +1,4 @@
 import { getStaticId } from '#utils/getStaticId.ts';
-import { localize } from '#utils/localization/localize.ts';
 
 export interface Condition {
 	_id: string;
@@ -101,8 +100,8 @@ class ConditionManager {
 		if (!this.#ready) throw Error('Conditions are not ready yet.');
 
 		const statusEffects = [...this.#conditions.values()].sort((a, b) => {
-			const aid = a.name !== undefined ? localize(a.name) : a.id || a;
-			const bid = b.name !== undefined ? localize(b.name) : b.id || b;
+			const aid = a.name !== undefined ? _loc(a.name) : a.id || a;
+			const bid = b.name !== undefined ? _loc(b.name) : b.id || b;
 
 			return aid > bid ? 1 : aid < bid ? -1 : 0;
 		});

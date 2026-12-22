@@ -1,5 +1,5 @@
-import { MigrationList } from '../MigrationList';
-import { MigrationRunnerFoundry } from '../runner/foundryRunner';
+import { MigrationList } from '../MigrationList.ts';
+import { MigrationRunnerFoundry } from '../runner/foundryRunner.ts';
 
 export async function handleMigration() {
 	if (!game.user!.isGM) return;
@@ -17,7 +17,6 @@ export async function handleMigration() {
 				? (game.settings.get('a5e', 'worldSchemaVersion') as number)
 				: Math.max(
 						Math.min(
-							// @ts-expect-error
 							...new Set(
 								game.actors.map((actor) => (actor.schemaVersion as number) ?? minimumVersion),
 							),

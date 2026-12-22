@@ -1,5 +1,4 @@
 import type { RollStateManager } from '#managers/RollStateManager.ts';
-import { localize } from '#utils/localization/localize.ts';
 import type { A5EActionData } from '../../dataModels/item/actions/ActionDataModel.ts';
 
 export default class ConsumptionValidator {
@@ -62,7 +61,7 @@ export default class ConsumptionValidator {
 		const availableUses = uses.value;
 		if (availableUses >= inputData.quantity) return;
 
-		this.warnings.push(localize('A5E.validations.warnings.actionUses'));
+		this.warnings.push(_loc('A5E.validations.warnings.actionUses'));
 	}
 
 	#validateHitDice(inputData) {
@@ -73,7 +72,7 @@ export default class ConsumptionValidator {
 			(die) => actorHitDie[die].current >= selectedUses[die],
 		);
 
-		if (!hasResource) this.warnings.push(localize('A5E.validations.warnings.hitDice'));
+		if (!hasResource) this.warnings.push(_loc('A5E.validations.warnings.hitDice'));
 	}
 
 	#validateItemQuality(_, consumer) {
@@ -81,7 +80,7 @@ export default class ConsumptionValidator {
 		if (item) {
 			if (consumer.quality === '0') return;
 			if (item.system.damagedState === 2) {
-				this.warnings.push(localize('A5E.validations.warnings.quality', { name: item?.name }));
+				this.warnings.push(_loc('A5E.validations.warnings.quality', { name: item?.name }));
 			}
 		}
 	}
@@ -94,9 +93,9 @@ export default class ConsumptionValidator {
 		}
 
 		if (consumer.type === 'ammunition') {
-			this.warnings.push(localize('A5E.validations.warnings.ammunition'));
+			this.warnings.push(_loc('A5E.validations.warnings.ammunition'));
 		} else {
-			this.warnings.push(localize('A5E.validations.warnings.quantity', { name: item.name || '' }));
+			this.warnings.push(_loc('A5E.validations.warnings.quantity', { name: item.name || '' }));
 		}
 	}
 
@@ -109,7 +108,7 @@ export default class ConsumptionValidator {
 		const availableUses = uses.value;
 		if (availableUses >= inputData.quantity) return;
 
-		this.warnings.push(localize('A5E.validations.warnings.itemUses'));
+		this.warnings.push(_loc('A5E.validations.warnings.itemUses'));
 	}
 
 	#validateResource(_, consumer) {
@@ -150,7 +149,7 @@ export default class ConsumptionValidator {
 		const label = consumer.resource === 'namedResource' ? prop.name : consumer.resource;
 
 		this.warnings.push(
-			localize('A5E.validations.warnings.resource', {
+			_loc('A5E.validations.warnings.resource', {
 				type: label,
 			}),
 		);

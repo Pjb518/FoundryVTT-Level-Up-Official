@@ -1,8 +1,12 @@
+import type { DeepPartial } from 'fvtt-types/utils';
+
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 import FollowerSheetComponent from '#view/sheets/FollowerSheet.svelte';
 
-class FollowerSheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
-	public follower: Actor.OfType<'follower'>;
+class FollowerSheetA5E extends SvelteApplicationMixin(
+	foundry.applications.sheets.ActorSheetV2,
+)<FollowerSheetA5E.RenderContext> {
+	follower: Actor.OfType<'follower'>;
 
 	protected root = FollowerSheetComponent;
 
@@ -21,32 +25,41 @@ class FollowerSheetA5E extends SvelteApplicationMixin(foundry.applications.sheet
 			}),
 		);
 
-		// @ts-expect-error
-		this.follower = actor.document.isToken ? actor.document.parent?.actor : actor.document;
+		this.follower = actor.document;
 	}
 
 	static override DEFAULT_OPTIONS = {
 		baseApplication: 'ActorSheet',
 		classes: ['a5e-sheet', 'a5e-sheet--follower'],
-		position: { width: 700, height: 'auto' },
+		position: { width: 700, height: 'auto' as const },
 		window: { minimizable: true, resizable: true },
 	};
 
-	override async _onDropItem(event: DragEvent, item: Item) {
+	override async _onDropItem(event: DragEvent, item: Item.Implementation) {
 		if (!this.follower.isOwner) return null;
 		if (item.type !== 'feature' || item.system.featureType !== 'followerFeature') return null;
 
 		return super._onDropItem(event, item);
 	}
 
-	protected async _prepareContext() {
+	protected override async _prepareContext(
+		options: DeepPartial<foundry.applications.sheets.ActorSheetV2.RenderOptions> & {
+			isFirstRender: boolean;
+		},
+	) {
 		return {
+			...(await super._prepareContext(options)),
 			follower: this.follower,
 			sheet: this,
 		};
 	}
 }
 
-declare namespace FollowerSheetA5E {}
+declare namespace FollowerSheetA5E {
+	interface RenderContext extends foundry.applications.sheets.ActorSheetV2.RenderContext {
+		follower: Actor.OfType<'follower'>;
+		sheet: FollowerSheetA5E;
+	}
+}
 
 export { FollowerSheetA5E };

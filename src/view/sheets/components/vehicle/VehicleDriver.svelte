@@ -1,7 +1,6 @@
 <script lang="ts">
     import { getContext } from "svelte";
 
-    import { localize } from "#utils/localization/localize.ts";
 
     import DropArea from "#view/snippets/DropArea.svelte";
 
@@ -31,7 +30,7 @@
 
 <div class="a5e-vehicle-driver">
     <span class="a5e-vehicle-driver__label">
-        {localize("A5E.vehicle.driver")}
+        {_loc("A5E.vehicle.driver")}
     </span>
 
     {#if driver}
@@ -54,7 +53,7 @@
                 <button
                     type="button"
                     class="a5e-button a5e-button--transparent"
-                    aria-label={localize("A5E.vehicle.removeDriver")}
+                    aria-label={_loc("A5E.vehicle.removeDriver")}
                     data-tooltip="A5E.vehicle.removeDriver"
                     onclick={removeDriver}
                 >
@@ -70,7 +69,7 @@
         />
     {:else}
         <p class="a5e-vehicle-driver__empty">
-            {localize("A5E.vehicle.noDriver")}
+            {_loc("A5E.vehicle.noDriver")}
         </p>
     {/if}
 </div>

@@ -1,5 +1,4 @@
 <script>
-  import { localize } from "#utils/localization/localize.ts";
 
   function getSpellComponents(item) {
     if (!item?.system?.components) return [];
@@ -15,15 +14,15 @@
 
     if (item.system.concentration) {
       components.push({
-        label: localize("A5E.spells.concentrationAbbr"),
-        tooltip: localize("A5E.SpellConcentration"),
+        label: _loc("A5E.spells.concentrationAbbr"),
+        tooltip: _loc("A5E.SpellConcentration"),
       });
     }
 
     if (item.system.ritual) {
       components.push({
-        label: localize("A5E.spells.ritualAbbr"),
-        tooltip: localize("A5E.spells.ritual"),
+        label: _loc("A5E.spells.ritualAbbr"),
+        tooltip: _loc("A5E.spells.ritual"),
       });
     }
 

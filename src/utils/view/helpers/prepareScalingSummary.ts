@@ -1,5 +1,4 @@
 import { isObject } from '#utils/isObject.ts';
-import { localize } from '#utils/localization/localize.ts';
 
 type ScalingData = {
 	formula: Record<string, any> | string;
@@ -43,7 +42,7 @@ export function prepareScalingSummary(
 		? data.formula
 		: { formula: data.formula ?? buildConfigFormula(data.config, extra.dieFaces) };
 
-	const localized = localize(baseSummary, {
+	const localized = _loc(baseSummary, {
 		...formula,
 		...extra,
 		step: data.step,

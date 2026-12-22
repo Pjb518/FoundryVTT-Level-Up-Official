@@ -2,7 +2,6 @@
   import { getContext } from "svelte";
   import { calculateCarryCapacity } from "#utils/calculateCarryCapacity.ts";
   import { calculateInventoryWeight } from "#utils/calculateInventoryWeight.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   let actor: any = getContext("actor");
 
@@ -27,19 +26,19 @@
     <div class="a5e-actor-track-text-container">
       <span>
         {inventoryWeight?.toFixed(1)}
-        {localize("A5E.objects.weightLbs")}
+        {_loc("A5E.objects.weightLbs")}
       </span>
 
       /
 
       <span>
         {carryCapacity}
-        {localize("A5E.objects.weightLbs")}
+        {_loc("A5E.objects.weightLbs")}
       </span>
 
       {#if encumbrancePercentage === 100}
         <span>
-          {localize("A5E.conditions.encumbered")}
+          {_loc("A5E.conditions.encumbered")}
         </span>
       {/if}
     </div>

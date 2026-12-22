@@ -1,5 +1,5 @@
-import { A5eItemCardData } from './ItemCardDataModel';
-import { A5eRollCardData } from './RollCardDataModel';
+import { A5eItemCardData } from './ItemCardDataModel.ts';
+import { A5eRollCardData } from './RollCardDataModel.ts';
 
 const chatDataModels = {
 	item: A5eItemCardData,

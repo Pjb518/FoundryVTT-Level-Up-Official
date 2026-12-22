@@ -18,7 +18,6 @@ export class ActionSheet extends SvelteApplicationMixin(foundry.applications.api
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = ActionSheet.DEFAULT_OPTIONS.position.width * scale;
 		//
-		// @ts-expect-error
 		super({
 			classes: ['a5e-sheet', 'a5e-sheet--action'],
 			position: { width, height: 592 },
@@ -40,7 +39,7 @@ export class ActionSheet extends SvelteApplicationMixin(foundry.applications.api
 		},
 	};
 
-	get title() {
+	override get title() {
 		const title = 'Action: ';
 		return `${title} ${this.action?.name || 'New Action'}`;
 	}

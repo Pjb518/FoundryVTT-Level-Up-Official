@@ -1,4 +1,4 @@
-import { getDeterministicBonus } from "../dice/getDeterministicBonus";
+import { getDeterministicBonus } from "../dice/getDeterministicBonus.ts";
 
 export default function handleDeterministicInput(
   formula: string,

@@ -17,7 +17,6 @@ export class ModuleIncompatibilityDialog extends SvelteApplicationMixin(
 	root = Component;
 
 	constructor(activeIncompatibleModules: ActiveIncompatibleModules) {
-		//@ts-expect-error
 		super({
 			classes: ['a5e-sheet', 'a5e-sheet--announcement'],
 			position: { width: 540, height: 'auto' },
@@ -41,7 +40,7 @@ export class ModuleIncompatibilityDialog extends SvelteApplicationMixin(
 	}
 
 	/** @inheritdoc */
-	close(options) {
+	override close(options) {
 		this.#resolvePromise(null);
 		return super.close(options);
 	}
@@ -50,7 +49,7 @@ export class ModuleIncompatibilityDialog extends SvelteApplicationMixin(
 	 * Resolves the dialog's promise and closes it.
 	 * @returns
 	 */
-	submit(results: any) {
+	override submit(results: any) {
 		this.#resolvePromise(results);
 		return super.close();
 	}

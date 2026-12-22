@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   type Props = {
     buttonLabel?: string;
@@ -62,7 +61,7 @@
   aria-label="Open Context Menu"
 >
   <i class="fa-solid {buttonIcon}"></i>
-  {localize(buttonLabel)}
+  {_loc(buttonLabel)}
 </button>
 
 {#if showMenu}
@@ -87,7 +86,7 @@
                   <i class={item.icon}></i>
                 {/if}
 
-                {localize(item.label as string)}
+                {_loc(item.label as string)}
               </button>
             </li>
           {/if}

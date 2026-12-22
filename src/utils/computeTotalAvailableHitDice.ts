@@ -1,4 +1,4 @@
-import type { ActorA5E } from '../documents/actor/actor';
+import type { ActorA5E } from '../documents/actor/actor.svelte.ts';
 
 export default function computeTotalAvailableHitDice(actor: ActorA5E): number {
 	return Object.values(actor.system.attributes.hitDice).reduce(

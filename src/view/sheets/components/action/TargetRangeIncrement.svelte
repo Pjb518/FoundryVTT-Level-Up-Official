@@ -3,7 +3,6 @@
 
   import { getOrdinalNumber } from "#utils/getOrdinalNumber.ts";
   import { isStandardRange } from "#utils/isStandardRange.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import Checkbox from "#view/snippets/Checkbox.svelte";
   import RadioGroup from "#view/snippets/RadioGroup.svelte";
@@ -78,7 +77,7 @@
   const { A5E } = CONFIG;
 
   let heading = $derived(
-    localize("A5E.actions.labels.rangeIncrement", {
+    _loc("A5E.actions.labels.rangeIncrement", {
       increment: getOrdinalNumber(index + 1),
     }),
   );
@@ -87,7 +86,7 @@
     ([value, label]) => {
       if (["short", "medium", "long"].includes(value)) {
         const range = CONFIG.A5E.rangeValues[value];
-        return [value, `${localize(label as string)} (${range} ft.)`];
+        return [value, `${_loc(label as string)} (${range} ft.)`];
       }
 
       return [value, label];
@@ -154,10 +153,10 @@
           selectRangeUnit(currentTarget.value);
         }}
       >
-        <option value={null}>{localize("A5E.None")}</option>
+        <option value={null}>{_loc("A5E.None")}</option>
         {#each Object.entries(A5E.distanceUnits) as [unit, label]}
           <option value={unit} selected={rangeObject.unit === unit}>
-            {localize(label as string)}
+            {_loc(label as string)}
           </option>
         {/each}
       </select>

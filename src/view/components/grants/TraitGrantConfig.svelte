@@ -1,7 +1,6 @@
 <script lang="ts">
   import { setContext } from "svelte";
   import type { TraitGrant } from "#data/item/Grants/TraitGrant.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import prepareTraitGrantConfigObject from "#utils/prepareTraitGrantConfigObject.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
@@ -109,7 +108,7 @@
       heading="Trait Type"
       options={Object.entries(configObject).map(([key, { label }]) => [
         key,
-        localize(label),
+        _loc(label),
       ])}
       selected={traitType}
       allowDeselect={false}
@@ -166,10 +165,10 @@
         >
           <option value="0" selected={!resistance.rollMode}></option>
           <option value="1" selected={resistance.rollMode === 1}>
-            {localize(`${resistanceColumns}.advantage`)}
+            {_loc(`${resistanceColumns}.advantage`)}
           </option>
           <option value="-1" selected={resistance.rollMode === -1}>
-            {localize(`${resistanceColumns}.disadvantage`)}
+            {_loc(`${resistanceColumns}.disadvantage`)}
           </option>
         </select>
       </FieldWrapper>

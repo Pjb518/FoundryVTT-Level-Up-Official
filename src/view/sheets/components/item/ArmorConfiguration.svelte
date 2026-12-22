@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -10,7 +9,7 @@
     import Section from "#view/snippets/Section.svelte";
 
     function prepareProperties(properties: string[], config: Record<string, string>) {
-        let props = properties.map((property) => localize(config[property]) ?? property);
+        let props = properties.map((property) => _loc(config[property]) ?? property);
         props.sort((a, b) => a.localeCompare(b));
 
         return props.join(", ");
@@ -96,32 +95,32 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.armorClass.headings.category")}:
+                    {_loc("A5E.armorClass.headings.category")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
                     {#if itemStore.armorCategory}
                         {armorTypes[itemStore.armorCategory] ?? itemStore.armorCategory}
                     {:else}
-                        {localize("A5E.None")}
+                        {_loc("A5E.None")}
                     {/if}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("Armor Properties")}:
+                    {_loc("Armor Properties")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {selectedArmorProperties || localize("A5E.None")}
+                    {selectedArmorProperties || _loc("A5E.None")}
                 </dd>
             </div>
 
             {#if selectedArmorMods}
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.armorClass.headings.mods")}:
+                        {_loc("A5E.armorClass.headings.mods")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">
@@ -132,7 +131,7 @@
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.armorClass.repairability.dc")}:
+                    {_loc("A5E.armorClass.repairability.dc")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">

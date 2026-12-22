@@ -2,7 +2,6 @@
     import type { ConsumerProps } from "./data.ts";
 
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
     import Checkbox from "#view/snippets/Checkbox.svelte";
@@ -106,7 +105,7 @@
             >
                 <option value=""></option>
                 {#each Object.entries(optGroup) as [type, objects]}
-                    <optgroup label={localize(A5E.objectTypesPlural[type])}>
+                    <optgroup label={_loc(A5E.objectTypesPlural[type])}>
                         {#each objects.sort((a, b) => a.name
                                 .toLowerCase()
                                 .localeCompare(b.name.toLowerCase())) as { name, id } (id)}

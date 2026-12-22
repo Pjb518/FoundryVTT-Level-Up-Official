@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
   import DropArea from "#view/snippets/DropArea.svelte";
   import Section from "#view/snippets/Section.svelte";
 

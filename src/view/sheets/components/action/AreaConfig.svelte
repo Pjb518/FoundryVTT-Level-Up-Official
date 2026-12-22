@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { getOrdinalNumber } from "#utils/getOrdinalNumber.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import { prepareScalingSummary } from "#utils/view/helpers/prepareScalingSummary.ts";
   import TemplateScalingDialog from "#view/dialogs/action/TemplateScalingDialog.svelte";
   import { GenericConfigDialog } from "#view/dialogs/initializers/GenericConfigDialog.svelte.ts";
@@ -94,7 +93,7 @@
       {@html A5E.areaIcons[key] ?? A5E.areaIcons.none}
     </span>
 
-    {localize(name)}
+    {_loc(name)}
   </label>
 {/snippet}
 

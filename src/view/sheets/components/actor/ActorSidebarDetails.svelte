@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { determineIfPropertyModifiedByEffect } from "#utils/determineIfPropertyModifiedByEffect.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import { prepareAlignment } from "#utils/view/helpers/prepareAlignment.ts";
   import { prepareArmorProficiencies } from "#utils/view/helpers/prepareArmorProficiencies.ts";
@@ -41,68 +40,68 @@
       return actor.reactive[dialogMethod]?.({ propertyKey });
     }
 
-    ui.notifications.warn(localize("A5E.validations.warnings.modifiedByEffect"));
+    ui.notifications.warn(_loc("A5E.validations.warnings.modifiedByEffect"));
   }
 
   let details: Detail[] = $derived([
     {
-      heading: localize("A5E.details.movement.title"),
+      heading: _loc("A5E.details.movement.title"),
       values: prepareMovementData(actor.reactive),
       dialogMethod: "configureMovement",
       propertyKey: "system.attributes.movement",
       tooltip: "Configure Movement",
     },
     {
-      heading: localize("A5E.senses.special"),
+      heading: _loc("A5E.senses.special"),
       values: prepareSenses(actor.reactive),
       dialogMethod: "configureSenses",
       propertyKey: "system.attributes.senses",
       tooltip: "Configure Senses",
     },
     {
-      heading: localize("A5E.details.languages"),
+      heading: _loc("A5E.details.languages"),
       values: prepareLanguageProficiencies(actor.reactive),
       dialogMethod: "configureLanguages",
       propertyKey: "system.proficiencies.languages",
       tooltip: "Configure Languages",
     },
     {
-      heading: localize("A5E.traits.headings.conditions.immunities"),
+      heading: _loc("A5E.traits.headings.conditions.immunities"),
       values: prepareConditionImmunities(actor.reactive),
       dialogMethod: "configureConditionImmunities",
       propertyKey: "system.traits.conditionImmunities",
       tooltip: "Configure Condition Immunities",
     },
     {
-      heading: localize("A5E.traits.headings.conditions.resistances"),
+      heading: _loc("A5E.traits.headings.conditions.resistances"),
       values: prepareConditionResistances(actor.reactive),
       dialogMethod: "configureConditionResistances",
       propertyKey: "system.traits.conditionResistances",
       tooltip: "Configure Condition Resistances",
     },
     {
-      heading: localize("A5E.traits.headings.damage.immunities"),
+      heading: _loc("A5E.traits.headings.damage.immunities"),
       values: prepareDamageImmunities(actor.reactive),
       dialogMethod: "configureDamageImmunities",
       propertyKey: "system.traits.damageImmunities",
       tooltip: "Configure Damage Immunities",
     },
     {
-      heading: localize("A5E.traits.headings.damage.resistances"),
+      heading: _loc("A5E.traits.headings.damage.resistances"),
       values: prepareDamageResistances(actor.reactive),
       dialogMethod: "configureDamageResistances",
       propertyKey: "system.traits.damageResistances",
       tooltip: "Configure Damage Resistances",
     },
     {
-      heading: localize("A5E.traits.headings.damage.vulnerabilities"),
+      heading: _loc("A5E.traits.headings.damage.vulnerabilities"),
       values: prepareDamageVulnerabilities(actor.reactive),
       dialogMethod: "configureDamageVulnerabilities",
       propertyKey: "system.traits.damageVulnerabilities",
       tooltip: "Configure Damage Vulnerabilities",
     },
     {
-      heading: localize("A5E.maneuvers.headings.traditionPlural"),
+      heading: _loc("A5E.maneuvers.headings.traditionPlural"),
       values: prepareManeuverTraditions(actor.reactive),
       dialogMethod: "configureManeuverTraditions",
       propertyKey: "system.proficiencies.traditions",
@@ -110,42 +109,42 @@
       display: actor.reactive.type === "character",
     },
     {
-      heading: localize("A5E.weapons.proficiencies"),
+      heading: _loc("A5E.weapons.proficiencies"),
       values: prepareWeaponProficiencies(actor.reactive),
       dialogMethod: "configureWeaponProficiencies",
       propertyKey: "system.proficiencies.weapons",
       tooltip: "Configure Weapon Proficiencies",
     },
     {
-      heading: localize("A5E.armorClass.headings.proficiencies"),
+      heading: _loc("A5E.armorClass.headings.proficiencies"),
       values: prepareArmorProficiencies(actor.reactive),
       dialogMethod: "configureArmorProficiencies",
       propertyKey: "system.proficiencies.armor",
       tooltip: "Configure Armor Proficiencies",
     },
     {
-      heading: localize("A5E.tools.proficiencies"),
+      heading: _loc("A5E.tools.proficiencies"),
       values: prepareToolProficiencies(actor.reactive),
       dialogMethod: "configureToolProficiencies",
       propertyKey: "system.proficiencies.tools",
       tooltip: "Configure Tool Proficiencies",
     },
     {
-      heading: localize("A5E.traits.size.title"),
+      heading: _loc("A5E.traits.size.title"),
       values: prepareCreatureSize(actor.reactive),
       dialogMethod: "configureSizeCategory",
       propertyKey: "system.traits.size",
       tooltip: "Configure Size Category",
     },
     {
-      heading: localize("A5E.details.creature.labels.types"),
+      heading: _loc("A5E.details.creature.labels.types"),
       values: prepareCreatureTypes(actor.reactive),
       dialogMethod: "configureCreatureTypes",
       propertyKey: "system.details.creatureTypes",
       tooltip: "Configure Creature Types",
     },
     {
-      heading: localize("A5E.details.creature.labels.terrain"),
+      heading: _loc("A5E.details.creature.labels.terrain"),
       values: prepareCreatureTerrains(actor.reactive),
       dialogMethod: "configureCreatureTerrains",
       propertyKey: "system.details.terrain",
@@ -153,7 +152,7 @@
       display: actor.reactive.type === "npc",
     },
     {
-      heading: localize("A5E.traits.headings.alignments"),
+      heading: _loc("A5E.traits.headings.alignments"),
       values: prepareAlignment(actor.reactive),
       dialogMethod: "configureAlignment",
       propertyKey: "system.traits.alignment",

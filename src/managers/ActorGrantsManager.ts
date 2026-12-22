@@ -539,7 +539,6 @@ class ActorGrantsManager extends Map<string, Grant> {
 			// Update actor spell data and spellbook
 			if (spellCastingAbility !== 'none' && options.clsLevel === 1) {
 				// Update default spellcasting
-				// @ts-expect-error
 				if (this.actor.system.classes.startingClass === options.item.slug) {
 					this.actor.update({
 						// @ts-expect-error

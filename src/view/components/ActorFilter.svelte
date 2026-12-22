@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import arraysAreEqual from "#utils/arraysAreEqual.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import Menu from "#view/snippets/Menu.svelte";
   import MultiStateCheckBoxGroup from "#view/snippets/MultiStateCheckBoxGroup.svelte";
@@ -67,7 +66,7 @@
       <section class="a5e-actor-filter__section">
         <header class="a5e-actor-filter__header">
           <h3 class="a5e-actor-filter__title">
-            {localize(label)}
+            {_loc(label)}
           </h3>
 
           <button
@@ -79,7 +78,7 @@
               toggleAll(filters);
             }}
           >
-            {localize("A5E.buttons.toggleAll")}
+            {_loc("A5E.buttons.toggleAll")}
           </button>
         </header>
 

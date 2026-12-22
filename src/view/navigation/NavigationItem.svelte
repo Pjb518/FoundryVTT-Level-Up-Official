@@ -1,6 +1,5 @@
 <script lang="ts">
     import type { Tab } from "./data.ts";
-    import { localize } from "#utils/localization/localize.ts";
 
     type Props = {
         currentTab: Tab;
@@ -19,6 +18,6 @@
     class="a5e-nav-item {icon}"
     class:a5e-nav-item--active={name === currentTab.name}
     onclick={() => onTabChange(name)}
-    data-tooltip={localize(label || name)}
+    data-tooltip={_loc(label || name)}
     data-tooltip-direction="UP"
 ></li>

@@ -3,7 +3,7 @@ import GenericDialog from '../apps/dialogs/initializers/GenericDialog';
 import ItemCompendiumSheet from '../apps/ItemCompendiumSheet';
 import ManeuverCompendiumSheet from '../apps/ManeuverCompendiumSheet';
 import SpellCompendiumSheet from '../apps/SpellCompendiumSheet';
-import type { ActorA5E } from '../documents/actor/actor';
+import type { ActorA5E } from '../documents/actor/actor.svelte.ts';
 
 const SHEETS = {
 	inventory: ItemCompendiumSheet,

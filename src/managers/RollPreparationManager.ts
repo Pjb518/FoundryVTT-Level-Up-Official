@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 import type {
 	AbilityCheckRollData,
 	DamageRollData,
@@ -122,9 +121,9 @@ class RollPreparationManager {
 		const rollFormula = _roll.rollFormula ?? (defaultData.rollFormula as string);
 		if (!rollFormula) return null;
 
-		const ability = localize(CONFIG.A5E.abilities[_roll?.ability ?? '']);
+		const ability = _loc(CONFIG.A5E.abilities[_roll?.ability ?? '']);
 		const roll = await new Roll(rollFormula).evaluate({ allowInteractive: true });
-		const label = localize('A5E.abilities.headings.checkSpecific', { ability });
+		const label = _loc('A5E.abilities.headings.checkSpecific', { ability });
 
 		return {
 			expertiseDice: _roll.expertiseDie ?? defaultData.expertiseDie,
@@ -157,7 +156,7 @@ class RollPreparationManager {
 		const roll = await CONFIG.Dice.D20Roll.fromTerms(_roll.terms).evaluate({
 			allowInteractive: true,
 		});
-		const label = localize(CONFIG.A5E.attackTypes[_roll?.attackType ?? 'meleeWeaponAttack']);
+		const label = _loc(CONFIG.A5E.attackTypes[_roll?.attackType ?? 'meleeWeaponAttack']);
 
 		const isCrit = ((roll.dice[0].total as number) ?? 0) >= critThreshold;
 		this.#isCrit = isCrit;
@@ -292,10 +291,10 @@ class RollPreparationManager {
 		}).evaluate({ allowInteractive: !allowInteractive });
 
 		const label = damageType
-			? localize('A5E.damage.labels.specific', {
-					damageType: localize(CONFIG.A5E.damageTypes[damageType]),
+			? _loc('A5E.damage.labels.specific', {
+					damageType: _loc(CONFIG.A5E.damageTypes[damageType]),
 				})
-			: localize('A5E.damage.title');
+			: _loc('A5E.damage.title');
 
 		return {
 			// baseRoll: baseRoll as EvaluatedRoll,
@@ -338,7 +337,7 @@ class RollPreparationManager {
 		if (!rollFormula) return null;
 
 		const roll = await new CONFIG.Dice.BaseRoll(rollFormula).evaluate();
-		const label = _roll.label || localize('A5E.rollLabels.generic');
+		const label = _roll.label || _loc('A5E.rollLabels.generic');
 
 		return {
 			label,
@@ -359,7 +358,7 @@ class RollPreparationManager {
 		const roll = new CONFIG.Dice.BaseRoll(rollFormula);
 		// const roll = Roll.fromTerms(simplifyDiceTerms(r.terms));
 		const healingType = CONFIG.A5E.healingTypes[_roll.healingType ?? 'healing'];
-		const label = localize(healingType);
+		const label = _loc(healingType);
 
 		return {
 			label,
@@ -380,14 +379,14 @@ class RollPreparationManager {
 		const rollFormula = _roll.rollFormula ?? (defaultData.rollFormula as string);
 		if (!rollFormula) return null;
 
-		const ability = localize(CONFIG.A5E.abilities[_roll?.ability ?? '']);
+		const ability = _loc(CONFIG.A5E.abilities[_roll?.ability ?? '']);
 		const roll = await new CONFIG.Dice.BaseRoll(rollFormula).evaluate({ allowInteractive: true });
 
-		let label = localize('A5E.rollLabels.prompts.savingThrow', { ability });
+		let label = _loc('A5E.rollLabels.prompts.savingThrow', { ability });
 		if (_roll.saveType === 'concentration') {
-			label = localize('A5E.rollLabels.concentrationCheck');
+			label = _loc('A5E.rollLabels.concentrationCheck');
 		} else if (_roll.saveType === 'death') {
-			label = localize('A5E.deathSavingThrow.title');
+			label = _loc('A5E.deathSavingThrow.title');
 		}
 
 		return {
@@ -404,7 +403,7 @@ class RollPreparationManager {
 	async #prepareSkillCheckRoll(_roll: SkillCheckRollData & ExtraRollData) {
 		if (_roll.formulaInvalid) return null;
 
-		const skill = localize(CONFIG.A5E.skills[_roll?.skill]);
+		const skill = _loc(CONFIG.A5E.skills[_roll?.skill]);
 
 		const defaultData = this.#actor.getDefaultSkillCheckData(_roll.skill, {
 			abilityKey: _roll.ability,
@@ -419,11 +418,11 @@ class RollPreparationManager {
 
 		const label =
 			ability && ability !== 'none'
-				? localize('A5E.skillLabels.checks.ability', {
+				? _loc('A5E.skillLabels.checks.ability', {
 						skill,
 						ability: CONFIG.A5E.abilityAbbreviations[ability],
 					})
-				: localize('A5E.skillLabels.checks.skillSpecific', { skill });
+				: _loc('A5E.skillLabels.checks.skillSpecific', { skill });
 
 		return {
 			expertiseDice: _roll?.expertiseDie ?? defaultData.expertiseDie,
@@ -446,15 +445,15 @@ class RollPreparationManager {
 		// Flatten the tools array
 		const tools = Object.values(CONFIG.A5E.tools).reduce((acc, curr) => ({ ...acc, ...curr }), {});
 
-		const label = localize('A5E.actions.labels.toolCheckSpecific', {
-			tool: localize(tools[_roll?.tool] ?? ''),
+		const label = _loc('A5E.actions.labels.toolCheckSpecific', {
+			tool: _loc(tools[_roll?.tool] ?? ''),
 		});
 
 		// Check if ability configured
 		if (abilityKey) {
 			modifiers.push({
-				label: localize('A5E.abilities.headings.checkMod', {
-					ability: localize(CONFIG.A5E.abilities[abilityKey]),
+				label: _loc('A5E.abilities.headings.checkMod', {
+					ability: _loc(CONFIG.A5E.abilities[abilityKey]),
 				}),
 				value: this.#actor.system.abilities[abilityKey]?.check.mod,
 			});
@@ -463,14 +462,14 @@ class RollPreparationManager {
 		// Check tool prof
 		if (isProficient) {
 			modifiers.push({
-				label: localize('A5E.Proficiency'),
+				label: _loc('A5E.Proficiency'),
 				value: this.#actor.system.attributes.prof.toString(),
 			});
 		}
 
 		// Add Global Ability bonus
 		modifiers.push({
-			label: localize('A5E.abilities.headings.checkBonusGlobal'),
+			label: _loc('A5E.abilities.headings.checkBonusGlobal'),
 			value: this.#actor.BonusesManager.getGlobalAbilityBonusesFormula('check'),
 		});
 

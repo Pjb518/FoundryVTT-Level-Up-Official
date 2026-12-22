@@ -1,4 +1,3 @@
-// @ts-expect-error
 import './scss/main.scss';
 
 import canvasInit from './hooks/canvasInit.ts';
@@ -49,3 +48,16 @@ Hooks.on('preDeleteChatMessage', preDeleteChatMessage);
 Hooks.on('renderSettings', renderSettings);
 Hooks.on('renderTokenHUDA5e', renderTokenHUDA5E);
 Hooks.on('renderHeadsUpDisplayContainer', renderHeadsUpDisplayContainer);
+
+// Dev server only: hot reload translations when lang/en.json changes.
+if (import.meta.hot) {
+	import.meta.hot.on('a5e:lang-update', async ({ path }: { path: string }) => {
+		const response = await fetch(`/${path}`, { cache: 'no-store' });
+		if (!response.ok) return;
+
+		foundry.utils.mergeObject(game.i18n!.translations, await response.json());
+
+		for (const app of foundry.applications.instances.values()) app.render();
+		ui.notifications?.info('A5E | Translations reloaded.');
+	});
+}

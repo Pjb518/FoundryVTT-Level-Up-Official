@@ -2,7 +2,6 @@
     import type { PromptProps } from "./data.ts";
 
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
     import { prepareAbilityOptions } from "#utils/view/helpers/prepareAbilityOptions.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -71,7 +70,7 @@
     >
         {#each Object.entries(skills) as [skill, label]}
             <option value={skill} selected={prompt?.skill === skill}>
-                {localize(label as string)}
+                {_loc(label as string)}
             </option>
         {/each}
     </select>

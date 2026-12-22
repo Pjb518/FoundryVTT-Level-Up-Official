@@ -5,7 +5,6 @@ import { ContainerManager } from '#managers/ContainerManager.ts';
 import { ItemGrantsManager } from '#managers/ItemGrantsManager.ts';
 import { RollStateManager } from '#managers/RollStateManager.ts';
 import type { Action } from '#types/action.d.ts';
-import { localize } from '#utils/localization/localize.ts';
 import { getSummaryData } from '#utils/summaries/getSummaryData.ts';
 import ActionSelectionDialog from '#view/dialogs/action/ActionSelectionDialog.svelte';
 import { ActionActivationDialog } from '#view/dialogs/initializers/ActionActivationDialog.svelte.ts';
@@ -246,7 +245,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	}
 
 	/** Get hit dice data for this class. TODO: Move to data model */
-	get hitDice() {
+	get hitDice(): { current: number; total: number; size: number } {
 		if (this.isType('class')) {
 			return {
 				current: this.totalHitDice - this.system.hp.hitDiceUsed,
@@ -882,14 +881,12 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		// Execute Macro
 		if (options.executeMacro) {
-			// @ts-expect-error
 			if (!(this.system.macro?.trim().length > 0)) {
 				ui.notifications?.error(`There is no macro configured for ${this.name}.`);
 				return chatCard;
 			}
 
 			try {
-				// @ts-expect-error
 				const { macro } = this.system;
 
 				const AsyncFunction = async function _() {}.constructor;
@@ -1730,7 +1727,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		if (this.system.featureType === 'driverFeature') {
 			if (this.actor && !this.actor.isVehicle()) {
-				ui.notifications.warn(localize('A5E.vehicle.driverFeatureWarning'));
+				ui.notifications.warn(_loc('A5E.vehicle.driverFeatureWarning'));
 				return false;
 			}
 		}
@@ -1859,7 +1856,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	) {
 		if (foundry.utils.getProperty(data, 'system.featureType') === 'driverFeature') {
 			if (this.actor && !this.actor.isVehicle()) {
-				ui.notifications.warn(localize('A5E.vehicle.driverFeatureWarning'));
+				ui.notifications.warn(_loc('A5E.vehicle.driverFeatureWarning'));
 				return false;
 			}
 		}

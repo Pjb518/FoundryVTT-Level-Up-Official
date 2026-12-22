@@ -1,7 +1,6 @@
 <script lang="ts">
   import { RollOverrideManager } from "#managers/RollOverrideManager.ts";
   import { getRollFormula } from "#utils/getRollFormula.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import OutputVisibilitySection from "#view/components/OutputVisibilitySection.svelte";
   import RollModePicker from "#view/components/RollModePicker.svelte";
   import CheckboxGroup from "#view/snippets/CheckboxGroup.svelte";
@@ -60,11 +59,11 @@
   const actor = document;
   const appId = dialog.id;
 
-  const localizedSkill = localize(CONFIG.A5E.skills[skillKey]);
+  const localizedSkill = _loc(CONFIG.A5E.skills[skillKey]);
   const abilities = { none: "A5E.None", ...CONFIG.A5E.abilities };
   const hideExpertiseDice = game.settings.get("a5e", "hideExpertiseDice") as boolean;
 
-  const buttonText = localize("A5E.rollLabels.prompts.abilityCheck", {
+  const buttonText = _loc("A5E.rollLabels.prompts.abilityCheck", {
     ability: localizedSkill,
   });
 

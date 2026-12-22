@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 
 export default function getClassesLabel(item: Item.OfType<'spell'>) {
 	const { classSpellLists } = CONFIG.A5E;
@@ -20,10 +19,10 @@ export default function getClassesLabel(item: Item.OfType<'spell'>) {
 	});
 
 	if (elements.length === 4) {
-		classes.push(localize('A5E.characterClasses.elementalistCustom', { elements: 'All' }));
+		classes.push(_loc('A5E.characterClasses.elementalistCustom', { elements: 'All' }));
 	} else if (elements.length) {
 		classes.push(
-			localize('A5E.characterClasses.elementalistCustom', {
+			_loc('A5E.characterClasses.elementalistCustom', {
 				elements: elements.join(', '),
 			}),
 		);

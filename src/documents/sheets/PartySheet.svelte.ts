@@ -137,7 +137,6 @@ class PartySheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.A
 		);
 
 		await dialog.render({ force: true });
-		// @ts-expect-error
 		const quantity = await dialog.promise;
 		if (!quantity) return;
 

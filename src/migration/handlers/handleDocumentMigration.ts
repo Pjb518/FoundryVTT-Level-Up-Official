@@ -1,5 +1,5 @@
-import { MigrationList } from '../MigrationList';
-import { MigrationRunnerFoundry } from '../runner/foundryRunner';
+import { MigrationList } from '../MigrationList.ts';
+import { MigrationRunnerFoundry } from '../runner/foundryRunner.ts';
 
 export async function handleDocumentMigration(source) {
 	if (!game.user?.isGM) return false;

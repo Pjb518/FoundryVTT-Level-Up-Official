@@ -3,7 +3,6 @@
     import type { ActionComponentType } from "#view/sheets/components/action/data.ts";
 
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import { ActionsManager } from "#managers/ActionsManager.ts";
 
@@ -81,8 +80,8 @@
                         [actionId, action],
                         promptType,
                     ),
-                label: localize("A5E.buttons.addPrompt", {
-                    type: localize(
+                label: _loc("A5E.buttons.addPrompt", {
+                    type: _loc(
                         promptConfig.buttonLabel ?? promptConfig.singleLabel,
                     ),
                 }),

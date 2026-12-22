@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   type Props = {
     checked: boolean;
@@ -24,7 +23,7 @@
   />
 
   <label class="label" for={id}>
-    {localize(label)}
+    {_loc(label)}
   </label>
 </div>
 

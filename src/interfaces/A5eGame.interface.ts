@@ -1,7 +1,7 @@
 // Actor Sheets
 import type ActorSheet from '../apps/ActorSheet';
 import type ItemSheet from '../apps/ItemSheet';
-import type EffectOption from '../documents/activeEffect/EffectOption';
+import type EffectOption from '../documents/activeEffect/EffectOption.ts';
 
 // CompendiumSheets
 // import type DND5ESpellCompendiumSheet from "../apps/DND5ESpellCompendiumSheet";
@@ -16,15 +16,15 @@ import type activateItemMacro from '../macros/activateItemMacro';
 import type createMacro from '../macros/createMacro';
 
 // Managers
-import type { ActionsManager } from '../managers/ActionsManager';
-import type ContainerManager from '../managers/ContainerManager';
-import type ForeignDocumentManager from '../managers/ForeignDocumentManager';
-import type HitDiceManager from '../managers/HitDiceManager';
-import type ItemGrantsManager from '../managers/ItemGrantsManager';
+import type { ActionsManager } from '../managers/ActionsManager.ts';
+import type ContainerManager from '../managers/ContainerManager.ts';
+import type ForeignDocumentManager from '../managers/ForeignDocumentManager.ts';
+import type HitDiceManager from '../managers/HitDiceManager.ts';
+import type ItemGrantsManager from '../managers/ItemGrantsManager.ts';
 import type { ModifierManager } from '../managers/ModifierManager.ts';
-import type { ResourceConsumptionManager } from '../managers/ResourceConsumptionManager';
-import type RestManager from '../managers/RestManager';
-import type { RollPreparationManager } from '../managers/RollPreparationManager';
+import type { ResourceConsumptionManager } from '../managers/ResourceConsumptionManager.ts';
+import type RestManager from '../managers/RestManager.ts';
+import type { RollPreparationManager } from '../managers/RollPreparationManager.ts';
 import type TemplatePreparationManager from '../managers/TemplatePreparationManager';
 
 // Stores

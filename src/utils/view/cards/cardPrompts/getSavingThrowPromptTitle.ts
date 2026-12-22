@@ -1,4 +1,3 @@
-import { localize } from "#utils/localization/localize.ts";
 
 export function getSavingThrowPromptTitle(prompt, actorId) {
   const { abilities } = CONFIG.A5E;
@@ -8,13 +7,13 @@ export function getSavingThrowPromptTitle(prompt, actorId) {
     const actor = fromUuidSync(actorId) as Actor;
 
     if (actor && actor.type !== "character" && actor.permission < 2) {
-      return localize("A5E.RollPromptSavingThrow", {
+      return _loc("A5E.RollPromptSavingThrow", {
         ability: abilities[prompt.ability],
       });
     }
   }
 
-  return localize("A5E.rollLabels.prompts.savingThrowWithDC", {
+  return _loc("A5E.rollLabels.prompts.savingThrowWithDC", {
     ability: abilities[prompt.ability],
     dc: prompt.dc,
   });

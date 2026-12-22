@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -92,8 +91,8 @@
                 <dt class="a5e-dl-box__header">Capacity Type:</dt>
 
                 <dd class="a5e-dl-box__content">
-                    {localize(A5E.capacityTypes[itemStore.capacity.type]) ??
-                        localize("A5E.None")}
+                    {_loc(A5E.capacityTypes[itemStore.capacity.type]) ??
+                        _loc("A5E.None")}
                 </dd>
             </div>
 
@@ -115,8 +114,8 @@
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">Sort Method:</dt>
                 <dd class="a5e-dl-box__content">
-                    {localize(A5E.containerSortMethods[itemStore.containerSortMethod]) ??
-                        localize("A5E.None")}
+                    {_loc(A5E.containerSortMethods[itemStore.containerSortMethod]) ??
+                        _loc("A5E.None")}
                 </dd>
             </div>
 
@@ -124,7 +123,7 @@
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">Sort Direction:</dt>
                     <dd class="a5e-dl-box__content">
-                        {localize(
+                        {_loc(
                             A5E.containerSortDirections[itemStore.containerSortDirection],
                         )}
                     </dd>

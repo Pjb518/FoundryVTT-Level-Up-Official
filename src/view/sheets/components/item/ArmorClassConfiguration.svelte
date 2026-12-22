@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -147,7 +146,7 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.armorClass.formula")}:
+                    {_loc("A5E.armorClass.formula")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
@@ -157,7 +156,7 @@
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.armorClass.maxDex")}:
+                    {_loc("A5E.armorClass.maxDex")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
@@ -167,7 +166,7 @@
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.armorClass.minStr")}:
+                    {_loc("A5E.armorClass.minStr")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
@@ -177,18 +176,18 @@
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.armorClass.mode")}:
+                    {_loc("A5E.armorClass.mode")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {localize(armorModes[itemStore.ac?.mode])}
+                    {_loc(armorModes[itemStore.ac?.mode])}
                 </dd>
             </div>
 
             {#if itemStore.objectType === "armor"}
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.armorClass.grantsDisadvantage")}:
+                        {_loc("A5E.armorClass.grantsDisadvantage")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">
@@ -200,7 +199,7 @@
             {#if !["armor", "shield"].includes(itemStore.objectType)}
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.armorClass.requiresNoShield")}:
+                        {_loc("A5E.armorClass.requiresNoShield")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">
@@ -210,7 +209,7 @@
 
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.armorClass.requiresUnarmored")}:
+                        {_loc("A5E.armorClass.requiresUnarmored")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">

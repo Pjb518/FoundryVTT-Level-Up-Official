@@ -1,22 +1,21 @@
-import { localize } from "#utils/localization/localize.ts";
 
 import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
 
 function getItemName(itemType, subType) {
   if (itemType === "feature") {
-    return localize(CONFIG.A5E.featureTypes[subType]);
+    return _loc(CONFIG.A5E.featureTypes[subType]);
   }
 
   if (itemType === "object") {
-    return localize(CONFIG.A5E.objectTypes[subType]);
+    return _loc(CONFIG.A5E.objectTypes[subType]);
   }
 
   if (itemType === "spell") {
     const spellLevel = Number.parseInt(subType, 10);
-    return localize(spellLevel === 0 ? CONFIG.A5E.spellLevels[0] : "A5E.Spell");
+    return _loc(spellLevel === 0 ? CONFIG.A5E.spellLevels[0] : "A5E.Spell");
   }
 
-  return localize(CONFIG.A5E.itemTypes[itemType]);
+  return _loc(CONFIG.A5E.itemTypes[itemType]);
 }
 
 function createFeature(type) {
@@ -91,8 +90,8 @@ const itemMappings = {
 
 export default async function createItem(actor, itemType, subType) {
   const updateData = {
-    name: localize("A5E.items.new", {
-      type: localize(getItemName(itemType, subType)),
+    name: _loc("A5E.items.new", {
+      type: _loc(getItemName(itemType, subType)),
     }),
     type: itemType,
     system: itemMappings[itemType](subType, { actor }),

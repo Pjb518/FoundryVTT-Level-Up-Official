@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -10,7 +9,7 @@
 
     function prepareShieldProperties() {
         let properties = itemStore.shieldProperties.map(
-            (key: string) => localize(shieldProperties[key]) ?? key,
+            (key: string) => _loc(shieldProperties[key]) ?? key,
         );
 
         properties.sort((a, b) => a.localeCompare(b));
@@ -57,28 +56,28 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.objects.shields.category")}:
+                    {_loc("A5E.objects.shields.category")}:
                 </dt>
                 <dd class="a5e-dl-box__content">
                     {#if itemStore.shieldCategory}
                         {shieldTypes[itemStore.shieldCategory] ??
                             itemStore.shieldCategory}
                     {:else}
-                        {localize("A5E.None")}
+                        {_loc("A5E.None")}
                     {/if}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.objects.shields.properties")}:
+                    {_loc("A5E.objects.shields.properties")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
                     {#if itemStore.shieldProperties?.length}
                         {selectedShieldProperties}
                     {:else}
-                        {localize("A5E.None")}
+                        {_loc("A5E.None")}
                     {/if}
                 </dd>
             </div>

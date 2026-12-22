@@ -1,4 +1,3 @@
-import { localize } from "#utils/localization/localize.ts";
 
 export function prepareCreatureTerrains(actor: any): string[] {
   if (actor.type !== "npc") return [];
@@ -8,6 +7,6 @@ export function prepareCreatureTerrains(actor: any): string[] {
   );
 
   return terrains.map((terrain) =>
-    localize(CONFIG.A5E.terrainTypes[terrain] ?? terrain),
+    _loc(CONFIG.A5E.terrainTypes[terrain] ?? terrain),
   );
 }

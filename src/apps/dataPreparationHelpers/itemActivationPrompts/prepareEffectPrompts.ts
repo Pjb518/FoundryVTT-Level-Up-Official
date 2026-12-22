@@ -1,4 +1,4 @@
-import type { ItemA5e } from '../../../documents/item/item';
+import type { ItemA5e } from '../../../documents/item/item.svelte.ts';
 
 export default function prepareEffectPrompts(item: ItemA5e, actionId: string) {
 	const effectIds = item.actions.get(actionId)!.effects;

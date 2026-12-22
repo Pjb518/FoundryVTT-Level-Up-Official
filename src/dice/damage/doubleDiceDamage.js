@@ -1,4 +1,3 @@
-import { localize } from "#utils/localization/localize.ts";
 
 export default async function doubleDiceDamage(baseRoll) {
   const Terms = foundry.dice.terms;
@@ -9,7 +8,7 @@ export default async function doubleDiceDamage(baseRoll) {
     new Terms.OperatorTerm({ operator: "+" }),
     await new Terms.NumericTerm({
       number: diceDamage,
-      options: { flavor: localize("A5E.CritDamage") },
+      options: { flavor: _loc("A5E.CritDamage") },
     }).evaluate(),
   ];
 

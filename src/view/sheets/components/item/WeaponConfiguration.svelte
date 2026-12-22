@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import getWeaponProperties from "#utils/summaries/getWeaponProperties.ts";
     import getSiegeLabel from "#utils/summaries/getSiegeLabel.ts";
@@ -83,14 +82,14 @@
                 >
                     {#each Object.entries(actorSizes) as [id, label]}
                         <option value={id} selected={id === itemStore.siege.size}>
-                            {localize(label)}
+                            {_loc(label)}
                         </option>
                     {/each}
                 </select>
 
                 {#each [["ac", "A5E.weapons.siege.ac"], ["hp", "A5E.weapons.siege.hp"]] as [key, label]}
                     <label class="a5e-weapon-siege__field">
-                        {localize(label)}
+                        {_loc(label)}
 
                         <input
                             class="a5e-input a5e-input--slim a5e-input--small"
@@ -166,28 +165,28 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.weapons.headings.properties")}:
+                    {_loc("A5E.weapons.headings.properties")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {selectedWeaponProperties || localize("A5E.None")}
+                    {selectedWeaponProperties || _loc("A5E.None")}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.weapons.headings.augments")}:
+                    {_loc("A5E.weapons.headings.augments")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {selectedWeaponAugments || localize("A5E.None")}
+                    {selectedWeaponAugments || _loc("A5E.None")}
                 </dd>
             </div>
 
             {#if siegeLabel}
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.weapons.siege.heading")}:
+                        {_loc("A5E.weapons.siege.heading")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">{siegeLabel}</dd>

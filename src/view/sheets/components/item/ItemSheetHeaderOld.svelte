@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
 
@@ -50,7 +49,7 @@
       class="a5e-item-sheet__item-name"
       type="text"
       value={item.reactive.name}
-      placeholder={localize("A5E.Name")}
+      placeholder={_loc("A5E.Name")}
       onchange={({ currentTarget }) =>
         updateDocumentDataFromField(item, "name", currentTarget.value)}
     />
@@ -61,7 +60,7 @@
           class="a5e-item-sheet__prerequisites-label"
           for="{item.uuid}-prerequisites"
         >
-          {localize("A5E.items.headings.prerequisite")}:
+          {_loc("A5E.items.headings.prerequisite")}:
         </label>
 
         <input
@@ -70,7 +69,7 @@
           type="text"
           name="system.prerequisite"
           value={itemStore.prerequisite}
-          placeholder={localize("A5E.None")}
+          placeholder={_loc("A5E.None")}
           onchange={({ currentTarget }) =>
             updateDocumentDataFromField(item, currentTarget.name, currentTarget.value)}
         />
@@ -87,8 +86,8 @@
         class:a5e-item-sheet-header__button-locked={!isGM}
         disabled={!isGM}
         data-tooltip={itemStore.unidentified
-          ? localize("A5E.buttons.tooltips.unidentified")
-          : localize("A5E.buttons.tooltips.identified")}
+          ? _loc("A5E.buttons.tooltips.unidentified")
+          : _loc("A5E.buttons.tooltips.identified")}
         data-tooltip-direction="UP"
         aria-label="Toggle Mystification"
         onclick={(e) => {
@@ -105,10 +104,10 @@
           class="a5e-button a5e-item-sheet-header__button"
           class:a5e-item-sheet-header__button-active={itemStore.attuned}
           data-tooltip={itemStore.attuned
-            ? localize("A5E.buttons.tooltips.breakAttunement", {
+            ? _loc("A5E.buttons.tooltips.breakAttunement", {
                 item: item.name,
               })
-            : localize("A5E.buttons.tooltips.attune")}
+            : _loc("A5E.buttons.tooltips.attune")}
           data-tooltip-direction="UP"
           aria-label="Toggle Attunement"
           onclick={(e) => {

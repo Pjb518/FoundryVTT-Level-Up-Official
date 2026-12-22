@@ -397,7 +397,6 @@ class A5eEnricherManager {
 		const effect = CONFIG.statusEffects.find((s) => s.id === args.id);
 		const description = effect?.description as unknown as string;
 
-		// @ts-expect-error
 		const icon = effect?.img;
 
 		span.innerHTML = `<img src="${icon}"></i>${label}`;
@@ -497,7 +496,6 @@ class A5eEnricherManager {
 				const rollOptions = this.#getOptions(target, skillOptions);
 
 				for (const selectedToken of selectedTokens) {
-					// @ts-expect-error
 					const { actor }: { actor: ActorA5E | null } = selectedToken;
 					if (!actor) {
 						ui.notifications?.error(`No actor found on given token "${selectedToken.name}"`);
@@ -511,7 +509,6 @@ class A5eEnricherManager {
 			if (dataset.ability) {
 				const rollOptions = this.#getOptions(target, universalOptions);
 				for (const selectedToken of selectedTokens) {
-					// @ts-expect-error
 					const { actor }: { actor: ActorA5E | null } = selectedToken;
 					if (!actor) {
 						ui.notifications?.error(`No actor found on given token "${selectedToken.name}"`);
@@ -534,7 +531,6 @@ class A5eEnricherManager {
 
 			if (dataset.type === 'death') {
 				for (const selectedToken of selectedTokens) {
-					// @ts-expect-error
 					const { actor }: { actor: ActorA5E | null } = selectedToken;
 					if (!actor) {
 						ui.notifications?.error(`No actor found on given token "${selectedToken.name}"`);
@@ -548,7 +544,6 @@ class A5eEnricherManager {
 
 			if (dataset.type === 'concentration') {
 				for (const selectedToken of selectedTokens) {
-					// @ts-expect-error
 					const { actor }: { actor: ActorA5E | null } = selectedToken;
 					if (!actor) {
 						ui.notifications?.error(`No actor found on given token "${selectedToken.name}"`);
@@ -562,7 +557,6 @@ class A5eEnricherManager {
 
 			if (dataset.ability) {
 				for (const selectedToken of selectedTokens) {
-					// @ts-expect-error
 					const { actor }: { actor: ActorA5E | null } = selectedToken;
 					if (!actor) {
 						ui.notifications?.error(`No actor found on given token "${selectedToken.name}"`);
@@ -602,7 +596,6 @@ class A5eEnricherManager {
 		const { id } = this.#getOptions(target, conditionOptions);
 
 		for (const selectedToken of selectedTokens) {
-			// @ts-expect-error
 			const { actor }: { actor: ActorA5E | null } = selectedToken;
 			if (!actor) {
 				ui.notifications?.error(`No actor found on given token "${selectedToken.name}"`);

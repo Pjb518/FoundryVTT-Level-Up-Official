@@ -1,4 +1,3 @@
-import { localize } from "#utils/localization/localize.ts";
 
 export function prepareAlignment(data: any): string[] {
   const alignments = data.system.traits.alignment?.sort((a, b) =>
@@ -6,6 +5,6 @@ export function prepareAlignment(data: any): string[] {
   );
 
   return alignments.map((type) =>
-    localize(CONFIG.A5E.alignments[type] ?? type),
+    _loc(CONFIG.A5E.alignments[type] ?? type),
   );
 }

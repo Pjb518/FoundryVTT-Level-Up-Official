@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import Tag from "#view/snippets/Tag.svelte";
@@ -48,7 +47,7 @@
           save();
         }}
       >
-        {localize("A5E.settings.homebrewAdd")}
+        {_loc("A5E.settings.homebrewAdd")}
       </button>
     </div>
   </FieldWrapper>
@@ -62,7 +61,7 @@
         value={key}
         showIcon
         icon="fa-solid fa-xmark"
-        tooltipText={localize("A5E.settings.homebrewRemove")}
+        tooltipText={_loc("A5E.settings.homebrewRemove")}
         onTagToggle={(key) => onRemove(key)}
       />
     {/each}

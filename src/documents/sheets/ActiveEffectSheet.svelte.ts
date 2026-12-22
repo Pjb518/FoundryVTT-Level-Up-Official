@@ -1,6 +1,5 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 
-import { localize } from '#utils/localization/localize.ts';
 
 import Sheet from '#view/sheets/ActiveEffectSheet.svelte';
 
@@ -15,7 +14,6 @@ export default class ActiveEffectSheetA5e extends SvelteApplicationMixin(
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = ActiveEffectSheetA5e.DEFAULT_OPTIONS.position.width * scale;
 
-		// @ts-expect-error
 		super({
 			document: activeEffect.document,
 			classes: ['a5e-sheet', 'a5e-sheet--effect'],
@@ -31,7 +29,7 @@ export default class ActiveEffectSheetA5e extends SvelteApplicationMixin(
 		this.statusEffectList = {};
 		const effectList = CONFIG.statusEffects
 			.filter((effect) => effect.id)
-			.map((effect) => ({ id: effect.id, label: localize(effect.name) }))
+			.map((effect) => ({ id: effect.id, label: _loc(effect.name) }))
 			.sort((a, b) => (a.label < b.label ? -1 : 1));
 
 		effectList.forEach((effect) => {

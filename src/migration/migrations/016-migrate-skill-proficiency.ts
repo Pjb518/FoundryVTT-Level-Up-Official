@@ -1,4 +1,4 @@
-import { MigrationBase } from '../MigrationBase';
+import { MigrationBase } from '../MigrationBase.ts';
 
 export class Migration016MigrateSkillProficiency extends MigrationBase {
 	static version = 0.016;

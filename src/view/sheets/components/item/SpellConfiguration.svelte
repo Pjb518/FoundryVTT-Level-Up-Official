@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import { objectEntriesNumberKeyConverter } from "#utils/objectEntriesNumberKeyConverter.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
@@ -13,7 +12,7 @@
 
     function preparePsionicDisciplines() {
         const disciplines = itemStore.disciplines.map((discipline: string) =>
-            localize(psionicDisciplines[discipline] ?? discipline),
+            _loc(psionicDisciplines[discipline] ?? discipline),
         );
 
         disciplines.sort((a: string, b: string) => a.localeCompare(b));
@@ -229,7 +228,7 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.spells.level")}:
+                    {_loc("A5E.spells.level")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
@@ -239,32 +238,32 @@
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.spells.schoolPrimary")}:
+                    {_loc("A5E.spells.schoolPrimary")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
                     {spellSchools.primary[itemStore.schools.primary] ||
-                        localize("A5E.None")}
+                        _loc("A5E.None")}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.spells.schoolSecondaryPlural")}:
+                    {_loc("A5E.spells.schoolSecondaryPlural")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {selectedSpellSchools || localize("A5E.None")}
+                    {selectedSpellSchools || _loc("A5E.None")}
                 </dd>
             </div>
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.psionicDisciplines.title")}:
+                    {_loc("A5E.psionicDisciplines.title")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {selectedPsionicDisciplines || localize("A5E.None")}
+                    {selectedPsionicDisciplines || _loc("A5E.None")}
                 </dd>
             </div>
 
@@ -272,18 +271,18 @@
 
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.spells.components.title")}:
+                    {_loc("A5E.spells.components.title")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {selectedSpellComponents || localize("A5E.None")}
+                    {selectedSpellComponents || _loc("A5E.None")}
                 </dd>
             </div>
 
             {#if itemStore.components.material && itemStore.materials}
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.spells.materials")}:
+                        {_loc("A5E.spells.materials")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">
