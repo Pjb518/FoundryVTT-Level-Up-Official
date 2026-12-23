@@ -15,7 +15,9 @@
 		"lint-fix": "npx @biomejs/biome lint --write ./src/",
 		"migrate-module": "node ./build/moduleMigration/migrateModule.mjs",
 		"migrate-packs": "npx tsx ./build/migratePacks.ts",
-		"type-check": "tsc --noEmit"
+		"type-check": "tsc --noEmit",
+		"type-check:new": "node ./build/checkTypes.mjs",
+		"type-check:update": "node ./build/checkTypes.mjs --update"
 	},
 	"imports": {
 		"#build/*": "./build/*",
