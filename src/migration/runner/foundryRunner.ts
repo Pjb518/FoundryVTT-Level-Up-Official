@@ -54,7 +54,7 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 			const updated = await (async () => {
 				try {
 					return 'items' in source
-						? await runner.getUpdatedActor(source, runner.migrations, document.uuid)
+						? await runner.getUpdatedActor(source, runner.migrations)
 						: await runner.getUpdatedItem(source, runner.migrations);
 				} catch {
 					return null;
@@ -257,7 +257,7 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 
 		const updatedActor = await (async () => {
 			try {
-				return await this.getUpdatedActor(baseActor, migrations, actor.uuid);
+				return await this.getUpdatedActor(baseActor, migrations);
 			} catch (error) {
 				// Output the error, since this means a migration threw it
 				if (error instanceof Error) {

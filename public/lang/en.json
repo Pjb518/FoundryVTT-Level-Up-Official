@@ -4,8 +4,7 @@
 			"base": "Effect",
 			"condition": "Condition",
 			"passive": "Passive",
-			"onUse": "On Use",
-			"augmentation": "Augmentation"
+			"onUse": "On Use"
 		},
 		"Actor": {
 			"character": "Player Character",
@@ -974,6 +973,7 @@
 		"webs": "Webs"
 	},
 	"A5E.effects": {
+		"conditionImmune": "{actor} is immune to {condition}.",
 		"riders": {
 			"hint": "Added to the affected creature when this effect is applied, and removed with it.",
 			"conditions": "Conditions",
@@ -1043,6 +1043,26 @@
 			"action": "Action"
 		},
 		"endsWithConcentration": "Ends when concentration ends",
+		"config": "Effect Config",
+		"duration": {
+			"heading": "Effect Duration",
+			"label": "Duration",
+			"expiry": "Expiry Event"
+		},
+		"activeWhen": {
+			"label": "Active When",
+			"hint": "Only objects can be carried, equipped or attuned. Effects on other items are always active.",
+			"always": "Always",
+			"carried": "Carried",
+			"equipped": "Equipped",
+			"attuned": "Attuned"
+		},
+		"minLevel": {
+			"label": "Minimum Level",
+			"source": "Level Source",
+			"character": "Character",
+			"class": "Class"
+		},
 		"uses": {
 			"label": "Uses",
 			"value": "Remaining",
@@ -1234,7 +1254,6 @@
 					"allDistances": "All Movement Distances",
 					"allUnits": "All Movement Units"
 				},
-				"statusConditions": "Status Conditions",
 				"grantsRollMode": {
 					"all": "Roll Mode of Attacks against You",
 					"meleeSpellAttack": "Roll Mode of Melee Spell Attacks against You",

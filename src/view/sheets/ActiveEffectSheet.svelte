@@ -6,9 +6,9 @@
   import EffectSheetHeader from "./components/effect/EffectSheetHeader.svelte";
   import EffectChangesPage from "./pages/effect/EffectChangesPage.svelte";
   import EffectDescriptionPage from "./pages/effect/EffectDescriptionPage.svelte";
-  import EffectRidersPage from "./pages/effect/EffectRidersPage.svelte";
   import EffectLevelsPage from "./pages/effect/EffectLevelsPage.svelte";
   import EffectPropertiesPage from "./pages/effect/EffectPropertiesPage.svelte";
+  import EffectRidersPage from "./pages/effect/EffectRidersPage.svelte";
   import EffectTriggersPage from "./pages/effect/EffectTriggersPage.svelte";
 
   type Props = {
@@ -37,7 +37,6 @@
       label: "A5E.tabs.properties",
       icon: "fa-solid fa-cog",
       component: EffectPropertiesPage,
-      display: effect.type === "onUse",
     },
     {
       name: "effects",

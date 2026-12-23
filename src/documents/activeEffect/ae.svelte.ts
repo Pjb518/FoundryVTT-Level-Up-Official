@@ -184,7 +184,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	// -------------------------------------------------------
 	//  Getters
 	// -------------------------------------------------------
-	/** Returns the uuids of the effects this one rides on. */
+	/** Returns the ids of the effects this one rides on. */
 	get riderOf(): string[] {
 		return (foundry.utils.getProperty(this, 'flags.a5e.riderOf') as string[] | undefined) ?? [];
 	}
@@ -211,24 +211,6 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		if (!parentItem || parentItem?.type !== 'object') return false;
 
 		return parentItem?.system?.equippedState !== CONFIG.A5E.EQUIPPED_STATES.EQUIPPED;
-	}
-
-	getStatuses(): Set<string> {
-		const statuses = new Set<string>();
-		const direct = this.statuses;
-
-		this.system.changes.forEach((change) => {
-			if (change.key !== 'flags.a5e.effects.statusConditions') return;
-			if (foundry.utils.getType(change.value) !== 'Array') return;
-			const values = (change.value as string[]) ?? [];
-			values.forEach((val) => {
-				const statusEffect = game.a5e.ConditionManager?.get(val);
-				if (!statusEffect) return;
-				statuses.add(statusEffect.id);
-			});
-		});
-
-		return statuses.union(direct);
 	}
 
 	// -------------------------------------------------------
@@ -449,11 +431,29 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	// -------------------------------------------------------
 	override async _preCreate(data, options, user) {
 		if (this.parent?.documentName === 'Actor' && this.parent?.isParty()) {
-			const members = this.parent.members;
-			members.forEach((m) => {
+			const conditionId = this.statuses.first()!;
+			const origin = this.system.origin?.effect ?? null;
+
+			// Compares name and origin, since a pending effect has no uuid
+			const isHeld = (effect: any) => {
+				if (effect.type !== this.type) return false;
+				if (this.type === 'condition') return effect.statuses.has(conditionId);
+
+				return effect.name === this.name && (effect.system.origin?.effect ?? null) === origin;
+			};
+
+			this.parent.members.forEach((m) => {
+				if (m.effects.contents.some(isHeld)) return;
 				m.createEmbeddedDocuments('ActiveEffect', [this.toObject()]);
 			});
 			return false;
+		}
+
+		if (this.type === 'condition' && this.parent?.documentName === 'Actor') {
+			const conditionId = this.statuses.first();
+
+			const manager = game.a5e.ConditionManager;
+			if (conditionId && manager.blockIfImmune(this.parent, conditionId)) return false;
 		}
 
 		return super._preCreate(data, options, user);
@@ -478,13 +478,8 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		const { actor, item, action, message } = this.system.origin ?? {};
 		if (!actor) return;
 
-		const actors = new Set<any>(game.actors.contents);
-		for (const token of canvas.scene?.tokens ?? []) {
-			if (token.actor) actors.add(token.actor);
-		}
-
-		for (const candidate of actors) {
-			const ids = candidate.effects
+		const deleteBound = (target: any, effects: any[]) => {
+			const ids = effects
 				.filter((effect) => {
 					if (effect.type !== 'onUse' || !effect.system.endsWithConcentration) return false;
 
@@ -495,7 +490,27 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 				})
 				.map((effect) => effect.id);
 
-			if (ids.length) candidate.deleteEmbeddedDocuments('ActiveEffect', ids);
+			if (ids.length) target.deleteEmbeddedDocuments('ActiveEffect', ids);
+		};
+
+		for (const worldActor of game.actors) deleteBound(worldActor, worldActor.effects.contents);
+
+		for (const scene of game.scenes) {
+			for (const token of scene.tokens as any) {
+				if (token.actorLink) continue;
+
+				// Read source data to avoid building needless synthetic actors
+				const ownIds: string[] = (token._source.delta?.effects ?? [])
+					.filter((effect) => !effect._tombstone)
+					.map((effect) => effect._id);
+
+				const tokenActor = ownIds.length ? token.actor : null;
+				if (!tokenActor) continue;
+
+				// Skip inherited effects, which the world actor pass removes
+				const ownEffects = ownIds.map((id) => tokenActor.effects.get(id)).filter(Boolean);
+				deleteBound(tokenActor, ownEffects);
+			}
 		}
 	}
 
@@ -540,17 +555,10 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		await this.update({ disabled: !this.disabled });
 	}
 
-	/**
-	 *  Transfer effect to another document
-	 */
-	async transferEffect(document, origin: Partial<ActiveEffectA5E.OriginData> = {}) {
-		if (!['Actor', 'ActorDelta', 'Token'].includes(document.documentName)) {
-			ui.notifications.error(
-				`Document of type ${document.documentName} is not supported by this operation.`,
-			);
-		}
-
-		const effectData = foundry.utils.deepClone(this.toObject());
+	/** Builds the data of a copy of this effect to be applied to an actor */
+	getAppliedData(origin: Partial<ActiveEffectA5E.OriginData> = {}) {
+		const effectData = foundry.utils.deepClone(this.toObject()) as any;
+		delete effectData._id;
 		effectData.origin = this.parent.uuid;
 		const overrides = Object.entries(origin).filter(([, value]) => value);
 		effectData.system.origin = { ...this.getOriginData(), ...Object.fromEntries(overrides) };
@@ -573,29 +581,50 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 			if (this.system.uses.max != null) effectData.system.uses.value = this.system.uses.max;
 		}
 
-		// Check if effect already exists
-		const effects =
-			document.documentName === 'Token'
-				? document.actor.effects.contents
-				: document.effects.contents;
+		return effectData;
+	}
 
-		for (const effect of effects) {
-			if (effect.type !== this.type) continue;
+	/** Returns whether the given effect is an applied copy of this one */
+	isCopy(effect: any): boolean {
+		if (effect.type !== this.type) return false;
 
-			// Match on template too, since source data may have been resolved into the copy
-			if (effect.system.origin?.effect === this.uuid || this.equals(effect)) {
-				return this.#overwriteCopy(effect, effectData);
-			}
-		}
+		// Match on template too, since source data may have been resolved into the copy
+		return effect.system.origin?.effect === this.uuid || this.equals(effect);
+	}
 
-		if (document.isParty() || document.actor?.isParty()) {
-			const members = document.members ?? document.actor.members ?? [];
-			await Promise.all(
-				members.map((a) => a.createEmbeddedDocuments('ActiveEffect', [effectData])),
+	/** Finds the copy of this effect that an actor already holds */
+	findCopy(actor: any): any {
+		return actor.effects.contents.find((effect) => this.isCopy(effect));
+	}
+
+	/**
+	 *  Transfer effect to another document
+	 */
+	async transferEffect(document, origin: Partial<ActiveEffectA5E.OriginData> = {}) {
+		if (!['Actor', 'ActorDelta', 'Token'].includes(document.documentName)) {
+			ui.notifications.error(
+				`Document of type ${document.documentName} is not supported by this operation.`,
 			);
-		} else {
-			await document.createEmbeddedDocuments('ActiveEffect', [effectData]);
 		}
+
+		const effectData = this.getAppliedData(origin);
+		const actor =
+			document.documentName === 'Token'
+				? document.actor
+				: document.documentName === 'ActorDelta'
+					? document.syntheticActor
+					: document;
+
+		const targets = actor.isParty() ? actor.members : [actor];
+
+		await Promise.all(
+			targets.map((target) => {
+				const copy = this.findCopy(target);
+				if (copy) return this.#overwriteCopy(copy, effectData);
+
+				return target.createEmbeddedDocuments('ActiveEffect', [effectData]);
+			}),
+		);
 	}
 
 	/** Restarts an applied copy with new data, without creating or removing it */

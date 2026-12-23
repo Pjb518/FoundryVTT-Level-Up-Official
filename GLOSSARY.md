@@ -106,7 +106,7 @@ A leveled **Condition** measuring mental strain.
 ## Effects
 
 **Effect**:
-A temporary or ongoing alteration attached to an **Actor** or item. Every effect is a **Condition**, **Passive Effect**, **On-Use Effect**, **Augmentation** or **Plain Effect**.
+A temporary or ongoing alteration attached to an **Actor** or item. Every effect is a **Condition**, **Passive Effect**, **On-Use Effect** or **Plain Effect**.
 _Avoid_: Buff, debuff
 
 **Plain Effect**:
@@ -117,14 +117,14 @@ _Avoid_: Base effect, actor effect
 A named state defined by the rules, such as prone or doomed. Some have levels.
 _Avoid_: Status
 
+**Condition Immunity**:
+A trait that stops an **Actor** from gaining a **Condition**. It can cover related **Conditions** too, as immunity to blinded covers dazzled. It does not remove one the **Actor** already has.
+
 **Passive Effect**:
 An **Effect** that an item confers on its owner for as long as its requirements hold.
 
 **On-Use Effect**:
 An **Effect** applied when an **Action** is used.
-
-**Augmentation**:
-An **Effect** that modifies another document rather than an **Actor**.
 
 **Rider**:
 A **Condition**, **Effect** or **Object** that comes with an **Effect** and is removed when it is.

@@ -155,6 +155,7 @@ declare module 'fvtt-types/configuration' {
 		'a5e.replaceFatigueAndStrife': boolean;
 		'a5e.showCombatRoundCards': boolean;
 		'a5e.showCombatRoundCardsToPlayers': boolean;
+		'a5e.showEffectsPanel': boolean;
 		'a5e.showFavorPoints': boolean;
 		'a5e.showVRCImplants': boolean;
 		'a5e.simpleRests': boolean;

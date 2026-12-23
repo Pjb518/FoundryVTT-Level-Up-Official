@@ -53,6 +53,7 @@ import { MigrationRunnerFoundry } from '../migration/runner/foundryRunner.ts';
 import prepareDetectionModes from '../pixi/visionModes/prepareDetectionModes.js';
 import { SceneA5E } from '../scene/scene.ts';
 import { TokenDocumentA5E } from '../scene/token/tokenDocument.ts';
+import registerSystemSettings from '../settings.ts';
 import preloadHandlebarsTemplates from '../templates.js';
 import performPreLocalization from '../utils/localization/performLocalization.js';
 
@@ -178,6 +179,12 @@ export default function init() {
 			// openCompendium,
 		},
 	};
+
+	// Create before world documents prepare, which happens ahead of the setup hook
+	registerSystemSettings();
+	const conditionManager = new ConditionManager();
+	conditionManager.init();
+	game.a5e.ConditionManager = conditionManager;
 
 	// Register sheet application classes
 	foundry.documents.collections.Actors.unregisterSheet(

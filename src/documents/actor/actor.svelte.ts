@@ -145,6 +145,11 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 	#subscribe: () => void;
 
+	/** Serializes rider updates, which effect data models run */
+	riderQueue = new foundry.utils.Semaphore(1);
+
+	#conditionQueue = new foundry.utils.Semaphore(1);
+
 	// *****************************************************************************************
 
 	constructor(data, context) {
@@ -572,6 +577,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		// Apply Derived effects after armor class data
 		this.applyActiveEffects('final');
+		this.dropImmuneStatuses();
 		if (this.isCreature()) this.prepareArmorClass();
 
 		// Apply special statuses that changed to active tokens
@@ -586,6 +592,25 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 			// @ts-expect-error
 			for (const token of tokens) token._onApplyStatusEffect(statusId, isActive);
+		}
+	}
+
+	/** Rebuilds statuses without those the actor is immune to */
+	protected dropImmuneStatuses() {
+		const manager = game.a5e.ConditionManager;
+		this.statuses.clear();
+
+		for (const effect of this.allApplicableEffects()) {
+			// Restore from source so a status returns when immunity ends
+			if (effect.type !== 'condition') {
+				effect.statuses.clear();
+				for (const statusId of effect._source.statuses) {
+					if (!manager.isImmune(this, statusId)) effect.statuses.add(statusId);
+				}
+			}
+
+			if (!effect.active) continue;
+			for (const statusId of effect.statuses) this.statuses.add(statusId);
 		}
 	}
 
@@ -649,17 +674,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			bonuses: { components: [], value: 0 },
 		};
 
-		this.#mirrorConditionLevels();
+		this.mirrorConditionLevels();
 
 		// Call Sub Methods
 		if (this.type === 'character') this.prepareCharBaseData();
 		if (this.type === 'npc') this.prepareNPCBaseData();
 	}
 
-	/** Copies condition effect levels into the legacy `system.attributes` values. */
-	#mirrorConditionLevels(this: Creature) {
-		const conditions = game.a5e?.ConditionManager?.conditions;
-		if (!conditions) return;
+	/** Mirrors condition levels into `system.attributes`, runs in the base constructor so not `#` */
+	mirrorConditionLevels(this: Creature) {
+		const conditions = game.a5e.ConditionManager.conditions;
 
 		for (const id of CONFIG.A5E.conditionLevelAttributes) {
 			const condition = conditions.get(id);
@@ -1923,9 +1947,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			}
 
 			if (phase === 'initial') {
-				const statuses = effect.getStatuses();
-				for (const statusId of statuses) this.statuses.add(statusId);
-				effect.statuses = statuses;
+				for (const statusId of effect.statuses) this.statuses.add(statusId);
 			}
 		}
 
@@ -3692,6 +3714,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	async setConditionLevel(
 		statusId: string,
 		level: number,
+		options: { updates?: Record<string, unknown> } = {},
+	): Promise<ActiveEffect.Implementation | false | undefined> {
+		return this.#conditionQueue.add(() =>
+			this.#applyConditionLevel(statusId, level, options),
+		) as any;
+	}
+
+	async #applyConditionLevel(
+		statusId: string,
+		level: number,
 		{ updates = {} }: { updates?: Record<string, unknown> } = {},
 	): Promise<ActiveEffect.Implementation | false | undefined> {
 		const manager = game.a5e.ConditionManager;
@@ -3715,10 +3747,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const effect = await ActiveEffect.implementation.fromStatusEffect(statusId);
 		effect.updateSource({ 'system.level.value': next, ...updates } as any);
 
-		// Another call may have created it while the source was built
-		const created = find();
-		if (created) return (created.system as any).setLevel(next, updates);
-
 		return ActiveEffect.implementation.create(effect, { parent: this, keepId: true }) as any;
 	}
 
@@ -3735,13 +3763,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			throw new Error(`Invalid condition ID "${statusId}" provided to Actor#changeConditionLevel`);
 		}
 
-		const current = (this as Creature).getConditionLevel(statusId);
-		const max = manager.getMaxLevel(statusId) ?? Infinity;
+		// Reads inside the queue so concurrent changes add up
+		return this.#conditionQueue.add(async () => {
+			const current = (this as Creature).getConditionLevel(statusId);
+			const max = manager.getMaxLevel(statusId) ?? Infinity;
 
-		if (delta > 0 && current >= max) return undefined;
-		if (delta < 0 && current <= 0) return undefined;
+			if (delta > 0 && current >= max) return undefined;
+			if (delta < 0 && current <= 0) return undefined;
 
-		return this.setConditionLevel(statusId, current + delta, options);
+			return this.#applyConditionLevel(statusId, current + delta, options);
+		});
 	}
 
 	/** ================================================================= */

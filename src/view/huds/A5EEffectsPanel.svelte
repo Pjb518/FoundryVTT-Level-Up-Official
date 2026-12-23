@@ -155,7 +155,7 @@
 					{_id}
 					{name}
 					conditionId={statuses.first()}
-					linked={fromUuidSync(riderOf[0])?.name ?? null}
+					linked={actor.effects.get(riderOf[0])?.name ?? null}
 					--icon-size={effects.length > maxIconsPerColumn
 						? iconSize[0]
 						: iconSize[1]}

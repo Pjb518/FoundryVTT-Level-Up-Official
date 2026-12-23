@@ -116,7 +116,11 @@ class RestManager {
 		// If supply is not consumed add one level of fatigue.
 		if ((!consumeSupply || !this.#actor.totalSupply) && !ignoreSupply) {
 			this.#updates.actor['system.attributes.fatigue'] = Math.min(fatigue + 1, 7);
-			this.#summary.push('Gained 1 level of fatigue.');
+
+			if (!game.a5e.ConditionManager.isImmune(this.#actor, 'fatigue')) {
+				this.#summary.push('Gained 1 level of fatigue.');
+			}
+
 			return;
 		}
 

@@ -1,20 +1,24 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import Checkbox from "#view/snippets/Checkbox.svelte";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import RadioGroup from "#view/snippets/RadioGroup.svelte";
   import Section from "#view/snippets/Section.svelte";
 
-  // start
+  // Converts a cleared number input to null
+  function toNumber(value: string): number | null {
+    return value === "" ? null : Number(value);
+  }
 
-  // value = number
-  // units = string
-  // expiry = string
-  // expired = boolean
+  function update(path: string, value: unknown) {
+    // @ts-expect-error
+    effect.update({ [path]: value });
+  }
+
   let effect: ActiveEffect.Implementation = getContext("effect");
   let effectStore = $derived(effect.reactive.system);
-  let duration = $derived(effect.reactive.duration);
+  // Copies source data, since prepared durations turn null into Infinity
+  let duration = $derived({ ...effect.reactive._source.duration });
 
   let durationFromAction = $derived(
     effect.type === "onUse" && effectStore.durationSource === "action",
@@ -22,11 +26,15 @@
 
   const { A5E } = CONFIG;
   const localize = (key: string) => game.i18n.localize(key);
+
+  const expiryEvents = Object.entries(ActiveEffect.EXPIRY_EVENTS)
+    .map(([value, label]) => [value, localize(label as string)])
+    .sort((a, b) => a[1].localeCompare(b[1]));
 </script>
 
 <div class="a5e-page-wrapper a5e-page-wrapper--scrollable">
   {#if effect.type === "onUse"}
-    <Section heading="Effect Config">
+    <Section heading="A5E.effects.config">
       <FieldWrapper>
         <Checkbox
           label="A5E.effects.default"
@@ -104,41 +112,78 @@
     </Section>
   {/if}
 
-  <!-- Effect Start Summary -->
-  <!-- Effect Duration -->
-  <!-- Expiry Event -->
-
-  <Section heading="Effect Duration" --a5e-section-body-gap="0.5rem">
-    <!-- Effect Start Summary -->
-    <FieldWrapper --a5e-field-wrapper-direction="row">
-      <input
-        class="a5e-input a5e-input--slim a5e-input--small"
-        type="number"
-        disabled={durationFromAction}
-        value={duration.value ?? 0}
-        onchange={({ currentTarget }) => {
-          updateDocumentDataFromField(
-            effect,
-            "duration.value",
-            Number(currentTarget.value),
-          );
-        }}
+  {#if effect.type === "passive"}
+    <Section heading="A5E.effects.config" --a5e-section-body-gap="0.5rem">
+      <RadioGroup
+        heading="A5E.effects.activeWhen.label"
+        hint="A5E.effects.activeWhen.hint"
+        allowDeselect={false}
+        options={Object.entries(A5E.effectActiveWhen)}
+        selected={effectStore.activeWhen}
+        onUpdateSelection={(value) => update("system.activeWhen", value)}
       />
 
-      <select
-        class="a5e-input a5e-input--slim a5e-input--fit"
-        disabled={durationFromAction}
-        onchange={({ currentTarget }) =>
-          updateDocumentDataFromField(effect, "duration.units", currentTarget.value)}
-      >
-        {#each CONST.ACTIVE_EFFECT_DURATION_UNITS.toReversed() as value}
-          <option {value} selected={duration.units === value}>
-            {value.capitalize()}
-          </option>
-        {/each}
-      </select>
-    </FieldWrapper>
+      <FieldWrapper heading="A5E.effects.minLevel.label">
+        <input
+          class="a5e-input a5e-input--slim a5e-input--small"
+          type="number"
+          min="1"
+          value={effectStore.minLevel?.value ?? ""}
+          onchange={({ currentTarget }) =>
+            update("system.minLevel.value", toNumber(currentTarget.value))}
+        />
+      </FieldWrapper>
 
-    <!-- TODO: Add expiry event -->
-  </Section>
+      <RadioGroup
+        heading="A5E.effects.minLevel.source"
+        allowDeselect={false}
+        options={Object.entries(A5E.effectMinLevelSource)}
+        selected={effectStore.minLevel?.source}
+        onUpdateSelection={(value) => update("system.minLevel.source", value)}
+      />
+    </Section>
+  {:else}
+    <Section heading="A5E.effects.duration.heading" --a5e-section-body-gap="0.5rem">
+      <FieldWrapper
+        heading="A5E.effects.duration.label"
+        --a5e-field-wrapper-direction="row"
+      >
+        <input
+          class="a5e-input a5e-input--slim a5e-input--small"
+          type="number"
+          min="0"
+          disabled={durationFromAction}
+          value={duration.value ?? ""}
+          onchange={({ currentTarget }) =>
+            update("duration.value", toNumber(currentTarget.value))}
+        />
+
+        <select
+          class="a5e-input a5e-input--slim a5e-input--fit"
+          disabled={durationFromAction}
+          value={duration.units}
+          onchange={({ currentTarget }) => update("duration.units", currentTarget.value)}
+        >
+          {#each CONST.ACTIVE_EFFECT_DURATION_UNITS.toReversed() as value}
+            <option {value}>{localize(`EFFECT.DURATION.UNITS.${value}`)}</option>
+          {/each}
+        </select>
+      </FieldWrapper>
+
+      <FieldWrapper heading="A5E.effects.duration.expiry">
+        <select
+          class="a5e-input a5e-input--slim a5e-input--fit"
+          value={duration.expiry ?? ""}
+          onchange={({ currentTarget }) =>
+            update("duration.expiry", currentTarget.value || null)}
+        >
+          <option value=""></option>
+
+          {#each expiryEvents as [value, label]}
+            <option {value}>{label}</option>
+          {/each}
+        </select>
+      </FieldWrapper>
+    </Section>
+  {/if}
 </div>

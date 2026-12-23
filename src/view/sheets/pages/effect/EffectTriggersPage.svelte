@@ -60,7 +60,10 @@
   let triggers: any[] = $derived(effect.reactive.system.triggers ?? []);
 
   const { A5E } = CONFIG;
-  const events = entries(A5E.effectTriggerEvents);
+  const events = entries(A5E.effectTriggerEvents).filter(
+    ([key]) => effect.type !== "passive" || !["apply", "remove"].includes(key),
+  );
+
   const actions = entries(A5E.effectTriggerActions);
   const abilities = entries(A5E.abilities);
   const damageTypes = entries(A5E.damageTypes);

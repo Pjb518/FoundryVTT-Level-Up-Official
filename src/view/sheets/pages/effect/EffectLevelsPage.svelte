@@ -41,7 +41,9 @@
   );
 
   let selected: number | null = $state(null);
-  let current = $derived(selected !== null && levels.includes(selected) ? selected : (levels[0] ?? null));
+  let current = $derived(
+    selected !== null && levels.includes(selected) ? selected : (levels[0] ?? null),
+  );
 </script>
 
 <div class="a5e-page-wrapper a5e-page-wrapper--scrollable">
@@ -49,7 +51,8 @@
     <FieldWrapper --a5e-field-wrapper-direction="row">
       <select
         class="a5e-input a5e-input--slim a5e-input--fit"
-        onchange={({ currentTarget }) => update({ "system.level.levelType": currentTarget.value })}
+        onchange={({ currentTarget }) =>
+          update({ "system.level.levelType": currentTarget.value })}
       >
         {#each Object.entries(LEVEL_TYPES) as [value, label]}
           <option {value} selected={level.levelType === value}>{label}</option>
@@ -63,8 +66,11 @@
         aria-label="Current level"
         disabled={level.levelType === "none"}
         value={level.value}
-        onchange={({ currentTarget }) =>
-          update({ "system.level.value": Number(currentTarget.value) })}
+        onchange={async ({ currentTarget }) => {
+          await update({ "system.level.value": Number(currentTarget.value) });
+          // Restore the input when the update is blocked
+          currentTarget.value = String((effect.system as any).level.value);
+        }}
       />
 
       /
@@ -79,7 +85,8 @@
         value={level.max ?? ""}
         onchange={({ currentTarget }) =>
           update({
-            "system.level.max": currentTarget.value === "" ? null : Number(currentTarget.value),
+            "system.level.max":
+              currentTarget.value === "" ? null : Number(currentTarget.value),
           })}
       />
     </FieldWrapper>

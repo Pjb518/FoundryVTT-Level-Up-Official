@@ -12,11 +12,11 @@ export default function registerEffectLocalizationConfig() {
 		'flags.a5e.effects.bonuses.attacks': 'A5E.effects.keys.bonuses.attacks',
 		'flags.a5e.effects.bonuses.damage': 'A5E.effects.keys.bonuses.damage',
 		'flags.a5e.effects.bonuses.healing': 'A5E.effects.keys.bonuses.healing',
-    'flags.a5e.effects.bonuses.hitDice': 'A5E.effects.keys.bonuses.hitDice',
+		'flags.a5e.effects.bonuses.hitDice': 'A5E.effects.keys.bonuses.hitDice',
 		'flags.a5e.effects.bonuses.initiative': 'A5E.effects.keys.bonuses.initiative',
 		'flags.a5e.effects.bonuses.skills': 'A5E.effects.keys.bonuses.skill',
 		'flags.a5e.effects.conditionResistances': 'A5E.effects.keys.flags.conditionResistances',
-		'flags.a5e.effects.conditionImmunities.all':'A5E.effects.keys.flags.conditionImmunities.all',
+		'flags.a5e.effects.conditionImmunities.all': 'A5E.effects.keys.flags.conditionImmunities.all',
 		'flags.a5e.effects.damageImmunities.all': 'A5E.effects.keys.flags.damageImmunities.all',
 		'flags.a5e.effects.damageResistances.all': 'A5E.effects.keys.flags.damageResistances.all',
 		'flags.a5e.effects.damageVulnerabilities.all':
@@ -24,12 +24,10 @@ export default function registerEffectLocalizationConfig() {
 		'flags.a5e.effects.movement.allDistances': 'A5E.effects.keys.flags.movement.allDistances',
 		'flags.a5e.effects.movement.allUnits': 'A5E.effects.keys.flags.movement.allUnits',
 		'flags.a5e.effects.expertiseDie': 'A5E.effects.keys.flags.expertiseDie',
-		'flags.a5e.effects.statusConditions': 'A5E.effects.keys.flags.statusConditions',
 		'flags.a5e.effects.expertiseDice.all': 'A5E.effects.keys.flags.expertiseDice.all',
 		'flags.a5e.effects.expertiseDice.allChecks': 'A5E.effects.keys.flags.expertiseDice.allChecks',
 		'flags.a5e.effects.expertiseDice.allSaves': 'A5E.effects.keys.flags.expertiseDice.allSaves',
-		'flags.a5e.effects.expertiseDice.attack.all':
-			'A5E.effects.keys.flags.expertiseDice.attack.all',
+		'flags.a5e.effects.expertiseDice.attack.all': 'A5E.effects.keys.flags.expertiseDice.attack.all',
 		'flags.a5e.effects.grants.rollMode.attack.all': 'A5E.effects.keys.flags.grantsRollMode.all',
 		'flags.a5e.effects.rollMode.abilityCheck.all':
 			'A5E.effects.keys.flags.rollMode.abilityChecks.all',

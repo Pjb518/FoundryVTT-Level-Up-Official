@@ -1,7 +1,7 @@
 import { ActionsManager } from '#managers/ActionsManager.ts';
 
 type Options = {
-	effectType?: 'onUse' | 'passive' | 'augmentation' | 'inactive';
+	effectType?: 'onUse' | 'passive' | 'inactive';
 	actionId?: string;
 };
 
@@ -17,9 +17,8 @@ export async function createEffect(
 		origin: document.uuid,
 	} as Record<string, unknown>;
 
-	// Passive effects can only live on items; effects created on an actor are 'base'
-	if (effectType === 'augmentation') updateData.type = 'augmentation';
-	else updateData.type = document.documentName === 'Item' ? 'passive' : 'base';
+	// Passive effects can only live on items.
+	updateData.type = document.documentName === 'Item' ? 'passive' : 'base';
 
 	if (document.documentName === 'Item') {
 		updateData.transfer = false;

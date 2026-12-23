@@ -113,6 +113,18 @@ export default function registerActiveEffectConfig() {
 		action: 'A5E.effects.durationSource.action',
 	};
 
+	const effectActiveWhen = {
+		always: 'A5E.effects.activeWhen.always',
+		carried: 'A5E.effects.activeWhen.carried',
+		equipped: 'A5E.effects.activeWhen.equipped',
+		attuned: 'A5E.effects.activeWhen.attuned',
+	};
+
+	const effectMinLevelSource = {
+		character: 'A5E.effects.minLevel.character',
+		class: 'A5E.effects.minLevel.class',
+	};
+
 	const effectTriggerActions: Record<
 		string,
 		{
@@ -250,6 +262,8 @@ export default function registerActiveEffectConfig() {
 		effectDurationTypes,
 		effectApplyTo,
 		effectDurationSource,
+		effectActiveWhen,
+		effectMinLevelSource,
 		effectTriggerActions,
 		effectTriggerEvents,
 		effectDurationUnits,

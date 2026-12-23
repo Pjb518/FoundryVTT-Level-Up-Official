@@ -1,3 +1,5 @@
+import isConditionImmune from '#utils/isConditionImmune.ts';
+
 class ConditionManager {
 	#conditions = new Map<string, Condition>();
 
@@ -87,6 +89,24 @@ class ConditionManager {
 		);
 
 		return Object.fromEntries(sorted.map((c) => [c.id, c.name]));
+	}
+
+	/** Checks whether the actor is immune to gaining the condition */
+	isImmune(actor: Actor, conditionId: string): boolean {
+		const traits = (actor as any).system?.traits ?? {};
+		const coveredBy = this.#conditions.get(conditionId)?.system.coveredBy;
+
+		return isConditionImmune(conditionId, traits, coveredBy);
+	}
+
+	/** Warns and returns true when immunity blocks the condition. */
+	blockIfImmune(actor: Actor, conditionId: string): boolean {
+		if (!this.isImmune(actor, conditionId)) return false;
+
+		const condition = _loc(this.#conditions.get(conditionId)?.name ?? conditionId);
+		ui.notifications?.warn(_loc('A5E.effects.conditionImmune', { actor: actor.name, condition }));
+
+		return true;
 	}
 
 	/** Returns the effect an actor has for a condition, if any. */

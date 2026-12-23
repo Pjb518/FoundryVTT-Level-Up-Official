@@ -58,8 +58,9 @@ class EffectTriggerManager {
 
 	/** Runs on the client that created or deleted the effect. */
 	static async dispatchEffectEvent(event: EffectEvent, effect: any): Promise<void> {
-		const actor = effect.parent instanceof Actor ? effect.parent : effect.parent?.parent;
-		if (!(actor instanceof Actor)) return;
+		// Skips templates on items and passive effects
+		const actor = effect.parent;
+		if (!(actor instanceof Actor) || effect.type === 'passive') return;
 
 		// Skips effects created disabled or suppressed
 		if (event === 'apply' && !effect.active) return;

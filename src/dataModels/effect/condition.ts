@@ -3,6 +3,11 @@ import { A5EBaseData, changeField } from './base.ts';
 import fields = foundry.data.fields;
 
 const conditionSchema = () => ({
+	/** Lists other immunities that also cover this condition */
+	coveredBy: new fields.SchemaField({
+		conditions: new fields.SetField(new fields.StringField({ required: true, blank: false })),
+		damageTypes: new fields.SetField(new fields.StringField({ required: true, blank: false })),
+	}),
 	level: new fields.SchemaField({
 		value: new fields.NumberField({
 			required: true,
@@ -63,6 +68,23 @@ class A5EConditionData extends A5EBaseData<
 		}
 	}
 
+	/** Stops level increases while the actor is immune. */
+	protected override async _preUpdate(
+		changes: any,
+		options: any,
+		user: User.Stored,
+	): Promise<boolean | undefined> {
+		if ((await super._preUpdate(changes, options, user)) === false) return false;
+
+		const effect = this.parent as ActiveEffect.Implementation;
+		const actor = effect.parent;
+		const conditionId = effect.statuses.first();
+		if (!(actor instanceof Actor) || !conditionId) return;
+		if (!(changes.system?.level?.value > this.level.value)) return;
+
+		if (game.a5e.ConditionManager.blockIfImmune(actor as any, conditionId)) return false;
+	}
+
 	get hasLevels(): boolean {
 		return this.level.levelType !== 'none';
 	}
@@ -111,7 +133,7 @@ class A5EConditionData extends A5EBaseData<
 			Object.entries(this.level.levelChanges).map(([level, changes]) => {
 				const next = this._resolveChanges(changes as any[], rollData);
 
-        if (next) resolved = true;
+				if (next) resolved = true;
 				return [level, next ?? changes];
 			}),
 		);

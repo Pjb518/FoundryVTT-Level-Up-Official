@@ -160,7 +160,10 @@ class A5EBaseData<
 
 	protected override _onDelete(options: any, userId: string) {
 		super._onDelete(options, userId);
-		if (game.user?.id === userId) this.#removeRiders();
+
+		// Queues removal, since effects deleted together can share a rider
+		if (game.user?.id === userId)
+			this.#getRiderTarget()?.riderQueue.add(() => this.#removeRiders());
 	}
 
 	/** Returns the actor that receives riders, or null when this effect can't have them */
@@ -180,12 +183,13 @@ class A5EBaseData<
 		const depth = (options?.a5eRiderDepth ?? 0) + 1;
 		if (depth > 5) return;
 
-		const hostUuid = this.parent.uuid as string;
-		const origin = { ...this.origin, effect: hostUuid };
+		// Uses ids, which survive imports and copies
+		const hostId = this.parent.id as string;
+		const origin = { ...this.origin, effect: this.parent.uuid as string };
 		const { conditions, effects, items } = this.riders;
 
 		for (const statusId of conditions) {
-			await this.#addRiderCondition(actor, statusId, origin, hostUuid);
+			await actor.riderQueue.add(() => this.#addRiderCondition(actor, statusId, origin, hostId));
 		}
 
 		const effectData: any[] = [];
@@ -206,7 +210,7 @@ class A5EBaseData<
 			const data = effect.toObject() as any;
 			delete data._id;
 			data.system.origin = origin;
-			foundry.utils.setProperty(data, 'flags.a5e.riderOf', [hostUuid]);
+			foundry.utils.setProperty(data, 'flags.a5e.riderOf', [hostId]);
 
 			effectData.push(data);
 		}
@@ -228,7 +232,7 @@ class A5EBaseData<
 			}
 
 			const data = game.items!.fromCompendium(item as any) as any;
-			foundry.utils.setProperty(data, 'flags.a5e.riderOf', [hostUuid]);
+			foundry.utils.setProperty(data, 'flags.a5e.riderOf', [hostId]);
 
 			itemData.push(data);
 		}
@@ -243,7 +247,7 @@ class A5EBaseData<
 		actor: Actor.Implementation,
 		statusId: string,
 		origin: Record<string, unknown>,
-		hostUuid: string,
+		hostId: string,
 	) {
 		const manager = game.a5e.ConditionManager;
 		const condition = manager.conditions.get(statusId);
@@ -257,7 +261,7 @@ class A5EBaseData<
 		const existing = actor.effects.get(condition._id);
 
 		if (!existing) {
-			const updates = { 'system.origin': origin, 'flags.a5e.riderOf': [hostUuid] };
+			const updates = { 'system.origin': origin, 'flags.a5e.riderOf': [hostId] };
 
 			if (leveled) await (actor as any).changeConditionLevel(statusId, 1, { updates });
 			else await (actor as any).toggleStatusEffect(statusId, { active: true, updates });
@@ -272,9 +276,7 @@ class A5EBaseData<
 
 		if (leveled && !(await (actor as any).changeConditionLevel(statusId, 1))) return;
 
-		await A5EBaseData.#setHosts(actor.effects.get(condition._id), [
-			...new Set([...hosts, hostUuid]),
-		]);
+		await A5EBaseData.#setHosts(actor.effects.get(condition._id), [...new Set([...hosts, hostId])]);
 	}
 
 	/** Removes this effect from its riders, deleting those no other effect carries */
@@ -282,13 +284,13 @@ class A5EBaseData<
 		const actor = this.#getRiderTarget();
 		if (!actor) return;
 
-		const hostUuid = this.parent.uuid as string;
-		const isRider = (doc: any) => A5EBaseData.#getHosts(doc).includes(hostUuid);
+		const hostId = this.parent.id as string;
+		const isRider = (doc: any) => A5EBaseData.#getHosts(doc).includes(hostId);
 
 		const effectIds: string[] = [];
 
 		for (const effect of actor.effects.filter(isRider)) {
-			const remaining = A5EBaseData.#getHosts(effect).filter((uuid) => uuid !== hostUuid);
+			const remaining = A5EBaseData.#getHosts(effect).filter((id) => id !== hostId);
 			const status = effect.statuses.first();
 
 			if (effect.type === 'condition' && (effect.system as any).hasLevels && status) {
@@ -345,12 +347,12 @@ class A5EBaseData<
 		return resolved ? result : null;
 	}
 
-	/** Reads the uuids of the effects a document rides on. */
+	/** Reads the ids of the effects a document rides on. */
 	static #getHosts(doc: any): string[] {
 		return doc.getFlag('a5e', 'riderOf') ?? [];
 	}
 
-	/** Writes the uuids of the effects a document rides on. */
+	/** Writes the ids of the effects a document rides on. */
 	static async #setHosts(doc: any, hosts: string[]) {
 		await doc?.update({ 'flags.a5e.riderOf': hosts });
 	}

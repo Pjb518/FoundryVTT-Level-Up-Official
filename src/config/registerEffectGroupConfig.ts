@@ -92,7 +92,7 @@ export default function registerEffectGroupConfig() {
 				'flags.a5e.effects.bonuses.attacks',
 				'flags.a5e.effects.bonuses.damage',
 				'flags.a5e.effects.bonuses.healing',
-        'flags.a5e.effects.bonuses.hitDice',
+				'flags.a5e.effects.bonuses.hitDice',
 				'flags.a5e.effects.bonuses.skills',
 				'system.bonuses.abilities.check',
 				'system.bonuses.abilities.save',
@@ -106,7 +106,6 @@ export default function registerEffectGroupConfig() {
 		conditions: {
 			label: 'A5E.effects.groups.conditions',
 			items: [
-				'flags.a5e.effects.statusConditions',
 				'system.attributes.corruption',
 				'system.attributes.fatigue',
 				'system.attributes.inebriated',

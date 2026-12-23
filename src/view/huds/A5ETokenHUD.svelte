@@ -37,7 +37,17 @@
     7: "#e00006",
   };
 
-  let conditionImmunities = $derived(actorData?.traits?.conditionImmunities ?? []);
+  // Lock only immune conditions the actor lacks
+  let lockedIds = $derived.by(() => {
+    const actor = HUD?.object?.actor?.reactive;
+    const ids = statusEffects.map(({ id }) => id);
+
+    return new Set(
+      ids.filter(
+        (id) => actor && !actor.statuses.has(id) && ConditionManager.isImmune(actor, id),
+      ),
+    );
+  });
 
   let conditionsFlowDirection = game.settings.get("a5e", "conditionFlowDirection");
 
@@ -58,14 +68,14 @@
       type="button"
       class="condition-container {effect.cssClass}"
       class:linked
-      class:locked={conditionImmunities.includes(effect.id)}
+      class:locked={lockedIds.has(effect.id)}
       class:corruption-counter={effect.id === "corruption" && corruption > 0}
       class:fatigue-counter={effect.id === "fatigue" && fatigue > 0}
       class:inebriated-counter={effect.id === "inebriated" && inebriated > 0}
       class:strife-counter={effect.id === "strife" && strife > 0}
       title={effect.title ?? ""}
       data-status-id={effect.id}
-      disabled={conditionImmunities.includes(effect.id) || linked}
+      disabled={linked}
       onclick={(e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -199,7 +209,8 @@
       box-shadow: none;
     }
 
-    &:disabled {
+    &:disabled,
+    &.locked {
       img,
       h3 {
         cursor: not-allowed;
