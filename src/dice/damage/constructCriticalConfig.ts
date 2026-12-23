@@ -34,7 +34,6 @@ const maxDamagePlusRoll = {
 // } as DamageRoll.CritConfiguration;
 
 export function constructCriticalConfig(): DamageRoll.CritConfiguration {
-	// @ts-expect-error
 	const mode = game.settings.get('a5e', 'critCalculationMode') as string;
 
 	if (mode === 'doubleAllDamage') return doubleAllDamage;

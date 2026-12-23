@@ -808,7 +808,6 @@ class ActorGrantsManager extends Map<string, Grant> {
 				const removals = new Set(values);
 				const profs = new Set((foundry.utils.getProperty(this.actor, propKey) as string[]) ?? []);
 
-				// @ts-expect-error
 				updates[propKey] = [...profs.difference(removals)];
 			});
 
@@ -852,7 +851,6 @@ class ActorGrantsManager extends Map<string, Grant> {
 							(foundry.utils.getProperty(this.actor, key) as string[]) ??
 							[],
 					);
-					// @ts-expect-error
 					updates[key] = [...current.difference(removals)];
 				});
 
@@ -866,7 +864,6 @@ class ActorGrantsManager extends Map<string, Grant> {
 
 			const removals: Set<string> = new Set(grant.applied.selected);
 
-			// @ts-expect-error
 			updates[`system.skills.${skill}.specialties`] = [...existing.difference(removals)];
 
 			return updates;
@@ -913,12 +910,10 @@ class ActorGrantsManager extends Map<string, Grant> {
 					updates['system.traits.damageImmunities'] = [...immunities];
 				}
 
-				// @ts-expect-error
 				updates[propertyKey] = [...traits.difference(removals)];
 
 				// Other
 			} else {
-				// @ts-expect-error
 				updates[propertyKey] = [...traits.difference(removals)];
 			}
 

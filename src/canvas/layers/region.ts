@@ -32,7 +32,6 @@ export class RegionLayerA5E extends RLayer {
 		if (isAura) {
 			const auraData = foundry.utils.deepClone(data);
 			const token = canvas?.scene?.tokens
-				// @ts-expect-error
 				.filter((t) => t.actor?.id === data.flags?.a5e?.actorId)
 				.at(0);
 
@@ -168,7 +167,6 @@ export class RegionLayerA5E extends RLayer {
 			canvas.tokens.quadtree
 				?.getObjects(new PIXI.Rectangle(x, y, 0, 0))
 				.values()
-				// @ts-expect-error
 				.filter((t) => t.actor?.isCreature())
 				.toArray() ?? [];
 

@@ -856,8 +856,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 						: null,
 				unidentifiedDescription:
 					(action?.descriptionOutputs?.includes('item') ?? true)
-						? // @ts-expect-error
-							await foundry.applications.ux.TextEditor.enrichHTML(
+						? await foundry.applications.ux.TextEditor.enrichHTML(
 								this.system.unidentifiedDescription,
 								{
 									secrets: this.isOwner,
