@@ -14,92 +14,23 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {
-			"9VNfsJrF5OFOmL44": {
-				"name": "Charm Person",
-				"activation": {
-					"cost": 1,
-					"type": "action",
-					"reactionTrigger": ""
-				},
-				"consumers": {
-					"PyPfaKlhPht1fKzM": {
-						"type": "itemUses",
-						"default": true,
-						"quantity": 1,
-						"label": ""
-					}
-				},
-				"rolls": {},
-				"prompts": {
-					"pvX82eum3zUAY8rx": {
-						"ability": "wis",
-						"onSave": "Negates effect",
-						"saveDC": {
-							"type": "spellcasting",
-							"bonus": ""
-						},
-						"type": "savingThrow",
-						"default": true,
-						"label": ""
-					},
-					"QThaA0QZtap4PR4N": {
-						"type": "effect",
-						"default": true,
-						"effectId": "m8ZI2ALQ9jH4sptL",
-						"label": "Charm Person"
-					}
-				},
-				"uses": {
-					"value": 0,
-					"max": "",
-					"per": "",
-					"recharge": {
-						"formula": "1d6",
-						"threshold": 6
-					}
-				},
-				"duration": {
-					"unit": "hour",
-					"value": "1"
-				},
-				"ranges": {
-					"D03zfzZhGAKBLTsK": {
-						"range": "short"
-					}
-				},
-				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
-				},
-				"target": {
-					"quantity": 0,
-					"type": "creature",
-					"scaling": {}
-				},
-				"img": "icons/magic/control/control-influence-puppet.webp",
-				"description": "<p>You only require line of sight to the target (not line of effect) and it has advantage on its saving throw to resist the spell if you or your companions are fighting it. Until the spell ends, the target is charmed by you and friendly towards you.</p><p>The spell ends if you or your companions do anything harmful towards the target. The target knows it was charmed by you when the spell ends.</p><p><strong><em>Cast at Higher Levels.</em></strong> For each slot level above 1st, you affect one additional target that is within 30 feet of other targets.</p>",
-				"descriptionOutputs": [
-					"action"
-				],
-				"id": "",
-				"default": false,
-				"effects": [],
-				"macro": ""
-			}
-		},
+		"actions": {},
 		"description": "<p>Vampires have some measure of natural charm, and you are no exception. You gain proficiency in Persuasion, or an expertise die if you were already proficient. Additionally, once per long rest you may cast the spell @UUID[Compendium.a5e.a5e-spells.Item.zf1kpjwhg9fabe01]{Charm Person} without the use of verbal components. Intelligence, Wisdom, or Charisma is your spellcasting modifier for this spell, whichever is highest.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "bloodyHeretics",
 		"uses": {
-			"value": 1,
-			"max": "1",
-			"per": "longRest",
+			"value": 0,
+			"max": "",
+			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -110,7 +41,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "cR8Hz7wuVh1QiBM3",
 				"label": "Courtly Charm",
 				"keys": {
 					"base": [
@@ -131,7 +61,59 @@
 						],
 						"options": []
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"isExpertise": false
+			},
+			"WZqrdEOMszBzRE9t": {
+				"id": "WZqrdEOMszBzRE9t",
+				"label": "",
+				"name": "Courtly Charm",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.zf1kpjwhg9fabe01"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": true,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "longRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			}
 		},
@@ -147,21 +129,25 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.13",
-		"createdTime": 1761511161269,
-		"modifiedTime": 1761511161269,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797088926358,
+		"modifiedTime": 1797088954420,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "yi7e4MXB0xSrfU44"
 }

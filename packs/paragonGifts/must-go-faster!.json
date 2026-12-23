@@ -16,8 +16,81 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
-		"description": "<p>You can Dash or Sprint for a number of minutes equal to your proficiency bonus without incurring exhaustion. Once you do, you can&rsquo;t do so again until you complete a short or long rest.</p>",
+		"actions": {
+			"P57uYahbZyBxpxU3": {
+				"name": "Must Go Faster!",
+				"consumers": {
+					"Cxh1r13S2eU5AXrq": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "minute",
+					"value": "@prof",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
+		"description": "<p>You can @UUID[Compendium.a5e.a5e-interactions.Item.JzsYBHWtsPQT3dHh]{Dash} or @UUID[Compendium.a5e.a5e-interactions.Item.G3AZgPRJuCzNAi8v]{Sprint} for a number of minutes equal to your proficiency bonus without incurring exhaustion. Once you do, you can’t do so again until you complete a short or long rest.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "moarComplete",
@@ -27,6 +100,11 @@
 			"per": "shortRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -36,16 +114,30 @@
 		"prerequisite": "Goblin",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"_id": "bco2o4ihduk7efie",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797089124415,
+		"modifiedTime": 1797089192328,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "bco2o4ihduk7efie"
 }

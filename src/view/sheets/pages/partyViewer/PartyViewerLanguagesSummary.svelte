@@ -1,5 +1,4 @@
 <script>
-    import { localize } from "#utils/localization/localize.ts";
 
     let { actor, propData = {} } = $props();
 
@@ -19,6 +18,6 @@
     {#if knownLanguages}
         {knownLanguages}
     {:else}
-        {localize("A5E.None")}
+        {_loc("A5E.None")}
     {/if}
 </span>

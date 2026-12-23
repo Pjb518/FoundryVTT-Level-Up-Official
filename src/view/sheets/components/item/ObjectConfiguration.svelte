@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
 
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -159,7 +158,7 @@
           updateDocumentDataFromField(item, "system.weight", Number(currentTarget.value))}
       />
 
-      <span class="weight-unit">{localize("A5E.objects.weightLbs")}</span>
+      <span class="weight-unit">{_loc("A5E.objects.weightLbs")}</span>
 
       <Checkbox
         label="A5E.objects.bulky"
@@ -272,16 +271,16 @@
     <dl class="a5e-dl-box">
       <div class="a5e-dl-box__section">
         <dt class="a5e-dl-box__header">
-          {localize("A5E.objects.typePrompt")}:
+          {_loc("A5E.objects.typePrompt")}:
         </dt>
 
         <dd class="a5e-dl-box__content">
-          {A5E.objectTypes[itemStore.objectType] ?? localize("A5E.None")}
+          {A5E.objectTypes[itemStore.objectType] ?? _loc("A5E.None")}
         </dd>
       </div>
 
       <div class="a5e-dl-box__section">
-        <dt class="a5e-dl-box__header">{localize("A5E.objects.rarity")}:</dt>
+        <dt class="a5e-dl-box__header">{_loc("A5E.objects.rarity")}:</dt>
 
         <dd class="a5e-dl-box__content">
           {A5E.itemRarity[itemStore.rarity] ?? itemStore.rarity}
@@ -291,7 +290,7 @@
       {#if showVRCTechLevel}
         <div class="a5e-dl-box__section">
           <dt class="a5e-dl-box__header">
-            {localize("A5E.objects.technologyLevel")}:
+            {_loc("A5E.objects.technologyLevel")}:
           </dt>
 
           <dd class="a5e-dl-box__content">
@@ -302,18 +301,18 @@
 
       <div class="a5e-dl-box__section">
         <dt class="a5e-dl-box__header">
-          {localize("A5E.attunement.headings.attunement")}
+          {_loc("A5E.attunement.headings.attunement")}
         </dt>
 
         <dd class="a5e-dl-box__content">
           {#if itemStore.requiresAttunement}
-            {localize("A5E.attunement.headings.required")}: ({localize(
+            {_loc("A5E.attunement.headings.required")}: ({_loc(
               itemStore.attuned
                 ? "A5E.attunement.headings.attuned"
                 : "A5E.attunement.headings.not",
             )})
           {:else}
-            {localize("A5E.attunement.headings.notRequired")}
+            {_loc("A5E.attunement.headings.notRequired")}
           {/if}
         </dd>
       </div>
@@ -321,7 +320,7 @@
       {#if itemStore.attunementHint !== ""}
         <div class="a5e-dl-box__section">
           <dt class="a5e-dl-box__header">
-            {localize("A5E.attunement.headings.hint")}:
+            {_loc("A5E.attunement.headings.hint")}:
           </dt>
 
           <dd class="a5e-dl-box__content">
@@ -333,22 +332,22 @@
       <hr class="a5e-rule" />
 
       <div class="a5e-dl-box__section">
-        <dt class="a5e-dl-box__header">{localize("A5E.objects.weight")}:</dt>
+        <dt class="a5e-dl-box__header">{_loc("A5E.objects.weight")}:</dt>
 
         <dd class="a5e-dl-box__content">
           {itemStore.weight}
-          {localize("A5E.objects.weightLbs")}
+          {_loc("A5E.objects.weightLbs")}
 
           {#if itemStore.bulky}
             <span class="a5e-dl-box__content--bulky">
-              {localize("A5E.objects.bulky")}
+              {_loc("A5E.objects.bulky")}
             </span>
           {/if}
         </dd>
       </div>
 
       <div class="a5e-dl-box__section">
-        <dt class="a5e-dl-box__header">{localize("A5E.ItemQuantity")}:</dt>
+        <dt class="a5e-dl-box__header">{_loc("A5E.ItemQuantity")}:</dt>
 
         <dd class="a5e-dl-box__content">
           {itemStore.quantity || 0}
@@ -356,25 +355,25 @@
       </div>
 
       <div class="a5e-dl-box__section">
-        <dt class="a5e-dl-box__header">{localize("A5E.objects.price")}:</dt>
+        <dt class="a5e-dl-box__header">{_loc("A5E.objects.price")}:</dt>
 
         <dd class="a5e-dl-box__content">
           {itemStore.price.value
             ? `${itemStore.price.value} ${itemStore.price.denomination}`
             : itemStore.price.special.length
               ? itemStore.price.special
-              : localize("A5E.None")}
+              : _loc("A5E.None")}
         </dd>
       </div>
 
       {#if itemStore.craftingComponents !== ""}
         <div class="a5e-dl-box__section">
           <dt class="a5e-dl-box__header">
-            {localize("A5E.objects.craftingComponents")}:
+            {_loc("A5E.objects.craftingComponents")}:
           </dt>
 
           <dd class="a5e-dl-box__content">
-            {itemStore.craftingComponents ?? localize("A5E.None")}
+            {itemStore.craftingComponents ?? _loc("A5E.None")}
           </dd>
         </div>
       {/if}

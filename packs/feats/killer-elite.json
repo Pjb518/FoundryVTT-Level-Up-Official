@@ -34,7 +34,8 @@
 				},
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
@@ -44,7 +45,6 @@
 						"default": true,
 						"resource": "exertion",
 						"quantity": -1,
-						"restore": false,
 						"label": "",
 						"resourceSlug": ""
 					}
@@ -54,7 +54,12 @@
 				"rolls": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
 					"type": "",
 					"heard": false,
 					"otherText": "",
@@ -66,8 +71,24 @@
 					"per": "",
 					"recharge": {
 						"formula": "",
-						"threshold": 0
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
 					}
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			}
 		},
@@ -87,7 +108,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"class": "",
@@ -100,7 +126,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "mke7hL7gE0d6L0hT",
 				"label": "Ability Score Increase",
 				"bonus": "1",
 				"context": {
@@ -121,7 +146,7 @@
 				},
 				"img": "",
 				"id": "mke7hL7gE0d6L0hT",
-				"name": "Ability Score Increase",
+				"name": "Killer Elite",
 				"type": "ability",
 				"config": {
 					"abilities": {
@@ -131,7 +156,7 @@
 							"dex",
 							"con"
 						],
-						"total": 0
+						"total": 1
 					},
 					"bonus": "1",
 					"context": {
@@ -141,6 +166,15 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"ChJKty92o6LqWiuv": {
@@ -148,7 +182,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "ChJKty92o6LqWiuv",
 				"label": "Exotic Weapon Proficiency",
 				"keys": {
 					"base": [],
@@ -185,7 +218,17 @@
 							}
 						]
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"43meRAwZDxXvOn05": {
@@ -193,7 +236,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "43meRAwZDxXvOn05",
 				"label": "Combat Traditions",
 				"keys": {
 					"base": [],
@@ -272,7 +314,17 @@
 							}
 						]
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"9nXPvLm4bMYUewO2": {
@@ -280,7 +332,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "9nXPvLm4bMYUewO2",
 				"label": "Exertion Bonus",
 				"bonus": "1",
 				"img": "",
@@ -293,6 +344,15 @@
 					"exertionType": "bonus",
 					"bonus": "1",
 					"poolType": "none"
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "exertion",
+					"exertionType": "",
+					"bonusId": ""
 				}
 			}
 		},
@@ -308,21 +368,21 @@
 		],
 		"featType": "third",
 		"synergy": "Battle Master",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"hidden": false
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "13.351",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.1.7",
-		"createdTime": 1776271371743,
-		"modifiedTime": 1776271619807,
-		"lastModifiedBy": "xGHZVfC6qnAgOB1d"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091190672,
+		"modifiedTime": 1797107775777,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "gCZPQzNExestelnK"
 }

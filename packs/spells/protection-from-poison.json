@@ -4,7 +4,6 @@
 	"img": "icons/magic/defensive/shield-barrier-flaming-diamond-acid.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/defensive/shield-barrier-flaming-diamond-acid.webp",
 			"origin": "Item.vjye1ciunsmk099b",
 			"flags": {
 				"a5e": {
@@ -18,21 +17,21 @@
 			"_id": "qPau3CSpppzHRDbG",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 3600,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 3600,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>The target has advantage on saving throws against being poisoned and resistance to poison damage.</p><p>Additionally, if the target is poisoned, you negate one poison affecting it. If more than one poison affects the target, you negate one poison you know is present (otherwise you negate one at random).</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797355452085,
+				"modifiedTime": 1797355452085,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -40,12 +39,27 @@
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
-						"value": "[\"poison\"]",
+						"value": [
+							"poison"
+						],
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -60,34 +74,79 @@
 				},
 				"duration": {
 					"unit": "hour",
-					"value": "1"
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"048PTFRhI7KkvgkT": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"iGOb0A94E77w4cPf": {
 						"mode": "variable",
 						"spellLevel": 2,
 						"points": 3,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {},
 				"effects": [
 					"qPau3CSpppzHRDbG"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>The target has advantage on saving throws against being poisoned and resistance to poison damage.</p><p>Additionally, if the target is poisoned, you negate one poison affecting it. If more than one poison affects the target, you negate one poison you know is present (otherwise you negate one at random).</p>",
@@ -100,7 +159,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -132,17 +196,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "vjye1ciunsmk099b",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797355452085,
+		"modifiedTime": 1797886776933,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "vjye1ciunsmk099b"
 }

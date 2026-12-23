@@ -4,7 +4,6 @@
 	"img": "icons/magic/symbols/rune-sigil-rough-white-teal.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/symbols/rune-sigil-rough-white-teal.webp",
 			"origin": "Item.w431uss5pcnropb4",
 			"flags": {
 				"a5e": {
@@ -18,21 +17,21 @@
 			"_id": "FhmCm5plIWOsuM2G",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797694597156,
+				"modifiedTime": 1797694597156,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -40,21 +39,34 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.rollMode.attack.all",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.rollMode.abilityCheck.all",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/symbols/rune-sigil-rough-white-teal.webp",
 			"origin": "Item.w431uss5pcnropb4",
 			"flags": {
 				"a5e": {
@@ -68,13 +80,10 @@
 			"_id": "Qwyegf8YgPuFgdhE",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -82,9 +91,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797694597156,
+				"modifiedTime": 1797694597156,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -92,15 +104,29 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"confused\"]",
+						"value": [
+							"confused"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/symbols/rune-sigil-rough-white-teal.webp",
 			"origin": "Item.w431uss5pcnropb4",
 			"flags": {
 				"a5e": {
@@ -114,13 +140,10 @@
 			"_id": "SPbQBUOVc31SWThp",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>While frightened, a creature drops whatever it is holding and must move at least 30 feet away from the glyph on each of its turns.</p>",
 			"statuses": [
@@ -128,9 +151,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797694597156,
+				"modifiedTime": 1797694597156,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -138,15 +164,29 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
+						"value": [
+							"frightened"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/symbols/rune-sigil-rough-white-teal.webp",
 			"origin": "Item.w431uss5pcnropb4",
 			"flags": {
 				"a5e": {
@@ -160,30 +200,41 @@
 			"_id": "rvRY7MRxgkXiCMdd",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>While despairing, a creature can’t attack or target any creature with harmful features, spells, traits, or other magical effects.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797694597156,
+				"modifiedTime": 1797694597156,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
 				"effectType": "onUse",
-				"changes": []
-			}
+				"changes": [],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/symbols/rune-sigil-rough-white-teal.webp",
 			"origin": "Item.w431uss5pcnropb4",
 			"flags": {
 				"a5e": {
@@ -197,13 +248,10 @@
 			"_id": "LHiujdHARaUna92n",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -211,9 +259,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797694597156,
+				"modifiedTime": 1797694597156,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -221,15 +272,29 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"incapacitated\"]",
+						"value": [
+							"incapacitated"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/symbols/rune-sigil-rough-white-teal.webp",
 			"origin": "Item.w431uss5pcnropb4",
 			"flags": {
 				"a5e": {
@@ -243,13 +308,10 @@
 			"_id": "RXej9oPVgCcfdJtG",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 600,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 600,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -257,9 +319,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797694597156,
+				"modifiedTime": 1797694597156,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -267,15 +332,29 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"unconscious\"]",
+						"value": [
+							"unconscious"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		},
 		{
-			"icon": "icons/magic/symbols/rune-sigil-rough-white-teal.webp",
 			"origin": "Item.w431uss5pcnropb4",
 			"flags": {
 				"a5e": {
@@ -289,13 +368,10 @@
 			"_id": "IJAlwYPT9vkWDRRm",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [
@@ -303,9 +379,12 @@
 			],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797694597156,
+				"modifiedTime": 1797694597156,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -313,19 +392,34 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"stunned\"]",
+						"value": [
+							"stunned"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"showIcon": 2,
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"sort": 0
 		}
 	],
 	"flags": {},
 	"system": {
 		"actions": {
 			"ZIOLDoJKbSNv6DZ2": {
-				"name": "Cast Spell",
+				"name": "Symbol",
 				"activation": {
 					"cost": 1,
 					"type": "minute",
@@ -333,34 +427,68 @@
 				},
 				"duration": {
 					"unit": "permanent",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"wTax0tlchQ6EyNgo": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false,
-					"quantity": 1
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "object"
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "One object or a surface no larger than 10 feet in diameter",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"rolls": {
 					"Jr0JUXWyxbh3aPXq": {
 						"canCrit": false,
 						"damageType": "necrotic",
 						"formula": "10d10",
-						"name": "",
-						"type": "damage"
+						"type": "damage",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"default": true,
+						"label": ""
 					},
 					"MGZPJvtTEuebaxL9": {
 						"ability": "str",
-						"type": "abilityCheck"
+						"type": "abilityCheck",
+						"bonus": "",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
@@ -368,7 +496,10 @@
 						"mode": "variable",
 						"spellLevel": 7,
 						"points": 10,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -379,11 +510,39 @@
 						"ability": "none",
 						"label": "Find glyph"
 					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
 				}
 			},
 			"1yKoixEbGgZYMHTE": {
 				"name": "Death",
-				"activation": {},
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
 				"consumers": {},
 				"rolls": {
 					"q3wegyt270nVFlg0": {
@@ -391,7 +550,21 @@
 						"default": true,
 						"canCrit": false,
 						"formula": "10d10",
-						"damageType": "necrotic"
+						"damageType": "necrotic",
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": ""
 					}
 				},
 				"prompts": {
@@ -400,9 +573,11 @@
 						"default": true,
 						"ability": "con",
 						"saveDC": {
-							"type": "spellcasting"
+							"type": "spellcasting",
+							"bonus": ""
 						},
-						"onSave": "Half damage"
+						"onSave": "Half damage",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -411,25 +586,61 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": 10
+					"value": "10",
+					"concentration": false
 				},
 				"area": {
 					"shape": "circle",
 					"quantity": 1,
 					"radius": 60,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			},
 			"GKAsxkUb7zAnl3YV": {
 				"name": "Discord",
 				"activation": {
 					"type": "",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -439,9 +650,11 @@
 						"default": true,
 						"ability": "con",
 						"saveDC": {
-							"type": "spellcasting"
+							"type": "spellcasting",
+							"bonus": ""
 						},
-						"onSave": ""
+						"onSave": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -450,28 +663,63 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": 10
+					"value": "10",
+					"concentration": false
 				},
 				"area": {
 					"shape": "circle",
 					"quantity": 1,
 					"radius": 60,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"effects": [
 					"FhmCm5plIWOsuM2G"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			},
 			"icj3CPGghtZr2YEu": {
 				"name": "Confused",
 				"activation": {
 					"type": "",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -481,9 +729,11 @@
 						"default": true,
 						"ability": "int",
 						"saveDC": {
-							"type": "spellcasting"
+							"type": "spellcasting",
+							"bonus": ""
 						},
-						"onSave": ""
+						"onSave": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -492,28 +742,63 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": 10
+					"value": "10",
+					"concentration": false
 				},
 				"area": {
 					"shape": "circle",
 					"quantity": 1,
 					"radius": 60,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"effects": [
 					"Qwyegf8YgPuFgdhE"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			},
 			"dyvJagBgZrrFkvCH": {
 				"name": "Fear",
 				"activation": {
 					"type": "",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -523,9 +808,11 @@
 						"default": true,
 						"ability": "wis",
 						"saveDC": {
-							"type": "spellcasting"
+							"type": "spellcasting",
+							"bonus": ""
 						},
-						"onSave": ""
+						"onSave": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -534,28 +821,63 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": 10
+					"value": "10",
+					"concentration": false
 				},
 				"area": {
 					"shape": "circle",
 					"quantity": 1,
 					"radius": 60,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"effects": [
 					"SPbQBUOVc31SWThp"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			},
 			"tPBmIttZwG1vK4sE": {
 				"name": "Hopelessness",
 				"activation": {
 					"type": "",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -565,9 +887,11 @@
 						"default": true,
 						"ability": "cha",
 						"saveDC": {
-							"type": "spellcasting"
+							"type": "spellcasting",
+							"bonus": ""
 						},
-						"onSave": ""
+						"onSave": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -576,28 +900,63 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": 10
+					"value": "10",
+					"concentration": false
 				},
 				"area": {
 					"shape": "circle",
 					"quantity": 1,
 					"radius": 60,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"effects": [
 					"rvRY7MRxgkXiCMdd"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			},
 			"QyIkGnQdAZtJ4vCu": {
 				"name": "Pain",
 				"activation": {
 					"type": "",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -607,9 +966,11 @@
 						"default": true,
 						"ability": "con",
 						"saveDC": {
-							"type": "spellcasting"
+							"type": "spellcasting",
+							"bonus": ""
 						},
-						"onSave": ""
+						"onSave": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -618,28 +979,63 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": 10
+					"value": "10",
+					"concentration": false
 				},
 				"area": {
 					"shape": "circle",
 					"quantity": 1,
 					"radius": 60,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"effects": [
 					"LHiujdHARaUna92n"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			},
 			"uni1QPqHl8o1YIms": {
 				"name": "Sleep",
 				"activation": {
 					"type": "",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -649,9 +1045,11 @@
 						"default": true,
 						"ability": "wis",
 						"saveDC": {
-							"type": "spellcasting"
+							"type": "spellcasting",
+							"bonus": ""
 						},
-						"onSave": ""
+						"onSave": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -660,28 +1058,63 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": 10
+					"value": "10",
+					"concentration": false
 				},
 				"area": {
 					"shape": "circle",
 					"quantity": 1,
 					"radius": 60,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"effects": [
 					"RXej9oPVgCcfdJtG"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			},
 			"yAQ90ymCfNFAzS6r": {
 				"name": "Stunning",
 				"activation": {
 					"type": "",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {},
 				"rolls": {},
@@ -691,9 +1124,11 @@
 						"default": true,
 						"ability": "wis",
 						"saveDC": {
-							"type": "spellcasting"
+							"type": "spellcasting",
+							"bonus": ""
 						},
-						"onSave": ""
+						"onSave": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -702,22 +1137,56 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "minute",
-					"value": 10
+					"value": "10",
+					"concentration": false
 				},
 				"area": {
 					"shape": "circle",
 					"quantity": 1,
 					"radius": 60,
-					"placeTemplate": true
+					"length": 0,
+					"height": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"effects": [
 					"IJAlwYPT9vkWDRRm"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			}
 		},
 		"description": "<p>You inscribe a potent glyph on the target, setting a magical trap for your enemies. If the glyph is moved more than 10 feet from its original position, or if it comes within 20 feet of another glyph that you have cast, the spell ends. Finding the Tiny glyph requires an Investigation check against your spell save DC.</p><p>Describe the actions a creature must perform to trigger the spell, such as approaching within a certain distance, opening or touching the object the glyph is inscribed on, or seeing or reading the glyph. The creature must have a clear path to the glyph to trigger it. You can specify certain creatures which don't trigger the spell, such as those with a certain appearance or those who speak a certain phrase. Once the glyph is triggered, the spell ends.</p><p>When triggered, the glyph sheds dim light in a 60-foot radius for 10 minutes, after which the spell ends. Each creature within the sphere's area is targeted by the glyph, as are creatures that enter the sphere for the first time on a turn.</p><p>When you cast the spell, choose one of the following effects.</p><p><strong>Death:</strong> Creatures in the area make a Constitution saving throw, taking 10d10 necrotic damage on a failed save, or half as much on a successful save.</p><p><strong>Discord:</strong> Creatures in the area make a Constitution saving throw or bicker and argue with other creatures for 1 minute. While bickering, a creature cannot meaningfully communicate and it has disadvantage on attack rolls and ability checks.</p><p><strong>Confused:</strong> Creatures in the area make an Intelligence saving throw or become confused for 1 minute.</p><p><strong>Fear:</strong> Creatures in the area make a Wisdom saving throw or are frightened for 1 minute.&nbsp;While frightened, a creature drops whatever it is holding and must move at least 30 feet away from the glyph on each of its turns.</p><p><strong>Hopelessness:</strong> Creatures in the area make a Charisma saving throw or become overwhelmed with despair for 1 minute. While despairing, a creature can't attack or target any creature with harmful features, spells, traits, or other magical effects.</p><p><strong>Pain:</strong> Creatures in the area make a Constitution saving throw or become incapacitated for 1 minute.</p><p><strong>Sleep:</strong> Creatures in the area make a Wisdom saving throw or fall unconscious for 10 minutes.&nbsp;A sleeping creature awakens if it takes damage or an action is used to wake it.</p><p><strong>Stunning:</strong> Creatures in the area make a Wisdom saving throw or become stunned for 1 minute.</p>",
@@ -730,7 +1199,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -760,17 +1234,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "w431uss5pcnropb4",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797694597156,
+		"modifiedTime": 1797886776925,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "w431uss5pcnropb4"
 }

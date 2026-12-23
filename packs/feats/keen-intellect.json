@@ -26,6 +26,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -37,18 +42,21 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "TRd44gr6OK2uxtCs",
 				"label": "Keen Intellect",
 				"bonus": "1",
 				"abilities": {
 					"options": [
 						"int"
-					]
+					],
+					"base": [],
+					"total": 0
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"id": "TRd44gr6OK2uxtCs",
 				"name": "Keen Intellect",
@@ -56,18 +64,29 @@
 				"type": "ability",
 				"config": {
 					"abilities": {
-						"base": [],
-						"options": [
+						"base": [
 							"int"
 						],
+						"options": [],
 						"total": 0
 					},
 					"bonus": "1",
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
@@ -83,20 +102,26 @@
 			}
 		},
 		"class": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"int"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"folder": null,
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.10",
-		"createdTime": 1746553778321,
-		"modifiedTime": 1746553793894,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091164375,
+		"modifiedTime": 1797107775778,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "crhll0wf9qn3z1k8"
 }

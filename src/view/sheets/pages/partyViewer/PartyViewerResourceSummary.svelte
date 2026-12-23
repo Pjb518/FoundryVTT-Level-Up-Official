@@ -1,5 +1,4 @@
 <script>
-    import { localize } from "#utils/localization/localize.ts";
 
     function hasArtifactCharges(actor) {
         return actorData?.system?.spellResources?.artifactCharges?.max;
@@ -137,7 +136,7 @@
                         {:else}
                             <i
                                 class="a5e-party-viewer__resources__cross icon fa-solid fa-xmark"
-                                data-tooltip="{actor.name} has no spell slots of {localize(
+                                data-tooltip="{actor.name} has no spell slots of {_loc(
                                     spellLevels[level],
                                 ).toLowerCase()}."
                                 data-tooltip-direction="UP"

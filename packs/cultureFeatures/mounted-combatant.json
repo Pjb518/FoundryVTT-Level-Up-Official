@@ -22,11 +22,16 @@
 		"secretDescription": "",
 		"source": "moarComplete",
 		"uses": {
-			"value": 1,
-			"max": "1",
-			"per": "shortRest",
+			"value": 0,
+			"max": "",
+			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -38,16 +43,6 @@
 				"level": 1,
 				"optional": false,
 				"label": "Mounted Combatant",
-				"traits": {
-					"base": [
-						"shield"
-					],
-					"options": [],
-					"total": 0,
-					"traitType": "armorTypes"
-				},
-				"_id": "W7iurS7S4jUTQXM3",
-				"default": true,
 				"img": "",
 				"keys": {
 					"base": [
@@ -64,71 +59,110 @@
 				"config": {
 					"keys": {
 						"base": [
-							"armor:shield"
+							"armor:shield",
+							"weapon:battleaxe",
+							"weapon:shortbow"
 						],
 						"options": []
 					},
-					"isExpertise": false
-				}
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"isExpertise": false
 			},
-			"9KyIY3mgea8dcEQ6": {
-				"grantType": "proficiency",
-				"level": 1,
-				"optional": false,
-				"label": "Mounted Combatant",
-				"traits": {
-					"base": [],
-					"options": [
-						"battleaxe",
-						"shortbow"
-					],
-					"total": 0,
-					"traitType": "weapons"
-				},
-				"keys": {
-					"base": [],
-					"options": [
-						"battleaxe",
-						"shortbow"
-					],
-					"total": 0
-				},
-				"proficiencyType": "weapon",
-				"id": "9KyIY3mgea8dcEQ6",
+			"dt92qt0DkWjnyMLn": {
+				"id": "dt92qt0DkWjnyMLn",
+				"label": "",
 				"name": "Mounted Combatant",
 				"img": "",
+				"flags": {},
+				"level": 1,
 				"levelType": "character",
-				"type": "proficiency",
+				"optional": false,
+				"restriction": "",
+				"type": "maneuver",
+				"grantType": "maneuver",
 				"config": {
-					"keys": {
+					"selectionType": "pool",
+					"maneuvers": {
 						"base": [],
-						"options": [
-							{
-								"count": 1,
-								"candidates": [
-									"weapon:battleaxe",
-									"weapon:shortbow"
-								]
-							}
-						]
+						"options": [],
+						"total": 1
 					},
-					"isExpertise": false
+					"pool": {
+						"count": 1,
+						"filters": {
+							"maneuverDegrees": {
+								"inclusive": [
+									"1"
+								],
+								"inclusiveMode": 0,
+								"exclusive": [],
+								"exclusiveMode": 0
+							},
+							"maneuverTraditions": {
+								"inclusive": [
+									"spiritedSteed"
+								],
+								"inclusiveMode": 0,
+								"exclusive": [],
+								"exclusiveMode": 0
+							}
+						}
+					},
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"exertionAmount": null,
+						"recover": "shortRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			}
 		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"_id": "loeiww8of3lbeull",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797024022040,
+		"modifiedTime": 1797024338350,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "loeiww8of3lbeull"
 }

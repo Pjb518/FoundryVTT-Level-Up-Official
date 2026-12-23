@@ -1,5 +1,4 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
-import { localize } from '#utils/localization/localize.ts';
 import SystemSettingsComponent from '#view/settings/SystemSettings.svelte';
 import { settings } from './settings.ts';
 
@@ -19,7 +18,7 @@ export class SystemSettings extends SvelteApplicationMixin(foundry.applications.
 			id: 'a5e-system-settings',
 			classes: ['a5e-sheet', 'a5e-sheet--settings'],
 			position: { width: 650, height: 'auto' },
-			window: { title: localize('A5E.settings.title') },
+			window: { title: _loc('A5E.settings.title') },
 		});
 
 		this.populateSettings();
@@ -65,7 +64,7 @@ export class SystemSettings extends SvelteApplicationMixin(foundry.applications.
 		});
 	}
 
-	submit(results) {
+	override submit(results) {
 		this.#resolvePromise(results);
 
 		if (results.reload) {

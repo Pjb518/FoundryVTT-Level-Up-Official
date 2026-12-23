@@ -335,7 +335,6 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		);
 
 		await dialog.render({ force: true });
-		// @ts-expect-error
 		const quantity = await dialog.promise;
 		if (!quantity) return;
 

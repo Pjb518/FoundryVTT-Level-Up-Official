@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import type ClassResourceManager from "#managers/ClassResourceManager.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 

@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
 
@@ -57,7 +56,7 @@
       <!-- Momentum -->
       <li class="a5e-vehicle-tracker">
         <span class="a5e-vehicle-tracker__label">
-          {localize("A5E.vehicle.momentum")}
+          {_loc("A5E.vehicle.momentum")}
         </span>
 
         <button
@@ -65,7 +64,7 @@
           class="a5e-vehicle-tracker__button"
           class:a5e-vehicle-tracker__button--active={system.momentum}
           class:disable-pointer-events={!actor.isOwner}
-          aria-label={localize("A5E.vehicle.momentum")}
+          aria-label={_loc("A5E.vehicle.momentum")}
           aria-pressed={system.momentum}
           onclick={() =>
             updateDocumentDataFromField(actor, "system.momentum", !system.momentum)}
@@ -77,7 +76,7 @@
       <!-- Collision -->
       <li class="a5e-vehicle-tracker">
         <span class="a5e-vehicle-tracker__label">
-          {localize("A5E.vehicle.collision.button")}
+          {_loc("A5E.vehicle.collision.button")}
         </span>
 
         {#if sheetIsLocked()}
@@ -86,7 +85,7 @@
             class="a5e-vehicle-tracker__button"
             class:a5e-vehicle-tracker__button--disabled={!system.momentum}
             class:disable-pointer-events={!actor.isOwner}
-            aria-label={localize("A5E.vehicle.collision.roll")}
+            aria-label={_loc("A5E.vehicle.collision.roll")}
             aria-disabled={!system.momentum}
             data-tooltip={system.momentum
               ? "A5E.vehicle.collision.roll"
@@ -101,7 +100,7 @@
             type="button"
             class="a5e-vehicle-tracker__button"
             class:disable-pointer-events={!actor.isOwner}
-            aria-label={localize("A5E.vehicle.collision.configure")}
+            aria-label={_loc("A5E.vehicle.collision.configure")}
             data-tooltip="A5E.vehicle.collision.configure"
             data-tooltip-direction="DOWN"
             onclick={() => actor.configureCollision()}

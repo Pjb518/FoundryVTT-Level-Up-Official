@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   import AbilityBonusConfigDialog from "#view/components/bonuses/AbilityBonusConfigDialog.svelte";
   import AttackBonusConfigDialog from "#view/components/bonuses/AttackBonusConfigDialog.svelte";
@@ -170,7 +169,7 @@
 {:else}
   <div class="a5e-effect-change-section u-w-full">
     <h3 class="a5e-effect-change-section__heading">
-      {localize("A5E.effects.value")}
+      {_loc("A5E.effects.value")}
     </h3>
 
     <input

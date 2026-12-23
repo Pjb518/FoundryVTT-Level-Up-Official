@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { ItemGrantsManager } from "#managers/ItemGrantsManager.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import Menu from "#view/snippets/Menu.svelte";
   import Section from "#view/snippets/Section.svelte";
   import ItemGrantList from "../../components/item/ItemGrantList.svelte";
@@ -60,8 +59,8 @@
                 {
                   classes: "add-button",
                   handler: () => addGrant(grantType),
-                  label: localize("A5E.buttons.addGrant", {
-                    type: localize(`A5E.grants.headings.${grantType}`),
+                  label: _loc("A5E.buttons.addGrant", {
+                    type: _loc(`A5E.grants.headings.${grantType}`),
                   }),
                 },
               ]}

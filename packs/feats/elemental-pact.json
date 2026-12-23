@@ -24,7 +24,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -35,7 +40,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "djqEKwZhbVVSVoAQ",
 				"label": "Elemental Pact",
 				"bonus": "1",
 				"abilities": {
@@ -44,12 +48,15 @@
 						"int",
 						"wis",
 						"cha"
-					]
+					],
+					"base": []
 				},
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"id": "djqEKwZhbVVSVoAQ",
 				"name": "Elemental Pact",
@@ -69,8 +76,19 @@
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
@@ -86,22 +104,30 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"int",
+			"wis",
+			"cha"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.14",
-		"createdTime": 1766440213728,
-		"modifiedTime": 1766440213728,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109296312,
+		"modifiedTime": 1797109373317,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "ube5GuEba6gx9gh0"
 }

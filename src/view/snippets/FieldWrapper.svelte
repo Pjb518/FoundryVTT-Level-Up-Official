@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   type Props = {
     buttons?: Record<string, any>[];
@@ -32,7 +31,7 @@
         data-tooltip={headingTooltip}
         data-tooltip-direction={headingTooltipDirection}
       >
-        {localize(heading)}
+        {_loc(heading)}
       </h3>
 
       {#if buttons.length}
@@ -53,7 +52,7 @@
                 {#if htmlString}
                   {@html htmlString}
                 {:else}
-                  {localize(label ?? "")}
+                  {_loc(label ?? "")}
                 {/if}
               </button>
             {/if}
@@ -66,13 +65,13 @@
   {@render children?.()}
 
   {#if hint}
-    <small class="a5e-field-wrapper__hint">{localize(hint)}</small>
+    <small class="a5e-field-wrapper__hint">{_loc(hint)}</small>
   {/if}
 
   {#if showWarning}
     <small class="a5e-field-wrapper__warning">
       <i class="icon fa-solid fa-circle-exclamation"> </i>
-      {localize(warning)}
+      {_loc(warning)}
     </small>
   {/if}
 </section>

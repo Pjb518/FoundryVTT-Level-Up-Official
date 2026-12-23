@@ -17,14 +17,20 @@
 		"actions": {
 			"v2uPnmpR3aEhv00e": {
 				"name": "Convince To Leave",
-				"activation": {},
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
 				"consumers": {},
 				"rolls": {
 					"5izzSwm78DNIwm2p": {
 						"type": "skillCheck",
 						"default": true,
 						"skill": "per",
-						"ability": "cha"
+						"ability": "cha",
+						"bonus": "",
+						"label": ""
 					}
 				},
 				"prompts": {},
@@ -34,20 +40,60 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"ranges": {
 					"gctJ3mGYRNl2rTVS": {
-						"range": "long"
+						"range": "long",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"target": {
 					"type": "creature",
-					"quantity": 1
-				}
+					"quantity": 1,
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": ""
 			}
 		},
 		"description": "<p>The wilds are your domain and your authority is recognized by all who live there. You gain the following benefits:</p>\n<ul>\n<li>Your Dexterity, Wisdom, or Charisma score increases by 1, to a maximum of 20.</li>\n<li>Your ranger levels count as marshal levels for the purpose of gaining the @UUID[Compendium.a5e.a5e-class-features.Item.8mqtpdstwwedaxwq]{Stronghold} feature, but if your marshal levels alone are not enough to gain the feature, the stronghold must be a menagerie, encampment, or sacred grove. You cannot gain a second stronghold with this benefit, regardless of your mix of levels.</li>\n<li>Creatures of the Beast and Plant types recognize your authority.\n<ul>\n<li>When initiative is rolled, you can make a Persuasion check against a hostile Beast or Plant creature within 120 feet with a DC of 10 + the creature&rsquo;s CR to convince it to leave. If you succeed, the creature departs, leaving you and your allies in peace. At the Narrator&rsquo;s discretion, this benefit may not work on creatures under magical compulsion, infected with diseases that make them more aggressive, or the like.</li>\n<li>As long as you do not mistreat them, wildlife within a radius equal to your proficiency bonus in miles of any stronghold you possess are friendly to you and will help you in whatever ways they can. Predators will occasionally bring you a fresh kill, bees will allow you to harvest honey without stinging, deer will deliberately cut tracks that you can follow, crows will warn you of the presence of suspicious individuals with loud cawing, and so forth. At the very least, this grants you advantage on Survival checks in wilderness areas inhabited by friendly wildlife and may confer other benefits at the Narrator&rsquo;s discretion.</li>\n</ul>\n</li>\n<li>You learn the @UUID[Compendium.a5e.a5e-spells.Item.6l4bmc7ovgcn2c9k]{Find Familiar} spell and can cast it as a ritual.</li>\n<li>Half your ranger levels count as marshal levels for the purpose of gaining the @UUID[Compendium.a5e.a5e-class-features.Item.pe75gctv6xbrzzno]{Dauntless} feature.</li>\n</ul>",
@@ -60,7 +106,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -76,14 +127,18 @@
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"abilities": {
 					"options": [
 						"dex",
 						"wis",
 						"cha"
-					]
+					],
+					"base": [],
+					"total": 0
 				},
 				"id": "GTAJD2krjxvVcY58",
 				"name": "Wilderness Monarch",
@@ -97,14 +152,25 @@
 							"wis",
 							"cha"
 						],
-						"total": 0
+						"total": 1
 					},
 					"bonus": "1",
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
@@ -112,21 +178,35 @@
 		"requiresBloodied": false,
 		"classes": "",
 		"class": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"dex",
+			"wis",
+			"cha"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.27",
-		"createdTime": 1727703048025,
-		"modifiedTime": 1728405216755,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091513370,
+		"modifiedTime": 1797107775776,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "GqwNBUZF66SAWBJe"
 }

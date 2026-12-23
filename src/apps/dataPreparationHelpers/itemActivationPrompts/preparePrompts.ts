@@ -1,9 +1,9 @@
-import type { ItemA5e } from '../../../documents/item/item';
+import type { ItemA5e } from '../../../documents/item/item.svelte.ts';
 
-import prepareAbilityCheckPrompts from './prepareAbilityCheckPrompts';
-import prepareGenericRollPrompts from './prepareGenericRollPrompts';
-import prepareSavingThrowPrompts from './prepareSavingThrowPrompts';
-import prepareSkillCheckPrompt from './prepareSkillCheckPrompts';
+import prepareAbilityCheckPrompts from './prepareAbilityCheckPrompts.ts';
+import prepareGenericRollPrompts from './prepareGenericRollPrompts.ts';
+import prepareSavingThrowPrompts from './prepareSavingThrowPrompts.ts';
+import prepareSkillCheckPrompt from './prepareSkillCheckPrompts.ts';
 
 const promptHandlerMap = {
 	abilityCheck: prepareAbilityCheckPrompts,

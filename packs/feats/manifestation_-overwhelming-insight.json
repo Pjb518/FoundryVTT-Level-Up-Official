@@ -15,29 +15,84 @@
 			"requiresUnarmored": false
 		},
 		"actions": {
-			"B0zLxw91ICRZSIKq": {
+			"0MLayYEl3J9Gp27O": {
 				"name": "Overwhelming Insight",
-				"activation": {},
-				"consumers": {},
-				"rolls": {},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "icons/magic/perception/eye-slit-pink.webp",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [
+					"bHsvKNVMfNPctyjR"
+				],
+				"macro": "",
+				"consumers": {
+					"mkrxyB10nHbeafDk": {
+						"type": "resource",
+						"default": true,
+						"resource": "namedResource",
+						"quantity": 1,
+						"resourceSlug": "sorcery-points",
+						"label": ""
+					}
+				},
 				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": true,
+					"type": "creature"
+				},
 				"uses": {
 					"value": 0,
 					"max": "",
 					"per": "",
 					"recharge": {
-						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
-				},
-				"effects": [
-					"Gapzc9Qa79ZlAZBZ"
-				]
+				}
 			}
 		},
-		"description": "",
+		"description": "<p>When you cast a spell that deals psychic damage, you can spend 1 sorcery point and choose one creature you can see. If that creature takes psychic damage from the spell, it also suffers from the Bewildered mental stress effect and has disadvantage on Perception and Insight checks for a number of rounds equal to the level of the spell (minimum 1).</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "thematicToolkitCarryTheDarkness",
@@ -47,6 +102,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -55,65 +115,91 @@
 		"grants": {},
 		"prerequisite": "",
 		"requiresBloodied": false,
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"classes": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"icon": "icons/magic/perception/eye-slit-pink.webp",
-			"origin": "Item.3klo5hios06o7c6p",
-			"flags": {
-				"a5e": {}
-			},
+			"name": "Overwhelming Insight",
+			"img": "icons/magic/perception/eye-slit-pink.webp",
+			"origin": "Item.q300ru35z6ijo3i6",
 			"transfer": false,
-			"name": "Bewildered",
-			"_id": "Gapzc9Qa79ZlAZBZ",
-			"disabled": false,
-			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
-			},
-			"description": "<p>A bewildered creature is overwhelmed by trying to process a particular event. Its mind begins to play tricks, altering its perceptions. A bewildered creature has disadvantage on social-based ability checks as it struggles to engage with what’s happening. When a bewildered creature would succeed on an ability check, roll another d20. On a result of 15 or less the creature succeeds, but otherwise it fails the ability check instead. This could be caused by a temporary forgetfulness that leads the creature to forget what it was trying to achieve, or in some cases a brief hallucination that alters the circumstances in such a way that it is unable to succeed.</p>",
-			"statuses": [],
-			"folder": null,
-			"_stats": {
-				"coreVersion": "12",
-				"systemId": "a5e",
-				"systemVersion": "0.19.17"
-			},
 			"system": {
-				"applyToSelf": false,
 				"effectType": "onUse",
+				"applyToSelf": false,
 				"changes": [
 					{
-						"key": "system.skills.prc.check.rollMode",
-						"value": "-1",
-						"priority": null,
-						"type": "override"
+						"key": "system.skills.prc.rollMode",
+						"type": "add",
+						"value": -1,
+						"phase": "initial",
+						"priority": 0
 					},
 					{
-						"key": "system.skills.ins.check.rollMode",
-						"value": "-1",
-						"priority": null,
-						"type": "override"
+						"key": "system.skills.ins.rollMode",
+						"type": "add",
+						"value": -1,
+						"phase": "initial",
+						"priority": 0
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"_id": "bHsvKNVMfNPctyjR",
+			"type": "base",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "<p>Suffers from the Bewildered mental stress effect and has disadvantage on Perception and Insight checks for a number of rounds equal to the level of the spell (minimum 1).</p>",
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"sort": 0,
+			"flags": {},
+			"_stats": {
+				"coreVersion": "14.370",
+				"systemId": "a5e",
+				"systemVersion": "1.5.5",
+				"createdTime": 1797088635343,
+				"modifiedTime": 1797088649487,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			}
 		}
 	],
 	"flags": {},
-	"_id": "3klo5hios06o7c6p",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797088615426,
+		"modifiedTime": 1797088703508,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "3klo5hios06o7c6p"
 }

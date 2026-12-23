@@ -41,7 +41,6 @@ export class CompendiumBrowser extends SvelteApplicationMixin(
 		const width =
 			(options.position.width ?? CompendiumBrowser.DEFAULT_OPTIONS.position.width) * scale;
 
-		// @ts-expect-error
 		super({
 			classes: ['a5e-sheet', 'a5e-sheet--compendium-browser'],
 			position: {
@@ -60,7 +59,7 @@ export class CompendiumBrowser extends SvelteApplicationMixin(
 	static override DEFAULT_OPTIONS = {
 		classes: ['a5e-sheet', 'a5e-sheet--compendium-browser'],
 		position: { width: 760, height: 'auto' },
-	};
+	} satisfies foundry.applications.api.ApplicationV2.DefaultOptions;
 
 	override async _prepareContext() {
 		return {

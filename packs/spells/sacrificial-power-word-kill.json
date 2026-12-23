@@ -4,7 +4,6 @@
 	"img": "icons/magic/death/skeleton-skull-soul-blue.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/death/skeleton-skull-soul-blue.webp",
 			"origin": "Item.7gzv54jnj0x55xyh",
 			"flags": {
 				"a5e": {
@@ -18,27 +17,39 @@
 			"_id": "Rxm7KqQEsByqGDQ0",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 28800,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 28800,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>For the next 8 hours, the first time you would drop to 0 hit points or be outright killed, you instead drop to 1 hit point.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797693721971,
+				"modifiedTime": 1797693721971,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": true,
 				"effectType": "onUse",
-				"changes": []
-			}
+				"changes": [],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -53,28 +64,49 @@
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"uIQ78wZFmFlG7PhR": {
-						"range": "medium"
+						"range": "medium",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "creature",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"ToRdp8ONPKQLTL82": {
 						"mode": "variable",
 						"spellLevel": 9,
 						"points": 13,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"rolls": {
@@ -83,13 +115,50 @@
 						"default": true,
 						"canCrit": false,
 						"formula": "50",
-						"label": "More Than 100 HP"
+						"label": "More Than 100 HP",
+						"critBonus": "",
+						"damageType": "",
+						"die": {
+							"modifiers": []
+						},
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						}
 					}
 				},
 				"prompts": {},
 				"effects": [
 					"Rxm7KqQEsByqGDQ0"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>With but a word you snuff out the target's life and it immediately dies. If you cast this on a creature with more than 100 hit points, it takes 50 hit points of damage.</p><p><em><strong>Rare:&nbsp;</strong></em><strong>Sacrificial Power Word Kill.&nbsp;</strong>When a&nbsp;target dies from the effects of this spell, you may&nbsp;use its life force to save yourself. For the next&nbsp;8 hours, the first time you would drop to 0 hit&nbsp;points or be outright killed, you instead drop to&nbsp;1 hit point. Once this effect is used, the life force&nbsp;is expended and the effect ends.</p>",
@@ -102,7 +171,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -133,17 +207,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "7gzv54jnj0x55xyh",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797693721971,
+		"modifiedTime": 1797886776930,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "7gzv54jnj0x55xyh"
 }

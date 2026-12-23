@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
   import type TokenHUDA5e from "../../pixi/tokenHUD.ts";
 
   type Props = {
@@ -154,10 +153,11 @@
   onclick={HUD?._clearAllConditions.bind(HUD)}
 >
   <i class="icon fa-solid fa-octagon-xmark"></i>
-  {localize("A5E.UIClearAll")}
+  {_loc("A5E.UIClearAll")}
 </button>
 
 <style lang="scss">
+  @use "../../scss/base/functions";
   .status-effects-container {
     display: grid;
     grid-template-columns: repeat(3, minmax(8em, 1fr));

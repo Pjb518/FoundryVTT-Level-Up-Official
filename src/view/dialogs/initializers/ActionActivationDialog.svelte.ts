@@ -16,7 +16,6 @@ export class ActionActivationDialog extends SvelteApplicationMixin(
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = ActionActivationDialog.DEFAULT_OPTIONS.position.width * scale;
 
-		// @ts-expect-error
 		super({
 			classes: ['a5e-sheet', 'a5e-sheet--dialog', 'a5e-sheet--action-activation'],
 			position: { width, height: 'auto' },
@@ -45,7 +44,7 @@ export class ActionActivationDialog extends SvelteApplicationMixin(
 	}
 
 	/** @inheritdoc */
-	close(options) {
+	override close(options) {
 		this.#resolvePromise(null);
 		return super.close(options);
 	}
@@ -56,7 +55,7 @@ export class ActionActivationDialog extends SvelteApplicationMixin(
 	 * @param {object} results
 	 * @returns
 	 */
-	submit(results) {
+	override submit(results) {
 		this.#resolvePromise(results);
 		return super.close();
 	}

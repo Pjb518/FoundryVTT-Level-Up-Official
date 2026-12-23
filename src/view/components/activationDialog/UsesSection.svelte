@@ -2,7 +2,6 @@
   import { getContext } from "svelte";
   import { ResourceConsumptionManager } from "#managers/ResourceConsumptionManager.ts";
   import type { RollStateManager } from "#managers/RollStateManager.ts";
-  import { localize } from "#utils/localization/localize.ts";
 
   import showActivationDialogSection from "#utils/showActivationDialogSection.ts";
 
@@ -63,7 +62,7 @@
 
       <p class="small-text">
         ( {actionUses.value} / {actionMaxUses}
-        {localize("A5E.consumers.uses.remaining")})
+        {_loc("A5E.consumers.uses.remaining")})
       </p>
     </FieldWrapper>
   {/if}
@@ -87,7 +86,7 @@
 
       <p class="small-text">
         ( {itemUses.value} / {itemMaxUses}
-        {localize("A5E.consumers.uses.remaining")})
+        {_loc("A5E.consumers.uses.remaining")})
       </p>
     </FieldWrapper>
   {/if}

@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 
 class ModifierManager {
 	actor: Creature;
@@ -89,7 +88,7 @@ class ModifierManager {
 		}
 
 		return {
-			label: localize('A5E.abilities.headings.checkBonus', {
+			label: _loc('A5E.abilities.headings.checkBonus', {
 				ability: CONFIG.A5E.abilities[ability],
 			}),
 			value: value || 0,
@@ -102,7 +101,7 @@ class ModifierManager {
 		if (!ability) return null;
 
 		return {
-			label: localize('A5E.abilities.headings.checkMod', {
+			label: _loc('A5E.abilities.headings.checkMod', {
 				ability: CONFIG.A5E.abilities[ability] ?? ability,
 			}),
 			value: (this.actor.system.abilities[ability]?.mod as number) ?? 0,
@@ -122,7 +121,7 @@ class ModifierManager {
 		if (!jackOfAllTrades) return null;
 
 		return {
-			label: localize('A5E.ProficiencyBonusJack'),
+			label: _loc('A5E.ProficiencyBonusJack'),
 			value: Math.floor(this.actor.system.attributes.prof / 2),
 		};
 	}
@@ -142,7 +141,7 @@ class ModifierManager {
 		}
 
 		return {
-			label: localize('A5E.abilities.headings.saveBonus', {
+			label: _loc('A5E.abilities.headings.saveBonus', {
 				ability: CONFIG.A5E.abilities[ability],
 			}),
 			value: value || 0,
@@ -165,14 +164,14 @@ class ModifierManager {
 		const proficiencyBonus = this.actor.system.attributes.prof;
 
 		return {
-			label: localize('A5E.proficiency.bonus'),
+			label: _loc('A5E.proficiency.bonus'),
 			value: proficient ? proficiencyBonus : 0,
 		};
 	}
 
 	#getAttackBonus() {
 		return {
-			label: localize('A5E.bonuses.labels.attack.defaultName'),
+			label: _loc('A5E.bonuses.labels.attack.defaultName'),
 			value: this.rollData.attackBonus ?? 0,
 		};
 	}
@@ -181,7 +180,7 @@ class ModifierManager {
 		if (this.rollData.saveType !== 'concentration') return null;
 
 		return {
-			label: localize('A5E.ConcentrationBonus'),
+			label: _loc('A5E.ConcentrationBonus'),
 			value: this.actor.system.attributes.concentration.bonus as string,
 		};
 	}
@@ -201,13 +200,13 @@ class ModifierManager {
 
 		switch (attackType) {
 			case 'meleeSpellAttack':
-				return { label: localize('A5E.BonusMeleeSpellAttack'), value };
+				return { label: _loc('A5E.BonusMeleeSpellAttack'), value };
 			case 'meleeWeaponAttack':
-				return { label: localize('A5E.BonusMeleeWeaponAttack'), value };
+				return { label: _loc('A5E.BonusMeleeWeaponAttack'), value };
 			case 'rangedSpellAttack':
-				return { label: localize('A5E.BonusRangedSpellAttack'), value };
+				return { label: _loc('A5E.BonusRangedSpellAttack'), value };
 			case 'rangedWeaponAttack':
-				return { label: localize('A5E.BonusRangedWeaponAttack'), value };
+				return { label: _loc('A5E.BonusRangedWeaponAttack'), value };
 			default:
 				return null;
 		}
@@ -230,7 +229,7 @@ class ModifierManager {
 		}
 
 		return {
-			label: localize('A5E.InitiativeBonus'),
+			label: _loc('A5E.InitiativeBonus'),
 			value: value || 0,
 		};
 	}
@@ -239,7 +238,7 @@ class ModifierManager {
 		if (!this.rollData.proficient) return null;
 
 		return {
-			label: localize('A5E.proficiency.bonus'),
+			label: _loc('A5E.proficiency.bonus'),
 			value: this.actor.system.attributes.prof,
 		};
 	}
@@ -258,7 +257,7 @@ class ModifierManager {
 		else if (jackOfAllTrades) labelKey = 'A5E.ProficiencyBonusJack';
 
 		return {
-			label: labelKey ? localize(labelKey, { skill: CONFIG.A5E.skills[skillKey] }) : '',
+			label: labelKey ? _loc(labelKey, { skill: CONFIG.A5E.skills[skillKey] }) : '',
 			value: (skill?.mod as number) ?? 0,
 		};
 	}
@@ -275,7 +274,7 @@ class ModifierManager {
 		}
 
 		return {
-			label: localize('A5E.SkillCheckBonus', {
+			label: _loc('A5E.SkillCheckBonus', {
 				skill: CONFIG.A5E.skills[skill],
 			}),
 			value: value || 0,

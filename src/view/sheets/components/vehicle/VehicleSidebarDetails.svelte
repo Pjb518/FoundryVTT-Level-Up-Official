@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { prepareConditionImmunities } from "#utils/view/helpers/prepareConditionImmunities.ts";
   import { prepareCreatureSize } from "#utils/view/helpers/prepareCreatureSize.ts";
@@ -30,27 +29,27 @@
 
   let tagSections = $derived([
     {
-      heading: localize("A5E.traits.size.title"),
+      heading: _loc("A5E.traits.size.title"),
       values: prepareCreatureSize(actor.reactive),
       onConfigure: () => actor.configureSizeCategory(),
       tooltip: "Configure Size Category",
     },
     {
-      heading: localize("A5E.traits.headings.damage.immunities"),
+      heading: _loc("A5E.traits.headings.damage.immunities"),
       values: prepareDamageImmunities(actor.reactive),
       onConfigure: () => actor.configureDamageImmunities(),
       tooltip: "Configure Damage Immunities",
     },
     {
-      heading: localize("A5E.traits.headings.conditions.immunities"),
+      heading: _loc("A5E.traits.headings.conditions.immunities"),
       values: prepareConditionImmunities(actor.reactive),
       onConfigure: () => actor.configureConditionImmunities(),
       tooltip: "Configure Condition Immunities",
     },
     {
-      heading: localize("A5E.vehicle.specialProperties"),
+      heading: _loc("A5E.vehicle.specialProperties"),
       values: (system.details.specialProperties ?? []).map((property: string) =>
-        localize(CONFIG.A5E.vehicleProperties[property] ?? property),
+        _loc(CONFIG.A5E.vehicleProperties[property] ?? property),
       ),
       onConfigure: () => actor.configureVehicleProperties(),
       tooltip: "Configure Special Properties",
@@ -65,7 +64,7 @@
 <!-- Terrain -->
 <div class="a5e-vehicle-details__section">
   <span class="a5e-vehicle-details__heading">
-    {localize("A5E.vehicle.terrain")}:
+    {_loc("A5E.vehicle.terrain")}:
   </span>
 
   {#if editable}
@@ -77,14 +76,14 @@
     >
       {#each Object.entries(CONFIG.A5E.vehicleTypes) as [terrain, terrainLabel]}
         <option value={terrain}>
-          {localize(terrainLabel as string)}
+          {_loc(terrainLabel as string)}
         </option>
       {/each}
     </select>
   {:else}
     <ul class="a5e-vehicle-details__values">
       <Tag
-        label={localize(CONFIG.A5E.vehicleTypes[system.details.terrain])}
+        label={_loc(CONFIG.A5E.vehicleTypes[system.details.terrain])}
         value={system.details.terrain}
         tight={true}
         displayOnly={true}
@@ -139,7 +138,7 @@
     class:a5e-vehicle-details__section--inline={editable}
   >
     <span class="a5e-vehicle-details__heading">
-      {localize("A5E.vehicle.impulseSpeed")}:
+      {_loc("A5E.vehicle.impulseSpeed")}:
     </span>
 
     {#if editable}
@@ -150,12 +149,12 @@
         onchange={({ currentTarget }) => update(currentTarget.name, currentTarget.value)}
       >
         {#each impulseSpeeds as speed}
-          <option value={speed}>{localize(`A5E.vehicle.impulse.${speed}`)}</option>
+          <option value={speed}>{_loc(`A5E.vehicle.impulse.${speed}`)}</option>
         {/each}
       </select>
     {:else}
       <span class="a5e-vehicle-details__text">
-        {localize(`A5E.vehicle.impulse.${system.attributes.movement.impulse}`)}
+        {_loc(`A5E.vehicle.impulse.${system.attributes.movement.impulse}`)}
       </span>
     {/if}
   </div>
@@ -170,7 +169,7 @@
       class="a5e-vehicle-details__section"
       class:a5e-vehicle-details__section--inline={editable}
     >
-      <span class="a5e-vehicle-details__heading">{localize(label)}:</span>
+      <span class="a5e-vehicle-details__heading">{_loc(label)}:</span>
 
       {#if editable}
         <div class="a5e-vehicle-details__speed">
@@ -192,13 +191,13 @@
               update(currentTarget.name, currentTarget.value)}
           >
             {#each Object.entries(CONFIG.A5E.distanceAbbreviations) as [unit, unitLabel]}
-              <option value={unit}>{localize(unitLabel as string)}</option>
+              <option value={unit}>{_loc(unitLabel as string)}</option>
             {/each}
           </select>
         </div>
       {:else}
         <span class="a5e-vehicle-details__text">
-          {`${speed.distance} ${localize(CONFIG.A5E.distanceAbbreviations[speed.unit])}`}
+          {`${speed.distance} ${_loc(CONFIG.A5E.distanceAbbreviations[speed.unit])}`}
         </span>
       {/if}
     </div>
@@ -209,7 +208,7 @@
 {#if system.details.cost.value || editable}
   <div class="a5e-vehicle-details__section">
     <span class="a5e-vehicle-details__heading">
-      {localize("A5E.vehicle.cost")}:
+      {_loc("A5E.vehicle.cost")}:
     </span>
 
     {#if editable}
@@ -253,7 +252,7 @@
     class:a5e-vehicle-details__section--inline={editable}
   >
     <span class="a5e-vehicle-details__heading">
-      {localize("A5E.vehicle.weight")}:
+      {_loc("A5E.vehicle.weight")}:
     </span>
 
     {#if editable}
@@ -268,11 +267,11 @@
             update(currentTarget.name, Number(currentTarget.value))}
         />
 
-        <span>{localize("A5E.objects.weightLbs")}</span>
+        <span>{_loc("A5E.objects.weightLbs")}</span>
       </div>
     {:else}
       <span class="a5e-vehicle-details__text">
-        {`${system.weight} ${localize("A5E.objects.weightLbs")}`}
+        {`${system.weight} ${_loc("A5E.objects.weightLbs")}`}
       </span>
     {/if}
   </div>

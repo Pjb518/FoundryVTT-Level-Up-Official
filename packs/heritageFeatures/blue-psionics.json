@@ -17,52 +17,6 @@
 			"requiresUnarmored": false
 		},
 		"actions": {
-			"qmojDZ9PKRQgu648": {
-				"name": "Mage Hand",
-				"activation": {
-					"cost": 1,
-					"type": "action",
-					"reactionTrigger": ""
-				},
-				"consumers": {},
-				"rolls": {},
-				"prompts": {},
-				"uses": {
-					"value": 0,
-					"max": "",
-					"per": "",
-					"recharge": {
-						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
-						"threshold": 6
-					}
-				},
-				"duration": {
-					"unit": "minute",
-					"value": "1"
-				},
-				"ranges": {
-					"jTIF5jsoF1Um2nVk": {
-						"range": "short"
-					}
-				},
-				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false,
-					"quantity": 1
-				},
-				"target": {
-					"quantity": "",
-					"type": "none"
-				},
-				"img": "icons/magic/unholy/strike-hand-glow-pink.webp",
-				"description": "<p>A faintly shimmering phantasmal hand appears at a point you choose within range. It remains until you dismiss it as an action, or until you move more than 30 feet from it.</p><p>You can use an action to control the hand and direct it to do any of the following:</p><ul><li>manipulate an object.</li><li>open an unlocked container or door.</li><li>stow or retrieve items from unlocked containers.</li></ul><p>The hand cannot attack, use magic items, or carry more than 10 pounds.</p>",
-				"descriptionOutputs": [
-					"action"
-				]
-			},
 			"CODCQxo6Y2vcL8D4": {
 				"name": "Charm Person",
 				"activation": {
@@ -74,7 +28,8 @@
 					"R3foOkWJ7hmhGBl3": {
 						"type": "itemUses",
 						"default": true,
-						"quantity": 1
+						"quantity": 1,
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -86,7 +41,9 @@
 							"type": "spellcasting",
 							"bonus": ""
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"uses": {
@@ -95,29 +52,49 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "hour",
-					"value": "1"
+					"value": "1",
+					"concentration": false
 				},
 				"ranges": {
 					"D03zfzZhGAKBLTsK": {
-						"range": "short"
+						"range": "short",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false,
-					"quantity": 1
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "One humanoid",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"img": "icons/magic/control/control-influence-puppet.webp",
 				"description": "<p>You only require line of sight to the target (not line of effect) and it has advantage on its saving throw to resist the spell if you or your companions are fighting it. Until the spell ends, the target is charmed by you and friendly towards you.</p><p>The spell ends if you or your companions do anything harmful towards the target. The target knows it was charmed by you when the spell ends.</p><p><strong><em>Cast at Higher Levels.</em></strong> For each slot level above 1st, you affect one additional target that is within 30 feet of other targets.</p>",
@@ -126,7 +103,10 @@
 				],
 				"effects": [
 					"m8ZI2ALQ9jH4sptL"
-				]
+				],
+				"id": "",
+				"default": false,
+				"macro": ""
 			},
 			"mOItj0fTMeyKLFzT": {
 				"name": "Mage Armor",
@@ -139,7 +119,8 @@
 					"kMk8pEZMrPT3SK6z": {
 						"type": "itemUses",
 						"default": true,
-						"quantity": 1
+						"quantity": 1,
+						"label": ""
 					}
 				},
 				"rolls": {
@@ -150,11 +131,18 @@
 							"mode": "spellLevel",
 							"formula": "5",
 							"config": {
-								"value": "5"
+								"value": "5",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
 							}
 						},
 						"healingType": "temporaryHealing",
-						"formula": "0"
+						"formula": "0",
+						"die": {
+							"modifiers": []
+						},
+						"label": ""
 					}
 				},
 				"prompts": {},
@@ -164,28 +152,49 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "hour",
-					"value": "8"
+					"value": "8",
+					"concentration": false
 				},
 				"ranges": {
 					"Xz9MmMUurHP9TxbZ": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "A willing, unarmored creature",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"img": "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
 				"description": "<p>Until the spell ends, the target is protected by a shimmering magical force. Its AC becomes 13 + its Dexterity modifier. The spell ends if the target dons armor, or if you use an action to dismiss it.</p><p><strong><em>Cast at Higher Levels.</em></strong> The target gains 5 temporary hit points for each slot level above 1st. The temporary hit points last for the spell's duration.</p>",
@@ -194,7 +203,10 @@
 				],
 				"effects": [
 					"xILhsp6xwaUWS7YT"
-				]
+				],
+				"id": "",
+				"default": false,
+				"macro": ""
 			},
 			"gCwaT8d6m2Rrh9VJ": {
 				"name": "Arcane Riposte",
@@ -207,7 +219,8 @@
 					"bK3MWkC1TXBqtKs1": {
 						"type": "itemUses",
 						"default": true,
-						"quantity": 1
+						"quantity": 1,
+						"label": ""
 					}
 				},
 				"rolls": {
@@ -216,21 +229,32 @@
 						"critThreshold": 20,
 						"type": "attack",
 						"attackType": "meleeSpellAttack",
-						"ability": "spellcasting"
+						"ability": "spellcasting",
+						"proficient": true,
+						"default": true,
+						"label": ""
 					},
 					"q9yBeZ3a2Rmg6HSr": {
 						"canCrit": true,
 						"damageType": "psychic",
 						"formula": "3d6",
-						"name": "",
 						"type": "damage",
 						"scaling": {
 							"mode": "spellLevel",
 							"formula": "1d6",
 							"config": {
-								"value": "1d6"
+								"value": "1d6",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
 							}
-						}
+						},
+						"critBonus": "",
+						"die": {
+							"modifiers": []
+						},
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {},
@@ -240,37 +264,62 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"duration": {
 					"unit": "instantaneous",
-					"value": ""
+					"value": "",
+					"concentration": false
 				},
 				"ranges": {
 					"sb0DocKwAglvcadd": {
-						"range": "self"
+						"range": "self",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "self"
+					"quantity": 0,
+					"type": "self",
+					"heard": false,
+					"otherText": "",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"img": "icons/magic/light/projectile-smoke-blue-light.webp",
 				"description": "<p>You respond to an incoming attack with a magically-infused attack of your own. Make a melee spell attack against the creature that attacked you. If you hit, the creature takes 3d6 acid, cold, fire, lightning, poison, or thunder damage.</p><p><strong><em>Cast at Higher Levels.</em></strong> The spell deals an extra 1d6 damage for each slot level above 1st. When using a 4th-level spell slot, you may choose to deal psychic, radiant, or necrotic damage. When using a 6th-level spell slot, you may choose to deal force damage.</p>",
 				"descriptionOutputs": [
 					"action"
-				]
+				],
+				"id": "",
+				"default": false,
+				"effects": [],
+				"macro": ""
 			}
 		},
-		"description": "<p>You know the mage hand cantrip, and when you cast it the hand is invisible, replaced by a faint blue aura. You can use this trait once between long rests to cast one spell, chosen from charm person, mage armor, or arcane riposte dealing psychic damage. Your spellcasting ability for these is your choice of Intelligence, Wisdom, or Charisma.</p>",
+		"description": "<p>You know the @UUID[Compendium.a5e.a5e-spells.Item.mocigztrqyoks506]{Mage Hand} cantrip, and when you cast it the hand is invisible, replaced by a faint blue aura. You can use this trait once between long rests to cast one spell, chosen from @UUID[Compendium.a5e.a5e-spells.Item.zf1kpjwhg9fabe01]{Charm Person}, @UUID[Compendium.a5e.a5e-spells.Item.ip8c3zrbrngrx1oe]{Mage Armor}, or@UUID[Compendium.a5e.a5e-spells.Item.npaw56x028swb7mz]{Arcane Riposte} dealing psychic damage. Your spellcasting ability for these is your choice of Intelligence, Wisdom, or Charisma.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "moarComplete",
@@ -280,25 +329,86 @@
 			"per": "longRest",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "heritage",
-		"grants": {},
+		"grants": {
+			"rJOG8KqlzAVmDEJn": {
+				"id": "rJOG8KqlzAVmDEJn",
+				"label": "",
+				"name": "Blue Psionics",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.mocigztrqyoks506"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "spell",
+						"recover": "",
+						"value": "longRest"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"_id": "37qov3a826d5cycc",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797113154131,
+		"modifiedTime": 1797113270637,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "37qov3a826d5cycc"
 }

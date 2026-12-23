@@ -1,7 +1,6 @@
 <script lang="ts">
   import { RollOverrideManager } from "#managers/RollOverrideManager.ts";
   import { getRollFormula } from "#utils/getRollFormula.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import OutputVisibilitySection from "#view/components/OutputVisibilitySection.svelte";
   import RollModePicker from "#view/components/RollModePicker.svelte";
   import CheckboxGroup from "#view/snippets/CheckboxGroup.svelte";
@@ -45,20 +44,20 @@
 
     if (abilityKey === "con" && saveType === "concentration") {
       if (options.dc) {
-        return localize("A5E.rollLabels.rollConcentrationCheckWithDC", {
+        return _loc("A5E.rollLabels.rollConcentrationCheckWithDC", {
           dc: options.dc,
         });
       }
-      return localize("A5E.rollLabels.rollConcentrationCheck");
+      return _loc("A5E.rollLabels.rollConcentrationCheck");
     }
 
     if (options.dc)
-      return localize("A5E.rollLabels.prompts.savingThrowWithDC", {
+      return _loc("A5E.rollLabels.prompts.savingThrowWithDC", {
         ability: localizeSave,
         dc: options.dc,
       });
 
-    return localize("A5E.rollLabels.prompts.savingThrow", {
+    return _loc("A5E.rollLabels.prompts.savingThrow", {
       ability: localizeSave,
     });
   }
@@ -86,7 +85,7 @@
 
   const appId = dialog.id;
   const hideExpertiseDice = game.settings.get("a5e", "hideExpertiseDice") as boolean;
-  const localizeSave = localize(CONFIG.A5E.abilities[abilityKey]);
+  const localizeSave = _loc(CONFIG.A5E.abilities[abilityKey]);
 
   let visibilityMode = $state(
     options.visibilityMode ?? game.settings.get("core", "messageMode"),

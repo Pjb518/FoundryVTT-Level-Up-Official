@@ -1,4 +1,4 @@
-import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel';
+import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel.ts';
 
 export default function showActivationDialogSection(
 	action: A5EActionData,

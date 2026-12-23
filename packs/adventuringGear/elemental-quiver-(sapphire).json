@@ -15,7 +15,80 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {},
+		"actions": {
+			"smhDuDX5UYajNR4P": {
+				"name": "Elemental Quiver (Sapphire)",
+				"consumers": {
+					"Wq7UugV1JDOMoHRW": {
+						"type": "itemUses",
+						"default": true,
+						"quantity": 1,
+						"label": ""
+					}
+				},
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"prompts": {},
+				"ranges": {},
+				"rolls": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
+			}
+		},
 		"description": "<p>When you place one or more pieces of nonmagical ammunition into this bejeweled leather quiver, after 1 hour each is imbued with elemental power determined by the gem used in its construction. An elementally-imbued piece of ammunition deals an extra 1d4 elemental damage (see <strong><em>Table: Elemental Quiver</em></strong>).</p><p>The enchantment begins to fade after the ammunition is removed from the quiver and vanishes entirely after 1 minute.</p><p>Each piece of ammunition imbued with elemental power expends 1 charge from the quiver.</p><p>The quiver has 20 charges and regains 1d4+2 charges each dawn.</p><p><strong>TABLE: ELEMENTAL QUIVER</strong></p><ul><li><p><strong>Diamond </strong>Lightning</p></li><li><p><strong>Emerald </strong>Acid</p></li><li><p><strong>Ruby </strong>Fire</p></li><li><p><strong>Sapphire </strong>Cold</p></li></ul>",
 		"favorite": false,
 		"secretDescription": "",
@@ -23,9 +96,14 @@
 		"uses": {
 			"value": 20,
 			"max": "20",
-			"per": "day",
+			"per": "recharge",
 			"recharge": {
-				"formula": "1d6",
+				"formula": "1d4+2",
+				"threshold": 0,
+				"type": "formula"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -67,13 +145,60 @@
 			"type": "count",
 			"value": 20,
 			"weightlessContents": false
-		}
+		},
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"ammunitionDamageMode": "bonus",
+		"armorMods": [],
+		"attunementHint": "",
+		"containerSortDirection": "ascending",
+		"containerSortMethod": "none",
+		"currency": {
+			"cp": 0,
+			"sp": 0,
+			"ep": 0,
+			"gp": 0,
+			"pp": 0,
+			"cr": 0
+		},
+		"endemicLifeProperties": {
+			"biomes": [],
+			"creatureType": "",
+			"properties": [],
+			"regions": [],
+			"size": "",
+			"type": ""
+		},
+		"energyProperties": "",
+		"contentsOnly": false,
+		"implant": false,
+		"modPorts": "",
+		"repairabilityDC": 0,
+		"repairTools": [],
+		"siege": {
+			"size": "lg",
+			"ac": 0,
+			"hp": 0
+		},
+		"stackable": true,
+		"supply": false,
+		"techLevel": "archaic",
+		"weaponAugments": []
 	},
 	"folder": null,
-	"_id": "q66xvi4u65l1fmvj",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797019810170,
+		"modifiedTime": 1797021346861,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "q66xvi4u65l1fmvj"
 }

@@ -1,14 +1,7 @@
-import type { FixedInstanceType } from 'fvtt-types/utils';
+import type { DeepPartial, FixedInstanceType } from 'fvtt-types/utils';
 import * as svelte from 'svelte';
 
 import ApplicationV2 = foundry.applications.api.ApplicationV2;
-
-interface SvelteApplicationRenderContext {
-	/** State data tracked by the root component: objects herein must be plain object. */
-	state: object;
-	/** This application instance */
-	foundryApp: SvelteApplication;
-}
 
 /** ---------------------------------------- */
 //  Main
@@ -17,46 +10,56 @@ function SvelteApplicationMixin<BaseClass extends SvelteApplicationMixin.BaseCla
 	BaseApplication: BaseClass,
 ) {
 	abstract class SvelteApplication extends BaseApplication {
-		// @ts-expect-error
-		static override DEFAULT_OPTIONS = {
+		static override DEFAULT_OPTIONS: ApplicationV2.DefaultOptions = {
 			classes: ['a5e'],
 		};
 
-		/** The root component. */
-		protected abstract root: svelte.Component<never>;
+		/** The root component; receives the render context as props. */
+		protected abstract root: svelte.Component<
+			SvelteApplicationMixin.Props<ApplicationV2.RenderContextOf<this>>
+		>;
 
-		protected $state = $state({});
+		/** Reactive state passed to the root component; refreshed on each render. */
+		#state: Record<string, unknown> = $state({});
 
 		/** The mounted root component, saved to be unmounted on application close */
-		#mount: object = {};
+		#mount: ReturnType<typeof svelte.mount> | undefined;
 
 		/** Get the content element of the application window */
-		get windowContent() {
-			return this.hasFrame ? this.element.querySelector('.window-content') : this.element;
+		get windowContent(): HTMLElement | null {
+			return this.hasFrame
+				? this.element.querySelector<HTMLElement>('.window-content')
+				: this.element;
 		}
 
 		protected abstract override _prepareContext(
-			options: ApplicationV2.RenderOptions & { isFirstRender: boolean },
-		): Promise<ApplicationV2.RenderContext>;
+			options: DeepPartial<ApplicationV2.RenderOptionsOf<this>> & { isFirstRender: boolean },
+		): Promise<ApplicationV2.RenderContextOf<this>>;
 
-		protected override async _renderHTML(context: ApplicationV2.RenderContext) {
+		/** Svelte renders the context itself: pass it straight through to `_replaceHTML`. */
+		protected override async _renderHTML(
+			context: ApplicationV2.RenderContextOf<this>,
+			_options: DeepPartial<ApplicationV2.RenderOptionsOf<this>>,
+		): Promise<ApplicationV2.RenderContextOf<this>> {
 			return context;
 		}
 
 		protected override _replaceHTML(
-			result: SvelteApplicationRenderContext,
+			result: ApplicationV2.RenderContextOf<this>,
 			content: HTMLElement,
-			options: ApplicationV2.RenderOptions,
+			options: DeepPartial<ApplicationV2.RenderOptionsOf<this>>,
 		): void {
-			const { state, ...context } = result;
-			Object.assign(this.$state, state ?? {});
+			const { state, ...context } = result as SvelteApplicationMixin.RenderContext;
+			Object.assign(this.#state, state ?? {});
 
 			if (options.isFirstRender) {
-				const props = { ...context, state: this.$state };
-
 				this.#mount = svelte.mount(this.root, {
 					target: content,
-					props: props as never,
+					// `RenderContextOf<this>` is unresolved here, so TS cannot match it to the root's
+					// props; subclasses are checked instead, where `root` and the context are concrete.
+					props: { ...context, state: this.#state } as SvelteApplicationMixin.Props<
+						ApplicationV2.RenderContextOf<this>
+					>,
 				});
 			}
 
@@ -64,10 +67,12 @@ function SvelteApplicationMixin<BaseClass extends SvelteApplicationMixin.BaseCla
 			svelte.flushSync();
 		}
 
-		protected override _onClose(options: any) {
+		protected override _onClose(options: DeepPartial<ApplicationV2.RenderOptionsOf<this>>) {
 			super._onClose(options);
 
+			if (!this.#mount) return;
 			svelte.unmount(this.#mount, { outro: true });
+			this.#mount = undefined;
 		}
 	}
 
@@ -78,28 +83,30 @@ declare namespace SvelteApplicationMixin {
 	interface AnyMixedConstructor extends ReturnType<typeof SvelteApplicationMixin<BaseClass>> {}
 	interface AnyMixed extends FixedInstanceType<AnyMixedConstructor> {}
 
-	type BaseClass = new (...args: any[]) => ApplicationV2.Any;
-	/* 	type Mix<BaseClass extends SvelteApplicationMixin.BaseClass> = Mixin<
-		SvelteApplication,
-		BaseClass
-	>;
- */
-	interface PartState {
-		scrollPositions: Array<[el1: HTMLElement, scrollTop: number, scrollLeft: number]>;
-		focus?: string | undefined;
+	type BaseClass = (abstract new (...args: any[]) => ApplicationV2.Any) & {
+		DEFAULT_OPTIONS: ApplicationV2.DefaultOptions;
+	};
+
+	/** Context keys the mixin reads; `state` is merged into the root's reactive state each render. */
+	interface RenderContext {
+		/** State tracked by the root component: objects herein must be plain objects. */
+		state?: Record<string, unknown>;
 	}
 
-	// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-	type RenderContext = {};
-
-	// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-	type Configuration = {};
-
-	interface RenderOptions {
-		parts: string[];
-	}
+	/**
+	 * Props the root component receives for a given render context.
+	 *
+	 * A context with no required keys (the `ApplicationV2.RenderContext` default, or `object`
+	 * when TS compares a subclass's `prototype` against the mixin) gives `any`: there is nothing
+	 * to check props against, and the contravariant props would otherwise reject every root.
+	 */
+	type Props<Context extends object> = object extends Context
+		? any
+		: Omit<Context, 'state'> & {
+				state: Context extends { state?: infer State extends object }
+					? State
+					: Record<string, unknown>;
+			};
 }
 
-type SvelteApplication = InstanceType<ReturnType<typeof SvelteApplicationMixin>>;
-
-export { SvelteApplicationMixin, type SvelteApplicationRenderContext };
+export { SvelteApplicationMixin };

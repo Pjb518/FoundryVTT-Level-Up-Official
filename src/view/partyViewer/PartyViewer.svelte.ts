@@ -8,7 +8,6 @@ export class PartyViewer extends SvelteApplicationMixin(
   root = PartyViewerComponent;
 
   constructor() {
-    //@ts-expect-error
     super({
       classes: ["a5e-sheet", "a5e-sheet--party-viewer"],
       position: { width: 672, height: "auto" },
@@ -27,7 +26,7 @@ export class PartyViewer extends SvelteApplicationMixin(
   }
 
   /** @inheritdoc */
-  close(options?: any) {
+  override close(options?: any) {
     game.a5e.dialogs.partyViewer = null;
     return super.close(options);
   }

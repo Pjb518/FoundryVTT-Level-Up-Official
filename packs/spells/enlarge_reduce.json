@@ -4,7 +4,7 @@
 	"img": "icons/magic/control/debuff-energy-hold-blue-yellow.webp",
 	"effects": [
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -17,25 +17,20 @@
 			"_id": "fB0ob8QMcMyug2fP",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size increases by one size category. Its size doubles in all dimensions and its weight increases eightfold. The target also has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 1d4 damage.</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": null,
-				"modifiedTime": 1726567726242,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524902,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-tan.webp",
 			"type": "base",
@@ -45,48 +40,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Enlarged\",\"formula\":\"1d4[Enlarged]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"meleeWeaponAttack\",\"rangedWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/skills/movement/arrows-up-trio-red.webp\"}",
+						"value": {
+							"label": "Enlarged",
+							"formula": "1d4[Enlarged]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"meleeWeaponAttack",
+									"rangedWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/skills/movement/arrows-up-trio-red.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "sm",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -99,25 +123,20 @@
 			"_id": "fYvxmO3AOMMeGF6I",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size increases by one size category. Its size doubles in all dimensions and its weight increases eightfold. The target also has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 1d4 damage.</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567608281,
-				"modifiedTime": 1726567622763,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524903,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-tan.webp",
 			"type": "base",
@@ -127,48 +146,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Enlarged\",\"formula\":\"1d4[Enlarged]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"meleeWeaponAttack\",\"rangedWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/skills/movement/arrows-up-trio-red.webp\"}",
+						"value": {
+							"label": "Enlarged",
+							"formula": "1d4[Enlarged]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"meleeWeaponAttack",
+									"rangedWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/skills/movement/arrows-up-trio-red.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "med",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -181,25 +229,20 @@
 			"_id": "bXaXFOhmxNNsz3RH",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size increases by one size category. Its size doubles in all dimensions and its weight increases eightfold. The target also has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 1d4 damage.</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567629751,
-				"modifiedTime": 1726567716950,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524903,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-tan.webp",
 			"type": "base",
@@ -209,48 +252,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Enlarged\",\"formula\":\"1d4[Enlarged]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"meleeWeaponAttack\",\"rangedWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/skills/movement/arrows-up-trio-red.webp\"}",
+						"value": {
+							"label": "Enlarged",
+							"formula": "1d4[Enlarged]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"meleeWeaponAttack",
+									"rangedWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/skills/movement/arrows-up-trio-red.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "lg",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "2",
+						"value": 2,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "2",
+						"value": 2,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -263,25 +335,20 @@
 			"_id": "i8RAHK3Fa1FGF5Zz",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size increases by one size category. Its size doubles in all dimensions and its weight increases eightfold. The target also has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 1d4 damage.</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567745259,
-				"modifiedTime": 1726567761117,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524903,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-tan.webp",
 			"type": "base",
@@ -291,48 +358,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Enlarged\",\"formula\":\"1d4[Enlarged]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"meleeWeaponAttack\",\"rangedWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/skills/movement/arrows-up-trio-red.webp\"}",
+						"value": {
+							"label": "Enlarged",
+							"formula": "1d4[Enlarged]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"meleeWeaponAttack",
+									"rangedWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/skills/movement/arrows-up-trio-red.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "huge",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "3",
+						"value": 3,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "3",
+						"value": 3,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -345,25 +441,20 @@
 			"_id": "zbpEXOcdW9OlTTUb",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size increases by one size category. Its size doubles in all dimensions and its weight increases eightfold. The target also has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 1d4 damage.</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567776910,
-				"modifiedTime": 1726567809786,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524903,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-tan.webp",
 			"type": "base",
@@ -373,48 +464,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Enlarged\",\"formula\":\"1d4[Enlarged]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"meleeWeaponAttack\",\"rangedWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/skills/movement/arrows-up-trio-red.webp\"}",
+						"value": {
+							"label": "Enlarged",
+							"formula": "1d4[Enlarged]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"meleeWeaponAttack",
+									"rangedWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/skills/movement/arrows-up-trio-red.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "grg",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "4",
+						"value": 4,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "4",
+						"value": 4,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -427,25 +547,20 @@
 			"_id": "DSpiHXtKkSBGreEM",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size increases by one size category. Its size doubles in all dimensions and its weight increases eightfold. The target also has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 1d4 damage.</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567813233,
-				"modifiedTime": 1726567839187,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524903,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-tan.webp",
 			"type": "base",
@@ -455,48 +570,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Enlarged\",\"formula\":\"1d4[Enlarged]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"meleeWeaponAttack\",\"rangedWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/skills/movement/arrows-up-trio-red.webp\"}",
+						"value": {
+							"label": "Enlarged",
+							"formula": "1d4[Enlarged]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"meleeWeaponAttack",
+									"rangedWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/skills/movement/arrows-up-trio-red.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "titan",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "5",
+						"value": 5,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "5",
+						"value": 5,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -509,25 +653,20 @@
 			"_id": "qqMcrybmIYhzso94",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size decreases one size category. Its size is halved in all dimensions and its weight decreases to one-eighth of its normal value. The target has disadvantage on Strength checks and Strength saving throws and its weapons shrink, dealing 1d4 less damage (its attacks deal a minimum of 1 damage).</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567842436,
-				"modifiedTime": 1726567888955,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524904,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
 			"type": "base",
@@ -537,48 +676,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Reduced\",\"formula\":\"-1d4[Reduced]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"rangedWeaponAttack\",\"meleeWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/magic/control/silhouette-grow-shrink-blue.webp\"}",
+						"value": {
+							"label": "Reduced",
+							"formula": "-1d4[Reduced]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"rangedWeaponAttack",
+									"meleeWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/magic/control/silhouette-grow-shrink-blue.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "grg",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "4",
+						"value": 4,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "4",
+						"value": 4,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -591,25 +759,20 @@
 			"_id": "vEmjb7vX0MrEsw60",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size decreases one size category. Its size is halved in all dimensions and its weight decreases to one-eighth of its normal value. The target has disadvantage on Strength checks and Strength saving throws and its weapons shrink, dealing 1d4 less damage (its attacks deal a minimum of 1 damage).</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567896357,
-				"modifiedTime": 1726567907617,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524904,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
 			"type": "base",
@@ -619,48 +782,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Reduced\",\"formula\":\"-1d4[Reduced]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"rangedWeaponAttack\",\"meleeWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/magic/control/silhouette-grow-shrink-blue.webp\"}",
+						"value": {
+							"label": "Reduced",
+							"formula": "-1d4[Reduced]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"rangedWeaponAttack",
+									"meleeWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/magic/control/silhouette-grow-shrink-blue.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "huge",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "3",
+						"value": 3,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "3",
+						"value": 3,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -673,25 +865,20 @@
 			"_id": "IpQLiYoY3SYMqQQd",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size decreases one size category. Its size is halved in all dimensions and its weight decreases to one-eighth of its normal value. The target has disadvantage on Strength checks and Strength saving throws and its weapons shrink, dealing 1d4 less damage (its attacks deal a minimum of 1 damage).</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567910772,
-				"modifiedTime": 1726567920615,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524904,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
 			"type": "base",
@@ -701,48 +888,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Reduced\",\"formula\":\"-1d4[Reduced]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"rangedWeaponAttack\",\"meleeWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/magic/control/silhouette-grow-shrink-blue.webp\"}",
+						"value": {
+							"label": "Reduced",
+							"formula": "-1d4[Reduced]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"rangedWeaponAttack",
+									"meleeWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/magic/control/silhouette-grow-shrink-blue.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "lg",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "2",
+						"value": 2,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "2",
+						"value": 2,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -755,25 +971,20 @@
 			"_id": "7gjL9qaPjnp85M2G",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size decreases one size category. Its size is halved in all dimensions and its weight decreases to one-eighth of its normal value. The target has disadvantage on Strength checks and Strength saving throws and its weapons shrink, dealing 1d4 less damage (its attacks deal a minimum of 1 damage).</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567923026,
-				"modifiedTime": 1726567934436,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524904,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
 			"type": "base",
@@ -783,48 +994,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Reduced\",\"formula\":\"-1d4[Reduced]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"rangedWeaponAttack\",\"meleeWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/magic/control/silhouette-grow-shrink-blue.webp\"}",
+						"value": {
+							"label": "Reduced",
+							"formula": "-1d4[Reduced]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"rangedWeaponAttack",
+									"meleeWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/magic/control/silhouette-grow-shrink-blue.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "med",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -837,25 +1077,20 @@
 			"_id": "KdooDl5y1Kk1jpPg",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size decreases one size category. Its size is halved in all dimensions and its weight decreases to one-eighth of its normal value. The target has disadvantage on Strength checks and Strength saving throws and its weapons shrink, dealing 1d4 less damage (its attacks deal a minimum of 1 damage).</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567937441,
-				"modifiedTime": 1726567944168,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524904,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
 			"type": "base",
@@ -865,48 +1100,77 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Reduced\",\"formula\":\"-1d4[Reduced]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"rangedWeaponAttack\",\"meleeWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/magic/control/silhouette-grow-shrink-blue.webp\"}",
+						"value": {
+							"label": "Reduced",
+							"formula": "-1d4[Reduced]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"rangedWeaponAttack",
+									"meleeWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/magic/control/silhouette-grow-shrink-blue.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "sm",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.4p6FlvKwH1gxkxjo",
+			"origin": "Item.ap6klied8mqbclvn",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -919,25 +1183,20 @@
 			"_id": "oyT91jUMqbtorqK5",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 60,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 60,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>Until the spell ends, the target's size decreases one size category. Its size is halved in all dimensions and its weight decreases to one-eighth of its normal value. The target has disadvantage on Strength checks and Strength saving throws and its weapons shrink, dealing 1d4 less damage (its attacks deal a minimum of 1 damage).</p>",
 			"statuses": [],
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.331",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.25",
-				"createdTime": 1726567947739,
-				"modifiedTime": 1726567960423,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117524829,
+				"modifiedTime": 1797117524904,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/control/silhouette-grow-shrink-blue.webp",
 			"type": "base",
@@ -947,45 +1206,74 @@
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "system.abilities.str.save.rollMode",
-						"value": "-1",
+						"value": -1,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
-						"value": "{\"label\":\"Reduced\",\"formula\":\"-1d4[Reduced]\",\"damageType\":\"\",\"context\":{\"attackTypes\":[\"rangedWeaponAttack\",\"meleeWeaponAttack\"],\"damageTypes\":[],\"spellLevels\":[],\"isCritBonus\":false},\"default\":true,\"img\":\"icons/magic/control/silhouette-grow-shrink-blue.webp\"}",
+						"value": {
+							"label": "Reduced",
+							"formula": "-1d4[Reduced]",
+							"damageType": "",
+							"context": {
+								"attackTypes": [
+									"rangedWeaponAttack",
+									"meleeWeaponAttack"
+								],
+								"damageTypes": [],
+								"spellLevels": [],
+								"isCritBonus": false
+							},
+							"default": true,
+							"img": "icons/magic/control/silhouette-grow-shrink-blue.webp"
+						},
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.size",
 						"value": "tiny",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.height",
-						"value": "0.5",
+						"value": 0.5,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					},
 					{
 						"key": "@token.width",
-						"value": "0.5",
+						"value": 0.5,
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		}
 	],
 	"flags": {},
@@ -1005,17 +1293,34 @@
 				},
 				"ranges": {
 					"fIY8VQlDxQa6alnc": {
-						"range": "short"
+						"range": "short",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creatureObject"
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "One creature or object that is not being worn or carried within range",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"prompts": {
 					"tFZABqrhAEre0tc4": {
@@ -1025,7 +1330,9 @@
 							"type": "spellcasting",
 							"bonus": ""
 						},
-						"type": "savingThrow"
+						"type": "savingThrow",
+						"default": true,
+						"label": ""
 					}
 				},
 				"consumers": {
@@ -1033,7 +1340,10 @@
 						"mode": "variable",
 						"spellLevel": 2,
 						"points": 3,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"effects": [
@@ -1049,7 +1359,31 @@
 					"7gjL9qaPjnp85M2G",
 					"KdooDl5y1Kk1jpPg",
 					"oyT91jUMqbtorqK5"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>You cause the target to grow or shrink. An unwilling target may attempt a saving throw to resist the spell.</p><p>If the target is a creature, all items worn or carried by it also change size with it, but an item dropped by the target immediately returns to normal size.</p><ul class=\"indentedSelection\"><li><strong>Enlarge:</strong> Until the spell ends, the target's size increases by one size category. Its size doubles in all dimensions and its weight increases eightfold. The target also has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 1d4 damage.</li><li><strong>Reduce:</strong> Until the spell ends, the target's size decreases one size category. Its size is halved in all dimensions and its weight decreases to one-eighth of its normal value. The target has disadvantage on Strength checks and Strength saving throws and its weapons shrink, dealing 1d4 less damage (its attacks deal a minimum of 1 damage).</li></ul><p><strong><em>Cast at Higher Levels.</em></strong> When using a spell slot of 4th-level, you can cause the target and its gear to increase by two size categories&mdash;from Medium to Huge, for example. Until the spell ends, the target's size is quadrupled in all dimensions, multiplying its weight twentyfold. The target has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 2d4 damage.</p>",
@@ -1062,7 +1396,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -1094,20 +1433,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
 	"_stats": {
-		"coreVersion": "12.331",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.25",
-		"createdTime": 1726567406816,
-		"modifiedTime": 1726568122897,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797117524829,
+		"modifiedTime": 1797886776952,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "ap6klied8mqbclvn"
 }

@@ -4,7 +4,7 @@
 	"img": "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
 	"effects": [
 		{
-			"origin": "Item.tyVK7WxU9hvsARJ8",
+			"origin": "Item.s176vdtvssr6fglk",
 			"flags": {
 				"a5e": {
 					"duration": {
@@ -17,26 +17,21 @@
 			"_id": "xILhsp6xwaUWS7YT",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 28800,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 28800,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "",
 			"statuses": [],
 			"tint": "#ffffff",
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.328",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17",
-				"createdTime": null,
-				"modifiedTime": 1721175655055,
-				"lastModifiedBy": "SkNEzSES7ahAJz45"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797117490765,
+				"modifiedTime": 1797117490788,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"img": "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
 			"type": "base",
@@ -48,19 +43,28 @@
 						"key": "system.attributes.ac.baseFormula",
 						"value": "10 + @prof[Proficiency Bonus] + @dex.mod[Dexterity Modifier]",
 						"priority": null,
-						"type": "override"
+						"type": "override",
+						"phase": "initial"
 					}
-				]
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
 			},
 			"sort": 0,
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		}
 	],
 	"flags": {},
 	"system": {
 		"actions": {
 			"p54IchHbLju7Y4vP": {
-				"name": "Cast Spell",
+				"name": "Enhanced Mage Armor",
 				"activation": {
 					"cost": 1,
 					"type": "action",
@@ -68,28 +72,49 @@
 				},
 				"duration": {
 					"unit": "hour",
-					"value": "8"
+					"value": "8",
+					"concentration": false
 				},
 				"ranges": {
 					"Xz9MmMUurHP9TxbZ": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "A willing, unarmored creature",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"yFLNi2hzqu5g49ul": {
 						"mode": "variable",
 						"spellLevel": 1,
 						"points": 2,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {},
@@ -101,16 +126,46 @@
 							"mode": "spellLevel",
 							"formula": "5",
 							"config": {
-								"value": "5"
+								"value": "5",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
 							}
 						},
 						"healingType": "temporaryHealing",
-						"formula": "0"
+						"formula": "0",
+						"die": {
+							"modifiers": []
+						},
+						"label": ""
 					}
 				},
 				"effects": [
 					"xILhsp6xwaUWS7YT"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p><strong>Target:&nbsp;</strong>A willing, unarmored creature</p>\n<p>Until the spell ends, the target is protected by a shimmering magical force. Its AC becomes 13 + its Dexterity modifier. The spell ends if the target dons armor, or if you use an action to dismiss it.</p>\n<p><strong><em>Cast at Higher Levels.</em></strong> The target gains 5 temporary hit points for each slot level above 1st. The temporary hit points last for the spell's duration.</p>\n<p><strong><em>Rare:</em> Enhanced Mage Armor.</strong> The&nbsp;target&rsquo;s AC becomes 10 + your&nbsp;proficiency bonus + its Dexterity modifier.</p>",
@@ -123,7 +178,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -152,20 +212,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
 	"_stats": {
-		"coreVersion": "12.328",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17",
-		"createdTime": 1721175572042,
-		"modifiedTime": 1721175761920,
-		"lastModifiedBy": "SkNEzSES7ahAJz45"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797117490765,
+		"modifiedTime": 1797886776953,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "s176vdtvssr6fglk"
 }

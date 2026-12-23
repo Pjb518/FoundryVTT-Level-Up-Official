@@ -33,7 +33,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"class": "",
@@ -46,7 +51,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "mke7hL7gE0d6L0hT",
 				"label": "Ability Score Increase",
 				"bonus": "1",
 				"context": {
@@ -67,7 +71,7 @@
 				},
 				"img": "",
 				"id": "mke7hL7gE0d6L0hT",
-				"name": "Ability Score Increase",
+				"name": "War Worker",
 				"type": "ability",
 				"config": {
 					"abilities": {
@@ -77,7 +81,7 @@
 							"dex",
 							"con"
 						],
-						"total": 0
+						"total": 1
 					},
 					"bonus": "1",
 					"context": {
@@ -87,6 +91,15 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"qVNEjA7YWPvN2TfN": {
@@ -94,7 +107,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "qVNEjA7YWPvN2TfN",
 				"label": "Skill Proficiencies",
 				"keys": {
 					"base": [],
@@ -131,7 +143,17 @@
 							}
 						]
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"nrS2AThqmZIylvGU": {
@@ -139,7 +161,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "nrS2AThqmZIylvGU",
 				"label": "Tool Proficiency",
 				"keys": {
 					"base": [
@@ -161,7 +182,17 @@
 						],
 						"options": []
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"ChJKty92o6LqWiuv": {
@@ -169,7 +200,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "ChJKty92o6LqWiuv",
 				"label": "Exotic Weapon Proficiency",
 				"keys": {
 					"base": [],
@@ -205,8 +235,19 @@
 							}
 						]
 					},
-					"isExpertise": false
-				}
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
+				},
+				"isExpertise": false
 			}
 		},
 		"prerequisite": "Battle Master feat, 8 levels in fighter, no levels in non-fighter classes at the time of feat acquisition",
@@ -221,21 +262,21 @@
 		],
 		"featType": "second",
 		"synergy": "Battle Master",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"hidden": false
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "13.351",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.1.7",
-		"createdTime": 1776271371743,
-		"modifiedTime": 1776271460767,
-		"lastModifiedBy": "xGHZVfC6qnAgOB1d"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091495698,
+		"modifiedTime": 1797107775776,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "qCwKBhiBNmazFKV6"
 }

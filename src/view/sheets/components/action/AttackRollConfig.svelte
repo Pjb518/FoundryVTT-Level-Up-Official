@@ -2,7 +2,6 @@
     import type { RollProps } from "./data.ts";
 
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import { prepareAbilityOptions } from "#utils/view/helpers/prepareAbilityOptions.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
@@ -87,7 +86,7 @@
         >
             {#each Object.entries(A5E.attackTypes) as [key, name] (key)}
                 <option value={key} selected={roll.attackType === key}>
-                    {localize(name as string)}
+                    {_loc(name as string)}
                 </option>
             {/each}
         </select>

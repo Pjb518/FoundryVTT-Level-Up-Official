@@ -390,16 +390,20 @@
       height: 100%;
       min-height: 0;
 
+      & > hr {
+        flex-shrink: 0;
+        margin-block: var(--a5e-spacing-sm);
+      }
+
       &__items {
-        height: 100%;
+        flex: 1;
         min-height: 0;
       }
     }
 
     &__coins {
-      margin-bottom: 1rem;
+      flex-shrink: 0;
       font-size: var(--a5e-text-sm);
-      min-height: 0;
 
       & > header {
         display: flex;

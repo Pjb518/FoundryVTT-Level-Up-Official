@@ -1,6 +1,5 @@
 import { unmount } from 'svelte';
 import { getStaticId } from '#utils/getStaticId.ts';
-import { localize } from '#utils/localization/localize.ts';
 
 /**
  * Extends the Token HUD class to add system specific options
@@ -66,7 +65,7 @@ export default class TokenHUDA5e extends foundry.applications.hud.TokenHUD {
 	/**
 	 * Destroy svelte components when the HUD is closed
 	 */
-	_onClose() {
+	override _onClose() {
 		super._onClose();
 
 		if (this._svelteComponent) {

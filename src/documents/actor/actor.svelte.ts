@@ -11,7 +11,6 @@ import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
 import { RollPreparationManager } from '#managers/RollPreparationManager.ts';
 import SpellBookManager from '#managers/SpellBookManager.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
-import { localize } from '#utils/localization/localize.ts';
 import AbilityBonusConfigDialog from '#view/components/bonuses/AbilityBonusConfigDialog.svelte';
 import AttackBonusConfigDialog from '#view/components/bonuses/AttackBonusConfigDialog.svelte';
 import DamageBonusConfigDialog from '#view/components/bonuses/DamageBonusConfigDialog.svelte';
@@ -428,14 +427,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		await heightRoll.toMessage({
 			speaker,
-			flavor: localize('A5E.details.heightWeightSpecific', {
-				type: localize('A5E.details.height'),
+			flavor: _loc('A5E.details.heightWeightSpecific', {
+				type: _loc('A5E.details.height'),
 			}),
 		});
 		await weightRoll.toMessage({
 			speaker,
-			flavor: localize('A5E.details.heightWeightSpecific', {
-				type: localize('A5E.details.weight'),
+			flavor: _loc('A5E.details.heightWeightSpecific', {
+				type: _loc('A5E.details.weight'),
 			}),
 		});
 
@@ -807,16 +806,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		if (!rollFormula) {
 			const result = await foundry.applications.api.DialogV2.prompt({
-				window: { title: localize('A5E.vehicle.collision.title', { name: this.name }) },
+				window: { title: _loc('A5E.vehicle.collision.title', { name: this.name }) },
 				content: `
 					<div class="form-group">
-						<label>${localize('A5E.vehicle.collision.damage')}</label>
+						<label>${_loc('A5E.vehicle.collision.damage')}</label>
 						<div class="form-fields">
 							<input type="text" name="formula" value="${this.defaultCollisionFormula}" autofocus>
 						</div>
 					</div>`,
 				ok: {
-					label: localize('A5E.vehicle.collision.roll'),
+					label: _loc('A5E.vehicle.collision.roll'),
 					icon: '',
 					callback: (_event: Event, button: HTMLButtonElement) =>
 						((button.form as HTMLFormElement).elements as any).formula.value as string,
@@ -830,7 +829,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (!rollFormula) return null;
 
 		if (!Roll.validate(rollFormula)) {
-			ui.notifications.warn(localize('A5E.vehicle.collision.invalidFormula'));
+			ui.notifications.warn(_loc('A5E.vehicle.collision.invalidFormula'));
 			return null;
 		}
 
@@ -839,8 +838,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			allowInteractive: false,
 		});
 
-		const label = localize('A5E.damage.labels.specific', {
-			damageType: localize(CONFIG.A5E.damageTypes[damageType]),
+		const label = _loc('A5E.damage.labels.specific', {
+			damageType: _loc(CONFIG.A5E.damageTypes[damageType]),
 		});
 
 		const chatData = {
@@ -858,7 +857,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 						critRoll: roll,
 						damageType,
 						label,
-						userLabel: localize('A5E.vehicle.collision.label'),
+						userLabel: _loc('A5E.vehicle.collision.label'),
 						type: 'damage',
 					},
 				],
@@ -1232,7 +1231,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		// Prepare skill mod
 		Object.entries(actorData.skills).forEach(([key, skill]) => {
-			const skillName = localize(CONFIG.A5E.skills[key]);
+			const skillName = _loc(CONFIG.A5E.skills[key]);
 
 			let deterministicBonus = 0;
 
@@ -2260,7 +2259,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		let restData = restOptions;
 
 		if (foundry.utils.isEmpty(restOptions)) {
-			const title = localize('A5E.rest.configurationPrompt', {
+			const title = _loc('A5E.rest.configurationPrompt', {
 				name: this.name,
 			});
 			const dialog = new GenericConfigDialog(this, title, RestDialog);
@@ -2421,7 +2420,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		let restData = restOptions;
 		if (foundry.utils.isEmpty(restOptions)) {
-			const title = localize('A5E.rest.configurationPrompt', {
+			const title = _loc('A5E.rest.configurationPrompt', {
 				name: this.name,
 			});
 			const dialog = new GenericConfigDialog(this, title, RestDialog);
@@ -2640,7 +2639,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			sound: CONFIG.sounds.dice,
 			// @ts-expect-error
 			rolls: rolls.map(({ roll }) => roll),
-			// @ts-expect-error
 			rollMode: visibilityMode ?? game.settings.get('core', 'messageMode'),
 			system: {
 				actorId: this.uuid,
@@ -2663,7 +2661,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// @ts-expect-error
 		Hooks.callAll('a5e.rollAbilityCheck', this, hookData, rolls);
 
-		// @ts-expect-error
 		const finalRollMode = visibilityMode ?? game.settings.get('core', 'messageMode');
 		if (finalRollMode === 'gm') {
 			const gmUsers = game.users.filter((u) => u.isGM).map((u) => u.id);
@@ -2716,9 +2713,9 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		rollOptions: AbilityCheckRollOptions = {},
 		dialogOptions = {},
 	) {
-		const title = localize('A5E.abilities.headings.checkPromptTitle', {
+		const title = _loc('A5E.abilities.headings.checkPromptTitle', {
 			name: this.name,
-			ability: localize(CONFIG.A5E.abilities[abilityKey]),
+			ability: _loc(CONFIG.A5E.abilities[abilityKey]),
 		});
 
 		const dialog = new GenericConfigDialog(
@@ -2791,7 +2788,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			sound: CONFIG.sounds.dice,
 			// @ts-expect-error
 			rolls: rolls.map(({ roll }) => roll),
-			// @ts-expect-error
 			rollMode: visibilityMode ?? game.settings.get('core', 'messageMode'),
 			system: {
 				actorId: this.uuid,
@@ -2821,7 +2817,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			Hooks.callAll('a5e.rollSavingThrow', this, hookData, rolls);
 		}
 
-		// @ts-expect-error
 		const finalRollMode = visibilityMode ?? game.settings.get('core', 'messageMode');
 		if (finalRollMode === 'gm') {
 			const gmUsers = game.users.filter((u) => u.isGM).map((u) => u.id);
@@ -2878,11 +2873,11 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		let title: string;
 
 		if (rollOptions.saveType === 'death') {
-			title = localize('A5E.DeathSavingThrowPromptTitle', { name: this.name });
+			title = _loc('A5E.DeathSavingThrowPromptTitle', { name: this.name });
 		} else {
-			title = localize('A5E.rollLabels.prompts.savingThrowPromptTitle', {
+			title = _loc('A5E.rollLabels.prompts.savingThrowPromptTitle', {
 				name: this.name,
-				ability: localize(CONFIG.A5E.abilities[abilityKey!]),
+				ability: _loc(CONFIG.A5E.abilities[abilityKey!]),
 			});
 		}
 
@@ -2940,7 +2935,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			sound: CONFIG.sounds.dice,
 			// @ts-expect-error
 			rolls: rolls.map(({ roll }) => roll),
-			// @ts-expect-error
 			rollMode: visibilityMode ?? game.settings.get('core', 'messageMode'),
 			system: {
 				actorId: this.uuid,
@@ -2964,7 +2958,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// @ts-expect-error
 		Hooks.callAll('a5e.rollSkillCheck', this, hookData, rolls);
 
-		// @ts-expect-error
 		const finalRollMode = visibilityMode ?? game.settings.get('core', 'messageMode');
 		if (finalRollMode === 'gm') {
 			const gmUsers = game.users.filter((u) => u.isGM).map((u) => u.id);
@@ -3039,9 +3032,9 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		rollOptions: SkillCheckRollOptions = {},
 		dialogOptions = {},
 	) {
-		const title = localize('A5E.skillLabels.checks.promptTitle', {
+		const title = _loc('A5E.skillLabels.checks.promptTitle', {
 			name: this.name,
-			skill: localize(CONFIG.A5E.skills[skillKey]),
+			skill: _loc(CONFIG.A5E.skills[skillKey]),
 		});
 
 		const dialog = new GenericConfigDialog(
@@ -3120,16 +3113,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureAbilityScore(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.abilities.headings.checkPromptTitle', {
+		const title = _loc('A5E.abilities.headings.checkPromptTitle', {
 			name: this.name,
-			ability: localize(CONFIG.A5E.abilities[data.abilityKey]),
+			ability: _loc(CONFIG.A5E.abilities[data.abilityKey]),
 		});
 
 		this.#configure('ability', title, data, options);
 	}
 
 	configureAlignment(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.traits.headings.configurationPrompt', {
+		const title = _loc('A5E.traits.headings.configurationPrompt', {
 			name: this.name,
 		});
 
@@ -3142,14 +3135,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureArmorClass(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.armorClass.headings.acConfigurationPrompt', {
+		const title = _loc('A5E.armorClass.headings.acConfigurationPrompt', {
 			name: this.name,
 		});
 		this.#configure('armorClass', title, data, options);
 	}
 
 	configureArmorProficiencies(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.armorClass.headings.proficienciesConfigurationPrompt', {
+		const title = _loc('A5E.armorClass.headings.proficienciesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3162,7 +3155,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureConditionImmunities(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.conditions.immunitiesConfigurationPrompt', {
+		const title = _loc('A5E.conditions.immunitiesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3175,7 +3168,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureConditionResistances(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.traits.headings.conditions.resistancesConfigurationPrompt', {
+		const title = _loc('A5E.traits.headings.conditions.resistancesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3185,7 +3178,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureCreatureTypes(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.details.creature.headings.typesConfigurationPrompt', {
+		const title = _loc('A5E.details.creature.headings.typesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3201,7 +3194,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const dialogKey = CONFIG.A5E.bonusDialogKeys[type];
 		if (!dialogKey) return;
 
-		const dialogName = `${this.name} ${localize(CONFIG.A5E.bonusLabels[type]?.dialogName ?? type)}`;
+		const dialogName = `${this.name} ${_loc(CONFIG.A5E.bonusLabels[type]?.dialogName ?? type)}`;
 		this.#configure(dialogKey, dialogName, { bonusID }, {});
 	}
 
@@ -3215,7 +3208,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureDamageImmunities(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.traits.headings.damage.immunitiesConfigurationPrompt', {
+		const title = _loc('A5E.traits.headings.damage.immunitiesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3228,7 +3221,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureDamageResistances(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.traits.headings.damage.resistancesConfigurationPrompt', {
+		const title = _loc('A5E.traits.headings.damage.resistancesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3241,7 +3234,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureDamageVulnerabilities(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.traits.headings.damage.vulnerabilitiesConfigurationPrompt', {
+		const title = _loc('A5E.traits.headings.damage.vulnerabilitiesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3258,7 +3251,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		data: Record<string, any> = {},
 		options: Record<string, any> = {},
 	) {
-		const title = localize('A5E.hitPoints.configurationPrompt', {
+		const title = _loc('A5E.hitPoints.configurationPrompt', {
 			name: this.name,
 		});
 		options.width ??= 380;
@@ -3270,7 +3263,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		data: Record<string, any> = {},
 		options: Record<string, any> = {},
 	) {
-		const title = localize('A5E.initiative.configurationPrompt', {
+		const title = _loc('A5E.initiative.configurationPrompt', {
 			name: this.name,
 		});
 		this.#configure('initiative', title, data, {
@@ -3280,7 +3273,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureLanguages(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.details.languagesConfigurationPrompt', {
+		const title = _loc('A5E.details.languagesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3293,14 +3286,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureMovement(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.details.movement.configurationPrompt', {
+		const title = _loc('A5E.details.movement.configurationPrompt', {
 			name: this.name,
 		});
 		this.#configure('movement', title, data, options);
 	}
 
 	configureManeuverTraditions(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.maneuvers.headings.configurationPrompt', {
+		const title = _loc('A5E.maneuvers.headings.configurationPrompt', {
 			name: this.name,
 		});
 
@@ -3313,14 +3306,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureSenses(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.senses.configurationPrompt', {
+		const title = _loc('A5E.senses.configurationPrompt', {
 			name: this.name,
 		});
 		this.#configure('senses', title, data, options);
 	}
 
 	configureSizeCategory(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.traits.size.categoryConfigurationPrompt', {
+		const title = _loc('A5E.traits.size.categoryConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3333,12 +3326,12 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureCollision(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.vehicle.collision.configurePrompt', { name: this.name });
+		const title = _loc('A5E.vehicle.collision.configurePrompt', { name: this.name });
 		this.#configure('vehicleCollision', title, data, options);
 	}
 
 	configureVehicleProperties(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.vehicle.propertiesConfigurationPrompt', { name: this.name });
+		const title = _loc('A5E.vehicle.propertiesConfigurationPrompt', { name: this.name });
 
 		data.heading ??= 'A5E.vehicle.specialProperties';
 		data.propertyKey ??= 'system.details.specialProperties';
@@ -3349,16 +3342,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureSkill(this: Creature, data: Record<string, any> = {}, options = { width: 440 }) {
-		const title = localize('A5E.bonuses.labels.skillConfigurationPrompt', {
+		const title = _loc('A5E.bonuses.labels.skillConfigurationPrompt', {
 			name: this.name,
-			skill: localize(CONFIG.A5E.skills[data.skillKey]),
+			skill: _loc(CONFIG.A5E.skills[data.skillKey]),
 		});
 
 		this.#configure('skill', title, data, options);
 	}
 
 	configureToolProficiencies(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.tools.proficienciesConfigurationPrompt', {
+		const title = _loc('A5E.tools.proficienciesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3371,7 +3364,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	configureWeaponProficiencies(this: Creature, data: Record<string, any> = {}, options = {}) {
-		const title = localize('A5E.weapons.proficienciesConfigurationPrompt', {
+		const title = _loc('A5E.weapons.proficienciesConfigurationPrompt', {
 			name: this.name,
 		});
 
@@ -3404,8 +3397,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		const newBonus = foundry.utils.duplicate(this.system.bonuses[type][id]);
 
-		if (type === 'damage') defaultLabel = localize('A5E.NewDamageBonus');
-		else if (type === 'healing') defaultLabel = localize('A5E.NewHealingBonus');
+		if (type === 'damage') defaultLabel = _loc('A5E.NewDamageBonus');
+		else if (type === 'healing') defaultLabel = _loc('A5E.NewHealingBonus');
 		else defaultLabel = 'New Bonus';
 
 		newBonus.label = `${newBonus.label || defaultLabel} (Copy)`;

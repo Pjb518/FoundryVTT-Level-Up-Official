@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   import Tag from "./Tag.svelte";
 
@@ -57,7 +56,7 @@
 
 {#if hint}
   <p class="a5e-hint">
-    {localize(hint)}
+    {_loc(hint)}
   </p>
 {/if}
 

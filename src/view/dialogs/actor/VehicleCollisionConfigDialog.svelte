@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { localize } from "#utils/localization/localize.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
     import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
     import Section from "#view/snippets/Section.svelte";
@@ -17,7 +16,7 @@
         const trimmed = value.trim();
 
         if (trimmed && !Roll.validate(trimmed)) {
-            ui.notifications.warn(localize("A5E.vehicle.collision.invalidFormula"));
+            ui.notifications.warn(_loc("A5E.vehicle.collision.invalidFormula"));
             return;
         }
 

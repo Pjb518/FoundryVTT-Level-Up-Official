@@ -7,7 +7,6 @@
     import Section from "#view/snippets/Section.svelte";
 
     import { buildProductSourceTree } from "#utils/prepareProductSourceTree.ts";
-    import { localize } from "#utils/localization/localize.ts";
 
     import { HomebrewContent } from "../../settings/HomebrewContent.svelte.ts";
 
@@ -70,7 +69,7 @@
             }}
         >
             <i class="fa-solid fa-flask"></i>
-            {localize("A5E.settings.homebrewContent")}
+            {_loc("A5E.settings.homebrewContent")}
         </button>
     </FieldWrapper>
 </Section>

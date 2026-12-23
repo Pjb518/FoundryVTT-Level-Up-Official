@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 
 import { prepareXP } from '#utils/view/helpers/prepareXP.ts';
 
@@ -34,16 +33,16 @@ function getFeatureDetailsLabel(feature: Item): string {
 	featureProperties.push(CONFIG.A5E.classes[parentClass] ?? CONFIG.A5E.classes5e[parentClass]);
 
 	if (feature.system.featureType === 'feat') {
-		featureProperties.push(localize(CONFIG.A5E.featTypes[feature.system.featType]));
+		featureProperties.push(_loc(CONFIG.A5E.featTypes[feature.system.featType]));
 		featureProperties.push(feature.system.synergy);
 	}
 
 	if (feature.system.featureType === 'followerFeature') {
 		if (feature.system.followerType) {
-			featureProperties.push(localize(CONFIG.A5E.followerTypes[feature.system.followerType]));
+			featureProperties.push(_loc(CONFIG.A5E.followerTypes[feature.system.followerType]));
 		}
 		featureProperties.push(
-			localize(CONFIG.A5E.followerExperienceTypes[feature.system.experienceType]),
+			_loc(CONFIG.A5E.followerExperienceTypes[feature.system.experienceType]),
 		);
 	}
 
@@ -56,7 +55,7 @@ function getFeatureDetailsLabel(feature: Item): string {
 
 function getHackingDetailsLabel(hacking: Item): string {
 	const diceCost = hacking.system.diceCost
-		? `(${hacking.system.diceCost} ${localize(
+		? `(${hacking.system.diceCost} ${_loc(
 				hacking.system.diceCost > 1 ? 'A5E.hacking.diePlural' : 'A5E.hacking.die',
 			)})`
 		: '';
@@ -79,7 +78,7 @@ function getManeuverDetailsLabel(maneuver: Item) {
 	const stance = maneuver.system.isStance ? 'Stance' : '';
 
 	const exertionCost = maneuver.system.exertionCost
-		? `(${maneuver.system.exertionCost} ${localize(
+		? `(${maneuver.system.exertionCost} ${_loc(
 				maneuver.system.exertionCost > 1 ? 'A5E.exertion.pointPlural' : 'A5E.exertion.point',
 			)})`
 		: '';

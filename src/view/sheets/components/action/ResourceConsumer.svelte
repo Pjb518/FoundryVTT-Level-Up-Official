@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import Checkbox from "#view/snippets/Checkbox.svelte";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
@@ -84,11 +83,11 @@
       {#each Object.entries(resourceConsumerConfig) as [value, { label }] (value)}
         {#if value === "favorPoints" && showFavorPoints}
           <option {value}>
-            {localize(label)}
+            {_loc(label)}
           </option>
         {:else if value !== "favorPoints"}
           <option {value}>
-            {localize(label)}
+            {_loc(label)}
           </option>
         {/if}
       {/each}

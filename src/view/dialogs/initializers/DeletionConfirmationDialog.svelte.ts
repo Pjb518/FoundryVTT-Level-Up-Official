@@ -16,7 +16,6 @@ export class DeletionConfirmationDialog extends SvelteApplicationMixin(
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = 420 * scale;
 
-		//@ts-expect-error
 		super({
 			classes: ['a5e-sheet', 'a5e-sheet--dialog'],
 			position: { width, height: 'auto' },
@@ -40,7 +39,7 @@ export class DeletionConfirmationDialog extends SvelteApplicationMixin(
 	}
 
 	/** @inheritdoc */
-	close(options) {
+	override close(options) {
 		this.#resolvePromise(null);
 		return super.close(options);
 	}
@@ -49,7 +48,7 @@ export class DeletionConfirmationDialog extends SvelteApplicationMixin(
 	 * Resolves the dialog's promise and closes it.
 	 * @returns
 	 */
-	submit(results: any) {
+	override submit(results: any) {
 		this.#resolvePromise(results);
 		return super.close();
 	}

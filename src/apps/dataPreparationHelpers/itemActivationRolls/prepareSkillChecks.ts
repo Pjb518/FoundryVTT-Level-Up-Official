@@ -18,7 +18,6 @@ export default function prepareSkillChecks(
 			counts[roll.skill] ??= 0;
 			counts[roll.skill] += 1;
 
-			// @ts-expect-error
 			roll.defaultLabel = `${label} #${counts[roll.skill]}`;
 		}
 

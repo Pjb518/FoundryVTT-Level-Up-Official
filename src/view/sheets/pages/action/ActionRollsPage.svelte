@@ -3,7 +3,6 @@
     import type { ActionComponentType } from "#view/sheets/components/action/data.ts";
 
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import { ActionsManager } from "#managers/ActionsManager.ts";
 
@@ -109,8 +108,8 @@
                               [actionId, action],
                               rollType,
                           ),
-                      label: localize("A5E.buttons.addRoll", {
-                          type: localize(
+                      label: _loc("A5E.buttons.addRoll", {
+                          type: _loc(
                               rollConfig.buttonLabel ?? rollConfig.singleLabel,
                           ),
                       }),

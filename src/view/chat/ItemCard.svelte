@@ -2,7 +2,6 @@
   import { setContext } from "svelte";
   import { slide } from "svelte/transition";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import getAreaLabel from "#utils/summaries/getAreaLabel.ts";
   import { getPromptSubtitle } from "#utils/view/cards/cardPrompts/getPromptSubtitle.ts";
   import { getPromptTitle } from "#utils/view/cards/cardPrompts/getPromptTitle.ts";
@@ -64,15 +63,15 @@
 
     if (item.system.concentration) {
       components.push({
-        label: localize("A5E.spells.concentrationAbbr"),
-        tooltip: localize("A5E.SpellConcentration"),
+        label: _loc("A5E.spells.concentrationAbbr"),
+        tooltip: _loc("A5E.SpellConcentration"),
       });
     }
 
     if (item.system.ritual) {
       components.push({
-        label: localize("A5E.spells.ritualAbbr"),
-        tooltip: localize("A5E.spells.ritual"),
+        label: _loc("A5E.spells.ritualAbbr"),
+        tooltip: _loc("A5E.spells.ritual"),
       });
     }
 

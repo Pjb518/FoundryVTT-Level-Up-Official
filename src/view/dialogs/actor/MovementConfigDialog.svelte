@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
   import Checkbox from "#view/snippets/Checkbox.svelte";
@@ -60,7 +59,7 @@
         >
           {#each Object.entries(A5E.distanceUnits) as [key, name]}
             <option {key} value={key} selected={movementData.unit === key}>
-              {localize(name)}
+              {_loc(name)}
             </option>
           {/each}
         </select>

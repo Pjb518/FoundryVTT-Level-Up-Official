@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
 
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -110,7 +109,7 @@
     <dl class="a5e-dl-box">
       <div class="a5e-dl-box__section">
         <dt class="a5e-dl-box__header">
-          {localize("A5E.metadata.slug.title")}:
+          {_loc("A5E.metadata.slug.title")}:
         </dt>
 
         <dd class="a5e-dl-box__content">
@@ -120,7 +119,7 @@
 
       <div class="a5e-dl-box__section">
         <dt class="a5e-dl-box__header">
-          {localize("A5E.metadata.source.title")}:
+          {_loc("A5E.metadata.source.title")}:
         </dt>
 
         <dd class="a5e-dl-box__content">
@@ -130,7 +129,7 @@
 
       <div class="a5e-dl-box__section">
         <dt class="a5e-dl-box__header">
-          {localize("A5E.metadata.favorite.title")}:
+          {_loc("A5E.metadata.favorite.title")}:
         </dt>
 
         <dd class="a5e-dl-box__content">
@@ -141,7 +140,7 @@
       {#if item.type === "feature"}
         <div class="a5e-dl-box__section">
           <dt class="a5e-dl-box__header">
-            {localize("A5E.metadata.hidden.title")}:
+            {_loc("A5E.metadata.hidden.title")}:
           </dt>
 
           <dd class="a5e-dl-box__content">

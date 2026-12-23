@@ -1,5 +1,4 @@
 import type { AnyObject, EmptyObject, InexactPartial } from 'fvtt-types/utils';
-import { localize } from '#utils/localization/localize.ts';
 import type { BaseDie } from '../terms/BaseDie.ts';
 import { BaseRoll } from './BaseRoll.ts';
 
@@ -87,7 +86,7 @@ class DamageRoll<D extends AnyObject = EmptyObject> extends BaseRoll {
 				const diceTotal = this.dice.reduce((acc, die) => acc + die.total!, 0) * multiplier;
 				const bonusTerm = new terms.NumericTerm({
 					number: diceTotal,
-					options: { flavor: localize('A5E.CritDamage') },
+					options: { flavor: _loc('A5E.CritDamage') },
 				}).evaluate() as terms.NumericTerm;
 
 				newTerms.push(new terms.OperatorTerm({ operator: '+' }), bonusTerm);

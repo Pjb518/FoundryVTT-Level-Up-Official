@@ -9,7 +9,7 @@ export function getMaxPreparedSpells(actor: Actor | undefined): number {
 	}
 
 	const maxPreparedValue = actor.items.reduce((acc, item) => {
-		if (item.type !== 'class' || item.type !== 'archetype') return acc;
+		if (item.type !== 'class' && item.type !== 'archetype') return acc;
 
 		return (
 			acc +

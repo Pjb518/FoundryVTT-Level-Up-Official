@@ -2,7 +2,6 @@
     import type { PromptProps } from "./data.ts";
 
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
     import { computeSaveDC } from "#utils/computeSaveDC.ts";
     import { prepareAbilityOptions } from "#utils/view/helpers/prepareAbilityOptions.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
@@ -110,7 +109,7 @@
         >
             {#each Object.entries(saveDCOptions) as [type, label]}
                 <option value={type} selected={type === prompt?.saveDC?.type}>
-                    {localize(label as string)}
+                    {_loc(label as string)}
                 </option>
             {/each}
         </select>

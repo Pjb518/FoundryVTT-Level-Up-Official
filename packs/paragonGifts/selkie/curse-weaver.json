@@ -14,110 +14,99 @@
 			"requiresNoShield": false,
 			"requiresUnarmored": false
 		},
-		"actions": {
-			"L6BH9dbGEpuEK9xE": {
-				"name": "Bestow Curse",
-				"activation": {
-					"cost": 1,
-					"type": "action",
-					"reactionTrigger": ""
-				},
-				"consumers": {
-					"5QYMXN2lWac6EUVh": {
-						"type": "itemUses",
-						"default": true,
-						"quantity": 1
-					}
-				},
-				"rolls": {},
-				"prompts": {
-					"TMF7oR2EHe2nnSU0": {
-						"ability": "wis",
-						"onSave": "Negates effect",
-						"saveDC": {
-							"type": "wis",
-							"bonus": ""
-						},
-						"type": "savingThrow",
-						"label": "Wisdom Spellcasting",
-						"default": false
-					},
-					"Tthn0x4Y0dphlsm2": {
-						"ability": "wis",
-						"onSave": "Negates effect",
-						"saveDC": {
-							"type": "cha",
-							"bonus": ""
-						},
-						"type": "savingThrow",
-						"label": "Charisma Spellcasting",
-						"default": false
-					}
-				},
-				"uses": {
-					"value": 0,
-					"max": "",
-					"per": "",
-					"recharge": {
-						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
-						"threshold": 6
-					}
-				},
-				"duration": {
-					"unit": "hour",
-					"value": 8
-				},
-				"ranges": {
-					"7kCGpenqBfTBkHf5": {
-						"range": "touch"
-					}
-				},
-				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false,
-					"quantity": 1
-				},
-				"target": {
-					"quantity": "",
-					"type": "creature"
-				},
-				"img": "icons/magic/unholy/hand-claw-fire-blue.webp"
-			}
-		},
+		"actions": {},
 		"description": "<p>Once per long rest, you may cast @UUID[Compendium.a5e.a5e-spells.Item.339zx6f5jk81fobw]{Bestow Curse} at 5th level without a spell slot. You may choose either Wisdom or Charisma as your spellcasting ability for this spell.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "secretsOfTheSelkies",
 		"uses": {
-			"value": 1,
-			"max": "1",
-			"per": "longRest",
+			"value": 0,
+			"max": "",
+			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "paragon",
-		"grants": {},
+		"grants": {
+			"1tGG2VM9AVIRszbM": {
+				"id": "1tGG2VM9AVIRszbM",
+				"label": "",
+				"name": "Curse Weaver",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.339zx6f5jk81fobw"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": true,
+					"changes": "{\n  \"system\": {\n    \"concentration\": false,\n    \"actions\": {\n      \"t8lKHsNM9vqZ8yHF\": {\n        \"duration\": {\n          \"unit\": \"hour\",\n          \"value\": \"8\",\n          \"concentration\": false\n        }\n      }\n    }\n  }\n}",
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "longRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
-	"_id": "1dczrroafq97d3hp",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797111857077,
+		"modifiedTime": 1797112205169,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "1dczrroafq97d3hp"
 }

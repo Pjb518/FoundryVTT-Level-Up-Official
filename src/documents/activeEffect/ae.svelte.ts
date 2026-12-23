@@ -427,7 +427,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		return delta.map((d) => this.#castDelta(d, type, replacementData));
 	}
 
-	static _applyChangeCustom(targetDoc, change, current, delta, changes) {}
+	static override _applyChangeCustom(targetDoc, change, current, delta, changes) {}
 
 	// -------------------------------------------------------
 	//  CRUD Methods

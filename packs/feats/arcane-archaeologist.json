@@ -25,7 +25,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -36,7 +41,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "fvKLWXTzVmEWlalc",
 				"label": "Arcane Archaeologist",
 				"bonus": "1",
 				"abilities": {
@@ -79,6 +83,15 @@
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"HdkmcpgJAuTRxE1m": {
@@ -86,7 +99,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "HdkmcpgJAuTRxE1m",
 				"label": "Arcane Archaeologist",
 				"keys": {
 					"base": [
@@ -110,7 +122,17 @@
 						],
 						"options": []
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"Vs7XtFByURft6uZG": {
@@ -118,7 +140,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "Vs7XtFByURft6uZG",
 				"label": "Arcana Skill Specialty",
 				"specialties": {
 					"base": [
@@ -140,7 +161,23 @@
 						"options": [],
 						"total": 0
 					},
-					"skill": "arc"
+					"skill": "arc",
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"proficientOnly": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "skillSpecialty",
+					"selected": [],
+					"total": 0,
+					"skill": "",
+					"pool": []
 				}
 			},
 			"RhYXsFqtYl4UqlIp": {
@@ -148,7 +185,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "Vs7XtFByURft6uZG",
 				"label": "History Skill Specialty",
 				"specialties": {
 					"base": [
@@ -170,7 +206,23 @@
 						"options": [],
 						"total": 0
 					},
-					"skill": "his"
+					"skill": "his",
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"proficientOnly": true
+					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "skillSpecialty",
+					"selected": [],
+					"total": 0,
+					"skill": "",
+					"pool": []
 				}
 			}
 		},
@@ -186,21 +238,29 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"int",
+			"spellcasting"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.14",
-		"createdTime": 1766513919041,
-		"modifiedTime": 1766513926768,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109042715,
+		"modifiedTime": 1797109373320,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "LSPsgq0wg7fKW48w"
 }

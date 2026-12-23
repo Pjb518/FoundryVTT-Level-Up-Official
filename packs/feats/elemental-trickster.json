@@ -17,14 +17,20 @@
 		"actions": {
 			"KKA81NG6lNUC3JYz": {
 				"name": "Elemental Thieves' Tools",
-				"activation": {},
+				"activation": {
+					"cost": 1,
+					"type": "",
+					"reactionTrigger": ""
+				},
 				"consumers": {},
 				"rolls": {
 					"iqih02GBCK3Inir2": {
 						"type": "toolCheck",
 						"default": true,
 						"tool": "thievesTools",
-						"ability": "none"
+						"ability": "none",
+						"bonus": "",
+						"label": ""
 					}
 				},
 				"prompts": {},
@@ -34,28 +40,69 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
 				"descriptionOutputs": [
 					"action"
 				],
-				"description": "<p>You can use your chosen element like a set of thieves&rsquo; tools, allowing you to make thieves&rsquo; tools checks without actually having them to hand by such as by making skeleton keys out of stone or ice, melting lock components with fire or cutting tripwires with focused blasts of shearing air. Doing this leaves obvious signs of magical tinkering behind, whether your check succeeds or fails.</p>"
+				"description": "<p>You can use your chosen element like a set of thieves&rsquo; tools, allowing you to make thieves&rsquo; tools checks without actually having them to hand by such as by making skeleton keys out of stone or ice, melting lock components with fire or cutting tripwires with focused blasts of shearing air. Doing this leaves obvious signs of magical tinkering behind, whether your check succeeds or fails.</p>",
+				"id": "",
+				"default": false,
+				"img": "",
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
+				},
+				"duration": {
+					"unit": "",
+					"value": "0",
+					"concentration": false
+				},
+				"effects": [],
+				"macro": "",
+				"ranges": {},
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
+				}
 			},
 			"qHJCfA94DetA4wuA": {
 				"name": "Elemental Denaturing (10ft cube)",
 				"activation": {
 					"type": "action",
-					"cost": 1
+					"cost": 1,
+					"reactionTrigger": ""
 				},
 				"consumers": {
 					"iq3aDne3kEdQ9iID": {
 						"type": "resource",
 						"default": true,
 						"resource": "exertion",
-						"quantity": 1
+						"quantity": 1,
+						"resourceSlug": "",
+						"label": ""
 					}
 				},
 				"rolls": {},
@@ -66,8 +113,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
-						"rechargeType": "custom",
-						"rechargeAmount": "1",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -77,17 +127,44 @@
 				"description": "<p>As an action you can spend 1 point of exertion to &ldquo;denature&rdquo; a 10-foot cube of an element you have affinity with and can see within 60 feet of you.</p><ul><li>Earthen or stone ground crumbles into quicksand and loses its fertility; plants cannot be grown in the soil and it becomes difficult terrain.</li><li>Fire continues to burn, but no longer gives off any heat, consuming its fuel at the same ambient temperature as the surrounding environment.</li><li>Water becomes non-potable and normally-buoyant objects sink to the bottom of it.</li><li>Air becomes still and loses its oxygen content. A creature in the cube must hold its breath or begin suffocating. This also extinguishes any open flames.<br><br>These changes have no fixed duration, but mixing the denatured element with unaffected elements of its type dissipates the denatured element harmlessly. For example, a 5-foot section of a larger fire will slowly return to heat as the surrounding fire warms it (though if the entire fire is contained in the cube, it will not), barren sand can be harmlessly mixed into fertile soil, and air and water currents will harmlessly dissipate denatured elements of their type. Left unattended, a denatured area is absorbed by the surrounding environment and vanishes after 1d4 hours unless sealed in a container or otherwise prevented from co-mingling with the normal element of its type.</li></ul>",
 				"img": "icons/magic/air/wind-vortex-swirl-red.webp",
 				"duration": {
-					"unit": "special"
+					"unit": "special",
+					"value": "0",
+					"concentration": false
 				},
 				"area": {
 					"shape": "cube",
 					"quantity": 1,
-					"width": 10
+					"width": 10,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"ranges": {
 					"cFbWXWjm9TjuoYAh": {
-						"range": "medium"
+						"range": "medium",
+						"unit": "",
+						"value": 0
 					}
+				},
+				"id": "",
+				"default": false,
+				"effects": [],
+				"macro": "",
+				"target": {
+					"heard": false,
+					"otherText": "",
+					"quantity": 1,
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false,
+					"type": ""
 				}
 			}
 		},
@@ -101,6 +178,11 @@
 			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
@@ -116,7 +198,9 @@
 				"context": {
 					"types": [
 						"base"
-					]
+					],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"abilities": {
 					"options": [
@@ -125,7 +209,8 @@
 						"wis",
 						"cha"
 					],
-					"total": 1
+					"total": 1,
+					"base": []
 				},
 				"id": "MzmqsnoPwWktQByX",
 				"name": "Ability Score Increase",
@@ -147,26 +232,56 @@
 					"context": {
 						"types": [
 							"base"
-						]
+						],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
 		"prerequisite": "Elemental Sneak feat",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"dex",
+			"int",
+			"wis",
+			"cha"
+		],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"flags": {},
-	"_id": "8ovqnwym3w6240i6",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109334917,
+		"modifiedTime": 1797109373316,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "8ovqnwym3w6240i6"
 }

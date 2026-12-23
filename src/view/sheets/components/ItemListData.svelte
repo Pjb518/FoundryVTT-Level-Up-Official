@@ -2,7 +2,6 @@
   import { getContext } from "svelte";
   import type { Action } from "types/action.d.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { weightRequired } from "#utils/view/weightRequired.ts";
   import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
@@ -419,7 +418,7 @@
             data-tooltip="A5E.spells.components.vocalized"
             data-tooltip-direction="UP"
           >
-            {localize("A5E.spells.components.vocalizedAbbr")}
+            {_loc("A5E.spells.components.vocalizedAbbr")}
           </span>
         {/if}
 
@@ -429,7 +428,7 @@
             data-tooltip="A5E.spells.components.seen"
             data-tooltip-direction="UP"
           >
-            {localize("A5E.spells.components.seenAbbr")}
+            {_loc("A5E.spells.components.seenAbbr")}
           </span>
         {/if}
 
@@ -439,7 +438,7 @@
             data-tooltip="A5E.spells.components.material"
             data-tooltip-direction="UP"
           >
-            {localize("A5E.spells.components.materialAbbr")}
+            {_loc("A5E.spells.components.materialAbbr")}
           </span>
         {/if}
 
@@ -449,7 +448,7 @@
             data-tooltip="A5E.SpellConcentration"
             data-tooltip-direction="UP"
           >
-            {localize("A5E.spells.concentrationAbbr")}
+            {_loc("A5E.spells.concentrationAbbr")}
           </span>
         {/if}
 
@@ -459,7 +458,7 @@
             data-tooltip="A5E.spells.ritual"
             data-tooltip-direction="UP"
           >
-            {localize("A5E.spells.ritualAbbr")}
+            {_loc("A5E.spells.ritualAbbr")}
           </span>
         {/if}
       </div>
@@ -473,7 +472,7 @@
             data-tooltip="A5E.SpellConcentration"
             data-tooltip-direction="UP"
           >
-            {localize("A5E.spells.concentrationAbbr")}
+            {_loc("A5E.spells.concentrationAbbr")}
           </span>
         {/if}
       </div>
@@ -487,10 +486,10 @@
             class="action-button icon fa-solid fa-link"
             class:active={itemStore?.attuned}
             data-tooltip={itemStore?.attuned
-              ? localize("A5E.buttons.tooltips.breakAttunement", {
+              ? _loc("A5E.buttons.tooltips.breakAttunement", {
                   item: item.name,
                 })
-              : localize("A5E.buttons.tooltips.attune", {
+              : _loc("A5E.buttons.tooltips.attune", {
                   item: item.name,
                 })}
             data-tooltip-direction="UP"
@@ -623,7 +622,7 @@
           data-tooltip="A5E.SpellConcentration"
           data-tooltip-direction="UP"
         >
-          {localize("A5E.spells.concentrationAbbr")}
+          {_loc("A5E.spells.concentrationAbbr")}
         </span>
       </div>
     {/if}

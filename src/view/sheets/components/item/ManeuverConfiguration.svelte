@@ -1,6 +1,5 @@
 <script lang="ts">
     import { getContext } from "svelte";
-    import { localize } from "#utils/localization/localize.ts";
 
     import { objectEntriesNumberKeyConverter } from "#utils/objectEntriesNumberKeyConverter.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
@@ -99,14 +98,14 @@
         <dl class="a5e-dl-box">
             <div class="a5e-dl-box__section">
                 <dt class="a5e-dl-box__header">
-                    {localize("A5E.maneuvers.headings.degreePrompt")}:
+                    {_loc("A5E.maneuvers.headings.degreePrompt")}:
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {localize(maneuverDegrees[itemStore.degree])}
+                    {_loc(maneuverDegrees[itemStore.degree])}
 
                     {#if itemStore.degree > 0 && itemStore.isStance}
-                        {localize("A5E.ManeuverStance")}
+                        {_loc("A5E.ManeuverStance")}
                     {/if}
                 </dd>
             </div>
@@ -114,7 +113,7 @@
             {#if itemStore.degree > 0}
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.maneuvers.headings.traditionPlural")}:
+                        {_loc("A5E.maneuvers.headings.traditionPlural")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">
@@ -122,14 +121,14 @@
                             {maneuverTraditions[itemStore.tradition] ??
                                 itemStore.tradition}
                         {:else}
-                            {localize("A5E.None")}
+                            {_loc("A5E.None")}
                         {/if}
                     </dd>
                 </div>
 
                 <div class="a5e-dl-box__section">
                     <dt class="a5e-dl-box__header">
-                        {localize("A5E.consumers.exertionCost")}:
+                        {_loc("A5E.consumers.exertionCost")}:
                     </dt>
 
                     <dd class="a5e-dl-box__content">

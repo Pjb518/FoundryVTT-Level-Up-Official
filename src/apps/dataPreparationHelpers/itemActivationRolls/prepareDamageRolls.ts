@@ -16,7 +16,6 @@ export default function prepareDamageRolls(
 			counts[roll.damageType] ??= 0;
 			counts[roll.damageType] += 1;
 
-			// @ts-expect-error
 			roll.defaultLabel = `${label} #${counts[roll.damageType]}`;
 		}
 

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -144,12 +143,12 @@
           value={null}
           selected={sensesBonus.unit === "null" || sensesBonus.unit === null}
         >
-          {localize("A5E.None")}
+          {_loc("A5E.None")}
         </option>
 
         {#each Object.entries(visionUnits) as [key, name] (key)}
           <option value={key} selected={sensesBonus.unit === key}>
-            {localize(name as string)}
+            {_loc(name as string)}
           </option>
         {/each}
       </select>

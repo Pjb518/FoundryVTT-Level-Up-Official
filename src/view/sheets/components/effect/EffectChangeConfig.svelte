@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import Select from "svelte-select";
-  import { localize } from "#utils/localization/localize.ts";
   import { getEffectOptionGroups } from "#utils/view/helpers/getEffectOptionGroups.ts";
 
   type Props = {
@@ -36,7 +35,7 @@
 
 <div class="a5e-effect-change-section">
   <h3 class="a5e-effect-change-section__heading">
-    {localize("A5E.effects.key")}
+    {_loc("A5E.effects.key")}
   </h3>
 
   <Select
@@ -73,7 +72,7 @@
 <!-- Priority -->
 <div class="a5e-effect-change-section">
   <h3 class="a5e-effect-change-section__heading">
-    {localize("A5E.effects.priority")}
+    {_loc("A5E.effects.priority")}
   </h3>
 
   <input
@@ -89,7 +88,7 @@
 {#if optionsList[key]?.modes?.length > 1}
   <div class="a5e-effect-change-section">
     <h3 class="a5e-effect-change-section__heading">
-      {localize("A5E.effects.mode")}
+      {_loc("A5E.effects.mode")}
     </h3>
 
     <select

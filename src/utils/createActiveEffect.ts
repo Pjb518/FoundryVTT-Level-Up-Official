@@ -1,4 +1,3 @@
-import { localize } from "#utils/localization/localize.ts";
 
 import { ActionsManager } from "#managers/ActionsManager.ts";
 
@@ -14,7 +13,7 @@ export async function createEffect(
   const action = document?.actions?.get(actionId) ?? {};
 
   const updateData = {
-    name: localize("A5E.effects.new"),
+    name: _loc("A5E.effects.new"),
     img:
       document.documentName === "Item"
         ? (action?.img ?? document.img)
@@ -27,7 +26,7 @@ export async function createEffect(
     if (effectType === "onUse") {
       if (!actionId) {
         ui.notifications.error(
-          localize("A5E.notifications.effects.noActionId"),
+          _loc("A5E.notifications.effects.noActionId"),
         );
         return;
       }

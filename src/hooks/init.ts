@@ -183,6 +183,7 @@ export default function init() {
 	// Register sheet application classes
 	foundry.documents.collections.Actors.unregisterSheet(
 		'core',
+		// @ts-expect-error
 		foundry.applications.sheets.ActorSheetV2,
 	);
 	// @ts-expect-error
@@ -199,18 +200,21 @@ export default function init() {
 		label: 'A5E.sheetClasses.npc',
 	});
 
+	// @ts-expect-error
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
 		types: ['vehicle'],
 		makeDefault: true,
 		label: 'A5E.sheetClasses.vehicle',
 	});
 
+	// @ts-expect-error
 	foundry.documents.collections.Actors.registerSheet('a5e', PartySheetA5E, {
 		types: ['party'],
 		makeDefault: true,
 		label: 'A5E.sheetClasses.party',
 	});
 
+	// @ts-expect-error
 	foundry.documents.collections.Actors.registerSheet('a5e', FollowerSheetA5E, {
 		types: ['follower'],
 		makeDefault: true,
@@ -219,6 +223,7 @@ export default function init() {
 
 	foundry.documents.collections.Items.unregisterSheet(
 		'core',
+		// @ts-expect-error
 		foundry.applications.sheets.ItemSheetV2,
 	);
 	// @ts-expect-error

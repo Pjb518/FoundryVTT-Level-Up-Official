@@ -17,35 +17,137 @@
 			"requiresUnarmored": false
 		},
 		"actions": {},
-		"description": "<p>You know the shillelagh cantrip. You can stick your fist into the soil as an action, causing you to cast entangle without spending a spell slot and reducing your speed to 0 until the spell ends. You can do so once between long rests. Your spellcasting ability for these spells is your choice of Strength, Intelligence, Wisdom, or Charisma.</p>",
+		"description": "<p>You know the @UUID[Compendium.a5e.a5e-spells.Item.zaeerhaj7ici4dtd]{Shillelagh} cantrip. You can stick your fist into the soil as an action, causing you to cast @UUID[Compendium.a5e.a5e-spells.Item.cvrja4dkrr0zoerp]{Entangle} without spending a spell slot and reducing your speed to 0 until the spell ends. You can do so once between long rests. Your spellcasting ability for these spells is your choice of Strength, Intelligence, Wisdom, or Charisma.</p>",
 		"favorite": false,
 		"secretDescription": "",
 		"source": "moarComplete",
 		"uses": {
-			"value": 1,
-			"max": "1",
-			"per": "longRest",
+			"value": 0,
+			"max": "",
+			"per": "",
 			"recharge": {
 				"formula": "1d6",
+				"threshold": 6,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
 				"threshold": 6
 			}
 		},
 		"concentration": false,
 		"featureType": "heritage",
-		"grants": {},
+		"grants": {
+			"CBPhF7g7wDPg9Eca": {
+				"id": "CBPhF7g7wDPg9Eca",
+				"label": "",
+				"name": "Shillelagh",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.zaeerhaj7ici4dtd"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": false,
+					"changes": null,
+					"consumerData": {
+						"type": "spell",
+						"recover": "",
+						"value": "longRest"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			},
+			"QvKb2dGqFVJF6jJ0": {
+				"id": "QvKb2dGqFVJF6jJ0",
+				"label": "",
+				"name": "Entangle",
+				"img": "",
+				"flags": {},
+				"level": 1,
+				"levelType": "character",
+				"optional": false,
+				"restriction": "",
+				"type": "spell",
+				"grantType": "spell",
+				"config": {
+					"selectionType": "limited",
+					"spells": {
+						"base": [
+							"Compendium.a5e.a5e-spells.Item.cvrja4dkrr0zoerp"
+						],
+						"options": [],
+						"total": 1
+					},
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"alwaysPrepared": true,
+					"changes": null,
+					"consumerData": {
+						"type": "itemUses",
+						"recover": "longRest",
+						"value": "1"
+					}
+				},
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
+				}
+			}
+		},
 		"prerequisite": "",
 		"requiresBloodied": false,
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [],
+		"class": "",
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
-	"_id": "gpheatztdgaqaq1g",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797091697012,
+		"modifiedTime": 1797091779065,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "gpheatztdgaqaq1g"
 }

@@ -219,7 +219,6 @@ class RollStateManager {
 		const item = this.#actor.items.get(consumer?.itemId);
 		if (!item) return null;
 
-		// @ts-expect-error
 		const action = item.actions.first as A5EActionData;
 		if (!action) return null;
 

@@ -1,6 +1,5 @@
 <script>
   import getFormattedTimeFromSeconds from "#utils/getFormattedTimeFromSeconds";
-  import { localize } from "#utils/localization/localize.ts";
 
   let {
     actor,
@@ -77,29 +76,29 @@
   }
 
   function getEffectDescription(actor) {
-    const localized = localize(description);
-    if (localized) return localize(description);
+    const localized = _loc(description);
+    if (localized) return _loc(description);
 
     const { corruption, fatigue, inebriated, strife } = actor.system.attributes;
 
     if (conditionId === "corruption") {
-      return localize(`A5E.tracks.corruption.hints.${corruption}`);
+      return _loc(`A5E.tracks.corruption.hints.${corruption}`);
     }
 
-    if (name === localize("A5E.Exhaustion")) {
-      return localize(`A5E.tracks.exhaustion.hints.${fatigue}`);
+    if (name === _loc("A5E.Exhaustion")) {
+      return _loc(`A5E.tracks.exhaustion.hints.${fatigue}`);
     }
 
     if (conditionId === "fatigue") {
-      return localize(`A5E.tracks.fatigue.hints.${fatigue}`);
+      return _loc(`A5E.tracks.fatigue.hints.${fatigue}`);
     }
 
     if (conditionId === "inebriated") {
-      return localize(`A5E.tracks.inebriated.hints.${inebriated}`);
+      return _loc(`A5E.tracks.inebriated.hints.${inebriated}`);
     }
 
     if (conditionId === "strife") {
-      return localize(`A5E.tracks.strife.hints.${strife}`);
+      return _loc(`A5E.tracks.strife.hints.${strife}`);
     }
 
     return "";

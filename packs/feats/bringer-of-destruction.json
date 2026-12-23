@@ -27,7 +27,6 @@
 						"default": true,
 						"resource": "exertion",
 						"quantity": 1,
-						"restore": false,
 						"label": "",
 						"resourceSlug": ""
 					}
@@ -37,12 +36,14 @@
 					"c93anfPzOkg0Dn07": {
 						"type": "effect",
 						"default": true,
-						"effectId": "KNtyIbDXz2lX0nhJ"
+						"effectId": "KNtyIbDXz2lX0nhJ",
+						"label": ""
 					},
 					"0d2LE8CURFcZDY8n": {
 						"type": "effect",
 						"default": true,
-						"effectId": "Pwjy0NLhUz1bi3Hd"
+						"effectId": "Pwjy0NLhUz1bi3Hd",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -51,6 +52,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -64,15 +70,35 @@
 				],
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"ranges": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			},
 			"ZDg1gCVrVQa13V2B": {
@@ -91,8 +117,19 @@
 						"formula": "2d10",
 						"damageType": "force",
 						"critBonus": "",
-						"scaling": {},
-						"label": ""
+						"scaling": {
+							"config": {
+								"value": "",
+								"number": 0,
+								"denom": 0,
+								"cap": 5
+							},
+							"mode": ""
+						},
+						"label": "",
+						"die": {
+							"modifiers": []
+						}
 					}
 				},
 				"prompts": {
@@ -110,7 +147,8 @@
 					"ekmt8oUs2SNDoHsJ": {
 						"type": "effect",
 						"default": true,
-						"effectId": ""
+						"effectId": "",
+						"label": ""
 					}
 				},
 				"uses": {
@@ -119,6 +157,11 @@
 					"per": "",
 					"recharge": {
 						"formula": "1d6",
+						"threshold": 6,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
 						"threshold": 6
 					}
 				},
@@ -132,15 +175,35 @@
 				],
 				"duration": {
 					"unit": "",
-					"value": "0"
+					"value": "0",
+					"concentration": false
 				},
 				"effects": [],
 				"macro": "",
 				"ranges": {},
 				"target": {
 					"quantity": 1,
-					"scaling": {},
-					"type": ""
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"type": "",
+					"heard": false,
+					"otherText": "",
+					"seen": false
+				},
+				"area": {
+					"quantity": 1,
+					"shape": "none",
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				}
 			}
 		},
@@ -154,7 +217,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -165,7 +233,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "BiyT12OIaqQBF5CA",
 				"label": "Bringer of Destruction",
 				"bonus": "1",
 				"abilities": {
@@ -175,10 +242,13 @@
 						"int",
 						"wis",
 						"cha"
-					]
+					],
+					"base": []
 				},
 				"context": {
-					"types": []
+					"types": [],
+					"requiresProficiency": false,
+					"default": true
 				},
 				"id": "BiyT12OIaqQBF5CA",
 				"name": "Bringer of Destruction",
@@ -197,8 +267,19 @@
 					},
 					"bonus": "1",
 					"context": {
-						"types": []
+						"types": [],
+						"requiresProficiency": false,
+						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			}
 		},
@@ -214,15 +295,22 @@
 				"schema": null
 			}
 		},
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"spellcasting"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [
 		{
-			"origin": "Item.Yi3Y732OTnNeX3Zr",
+			"origin": "Item.BjiPkNpZIE0FoGLJ",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -253,21 +341,21 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
+						"value": [
+							"rattled"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
 				]
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": 1,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "turns",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<ul>\n<li>A rattled creature cannot benefit from expertise dice.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
@@ -276,19 +364,19 @@
 			],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.343",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.14",
-				"createdTime": null,
-				"modifiedTime": 1766440214491,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797109122419,
+				"modifiedTime": 1797109122469,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"showIcon": 2,
+			"start": null
 		},
 		{
-			"origin": "Item.Yi3Y732OTnNeX3Zr",
+			"origin": "Item.BjiPkNpZIE0FoGLJ",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -318,44 +406,43 @@
 						"key": "system.attributes.movement.walk.distance",
 						"value": "5 * floor(@prof/2)",
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					},
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
-						"value": "1",
+						"value": 1,
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
 				]
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>When you use Eldritch Charge, your movement speed increases by 5 feet x half your proficiency modifier until the energy is discharged, and your AC and your critical range each increase by 1 (to a maximum critical range of 17-20). </p>",
 			"tint": "#ffffff",
 			"statuses": [],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.343",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.14",
-				"createdTime": null,
-				"modifiedTime": 1766440214491,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797109122419,
+				"modifiedTime": 1797109122469,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		},
 		{
-			"origin": "Item.Yi3Y732OTnNeX3Zr",
+			"origin": "Item.BjiPkNpZIE0FoGLJ",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -386,21 +473,21 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
+						"value": [
+							"rattled"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
 				]
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": 1,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "turns",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<ul>\n<li>A rattled creature cannot benefit from expertise dice.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
@@ -409,19 +496,19 @@
 			],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.343",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.14",
-				"createdTime": null,
-				"modifiedTime": 1766440214491,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797109122419,
+				"modifiedTime": 1797109122469,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"showIcon": 2,
+			"start": null
 		},
 		{
-			"origin": "Item.Yi3Y732OTnNeX3Zr",
+			"origin": "Item.BjiPkNpZIE0FoGLJ",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -452,21 +539,21 @@
 				"changes": [
 					{
 						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
+						"value": [
+							"rattled"
+						],
 						"priority": null,
-						"type": "custom"
+						"type": "custom",
+						"phase": "initial"
 					}
 				]
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": 1,
-				"turns": 1,
-				"startRound": null,
-				"startTurn": null
+				"value": 1,
+				"units": "turns",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<ul>\n<li>A rattled creature cannot benefit from expertise dice.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
@@ -475,19 +562,19 @@
 			],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.343",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.14",
-				"createdTime": null,
-				"modifiedTime": 1766440214491,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797109122419,
+				"modifiedTime": 1797109122469,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"showIcon": 2,
+			"start": null
 		},
 		{
-			"origin": "Item.Yi3Y732OTnNeX3Zr",
+			"origin": "Item.BjiPkNpZIE0FoGLJ",
 			"flags": {
 				"a5e": {
 					"sort": 0,
@@ -517,46 +604,44 @@
 						"key": "system.attributes.movement.walk.distance",
 						"value": "5 * floor(@prof/2)",
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
 				]
 			},
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": null,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
 			},
 			"description": "<p>When you use Eldritch Charge, your movement speed increases by 5 feet x half your proficiency modifier until the energy is discharged.</p>",
 			"tint": "#ffffff",
 			"statuses": [],
 			"sort": 0,
 			"_stats": {
-				"compendiumSource": null,
-				"duplicateSource": null,
-				"coreVersion": "12.343",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "1.0.14",
-				"createdTime": null,
-				"modifiedTime": 1766440214491,
-				"lastModifiedBy": "Glw114cHAVexdKTu"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797109122419,
+				"modifiedTime": 1797109122470,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
-			"folder": null
+			"folder": null,
+			"start": null,
+			"showIcon": 1
 		}
 	],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12.343",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "1.0.14",
-		"createdTime": 1766440213728,
-		"modifiedTime": 1766440213728,
-		"lastModifiedBy": "Glw114cHAVexdKTu"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797109122419,
+		"modifiedTime": 1797109373319,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "BjiPkNpZIE0FoGLJ"
 }

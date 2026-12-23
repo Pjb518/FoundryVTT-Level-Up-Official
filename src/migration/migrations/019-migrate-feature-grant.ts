@@ -1,4 +1,4 @@
-import { MigrationBase } from '../MigrationBase';
+import { MigrationBase } from '../MigrationBase.ts';
 
 export class Migration019MigrateFeatureGrant extends MigrationBase {
 	static version = 0.019;

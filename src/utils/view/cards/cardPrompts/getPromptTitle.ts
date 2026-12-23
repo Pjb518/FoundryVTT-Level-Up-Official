@@ -1,4 +1,3 @@
-import { localize } from "#utils/localization/localize.ts";
 
 import { getAbilityCheckPromptTitle } from "./getAbilityCheckPromptTitle.ts";
 import { getEffectPromptTitle } from "./getEffectPromptTitle.ts";
@@ -16,6 +15,6 @@ export function getPromptTitle(prompt, actorId) {
     case "skillCheck":
       return getSkillCheckPromptTitle(prompt);
     default:
-      return prompt?.label || localize("A5E.Other");
+      return prompt?.label || _loc("A5E.Other");
   }
 }

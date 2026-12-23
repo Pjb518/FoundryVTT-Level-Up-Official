@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { localize } from "#utils/localization/localize.ts";
 
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -139,7 +138,7 @@
       >
         {#each Object.entries(hitDiceBonusTypes) as [key, name] (key)}
           <option value={key} selected={hitDiceBonus.bonusType === key}>
-            {localize(name as string)}
+            {_loc(name as string)}
           </option>
         {/each}
       </select>

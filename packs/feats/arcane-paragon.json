@@ -24,7 +24,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"concentration": false,
@@ -35,7 +40,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "YbiuKOnM2hRMZOpf",
 				"label": "Arcane Paragon",
 				"bonus": "1",
 				"abilities": {
@@ -67,17 +71,25 @@
 							"int",
 							"cha"
 						],
-						"total": 0
+						"total": 1
 					},
 					"bonus": "1",
 					"context": {
 						"types": [
-							"check",
-							"save"
+							"base"
 						],
 						"requiresProficiency": false,
 						"default": true
 					}
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "bonus",
+					"bonusId": "",
+					"bonusType": ""
 				}
 			},
 			"UF7MHS6ZWncoswvm": {
@@ -85,7 +97,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "UF7MHS6ZWncoswvm",
 				"label": "Arcane Paragon",
 				"keys": {
 					"base": [],
@@ -114,7 +125,17 @@
 							}
 						]
 					},
-					"isExpertise": false
+					"isExpertise": false,
+					"upgradeToExpertise": false
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "proficiency",
+					"selected": [],
+					"upgraded": false
 				}
 			},
 			"PH8s9AqTkYynvmZb": {
@@ -122,7 +143,6 @@
 				"level": 1,
 				"levelType": "character",
 				"optional": false,
-				"_id": "PH8s9AqTkYynvmZb",
 				"label": "Arcane Paragon",
 				"features": {
 					"base": [
@@ -131,7 +151,9 @@
 							"limitedReselection": true,
 							"selectionLimit": 1
 						}
-					]
+					],
+					"options": [],
+					"total": 0
 				},
 				"id": "PH8s9AqTkYynvmZb",
 				"name": "Arcane Paragon",
@@ -148,7 +170,22 @@
 						],
 						"options": [],
 						"total": 0
-					}
+					},
+					"selectionType": "limited",
+					"pool": {
+						"count": 1,
+						"filters": {}
+					},
+					"changes": null
+				},
+				"flags": {},
+				"restriction": "",
+				"applied": {
+					"level": 1,
+					"isApplied": false,
+					"grantType": "document",
+					"documentIds": [],
+					"documentType": ""
 				}
 			}
 		},
@@ -156,19 +193,36 @@
 		"requiresBloodied": false,
 		"class": "",
 		"classes": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"asi": [
+			"str",
+			"int",
+			"cha"
+		],
+		"featClasses": [],
+		"followerType": "",
+		"experienceType": "inexperienced",
+		"featType": "",
+		"hidden": false,
+		"synergy": ""
 	},
 	"effects": [],
 	"folder": null,
 	"flags": {},
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
+		"systemVersion": "1.5.5",
+		"createdTime": 1797090916622,
+		"modifiedTime": 1797107775779,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
 	},
 	"_id": "GpzhqfXJCGnvtdvH"
 }

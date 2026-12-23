@@ -1,4 +1,4 @@
-import type { A5EActionData } from '../../dataModels/item/actions/ActionDataModel';
+import type { A5EActionData } from '../../dataModels/item/actions/ActionDataModel.ts';
 
 export default function getRangeLabels(action: A5EActionData) {
 	const ranges = action?.ranges;
@@ -6,7 +6,6 @@ export default function getRangeLabels(action: A5EActionData) {
 
 	if (foundry.utils.isEmpty(ranges)) return '';
 
-	// @ts-expect-error
 	return Object.values(ranges)
 		.map(({ range, unit }) => {
 			if (['short', 'medium', 'long'].includes(range)) {

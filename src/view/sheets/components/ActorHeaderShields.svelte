@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import getRequiredExperiencePoints from "#utils/getRequiredExperiencePoints.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { prepareXP } from "#utils/view/helpers/prepareXP.ts";
 
@@ -93,7 +92,7 @@
     <!-- Inspiration -->
     <div class="a5e-actor-details-box">
       <label for="{actor.id}-inspiration" class="a5e-actor-details-box__label">
-        {localize("A5E.consumers.inspiration")}
+        {_loc("A5E.consumers.inspiration")}
       </label>
 
       <button
@@ -112,7 +111,7 @@
   {#if actor.type === "npc"}
     <div class="a5e-actor-details-box">
       <label for="{actor.id}-elite" class="a5e-actor-details-box__label">
-        {localize("A5E.details.creature.labels.elite")}
+        {_loc("A5E.details.creature.labels.elite")}
       </label>
 
       <button

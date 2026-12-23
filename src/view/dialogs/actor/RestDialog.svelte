@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { localize } from "#utils/localization/localize.ts";
 
   import Checkbox from "#view/snippets/Checkbox.svelte";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
@@ -121,7 +120,7 @@
             />
 
             <label for="">
-              {localize("A5E.supply.supplyAmount")}
+              {_loc("A5E.supply.supplyAmount")}
             </label>
           </div>
         {/if}
@@ -129,7 +128,7 @@
         {#if consumeSupply && !actor.totalSupply && !ignoreSupply && actor.isChar()}
           <div class="supply-warning">
             <i class="fa-solid fa-warning"></i>
-            {localize("A5E.rest.noSupplyWarning", {
+            {_loc("A5E.rest.noSupplyWarning", {
               name: actor.name,
             })}
           </div>
@@ -178,7 +177,7 @@
 
   <button class="a5e-button" onclick={(e) => onSubmit(e)}>
     <i class="icon fas fa-campground"></i>
-    {localize("A5E.rest.title")}
+    {_loc("A5E.rest.title")}
   </button>
 </form>
 

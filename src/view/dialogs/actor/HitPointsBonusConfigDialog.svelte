@@ -1,6 +1,5 @@
 <script>
   import { createEventDispatcher, getContext } from "svelte";
-  import { localize } from "#utils/localization/localize.ts";
 
   import updateDocumentDataFromField from "../../utils/updateDocumentDataFromField";
 

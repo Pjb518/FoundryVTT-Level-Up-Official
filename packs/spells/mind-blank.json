@@ -4,7 +4,6 @@
 	"img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
 	"effects": [
 		{
-			"icon": "icons/magic/control/hypnosis-mesmerism-eye.webp",
 			"origin": "Item.wad0cgw4tcdbuvbr",
 			"flags": {
 				"a5e": {
@@ -18,21 +17,21 @@
 			"_id": "RBAh2Q7IrMLfxazw",
 			"disabled": false,
 			"duration": {
-				"startTime": null,
-				"seconds": 86400,
-				"combat": null,
-				"rounds": null,
-				"turns": null,
-				"startRound": null,
-				"startTurn": null
+				"value": 86400,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
 			},
 			"description": "<p>The target is immune to psychic damage, any effect that would read its emotions or thoughts, divination spells, and the charmed condition.</p><p>This immunity extends even to the wish spell, and magical effects or spells of similar power that would affect the target's mind or gain information about it.</p>",
 			"statuses": [],
 			"folder": null,
 			"_stats": {
-				"coreVersion": "12",
+				"coreVersion": "14.370",
 				"systemId": "a5e",
-				"systemVersion": "0.19.17"
+				"systemVersion": "1.5.5",
+				"createdTime": 1797205528249,
+				"modifiedTime": 1797205528249,
+				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
 				"applyToSelf": false,
@@ -40,18 +39,36 @@
 				"changes": [
 					{
 						"key": "system.traits.damageImmunities",
-						"value": "[\"psychic\"]",
+						"value": [
+							"psychic"
+						],
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					},
 					{
 						"key": "system.traits.conditionImmunities",
-						"value": "[\"charmed\"]",
+						"value": [
+							"charmed"
+						],
 						"priority": null,
-						"type": "add"
+						"type": "add",
+						"phase": "initial"
 					}
-				]
-			}
+				],
+				"default": true,
+				"migrationData": {
+					"version": null,
+					"type": "",
+					"lastMigration": {}
+				}
+			},
+			"start": null,
+			"img": "icons/svg/aura.svg",
+			"type": "base",
+			"tint": "#ffffff",
+			"showIcon": 1,
+			"sort": 0
 		}
 	],
 	"flags": {},
@@ -66,34 +83,79 @@
 				},
 				"duration": {
 					"unit": "hour",
-					"value": "24"
+					"value": "24",
+					"concentration": false
 				},
 				"ranges": {
 					"EhhrE1CQ0JqWIGYG": {
-						"range": "touch"
+						"range": "touch",
+						"unit": "",
+						"value": 0
 					}
 				},
 				"area": {
-					"shape": "",
-					"size": "",
-					"placeTemplate": false
+					"shape": "none",
+					"quantity": 1,
+					"length": 0,
+					"height": 0,
+					"radius": 0,
+					"width": 0,
+					"isAura": false,
+					"behaviors": {},
+					"scaling": {}
 				},
 				"target": {
-					"quantity": "",
-					"type": "creature"
+					"quantity": 1,
+					"type": "other",
+					"heard": false,
+					"otherText": "One willing creature",
+					"scaling": {
+						"config": {
+							"value": ""
+						},
+						"mode": ""
+					},
+					"seen": false
 				},
 				"consumers": {
 					"dAxt5lp4vi7NwWLs": {
 						"mode": "variable",
 						"spellLevel": 8,
 						"points": 11,
-						"type": "spell"
+						"type": "spell",
+						"charges": 0,
+						"default": true,
+						"label": ""
 					}
 				},
 				"prompts": {},
 				"effects": [
 					"RBAh2Q7IrMLfxazw"
-				]
+				],
+				"id": "",
+				"default": false,
+				"description": "",
+				"descriptionOutputs": [
+					"item",
+					"action"
+				],
+				"img": "",
+				"macro": "",
+				"rolls": {},
+				"uses": {
+					"value": 0,
+					"max": "",
+					"per": "",
+					"recharge": {
+						"formula": "",
+						"threshold": 0,
+						"type": "recoverAll"
+					},
+					"countdown": {
+						"size": 6,
+						"threshold": 6
+					}
+				}
 			}
 		},
 		"description": "<p>The target is immune to psychic damage, any effect that would read its emotions or thoughts, divination spells, and the charmed condition.</p><p>This immunity extends even to the wish spell, and magical effects or spells of similar power that would affect the target's mind or gain information about it.</p>",
@@ -106,7 +168,12 @@
 			"per": "",
 			"recharge": {
 				"formula": "",
-				"threshold": 0
+				"threshold": 0,
+				"type": "recoverAll"
+			},
+			"countdown": {
+				"size": 6,
+				"threshold": 6
 			}
 		},
 		"classes": [
@@ -135,17 +202,24 @@
 			]
 		},
 		"spellBook": "",
-		"price": {
-			"value": 0,
-			"denomination": "gp",
-			"special": ""
-		}
+		"macro": "",
+		"migrationData": {
+			"version": null,
+			"type": "",
+			"lastMigration": {}
+		},
+		"slug": "",
+		"tags": [],
+		"disciplines": []
 	},
 	"folder": null,
-	"_id": "wad0cgw4tcdbuvbr",
 	"_stats": {
-		"coreVersion": "12",
+		"coreVersion": "14.370",
 		"systemId": "a5e",
-		"systemVersion": "0.19.17"
-	}
+		"systemVersion": "1.5.5",
+		"createdTime": 1797205528249,
+		"modifiedTime": 1797886776936,
+		"lastModifiedBy": "29yBsU5WLKNyhNxo"
+	},
+	"_id": "wad0cgw4tcdbuvbr"
 }

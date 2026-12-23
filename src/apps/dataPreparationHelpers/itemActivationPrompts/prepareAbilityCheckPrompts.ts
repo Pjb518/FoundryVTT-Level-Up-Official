@@ -1,4 +1,4 @@
-import type { AbilityCheckPromptData } from '../../../dataModels/item/actions/ActionPromptsDataModel';
+import type { AbilityCheckPromptData } from '../../../dataModels/item/actions/ActionPromptsDataModel.ts';
 
 export default function prepareAbilityCheckPrompts(
 	prompts: [string, AbilityCheckPromptData][],
@@ -18,7 +18,6 @@ export default function prepareAbilityCheckPrompts(
 			counts[prompt.ability] ??= 0;
 			counts[prompt.ability] += 1;
 
-			// @ts-expect-error
 			prompt.defaultLabel = `${label} #${counts[prompt.ability]}`;
 		}
 

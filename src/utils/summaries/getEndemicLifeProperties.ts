@@ -1,4 +1,3 @@
-import { localize } from '#utils/localization/localize.ts';
 
 export default function getEndemicLifeProperties(item: Item.OfType<'object'>) {
 	const { actorSizes, biomes, creatureTypes, endemicProperties, endemicTypes, regions } =
@@ -17,23 +16,23 @@ export default function getEndemicLifeProperties(item: Item.OfType<'object'>) {
 			summaryProperties.push(
 				actorSizes[item.system.endemicLifeProperties.size] +
 					' ' +
-					localize(endemicTypes[item.system.endemicLifeProperties.type]),
+					_loc(endemicTypes[item.system.endemicLifeProperties.type]),
 			);
 		} else summaryProperties.push(actorSizes[item.system.endemicLifeProperties.size]);
 	}
 
 	const properties = item.system.endemicLifeProperties.properties.map(
-		(property) => localize(endemicProperties[property]) ?? property,
+		(property) => _loc(endemicProperties[property]) ?? property,
 	) as string[];
 
 	properties.sort((a, b) => a.localeCompare(b));
 
 	const biomeList = item.system.endemicLifeProperties.biomes.map(
-		(biome) => localize(biomes[biome]) ?? biome,
+		(biome) => _loc(biomes[biome]) ?? biome,
 	) as string[];
 
 	const regionList = item.system.endemicLifeProperties.regions.map(
-		(region) => localize(regions[region]) ?? region,
+		(region) => _loc(regions[region]) ?? region,
 	) as string[];
 
 	const locationList = [...biomeList, ...regionList];

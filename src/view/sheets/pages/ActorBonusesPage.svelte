@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { determineIfPropertyModifiedByEffect } from "#utils/determineIfPropertyModifiedByEffect.ts";
-  import { localize } from "#utils/localization/localize.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
   import FieldWrapper from "../../snippets/FieldWrapper.svelte";
@@ -18,15 +17,15 @@
   }
 
   function getBonusSectionHeader(bonusType: string) {
-    return localize(CONFIG.A5E.bonusLabels[bonusType]?.sectionHeader ?? bonusType);
+    return _loc(CONFIG.A5E.bonusLabels[bonusType]?.sectionHeader ?? bonusType);
   }
 
   function getAddButtonLabelForBonus(bonusType: string) {
-    return localize(CONFIG.A5E.bonusLabels[bonusType]?.addButton ?? bonusType);
+    return _loc(CONFIG.A5E.bonusLabels[bonusType]?.addButton ?? bonusType);
   }
 
   function getDefaultBonusName(bonusType: string) {
-    return localize(CONFIG.A5E.bonusLabels[bonusType]?.defaultName ?? bonusType);
+    return _loc(CONFIG.A5E.bonusLabels[bonusType]?.defaultName ?? bonusType);
   }
 
   let actor: any = getContext("actor");

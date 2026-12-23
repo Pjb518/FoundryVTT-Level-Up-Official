@@ -1,6 +1,6 @@
 import type { MigrationData, SlugData } from '../common.ts';
 import { migrationData, slugData } from '../common.ts';
-import { description, favorite, macro, secretDescription, source } from './common';
+import { description, favorite, macro, secretDescription, source } from './common.ts';
 import type {
 	DescriptionData,
 	FavoriteData,
