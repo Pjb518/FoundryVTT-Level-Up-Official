@@ -16,18 +16,6 @@ const onUseSchema = () => ({
 		initial: 'targets',
 	}),
 
-	/** Ignores `sourceId` when `outcome` is `always`. */
-	applyWhen: new fields.SchemaField({
-		outcome: new fields.StringField({
-			required: true,
-			nullable: false,
-			blank: false,
-			choices: ['always', 'hit', 'miss', 'failedSave', 'successfulSave'],
-			initial: 'always',
-		}),
-		sourceId: new fields.StringField({ required: true, nullable: true, initial: null }),
-	}),
-
 	/** Preselects the effect when the action is used. */
 	default: new fields.BooleanField({
 		required: true,

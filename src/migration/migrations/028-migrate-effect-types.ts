@@ -101,6 +101,13 @@ class Migration028MigrateEffectTypes extends MigrationBase {
 		}
 	}
 
+	/** Checks the item actions that apply this effect for concentration */
+	#requiresConcentration(effect: any, item: any): boolean {
+		return Object.values<any>(item?.system?.actions ?? {}).some(
+			(action) => action.duration?.concentration && action.effects?.includes(effect._id),
+		);
+	}
+
 	override async updateEffect(source: any, parent?: any): Promise<void> {
 		// A missing type is Foundry's default, 'base'
 		const isBase = (source.type ?? 'base') === 'base';
@@ -125,6 +132,11 @@ class Migration028MigrateEffectTypes extends MigrationBase {
 		}
 
 		delete system.applyToSelf;
+
+		// Effects from concentration actions end with concentration
+		if (source.type === 'onUse' && this.#requiresConcentration(source, parent)) {
+			system.endsWithConcentration = true;
+		}
 
 		// Default only exists on onUse effects
 		if (source.type !== 'onUse') delete system.default;

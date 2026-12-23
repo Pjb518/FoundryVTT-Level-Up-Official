@@ -1,7 +1,7 @@
 import { createSubscriber } from 'svelte/reactivity';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import getActionDuration from '#utils/getActionDuration.ts';
+import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import evaluateConditional from './utils/evaluateConditional.ts';
 
 import fields = foundry.data.fields;
@@ -556,12 +556,17 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		effectData.system.origin = { ...this.getOriginData(), ...Object.fromEntries(overrides) };
 
 		if (this.type === 'onUse') {
+			const own = effectData.duration as any;
+
+			// Effects without their own duration borrow the action's
 			// @ts-expect-error Will fix when effects are typed
-			if (this.system.durationSource === 'action') {
+			if (this.system.durationSource === 'action' || !(own?.value > 0)) {
 				const { item, action } = effectData.system.origin;
 				const duration = getActionDuration((fromUuidSync(item) as any)?.actions?.get(action));
-				// @ts-expect-error Will fix when effects are typed
-				if (duration) effectData.duration = { ...effectData.duration, ...duration };
+				if (duration) {
+					const expiry = own?.expiry ?? 'turnStart';
+					effectData.duration = { ...own, ...duration, expiry };
+				}
 			}
 
 			// @ts-expect-error Will fix when effects are typed
@@ -575,15 +580,11 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 				: document.effects.contents;
 
 		for (const effect of effects) {
+			if (effect.type !== this.type) continue;
+
 			// Match on template too, since source data may have been resolved into the copy
 			if (effect.system.origin?.effect === this.uuid || this.equals(effect)) {
-				const refreshed: Record<string, unknown> = {
-					disabled: false,
-					'system.origin': effectData.system.origin,
-				};
-				if (effectData.duration) refreshed.duration = effectData.duration;
-				if (effectData.system.uses) refreshed['system.uses'] = effectData.system.uses;
-				return effect.update(refreshed);
+				return this.#overwriteCopy(effect, effectData);
 			}
 		}
 
@@ -595,6 +596,23 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		} else {
 			await document.createEmbeddedDocuments('ActiveEffect', [effectData]);
 		}
+	}
+
+	/** Restarts an applied copy with new data, without creating or removing it */
+	async #overwriteCopy(copy, effectData) {
+		const Effect = foundry.documents.ActiveEffect.implementation as any;
+		const fresh = new Effect(effectData, { parent: copy.parent });
+		fresh.system.resolveSourceChanges();
+
+		const { _id, _stats, sort, folder, ...data } = fresh.toObject();
+
+		return copy.update({
+			...data,
+			disabled: false,
+			duration: { ...data.duration, expired: false },
+			start: Effect.getEffectStart(),
+			system: _replace(data.system),
+		});
 	}
 
 	equals(other) {

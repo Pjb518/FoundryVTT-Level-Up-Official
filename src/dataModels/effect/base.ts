@@ -150,7 +150,7 @@ class A5EBaseData<
 	): Promise<boolean | undefined> {
 		if ((await super._preCreate(data, options, user)) === false) return false;
 
-		this.#resolveSourceChanges();
+		this.resolveSourceChanges();
 	}
 
 	protected override _onCreate(data: any, options: any, userId: string) {
@@ -308,7 +308,7 @@ class A5EBaseData<
 	}
 
 	/** Bakes source actor data into source changes when applied by another actor */
-	#resolveSourceChanges() {
+	resolveSourceChanges() {
 		const target = this.parent.parent;
 		const sourceUuid = this.origin.actor;
 		if (!(target instanceof Actor) || !sourceUuid || sourceUuid === target.uuid) return;

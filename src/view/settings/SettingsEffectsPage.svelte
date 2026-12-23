@@ -79,7 +79,6 @@
   let panelIconSize = $derived(settings["effectsPanelIconSize"].value);
   let panelOffset = $derived(settings["effectsPanelOffset"].value);
   let radialEffects = $derived(settings["enableRadialEffects"].value);
-  let removeEffects = $derived(settings["removeActiveEffectsOnLongRest"].value);
   let storedCustomIcons = $derived(settings["customConditionIcons"].value);
 
   let selectedConditionFlowDirection = $derived(
@@ -143,16 +142,6 @@
       onUpdateSelection={(detail) => {
         updates.set("enableRadialEffects", detail);
         reload = true;
-      }}
-    />
-  </FieldWrapper>
-
-  <FieldWrapper hint="A5E.settings.hints.removeActiveEffectsOnLongRest">
-    <Checkbox
-      label="A5E.settings.removeActiveEffectsOnLongRest"
-      checked={updates.get("removeActiveEffectsOnLongRest") ?? removeEffects ?? false}
-      onUpdateSelection={(detail) => {
-        updates.set("removeActiveEffectsOnLongRest", detail);
       }}
     />
   </FieldWrapper>
