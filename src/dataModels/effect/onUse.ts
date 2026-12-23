@@ -34,7 +34,7 @@ const onUseSchema = () => ({
 	endsWithConcentration: new fields.BooleanField({
 		required: true,
 		nullable: false,
-		initial: false,
+		initial: true,
 	}),
 
 	/** Removes the effect at 0 uses, with a null max meaning unlimited. */

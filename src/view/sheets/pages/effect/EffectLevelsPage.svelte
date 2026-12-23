@@ -143,6 +143,11 @@
 </div>
 
 <style lang="scss">
+  // Keeps the level tabs above the changes editor
+  .a5e-page-wrapper {
+    --a5e-section-body-wrap: nowrap;
+  }
+
   .a5e-level-tabs {
     display: flex;
     flex-wrap: wrap;

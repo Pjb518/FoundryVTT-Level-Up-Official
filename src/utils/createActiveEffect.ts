@@ -29,9 +29,6 @@ export async function createEffect(
 			}
 
 			updateData.type = 'onUse';
-			updateData.system = {
-				endsWithConcentration: !!(action as any).duration?.concentration,
-			};
 		}
 	}
 

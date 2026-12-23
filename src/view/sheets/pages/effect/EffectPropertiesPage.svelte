@@ -11,7 +11,6 @@
   }
 
   function update(path: string, value: unknown) {
-    // @ts-expect-error
     effect.update({ [path]: value });
   }
 
@@ -34,7 +33,7 @@
 
 <div class="a5e-page-wrapper a5e-page-wrapper--scrollable">
   {#if effect.type === "onUse"}
-    <Section heading="A5E.effects.config">
+    <Section heading="A5E.effects.config" --a5e-section-body-gap="0.75rem">
       <FieldWrapper>
         <Checkbox
           label="A5E.effects.default"
@@ -42,6 +41,16 @@
           onUpdateSelection={(value) =>
             // @ts-expect-error
             effect.update({ "system.default": value })}
+        />
+      </FieldWrapper>
+
+      <FieldWrapper>
+        <Checkbox
+          label="A5E.effects.endsWithConcentration"
+          checked={effectStore.endsWithConcentration ?? true}
+          onUpdateSelection={(value) =>
+            // @ts-expect-error
+            effect.update({ "system.endsWithConcentration": value })}
         />
       </FieldWrapper>
 
@@ -65,20 +74,11 @@
           effect.update({ "system.durationSource": value })}
       />
 
-      <FieldWrapper>
-        <Checkbox
-          label="A5E.effects.endsWithConcentration"
-          checked={effectStore.endsWithConcentration ?? false}
-          onUpdateSelection={(value) =>
-            // @ts-expect-error
-            effect.update({ "system.endsWithConcentration": value })}
-        />
-      </FieldWrapper>
-
       <FieldWrapper
         heading="A5E.effects.uses.label"
         hint="A5E.effects.uses.unlimited"
         --a5e-field-wrapper-direction="row"
+        --a5e-field-wrapper-header-width="100%"
       >
         <input
           class="a5e-input a5e-input--slim a5e-input--small"
@@ -113,7 +113,7 @@
   {/if}
 
   {#if effect.type === "passive"}
-    <Section heading="A5E.effects.config" --a5e-section-body-gap="0.5rem">
+    <Section heading="A5E.effects.config" --a5e-section-body-gap="0.75rem">
       <RadioGroup
         heading="A5E.effects.activeWhen.label"
         hint="A5E.effects.activeWhen.hint"
