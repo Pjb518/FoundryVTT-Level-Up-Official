@@ -170,7 +170,8 @@ class ResourceConsumptionManager {
 		const value = (foundry.utils.getProperty(this.#actor.system, path) as number) ?? 0;
 
 		if (resource === 'fatigue' || resource === 'strife') {
-			this.#updates.actor[`system.${path}`] = Math.min(value + quantity, 7);
+			const level = this.#actor.getConditionLevel(resource);
+			this.#updates.actor[`system.${path}`] = Math.min(level + quantity, 7);
 
 			return;
 		}

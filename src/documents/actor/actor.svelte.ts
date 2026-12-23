@@ -2311,7 +2311,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 	/** Update Death Saving Data for Creatures */
 	async updateDeathSavingThrowFigures(this: Creature, roll: D20Roll) {
-		const { death, fatigue, strife } = this.system.attributes;
+		const { death } = this.system.attributes;
 		const { success, failure } = death;
 		const d20Result = roll.dice[0].total!;
 
@@ -2324,8 +2324,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				updates['system.attributes.death'].failure += 2;
 			} else {
 				updates['system.attributes.death'].failure += 1;
-				updates['system.attributes.fatigue'] = fatigue + 1;
-				updates['system.attributes.strife'] = strife + 1;
+				updates['system.attributes.fatigue'] = this.getConditionLevel('fatigue') + 1;
+				updates['system.attributes.strife'] = this.getConditionLevel('strife') + 1;
 			}
 		} else if (d20Result === 20) updates['system.attributes.hp.value'] = 1;
 		else if (d20Result < (this.getFlag('a5e', 'deathSaveThreshold') || 10))
@@ -3677,6 +3677,17 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	// Conditions
 	/** ================================================================= */
 
+	/** Returns a condition's own level, without bonuses from other effects. */
+	getConditionLevel(this: Creature, statusId: string): number {
+		const condition = game.a5e.ConditionManager.conditions.get(statusId);
+
+		// Without a definition the stored attribute is the level
+		if (!condition) return (this._source.system as any).attributes[statusId] ?? 0;
+
+		const effect = this.effects.get(condition._id);
+		return effect?.type === 'condition' ? (effect.system as any).level.value : 0;
+	}
+
 	/** Sets a condition to a level, creating the effect at 1 and deleting it at 0. */
 	async setConditionLevel(
 		statusId: string,
@@ -3724,11 +3735,10 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			throw new Error(`Invalid condition ID "${statusId}" provided to Actor#changeConditionLevel`);
 		}
 
-		const effect = this.effects.get(condition._id);
-		const current = effect?.type === 'condition' ? (effect.system as any).level.value : 0;
+		const current = (this as Creature).getConditionLevel(statusId);
 		const max = manager.getMaxLevel(statusId) ?? Infinity;
 
-    if (delta > 0 && current >= max) return undefined;
+		if (delta > 0 && current >= max) return undefined;
 		if (delta < 0 && current <= 0) return undefined;
 
 		return this.setConditionLevel(statusId, current + delta, options);

@@ -110,7 +110,8 @@ class RestManager {
 
 	#adjustFatigueAndStrife() {
 		const { consumeSupply, haven, ignoreSupply } = this.#data;
-		const { fatigue, strife } = this.#actor.system.attributes;
+		const fatigue = this.#actor.getConditionLevel('fatigue');
+		const strife = this.#actor.getConditionLevel('strife');
 
 		// If supply is not consumed add one level of fatigue.
 		if ((!consumeSupply || !this.#actor.totalSupply) && !ignoreSupply) {
@@ -139,7 +140,7 @@ class RestManager {
 	}
 
 	#adjustInebriated() {
-		const { inebriated } = this.#actor.system.attributes;
+		const inebriated = this.#actor.getConditionLevel('inebriated');
 
 		if (inebriated) {
 			this.#updates.actor['system.attributes.inebriated'] = 0;
