@@ -1573,16 +1573,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			});
 		});
 
-		// Set max to 0 if not defined
+		// Apply overrides even when no class grants the resource
 		Object.values(actorData.spellResources.slots).forEach((slot: any) => {
-			if (slot.max === undefined) slot.max = 0;
+			slot.max = slot.override || slot.max || 0;
 		});
 
-		actorData.spellResources.points.max = spellResources.points.max ?? 0;
-		// @ts-expect-error
-		actorData.spellResources.inventions.max = spellResources.inventions.max ?? 0;
-		// @ts-expect-error
-		actorData.spellResources.artifactCharges.max = spellResources.artifactCharges.max ?? 0;
+		const { points, inventions, artifactCharges } = actorData.spellResources as any;
+
+		[points, inventions, artifactCharges].forEach((resource) => {
+			resource.max = resource.override || resource.max || 0;
+		});
 
 		// @ts-expect-error
 		actorData.spellResources.maxSpellLevel = Object.values(classes).reduce((acc, cls) => {
