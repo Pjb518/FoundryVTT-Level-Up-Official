@@ -1,6 +1,6 @@
 <script>
 
-    let { actor, propData = {} } = $props();
+    let { actor } = $props();
 
     const { languages } = CONFIG.A5E;
 

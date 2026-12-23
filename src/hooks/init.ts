@@ -25,7 +25,6 @@ import { BaseRoll } from '../dice/rolls/BaseRoll.ts';
 import { D20Roll } from '../dice/rolls/D20Roll.ts';
 import { DamageRoll } from '../dice/rolls/DamageRoll.ts';
 import { BaseDie } from '../dice/terms/BaseDie.ts';
-import { CountDownPool } from '../dice/terms/CountDownPool.ts';
 import { D20Die } from '../dice/terms/D20Die.ts';
 import { ExpertiseDie } from '../dice/terms/ExpertiseDie.ts';
 import { ActiveEffectA5E } from '../documents/activeEffect/ae.svelte.ts';

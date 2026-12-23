@@ -21,7 +21,7 @@ export default function getCorrectedTypeValueFromKey(actor, key: string): any {
 	// Cast actorValue to the correct type
 	try {
 		return castType(actorValue, targetType);
-	} catch (err) {
+	} catch {
 		// eslint-disable-next-line no-console
 		console.error(
 			`Actor [${actor.id}] | Unable to parse active effect change for ${key}: "${actorValue}"`,

@@ -94,7 +94,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 				targetDoc: ActiveEffect.ChangeTarget,
 				change: ActiveEffect.ChangeData,
 				changes: ActiveEffect.ChangeData[],
-				{ field, replacementData, modifyTarget } = {} as ActiveEffect.ApplyChangeFieldOptions,
+				{ modifyTarget } = {} as ActiveEffect.ApplyChangeFieldOptions,
 			) => {
 				if (!change.key) return;
 				if (!change.key!.startsWith('flags.a5e.effects')) return;
@@ -404,7 +404,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		return delta.map((d) => this.#castDelta(d, type, replacementData));
 	}
 
-	static override _applyChangeCustom(targetDoc, change, current, delta, changes) {}
+	static override _applyChangeCustom(_targetDoc, _change, _current, _delta, _changes) {}
 
 	// -------------------------------------------------------
 	//  Static Methods

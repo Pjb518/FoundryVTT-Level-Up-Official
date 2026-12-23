@@ -162,7 +162,7 @@ class HitDiceConsumerData extends DataModel<HitDiceConsumerData.Schema> {
 		};
 	}
 
-	getActivationData(actor: Creature, item?: ActionItem) {
+	getActivationData(actor: Creature, _item?: ActionItem) {
 		const availableHitDice = actor.HitDiceManager.availableList;
 
 		const hitDiceData = {
@@ -224,7 +224,7 @@ class ResourceConsumerData extends DataModel<ResourceConsumerData.Schema> {
 		return { ...resourceSchema() };
 	}
 
-	getActivationData(actor: Creature, item?: ActionItem) {
+	getActivationData(actor: Creature, _item?: ActionItem) {
 		const config = CONFIG.A5E.resourceConsumerConfig[this.resource] ?? {};
 		const label =
 			this.resource === 'namedResource'

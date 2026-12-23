@@ -7,7 +7,6 @@
   import type { Tab } from "#view/navigation/data.ts";
   import SecondaryNavigationBar from "#view/navigation/SecondaryNavigationBar.svelte";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
-  import Section from "#view/snippets/Section.svelte";
 
   function updateCurrentTab(name: string) {
     const { uuid } = actor;
@@ -19,7 +18,6 @@
 
   let actor: any = getContext("actor");
   let actorStore = $derived(actor.reactive.system);
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
   const isGM = game.user?.isGM ?? false;
 
   const tabs: Tab[] = [

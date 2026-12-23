@@ -236,7 +236,7 @@
 
   const promptTypes = ["abilityCheck", "savingThrow", "skillCheck", "generic", "effect"];
 
-  const { actionName, actorName, img } = system;
+  const { actionName, img } = system;
   const { actionDescription, itemDescription, unidentifiedDescription } = system;
 
   const { isGM } = game.user!;

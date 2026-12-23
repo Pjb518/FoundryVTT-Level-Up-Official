@@ -1,13 +1,5 @@
 <script lang="ts">
-  import type { PremiumContentListDialog } from "./initializers/PremiumContentListDialog.svelte.ts";
-
   import wikiContent from "./PremiumContentListDialog.html?raw";
-
-  type Props = {
-    dialog: PremiumContentListDialog;
-  };
-
-  let { dialog }: Props = $props();
 
   function onContentClick(e: MouseEvent) {
     const anchor = (e.target as HTMLElement)?.closest("a");

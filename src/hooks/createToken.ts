@@ -35,6 +35,6 @@ async function rollTokenHitDie(token, userID) {
 	});
 }
 
-export default async function createToken(token, options, userId) {
+export default async function createToken(token, _options, userId) {
 	rollTokenHitDie(token, userId);
 }

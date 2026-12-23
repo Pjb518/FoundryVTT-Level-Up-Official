@@ -107,7 +107,7 @@ class ResourceGrant extends BaseGrant<ResourceGrant.Schema> {
 		};
 	}
 
-	override getApplyData(actor: Character, data: any): any {
+	override getApplyData(_actor: Character, _data: any): any {
 		const appliedData: typeof this.applied = {
 			grantType: 'resource',
 			slug: this.config.slug || this.name.slugify({ strict: true }),

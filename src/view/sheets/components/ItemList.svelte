@@ -119,7 +119,6 @@
   let actor: any = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
   let sheet: any = getContext("sheet");
-  let actorStore = $derived(actor.reactive.system);
   let itemStore = $derived(item.reactive.system);
 
   const { A5E } = CONFIG;

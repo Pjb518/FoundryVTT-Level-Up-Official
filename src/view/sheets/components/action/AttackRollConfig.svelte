@@ -20,7 +20,7 @@
         );
     }
 
-    let { deleteRoll, duplicateRoll, roll, rollId }: RollProps = $props();
+    let { deleteRoll, roll, rollId }: RollProps = $props();
 
     let item: any = getContext("item");
     let actionId: string = getContext("actionId");

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { getContext, onMount } from "svelte";
   import { GenericConfigDialog } from "#view/dialogs/initializers/GenericConfigDialog.svelte.ts";
   import CodeEditor from "./CodeEditor.svelte";
 
@@ -48,10 +47,8 @@
     const currentContent = codeMirrorElement?.value ?? content;
 
     try {
-      let updatedContent: string;
-
       if (mergedConfig.language === "json") {
-        updatedContent = convertToString(currentContent, mergedConfig.indent);
+        convertToString(currentContent, mergedConfig.indent);
       } else {
         new Function(`return (async function() { ${currentContent} })`)();
       }

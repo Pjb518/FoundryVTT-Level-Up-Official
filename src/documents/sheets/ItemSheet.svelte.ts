@@ -190,7 +190,7 @@ export default class ItemSheet extends SvelteApplicationMixin(
 		return frame;
 	}
 
-	static #onSourceLinkClick(event, target) {
+	static #onSourceLinkClick(_event, target) {
 		const url = target.dataset.url;
 		if (!url) return;
 		window.open(url, '_blank')?.focus();

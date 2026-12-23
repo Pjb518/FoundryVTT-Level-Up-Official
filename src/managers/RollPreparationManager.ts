@@ -235,7 +235,7 @@ class RollPreparationManager {
 
 	async #prepareDamageRoll(
 		_roll: DamageRollData,
-		{ applyGenericBonus = false, context = {} }: RollPreparationManager.DamageRollOptions = {},
+		{ applyGenericBonus = false }: RollPreparationManager.DamageRollOptions = {},
 	): Promise<PreparedDamageData | null> {
 		const isCrit = this.#isCrit;
 		const { canCrit, critBonus, damageType } = _roll ?? {};

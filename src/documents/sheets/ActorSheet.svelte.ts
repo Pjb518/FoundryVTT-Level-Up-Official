@@ -267,7 +267,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	async #onDropObject(
 		event: DragEvent,
 		item: Item.OfType<'object'>,
-		data: any,
+		_data: any,
 		context: SheetDropContext,
 	) {
 		if (item.actor && item.actor?.uuid !== this.actor.uuid) {
@@ -315,7 +315,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 	/** Move an object from another actor */
 	protected async moveItemBetweenActors(
-		event: DragEvent,
+		_event: DragEvent,
 		item: Item.OfType<'object'>,
 		recipient: Actor.Implementation,
 		context: SheetDropContext = {},
@@ -634,7 +634,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	}
 
 	/** Open link to document source */
-	static #onSourceLinkClick(this: ActorSheet, event: Event, target) {
+	static #onSourceLinkClick(this: ActorSheet, _event: Event, target) {
 		const url = target.dataset.url;
 		if (!url) return;
 		window.open(url, '_blank')?.focus();

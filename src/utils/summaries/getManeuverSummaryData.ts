@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export default function getManeuverSummaryData(item: ActionItem, options: Record<string, any>) {
+export default function getManeuverSummaryData(item: ActionItem, _options: Record<string, any>) {
 	if (item.type !== 'maneuver') {
 		return { maneuverProperties: '' };
 	}

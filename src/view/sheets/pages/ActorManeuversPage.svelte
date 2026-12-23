@@ -16,7 +16,6 @@
 
     let actor: any = getContext("actor");
     let sheet: any = getContext("sheet");
-    let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
     let filterOptions = $state({
         searchTerm: "",
@@ -80,7 +79,6 @@
 
     let categorizedItems = $derived(groupItemsByType(items, "degree"));
 
-    const openCompendium = game.a5e.utils.openCompendium;
 
     let showDescription = $state(false);
     let showUses = $derived(usesRequired(items));

@@ -3,7 +3,6 @@
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import handleDeterministicInput from "#utils/handleDeterministicInput.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
-  import Checkbox from "#view/snippets/Checkbox.svelte";
 
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import Section from "#view/snippets/Section.svelte";

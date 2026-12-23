@@ -16,7 +16,6 @@
   let { icon, tooltipText, trackProperty, options, selectedOption }: Props = $props();
 
   let actor: Actor = getContext("actor");
-  let actorStore = $derived(actor.reactive.system);
 
   let replaceFatigueAndStrife = game.settings.get(
     "a5e",

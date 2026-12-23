@@ -29,7 +29,6 @@
   }
 
   let actor: any = getContext("actor");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
   let actorStore = $derived(actor.reactive.system);
 
   const bonusCategories = Object.keys(CONFIG.A5E.bonusTypes);

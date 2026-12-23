@@ -37,10 +37,10 @@ class ExpertiseDie extends BaseDie {
 	//  Expertise Die Methods
 	/** ===================================== */
 	// TODO:
-	increase(value: number) {}
+	increase(_value: number) {}
 
 	// TODO:
-	descrease(value: number) {}
+	descrease(_value: number) {}
 
 	/** ===================================== */
 	//  Getters

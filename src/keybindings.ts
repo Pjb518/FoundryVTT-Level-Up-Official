@@ -1,5 +1,4 @@
 import { CompendiumBrowser } from '#view/dialogs/initializers/CompendiumBrowser.svelte.ts';
-import renderPartyViewer from './hooks/renderPartyViewer.ts';
 import { SystemSettings } from './settings/SystemSettings.svelte.ts';
 import { ThemeSettings } from './settings/ThemeSettings.svelte.ts';
 import { toggleItemControls } from './stores/itemControlsStore.svelte.ts';

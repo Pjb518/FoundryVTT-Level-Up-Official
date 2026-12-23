@@ -45,7 +45,6 @@
   let effects = $derived(filterEffects(actor.reactive, "", filterOptions));
   let categorizedEffects = $derived(groupEffectsByType(effects));
 
-  const openCompendium = game.a5e.utils.openCompendium;
   const subTypes = CONFIG.A5E.activeEffectTypes;
 
   const showConditions = actor.type === "character";

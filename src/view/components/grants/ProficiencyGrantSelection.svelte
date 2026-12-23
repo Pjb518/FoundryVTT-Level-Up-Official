@@ -46,7 +46,6 @@
     grant,
     base,
     choices,
-    selected: preSelected,
     updateSelectionFunc = undefined,
   }: Props = $props();
 

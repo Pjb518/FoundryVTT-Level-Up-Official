@@ -18,11 +18,9 @@
         partyHasSupply = false,
         partyIsLocked = false,
         showActorImagesInPartyViewer = true,
-        onActorUpdated,
         onRemoveActor,
     } = $props();
 
-    const actorId = actor.uuid;
     const { isGM } = game.user;
 </script>
 

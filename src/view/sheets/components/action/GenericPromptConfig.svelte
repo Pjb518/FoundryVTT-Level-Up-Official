@@ -6,7 +6,6 @@
 
     import Checkbox from "#view/snippets/Checkbox.svelte";
     import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
-    import RadioGroup from "#view/snippets/RadioGroup.svelte";
 
     let { deletePrompt, duplicatePrompt, prompt, promptId }: PromptProps =
         $props();

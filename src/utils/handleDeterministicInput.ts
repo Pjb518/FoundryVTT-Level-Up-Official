@@ -6,7 +6,7 @@ export default function handleDeterministicInput(
 ): void {
   try {
     getDeterministicBonus(formula, rollData);
-  } catch (e) {
+  } catch {
     ui.notifications.error("Invalid roll formula.");
     throw new Error("Invalid Roll Formula.");
   }

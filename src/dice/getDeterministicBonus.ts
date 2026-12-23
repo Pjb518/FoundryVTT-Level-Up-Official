@@ -9,9 +9,9 @@
  *                           calculated.
  */
 export function getDeterministicBonus(
-  formula: string | number,
-  rollData: Record<string, any> = {},
-  options: { strict?: boolean } = {},
+	formula: string | number,
+	rollData: Record<string, any> = {},
+	options: { strict?: boolean } = {},
 ): number {
   if (formula === null || formula === undefined) return 0;
   if (typeof formula === "string" && formula.trim() === "") return 0;
@@ -26,7 +26,7 @@ export function getDeterministicBonus(
   try {
     roll = new Roll(formula, rollData);
     if (!Roll.validate(roll.formula)) throw Error("Invalid roll formula");
-  } catch (error) {
+  } catch {
     ui.notifications?.error(`Invalid roll formula: ${formula}`);
     return null;
   }

@@ -142,7 +142,6 @@
 
   let itemsBySpellBook = $derived(prepareSpellBooks(actor.reactive, items));
 
-  const openCompendium = game.a5e.utils.openCompendium;
 
   let spellBooks = $derived(actor.reactive.spellBooks);
   let showDescription = $state(false);

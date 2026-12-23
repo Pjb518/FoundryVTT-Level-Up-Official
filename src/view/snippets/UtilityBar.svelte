@@ -31,7 +31,6 @@
     addIconOptions = [],
     showDescription = $bindable(),
     showDescriptionButton = false,
-    showSearchDescriptionButton = false,
     showFilters = false,
     showSortButton = false,
     sortHandler = () => {},
@@ -39,7 +38,6 @@
     children,
   }: Props = $props();
 
-  let showMenu = $state(false);
 </script>
 
 <section class="a5e-utility-bar">

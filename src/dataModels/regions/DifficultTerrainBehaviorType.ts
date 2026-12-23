@@ -49,20 +49,20 @@ class DifficultTerrainBehaviorType extends RegionBehaviorType<DifficultTerrainBe
 		[CONST.REGION_EVENTS.REGION_BOUNDARY]: this.#onRegionBoundary,
 	};
 
-	static async #onBehaviorViewed(event: RegionEvent) {
+	static async #onBehaviorViewed(_event: RegionEvent) {
 		canvas.tokens.recalculatePlannedMovementPaths();
 	}
 
-	static async #onBehaviorUnviewed(event: RegionEvent) {
+	static async #onBehaviorUnviewed(_event: RegionEvent) {
 		canvas.tokens.recalculatePlannedMovementPaths();
 	}
 
-	static async #onRegionBoundary(event: RegionEvent) {
+	static async #onRegionBoundary(_event: RegionEvent) {
 		canvas.tokens.recalculatePlannedMovementPaths();
 	}
 
 	/** @inheritdoc */
-	override _getTerrainEffects(token: TokenDocument.Implementation, segment) {
+	override _getTerrainEffects(token: TokenDocument.Implementation, _segment) {
 		if (token.disposition === CONST.TOKEN_DISPOSITIONS.SECRET) return [];
 
 		if (this.ignoredDispositions.has(token.disposition)) return [];

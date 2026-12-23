@@ -18,7 +18,7 @@ class BaseDie extends terms.Die {
 		return super.expression.replace(/^\d+/, String(unexpandedNumber));
 	}
 
-	async maximize(modifier: string) {
+	async maximize(_modifier: string) {
 		for (const r of this.results) {
 			if (r.result !== this.faces) {
 				r.count = this.faces;
@@ -27,7 +27,7 @@ class BaseDie extends terms.Die {
 		}
 	}
 
-	async rollMode(modifier: string) {
+	async rollMode(_modifier: string) {
 		const expansion = this.options.pending?.rollMode;
 		if (!expansion) return;
 		const { count, adv, size } = expansion;

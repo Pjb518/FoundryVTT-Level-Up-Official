@@ -252,7 +252,7 @@ class ItemResource extends DataModel<ItemResource.Schema> {
 	}
 
 	/** Logic to apply when using this resource */
-	useResource({ quantity = 1, update = true } = {}) {
+	useResource({ quantity = 1 } = {}) {
 		const actor = this.getNearestDocument() as Actor.Implementation;
 		if (actor?.documentName !== 'Actor') return;
 

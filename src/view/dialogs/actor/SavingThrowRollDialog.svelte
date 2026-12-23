@@ -16,12 +16,6 @@
     options: SavingThrowRollOptions;
   };
 
-  function getRollModeKey(saveType: string, abilityKey: string) {
-    if (!abilityKey) return "deathSave";
-    if (saveType === "concentration") return "concentration";
-    return `system.abilities.${abilityKey}.save`;
-  }
-
   function getInitialExpertiseDieSelection() {
     if (hideExpertiseDice) return { expertiseDie: 0, expertiseDieSource: "" };
 
@@ -102,7 +96,6 @@
     }),
   );
 
-  let rollModeKey = $derived(getRollModeKey(saveType, abilityKey));
   let saveSrc = $derived(getSaveSrc(saveType, abilityKey));
   let { expertiseDie, expertiseDieSource } = $derived(getInitialExpertiseDieSelection());
 

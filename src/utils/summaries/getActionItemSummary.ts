@@ -1,6 +1,6 @@
 import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 
-export function getActionItemSummary(item: ActionItem, options: Record<string, any>) {
+export function getActionItemSummary(item: ActionItem, _options: Record<string, any>) {
 	return {
 		armorClassData: getArmorClassData(item),
 	};

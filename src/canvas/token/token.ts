@@ -243,7 +243,7 @@ class TokenA5E extends foundry.canvas.placeables.Token {
 	}
 
 	// @ts-expect-error
-	_removeStatusEffect({ id, src }, { overlay } = {}) {
+	_removeStatusEffect({ id }: { id: any; src?: any }, { overlay } = {}) {
 		return this.actor?.toggleStatusEffect(id, { active: false, overlay });
 	}
 

@@ -77,8 +77,6 @@ class SkillGrant extends BaseGrant<SkillGrant.Schema> {
 
 	#configComponent = NumericalGrantConfig;
 
-	#type = 'skill';
-
 	static override type = 'skill';
 
 	static override defineSchema(): SkillGrant.Schema {

@@ -2,7 +2,6 @@
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
   import Checkbox from "#view/snippets/Checkbox.svelte";
-  import CheckboxGroup from "#view/snippets/CheckboxGroup.svelte";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import Section from "#view/snippets/Section.svelte";
 
@@ -56,7 +55,7 @@
       obj.default = obj.default ?? true;
       obj.img = obj.img || "icons/svg/upgrade.svg";
       return obj;
-    } catch (error) {
+    } catch {
       return {
         label: "",
         formula: "",

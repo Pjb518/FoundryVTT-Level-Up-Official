@@ -19,7 +19,7 @@
     return classList.includes("active");
   }
 
-  let { HUD, token }: Props = $props();
+  let { HUD }: Props = $props();
 
   let actorData = $derived(HUD?.object?.actor?.reactive?.system);
 

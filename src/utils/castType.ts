@@ -1,7 +1,7 @@
 function parseOrString(raw: string): any {
 	try {
 		return JSON.parse(raw);
-	} catch (err) {
+	} catch {
 		return raw;
 	}
 }
@@ -12,7 +12,7 @@ function castArray(value: any): any[] {
 	try {
 		delta = JSON.parse(value);
 		delta = delta instanceof Array ? delta : [delta];
-	} catch (err) {
+	} catch {
 		delta = [value];
 	}
 
@@ -25,7 +25,7 @@ function castObject(value: any): Record<string, any> {
 	try {
 		delta = JSON.parse(value);
 		delta = delta instanceof Object ? delta : {};
-	} catch (err) {
+	} catch {
 		delta = {};
 	}
 
@@ -38,7 +38,7 @@ function castSet(value: any): Set<any> {
 	try {
 		delta = parseOrString(value);
 		delta = delta instanceof Set ? delta : new Set(delta);
-	} catch (err) {
+	} catch {
 		delta = new Set([value]);
 	}
 

@@ -25,7 +25,7 @@
     ][];
   }
 
-  let { document, actionId, propertyKey, scalingType = "default" }: Props = $props();
+  let { document, propertyKey, scalingType = "default" }: Props = $props();
 
   let item: ActionItem = document;
 

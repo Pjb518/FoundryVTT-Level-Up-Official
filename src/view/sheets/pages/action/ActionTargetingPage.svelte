@@ -59,7 +59,6 @@
 		}
 	}
 
-	let actor: any = getContext('actor');
 	let item: any = getContext('item');
 	let actionId: string = getContext('actionId');
 	let action: Action = $derived(item.reactive.actions.get(actionId));

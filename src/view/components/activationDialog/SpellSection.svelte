@@ -72,7 +72,7 @@
     ];
   }
 
-  function getConsumeHeading(type: string) {
+  function getConsumeHeading(_type: string) {
     if (spellData.consume === "artifactCharge") {
       return `${_loc("A5E.spells.level")} (${spellData.charges} charges)`;
     }
@@ -99,7 +99,6 @@
 
   let { consumer, spellData = $bindable() }: Props = $props();
 
-  const actionId: string = getContext("actionId");
   const actor: Actor.OfType<"base"> = getContext("actor");
   const item: ActionItem = getContext("item");
 

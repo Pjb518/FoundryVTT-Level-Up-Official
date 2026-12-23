@@ -166,7 +166,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 						position: { width: 360 },
 						ok: {
 							label: 'Create Behavior',
-							callback: async (event, button) => {
+							callback: async (_event, button) => {
 								const fd = new foundry.applications.ux.FormDataExtended(button.form);
 								return fd.object;
 							},
@@ -205,8 +205,6 @@ class ActionsManager extends Map<string, A5EActionData> {
 	}
 
 	configure(actionId: string): void {
-		const actionName = this.#item.system.actions[actionId].name;
-
 		let sheet = this.#item.dialogs.actions[actionId];
 
 		if (!sheet) {
@@ -276,7 +274,7 @@ class ActionsManager extends Map<string, A5EActionData> {
 
 		const sheetCls = class extends foundry.applications.sheets.RegionBehaviorConfig {
 			// @ts-expect-error
-			override async _processSubmitData(event, form, submitData, options = {}) {
+			override async _processSubmitData(_event, _form, submitData, _options = {}) {
 				// Get submit data and modify it to match our needs
 				const updateData = {
 					name: submitData.name ?? behavior.name,

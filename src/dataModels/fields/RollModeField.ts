@@ -88,9 +88,9 @@ class RollModeField<
 
 	protected override _applyChangeMultiply(
 		value: InitializedType,
-		delta: InitializedType,
-		model: DataModel.Any,
-		change: ActiveEffect.ChangeData,
+		_delta: InitializedType,
+		_model: DataModel.Any,
+		_change: ActiveEffect.ChangeData,
 	): InitializedType {
 		return value;
 	}

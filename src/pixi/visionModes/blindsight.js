@@ -25,7 +25,7 @@ export default class DetectionModeBlindSight
     return true;
   }
 
-  _testLOS(visionSource, mode, target, test) {
+  _testLOS(visionSource, _mode, _target, test) {
     const polygonBackend = CONFIG.Canvas.polygonBackends.sight;
 
     return !polygonBackend.testCollision(

@@ -81,21 +81,9 @@ class A5eEnricherManager {
 	 *          null to indicate that no replacement should be made.
 	 */
 	async parseChooseInput(
-		match: RegExpMatchArray,
-		options?: TextEditor.EnrichmentOptions,
+		_match: RegExpMatchArray,
+		_options?: TextEditor.EnrichmentOptions,
 	): Promise<HTMLElement | null> {
-		const { flavor, argString } = match.groups as {
-			flavor: string;
-			argString: string;
-		};
-
-		// console.log("here");
-		// console.log(flavor, argString);
-		const expr = /(\[\d+-\d+\])?"?([^"]+?)"?/gi;
-
-		const matches = [...argString.matchAll(expr)];
-		// console.log(matches);
-
 		// eslint-disable-next-line no-useless-escape
 		// const argRegex = /(\[(?<weight>\d+)\])?(?<type>uuid|text)=((?<value>[\d\w\-\.]+)|"(?<value>[\d\w\-\. ]+)")/gi;
 		// const args = [...argString.matchAll(argRegex)];
@@ -208,7 +196,7 @@ class A5eEnricherManager {
 	 */
 	async #enrichCondition(
 		args: Record<string, any>,
-		options?: TextEditor.EnrichmentOptions,
+		_options?: TextEditor.EnrichmentOptions,
 	): Promise<HTMLElement | null> {
 		const { id }: { id?: string } = args;
 		if (!id) return this.createInvalidTag('No id provided.');
@@ -303,7 +291,7 @@ class A5eEnricherManager {
 	async #enrichBrowser(
 		argString: string,
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		options?: TextEditor.EnrichmentOptions,
+		_options?: TextEditor.EnrichmentOptions,
 	): Promise<HTMLElement | null> {
 		const args = this.#parseBrowserArguments(argString);
 		const { tab, label, search, description, selections } = args;
@@ -639,11 +627,12 @@ class A5eEnricherManager {
 	/*  Choose Enrichers                           */
 	/* -------------------------------------------- */
 
+	// biome-ignore lint/correctness/noUnusedPrivateClassMembers: Parked until the choose enricher returns
 	async #enrichChoose(
 		label: string,
 		args: RegExpExecArray[],
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		options?: TextEditor.EnrichmentOptions,
+		_options?: TextEditor.EnrichmentOptions,
 	): Promise<HTMLElement | null> {
 		const results: string[] = [];
 		const icons: string[] = [];
@@ -687,7 +676,6 @@ class A5eEnricherManager {
 
 		const results = dataset.results?.split('|');
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		const icons = dataset.icons?.split('|');
 		if (!results) return;
 
 		const roll = new Roll(`1d${results.length}`);

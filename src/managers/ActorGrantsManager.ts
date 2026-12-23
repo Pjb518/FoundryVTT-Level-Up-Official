@@ -622,7 +622,7 @@ class ActorGrantsManager extends Map<string, Grant> {
 
 	async removeGrantsByItem(item: Item): Promise<void> {
 		const updates: Record<string, any> = {};
-		for (const [id, grant] of Object.entries(item.system.grants)) {
+		for (const [, grant] of Object.entries(item.system.grants)) {
 			foundry.utils.mergeObject(updates, this.#getRemoveUpdates(grant));
 		}
 

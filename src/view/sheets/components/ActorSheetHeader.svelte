@@ -5,7 +5,6 @@
   import ActorHeaderShields from "./ActorHeaderShields.svelte";
 
   let actor: any = getContext("actor");
-  let actorStore = $derived(actor.reactive.system);
 
   let name = $derived(actor.reactive.name);
 </script>

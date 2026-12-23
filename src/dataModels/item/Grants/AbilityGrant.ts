@@ -77,8 +77,6 @@ class AbilityGrant extends BaseGrant<AbilityGrant.Schema> {
 
 	#configComponent = NumericalGrantConfig;
 
-	#type = 'ability';
-
 	static override type = 'ability';
 
 	static override defineSchema(): AbilityGrant.Schema {

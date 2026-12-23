@@ -2,7 +2,7 @@
 import { handleDocumentMigration } from "../migration/handlers/handleDocumentMigration.ts";
 import { handlePackMigration } from "../migration/handlers/handlePackMigration.ts";
 
-export default function getDocumentDirectoryContext(app, options, type) {
+export default function getDocumentDirectoryContext(_app, options, type) {
   options.push({
     name: _loc("A5E.migration.migrateDocument", { type }),
     icon: '<i class="icon fa-solid fa-crow"></i>',

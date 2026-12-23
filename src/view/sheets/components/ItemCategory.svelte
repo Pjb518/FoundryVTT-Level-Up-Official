@@ -117,7 +117,6 @@
 
   const { A5E } = CONFIG;
 
-  let actorStore = $derived(actor.reactive.system);
 
   let headingTemplateConfiguration = $derived(getHeadingTemplateConfiguration());
   let itemTemplateConfiguration = $derived(getItemTemplateConfiguration());

@@ -1,6 +1,5 @@
 <script lang="ts">
     import { setContext } from "svelte";
-    import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
 
     import type { Tab } from "../navigation/data.ts";
 

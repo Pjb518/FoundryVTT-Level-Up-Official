@@ -42,12 +42,6 @@
 		return (availableHeight - 2.5 * fontSize) / (3.25 * fontSize);
 	}
 
-	function convertRemToPixels(rem) {
-		return (
-			rem * parseFloat(getComputedStyle(document.documentElement).fontSize)
-		);
-	}
-
 	function getIconSize(size) {
 		if (size === 'small') return ['2rem', '2rem'];
 		if (size === 'medium') return ['2rem', '2.5rem'];

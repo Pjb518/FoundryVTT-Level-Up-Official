@@ -33,7 +33,7 @@
     };
   }
 
-  function onBlur(e) {
+  function onBlur(_e) {
     showMenu = false;
   }
 
@@ -78,7 +78,7 @@
               <button
                 type="button"
                 class="a5e-context-menu__list-button"
-                onpointerdown={(e) => {
+                onpointerdown={(_e) => {
                   item.onClick();
                 }}
               >

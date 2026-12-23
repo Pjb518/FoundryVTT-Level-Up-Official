@@ -23,8 +23,6 @@
   }
 
   let actor: any = getContext("actor");
-  let actorStore = $derived(actor.reactive.system);
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
   const tabs: Tab[] = [
     {

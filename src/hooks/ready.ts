@@ -68,5 +68,5 @@ export default async function ready() {
 	ThemeSettings.applyGlobalTheme();
 
 	// Add socket listener
-	const socketManager = new SocketManager();
+	new SocketManager();
 }

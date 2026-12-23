@@ -112,7 +112,7 @@ export class Migration027MigrateResources extends MigrationBase {
 		}
 	}
 
-	override async updateEffect(source: ActiveEffect, parent?: any): Promise<void> {
+	override async updateEffect(source: ActiveEffect, _parent?: any): Promise<void> {
 		const changes = source.system?.changes ?? [];
 
 		changes.forEach((change) => {
@@ -230,7 +230,7 @@ export class Migration027MigrateResources extends MigrationBase {
 		});
 	}
 
-	#updateOriginItem(item: Item.OfType<'class'> | Item.OfType<'archetype'>, actor: Character) {
+	#updateOriginItem(item: Item.OfType<'class'> | Item.OfType<'archetype'>, _actor: Character) {
 		(item.system.resources ?? []).forEach((resource) => {
 			const reference = Object.entries(resource?.reference ?? {}).reduce((acc, [key, val], idx) => {
 				const level = Number.parseInt(key, 10);

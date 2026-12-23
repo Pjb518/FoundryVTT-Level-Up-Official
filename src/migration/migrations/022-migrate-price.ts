@@ -26,7 +26,7 @@ export class Migration022MigratePrice extends MigrationBase {
 		source.system.price = { value: amount, denomination, special };
 	}
 
-	override async updateItem(source: any, parent?: any): Promise<void> {
+	override async updateItem(source: any, _parent?: any): Promise<void> {
 		this.#updatePrice(source);
 	}
 }

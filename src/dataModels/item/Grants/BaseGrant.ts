@@ -84,8 +84,8 @@ class BaseGrant<
 	}
 
 	async getApplyData(
-		actor: any,
-		data: any,
+		_actor: any,
+		_data: any,
 	): Promise<{
 		appliedData?: Record<string, any>;
 		documents?: any[];

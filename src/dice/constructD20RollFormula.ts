@@ -40,7 +40,7 @@ export function constructD20RollFormula(options: Options) {
 
 			try {
 				modifier = new Roll<Record<string, any>>(value.toString(), rollData);
-			} catch (err) {
+			} catch {
 				return null;
 			}
 

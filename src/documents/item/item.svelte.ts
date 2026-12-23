@@ -905,7 +905,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	}
 
 	// TODO: Find out where this is being used.
-	async showActionActivationDialog(actionId: string, action?: Action) {
+	async showActionActivationDialog(_actionId: string, action?: Action) {
 		if (!foundry.utils.isEmpty(action?.rolls) || !foundry.utils.isEmpty(action?.prompts)) {
 			return true;
 		}
@@ -1666,7 +1666,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	// Roll Data (Archetype)
 	/** ---------------------------------- */
 	/** Gets roll data for an archetype Item */
-	getArchetypeRollData(this: Item.OfType<'archetype'>, data: Record<string, any>) {}
+	getArchetypeRollData(this: Item.OfType<'archetype'>, _data: Record<string, any>) {}
 
 	/** ---------------------------------- */
 	// Roll Data (Class)
@@ -1730,7 +1730,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** ---------------------------------- */
 	async _preCreateFeature(
 		this: Item.OfType<'feature'>,
-		...[data, options, user]: Parameters<Item['_preCreate']>
+		...[_data, options, user]: Parameters<Item['_preCreate']>
 	) {
 		if (user.id !== game.userId) return;
 
@@ -1757,7 +1757,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** Pre Create data for a spell. This must return true if item is to be created */
 	async _preCreateSpell(
 		this: Item.OfType<'spell'>,
-		...[data, options, user]: Parameters<Item['_preCreate']>
+		...[_data, _options, _user]: Parameters<Item['_preCreate']>
 	) {
 		if (!this.system?.spellBook && this.parent?.documentName === 'Actor') {
 			ui.notifications.error('You must select a spell book to create a spell.');
@@ -1800,7 +1800,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** Pre Create data for a class Item. This must return true if item is to be created */
 	async _preCreateClass(
 		this: Item.OfType<'class'>,
-		...[data, options, user]: Parameters<Item['_preCreate']>
+		...[data, _options, _user]: Parameters<Item['_preCreate']>
 	) {
 		foundry.utils.setProperty(data, 'system.classLevels', 1);
 		foundry.utils.setProperty(data, 'system.hp.hitDiceUsed', 0);
@@ -1861,7 +1861,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** Pre Update for objects */
 	async _preUpdateFeature(
 		this: Item.OfType<'feature'>,
-		...[data, options, user]: Parameters<Item['_preUpdate']>
+		...[data, _options, _user]: Parameters<Item['_preUpdate']>
 	) {
 		if (foundry.utils.getProperty(data, 'system.featureType') === 'driverFeature') {
 			if (this.actor && !this.actor.isVehicle()) {
@@ -1878,7 +1878,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** Pre Update for objects */
 	async _preUpdateObject(
 		this: Item.OfType<'object'>,
-		...[data, options, user]: Parameters<Item['_preUpdate']>
+		...[data, _options, _user]: Parameters<Item['_preUpdate']>
 	) {
 		// Quantity for stackable
 		if (
@@ -1942,7 +1942,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** Pre Update for objects */
 	async _preUpdateClass(
 		this: Item.OfType<'class'>,
-		...[data, options, user]: Parameters<Item['_preUpdate']>
+		...[data, _options, _user]: Parameters<Item['_preUpdate']>
 	) {
 		const keys = Object.keys(foundry.utils.flattenObject(data));
 		if (keys.includes('system.hp.hitDiceSize') && (this.isStartingClass || !this.parent)) {
@@ -2008,7 +2008,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** On Create for objects */
 	async _onCreateObject(
 		this: Item.OfType<'object'>,
-		...[data, options, userId]: Parameters<Item['_onCreate']>
+		...[_data, _options, userId]: Parameters<Item['_onCreate']>
 	) {
 		if (userId !== game.userId) return;
 
@@ -2062,7 +2062,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** On Create for class items */
 	async _onCreateClass(
 		this: Item.OfType<'class'>,
-		...[data, options, userId]: Parameters<Item['_onCreate']>
+		...[_data, _options, _userId]: Parameters<Item['_onCreate']>
 	) {}
 
 	/** ---------------------------------- */
@@ -2087,7 +2087,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** On Delete for objects */
 	async _onDeleteFeature(
 		this: Item.OfType<'feature'>,
-		...[options, userId]: Parameters<Item['_onDelete']>
+		...[_options, _userId]: Parameters<Item['_onDelete']>
 	) {
 		if (this.parent?.documentName === 'Actor') {
 			const actor = this.parent;
@@ -2102,7 +2102,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** On Delete for objects */
 	async _onDeleteObject(
 		this: Item.OfType<'object'>,
-		...[options, userId]: Parameters<Item['_onDelete']>
+		...[_options, userId]: Parameters<Item['_onDelete']>
 	) {
 		if (userId !== game.userId) return;
 
@@ -2134,7 +2134,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	/** On Delete for class items */
 	async _onDeleteClass(
 		this: Item.OfType<'class'>,
-		...[options, userId]: Parameters<Item['_onDelete']>
+		...[_options, _userId]: Parameters<Item['_onDelete']>
 	) {
 		if (this.isStartingClass && this.parent?.documentName === 'Actor') {
 			const actor = this.parent;

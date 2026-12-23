@@ -28,7 +28,7 @@ function valueBasedFilter(key, value, type = 'inclusive') {
 	return (item) => foundry.utils.getProperty(item, key) == value;
 }
 
-function actionBasedFilter(key, value, type = 'inclusive') {
+function actionBasedFilter(_key, value, type = 'inclusive') {
 	const filter = (item) => {
 		const actionKeys = item.actions?.activationTypes;
 		if (!actionKeys) return false;

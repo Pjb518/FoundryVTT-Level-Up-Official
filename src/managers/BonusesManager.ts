@@ -2,7 +2,6 @@
 import type {
 	AbilityBonus,
 	AttackBonus,
-	Bonuses,
 	DamageBonus,
 	HealingBonus,
 	HitDiceBonus,

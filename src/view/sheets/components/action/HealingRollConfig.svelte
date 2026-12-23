@@ -1,8 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { getOrdinalNumber } from "#utils/getOrdinalNumber.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
-  import { prepareScalingSummary } from "#utils/view/helpers/prepareScalingSummary.ts";
   import RollScalingDialog from "#view/dialogs/action/RollScalingDialog.svelte";
   import { GenericConfigDialog } from "#view/dialogs/initializers/GenericConfigDialog.svelte.ts";
   import Checkbox from "#view/snippets/Checkbox.svelte";

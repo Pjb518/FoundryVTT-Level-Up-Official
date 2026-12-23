@@ -38,7 +38,6 @@
   }
 
   const item: any = getContext("item");
-  let itemStore = $derived(item.reactive.system);
 
   const recoveryOptions = foundry.utils.deepClone(CONFIG.A5E.resourceRecoveryOptions);
   delete recoveryOptions.recharge;

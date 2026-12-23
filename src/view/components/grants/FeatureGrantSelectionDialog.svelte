@@ -25,7 +25,7 @@
     updateSelectionFunc?: (value: any) => void;
   };
 
-  function getGrantSummary(selected: string[]) {
+  function getGrantSummary(_selected: string[]) {
     // return ` This grant provides a bonus of ${bonus} to ${selected
     //     .map((s) => configObject[s])
     //     .join(", ")}.`;

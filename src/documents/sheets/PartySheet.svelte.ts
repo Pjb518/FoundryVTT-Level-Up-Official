@@ -82,7 +82,7 @@ class PartySheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.A
 		return this.isLootSheet || super._canDragDrop(selector);
 	}
 
-	override async _onDropActor(event: DragEvent, actor: Creature) {
+	override async _onDropActor(_event: DragEvent, actor: Creature) {
 		if (!game.user.isGM) return null;
 		if (!actor.isCreature()) return null;
 
@@ -122,7 +122,7 @@ class PartySheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.A
 
 	/** Move an object from another actor */
 	protected async moveItemBetweenActors(
-		event: DragEvent,
+		_event: DragEvent,
 		item: Item.OfType<'object'>,
 		recipient: Actor.Implementation,
 	) {
@@ -248,7 +248,7 @@ class PartySheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.A
 		return;
 	}
 
-	override async _onDropActiveEffect(event: DragEvent, effect: ActiveEffect) {
+	override async _onDropActiveEffect(_event: DragEvent, effect: ActiveEffect) {
 		if (!game.user.isGM) return null;
 		const members = this.party.members;
 
