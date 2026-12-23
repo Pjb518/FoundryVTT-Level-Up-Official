@@ -116,6 +116,9 @@ export default function init() {
 	};
 	CONFIG.ActiveEffect.expiryAction = 'delete';
 
+	// Lets core convert round durations to seconds
+	CONFIG.time.roundTime = 6;
+
 	// Layers
 	CONFIG.Canvas.layers.regions.layerClass = RegionLayerA5E;
 	CONFIG.Canvas.layers.tokens.layerClass = TokenLayerA5E;
