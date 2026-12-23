@@ -213,11 +213,10 @@ class A5eEnricherManager {
 		const { id }: { id?: string } = args;
 		if (!id) return this.createInvalidTag('No id provided.');
 
-		if (!Object.keys(CONFIG.A5E.conditions).includes(id)) {
-			return this.createInvalidTag(`Invalid condition: ${id}.`);
-		}
+		const condition = game.a5e.ConditionManager.conditions.get(id);
+		if (!condition) return this.createInvalidTag(`Invalid condition: ${id}.`);
 
-		const label: string = args.label || CONFIG.A5E.conditions[id];
+		const label: string = args.label || condition.name;
 		return this.#createEffectButton(args, label);
 	}
 

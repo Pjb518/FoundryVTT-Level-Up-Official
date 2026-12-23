@@ -15,12 +15,12 @@
 
     changes = [...changes, change];
 
-    effect.update({ "system.changes": changes });
+    effect.update({ [path]: changes });
   }
 
   function deleteChange(id) {
     changes = changes.filter((_, idx) => idx !== id);
-    effect.update({ "system.changes": changes });
+    effect.update({ [path]: changes });
   }
 
   function updateChange(idx, key, value) {
@@ -34,8 +34,15 @@
     }
 
     // Update Document
-    effect.update({ "system.changes": changes });
+    effect.update({ [path]: changes });
   }
+
+  type Props = {
+    /** Document path of the change list this page edits. */
+    path?: string;
+  };
+
+  let { path = "system.changes" }: Props = $props();
 
   let effect: ActiveEffect = getContext("effect");
   let sheet: ActiveEffectSheet = getContext("sheet");
@@ -43,7 +50,9 @@
   const MODES = CONFIG.A5E.ACTIVE_EFFECT_TYPES;
   const optionsList = sheet.optionsList;
 
-  let changes = $derived(effect.reactive.system.changes);
+  let changes = $derived(
+    (foundry.utils.getProperty(effect.reactive, path) ?? []) as any[],
+  );
 </script>
 
 <div class="a5e-sticky-page">

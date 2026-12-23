@@ -58,7 +58,7 @@
 
     if (linked) {
       notes += `<p class="a5e-tag a5e-tag--active a5e-tag--tight">
-                Applied by: ${conditions?.[linked]}
+                Applied by: ${linked}
                 </p>`;
     }
 
@@ -147,8 +147,6 @@
     6: "#d63f00",
     7: "#e00006",
   };
-
-  const { conditions } = CONFIG.A5E;
 
   let duration = $state(getEffectDuration(actor));
 

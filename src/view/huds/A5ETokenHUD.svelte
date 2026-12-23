@@ -25,17 +25,7 @@
 
   const { statusEffects, genericEffects } = HUD._getOverrideStatusEffectChoices();
 
-  const activeConditions = HUD.object._getActiveConditions();
-
-  const subConditions = CONFIG.statusEffects.reduce((acc, c) => {
-    if (!c?.statuses?.length) return acc;
-
-    c.statuses.forEach((s) => {
-      acc[s] ??= [];
-      acc[s].push(c.id);
-    });
-    return acc;
-  }, {});
+  const { ConditionManager } = game.a5e;
 
   const colors = {
     1: "#919f00",
@@ -62,7 +52,7 @@
   class:status-effects-container--column-flow={conditionsFlowDirection === "column"}
 >
   {#each statusEffects as effect}
-    {@const linked = subConditions[effect.id]?.some((c) => activeConditions.includes(c))}
+    {@const linked = !!ConditionManager.getActorEffect(HUD.object.actor, effect.id)?.grantedBy.length}
 
     <button
       type="button"

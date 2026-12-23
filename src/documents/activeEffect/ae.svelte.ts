@@ -184,6 +184,17 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	// -------------------------------------------------------
 	//  Getters
 	// -------------------------------------------------------
+	/** Returns the uuids of the effects that granted this one. */
+	get grantedBy(): string[] {
+		const value = foundry.utils.getProperty(this, 'flags.a5e.grantedBy') as
+			| string
+			| string[]
+			| undefined;
+		if (!value) return [];
+
+		return Array.isArray(value) ? value : [value];
+	}
+
 	get parentItem() {
 		if (!(this.parent instanceof Actor)) return null;
 
@@ -486,7 +497,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 					const origin = effect.system.origin;
 					if (message) return origin.message === message;
 
-          return origin.actor === actor && origin.item === item && origin.action === action;
+					return origin.actor === actor && origin.item === item && origin.action === action;
 				})
 				.map((effect) => effect.id);
 

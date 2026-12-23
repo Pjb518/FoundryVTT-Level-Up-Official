@@ -6,12 +6,7 @@
 		const statuses = effect?.statuses;
 
 		if (statuses?.size === 1) {
-			if (
-				subConditions[statuses.first()]?.some((c) =>
-					activeConditions.includes(c),
-				)
-			)
-				return;
+			if (effect.grantedBy.length) return;
 			const id = statuses.first();
 			const src = effect.img;
 			return token?.object?._removeStatusEffect({ id, src });
@@ -26,9 +21,7 @@
 
 		if (
 			statuses?.size === 1 &&
-			['corruption', 'fatigue', 'inebriated', 'strife'].includes(
-				statuses.first(),
-			)
+			game.a5e.ConditionManager.isLeveled(statuses.first())
 		) {
 			const id = statuses.first();
 			const src = effect.img;
@@ -128,18 +121,6 @@
 		};
 	});
 
-	let activeConditions = $derived(token?.object?._getActiveConditions() ?? []);
-
-	const subConditions = CONFIG.statusEffects.reduce((acc, c) => {
-		if (!c?.statuses?.length) return acc;
-
-		c.statuses.forEach((s) => {
-			acc[s] ??= [];
-			acc[s].push(c.id);
-		});
-		return acc;
-	}, {});
-
 	// Get Panel Data - using actorVersion to force re-evaluation
 	let effects = $derived.by(() => {
 		// Access actorVersion to create dependency
@@ -166,7 +147,7 @@
 		style="--top: {panelTop}px; --left: {panelLeft}px; --bottom: {panelBottom}px;"
 	>
 		<ul class="a5e-effect-list">
-			{#each effects as { description, flags, img, _id, name, statuses } (_id)}
+			{#each effects as { description, grantedBy, img, _id, name, statuses } (_id)}
 				<A5EEffectsPanelEffect
 					{actor}
 					{description}
@@ -174,7 +155,7 @@
 					{_id}
 					{name}
 					conditionId={statuses.first()}
-					linked={flags?.a5e?.source ?? null}
+					linked={fromUuidSync(grantedBy[0])?.name ?? null}
 					--icon-size={effects.length > maxIconsPerColumn
 						? iconSize[0]
 						: iconSize[1]}

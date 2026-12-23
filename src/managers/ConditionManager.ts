@@ -85,6 +85,12 @@ class ConditionManager {
 		return Object.fromEntries([...this.#conditions].map(([id, c]) => [id, c.name]));
 	}
 
+	/** Returns the effect an actor has for a condition, if any. */
+	getActorEffect(actor: Actor, id: string) {
+		const condition = this.#conditions.get(id);
+		return condition ? actor.effects.get(condition._id) : undefined;
+	}
+
 	/** Returns the condition effects on an actor. */
 	getActorConditions(actor: Actor) {
 		return [...actor.effects].filter((e) => e.type === 'condition');

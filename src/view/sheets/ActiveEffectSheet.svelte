@@ -7,6 +7,7 @@
   import EffectChangesPage from "./pages/effect/EffectChangesPage.svelte";
   import EffectDescriptionPage from "./pages/effect/EffectDescriptionPage.svelte";
   import EffectGrantsPage from "./pages/effect/EffectGrantsPage.svelte";
+  import EffectLevelsPage from "./pages/effect/EffectLevelsPage.svelte";
   import EffectPropertiesPage from "./pages/effect/EffectPropertiesPage.svelte";
   import EffectTriggersPage from "./pages/effect/EffectTriggersPage.svelte";
 
@@ -43,6 +44,13 @@
       label: "A5E.tabs.changes",
       icon: "fa-solid fa-magic",
       component: EffectChangesPage,
+    },
+    {
+      name: "levels",
+      label: "A5E.tabs.levels",
+      icon: "fa-solid fa-layer-group",
+      component: EffectLevelsPage,
+      display: effect.type === "condition",
     },
     {
       name: "triggers",
