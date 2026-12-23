@@ -3316,7 +3316,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const title = _loc('A5E.hitPoints.configurationPrompt', {
 			name: this.name,
 		});
-		options.width ??= 380;
+		options.width ??= 400;
 		this.#configure('health', title, data, options);
 	}
 
