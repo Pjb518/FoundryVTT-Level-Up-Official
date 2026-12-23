@@ -19,6 +19,10 @@ _Avoid_: PC, player
 A creature run by the **Narrator**.
 _Avoid_: Monster (as a type name)
 
+**Non-friendly NPC**:
+An **NPC** that the **Narrator** has not marked as friendly to the players, whether neutral, hostile or secret. **Characters** and **Followers** never count.
+_Avoid_: Enemy, monster
+
 **Follower**:
 A non-player companion who advances through ranks of experience, with its own personality, quirk and motivation.
 _Avoid_: Hireling, sidekick

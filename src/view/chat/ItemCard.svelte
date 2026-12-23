@@ -225,6 +225,10 @@
     item.activate(actionId);
   }
 
+  function toggleDescription() {
+    if (!isDescriptionRestricted) hideDescription = !hideDescription;
+  }
+
   let { messageDocument }: Props = $props();
 
   const message = messageDocument;
@@ -250,6 +254,12 @@
   const itemName = item.name ?? "";
   let subtitle = getSubtitle(itemName, actionName);
 
+  const isDescriptionRestricted =
+    !isGM &&
+    system.fromNonFriendlyNpc &&
+    !message.actor?.isOwner &&
+    (game.settings.get("a5e", "hideNonFriendlyNpcDescriptions") as boolean);
+
   let isCrit = $derived(getCritState());
 
   let hideDescription = $state(
@@ -265,18 +275,20 @@
 <ItemCardHeader
   {isCrit}
   onRepeatCard={repeatRoll}
-  onToggleDescription={() => (hideDescription = !hideDescription)}
+  onToggleDescription={toggleDescription}
   onToggleCriticalDamage={toggleCriticalDamage}
 />
 
 <article class="a5e-chat-card__body">
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <header
-    class="a5e-chat-card__body__header a5e-chat-card__body__header--clickable"
+    class="a5e-chat-card__body__header"
+    class:a5e-chat-card__body__header--clickable={!isDescriptionRestricted}
     class:a5e-chat-card__body__header--subtitle={!!subtitle}
     role="button"
     tabindex="0"
-    onclick={() => (hideDescription = !hideDescription)}
+    aria-disabled={isDescriptionRestricted}
+    onclick={toggleDescription}
   >
     <img class="a5e-chat-card__body__header__img" src={img} alt={itemName} />
 
@@ -295,7 +307,7 @@
     <ItemSummary {summaryData} />
   {/if}
 
-  {#if (itemDescription || unidentifiedDescription || actionDescription) && !hideDescription}
+  {#if (itemDescription || unidentifiedDescription || actionDescription) && !hideDescription && !isDescriptionRestricted}
     <section
       class="description-block"
       in:slide={{ duration: 150 }}

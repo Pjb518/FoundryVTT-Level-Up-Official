@@ -416,6 +416,18 @@ export const settings = [
 	},
 	{
 		namespace,
+		key: 'hideNonFriendlyNpcDescriptions',
+		options: {
+			name: 'A5E.settings.hideNonFriendlyNpcDescriptions',
+			hint: 'A5E.settings.hints.hideNonFriendlyNpcDescriptions',
+			scope: scope.world,
+			config: false,
+			default: false,
+			type: Boolean,
+		},
+	},
+	{
+		namespace,
 		key: 'protectRolls',
 		options: {
 			name: 'A5E.settings.protectRolls',

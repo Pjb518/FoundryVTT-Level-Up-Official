@@ -5,6 +5,7 @@ import { ContainerManager } from '#managers/ContainerManager.ts';
 import { ItemGrantsManager } from '#managers/ItemGrantsManager.ts';
 import { RollStateManager } from '#managers/RollStateManager.ts';
 import type { Action } from '#types/action.d.ts';
+import { isNonFriendlyNpc } from '#utils/isNonFriendlyNpc.ts';
 import { getSummaryData } from '#utils/summaries/getSummaryData.ts';
 import ActionSelectionDialog from '#view/dialogs/action/ActionSelectionDialog.svelte';
 import { ActionActivationDialog } from '#view/dialogs/initializers/ActionActivationDialog.svelte.ts';
@@ -941,10 +942,11 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			await rollStateManager.startWorkflow(activationData);
 
 		// TODO: Move the rest of this to workflow
+		const speaker = ChatMessage.getSpeaker({ actor: this.actor });
 		const chatData = {
 			author: game.user?.id,
 			flavor: action.name ? `${this.name}: ${action.name}` : this.name,
-			speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+			speaker,
 			style: CONST.CHAT_MESSAGE_STYLES.OTHER,
 			sound: CONFIG.sounds.dice,
 			rolls: rolls.map(({ roll }) => roll),
@@ -984,6 +986,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 								},
 							)
 						: null,
+				fromNonFriendlyNpc: isNonFriendlyNpc(this.actor, speaker),
 				effects: activationData.effects ?? [],
 				prompts: prompts,
 				rollData: rolls.map(({ roll, ...rollData }) => rollData),
