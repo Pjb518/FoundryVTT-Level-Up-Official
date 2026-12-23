@@ -80,9 +80,13 @@ class ConditionManager {
 		return this.#conditions.get(conditionId)?.system.level?.max ?? null;
 	}
 
-	/** Maps condition ids to their display names. */
+	/** Maps condition ids to their display names, sorted by name. */
 	getNames(): Record<string, string> {
-		return Object.fromEntries([...this.#conditions].map(([id, c]) => [id, c.name]));
+		const sorted = [...this.#conditions.values()].sort((a, b) =>
+			a.name.localeCompare(b.name, undefined, { numeric: true }),
+		);
+
+		return Object.fromEntries(sorted.map((c) => [c.id, c.name]));
 	}
 
 	/** Returns the effect an actor has for a condition, if any. */

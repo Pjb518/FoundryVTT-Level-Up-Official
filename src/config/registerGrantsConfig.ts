@@ -70,7 +70,10 @@ export default function registerGrantsConfig(config: Record<string, any>) {
 		},
 		conditionImmunities: {
 			label: 'A5E.traits.headings.conditions.immunities',
-			config: Object.entries(config.conditions),
+			// A getter, because the condition names are only filled in during setup
+			get config() {
+				return Object.entries(config.conditions);
+			},
 			propertyKey: 'system.traits.conditionImmunities',
 		},
 		creatureTypes: {

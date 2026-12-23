@@ -22,7 +22,6 @@ export default [
 	'classSpellLists',
 	'classes',
 	'classes5e',
-	'conditions',
 	'creatureTypes',
 	'currencyDenominations',
 	'damageTypes',

@@ -1,6 +1,5 @@
 import { ConditionManager } from '#managers/ConditionManager.ts';
 import { indexCompendiaFields } from '#utils/db/indexCompendiaFields.ts';
-// import registerConditionsConfig from "../config/registerConditionsConfig.ts";
 import registerCustomCanvasLayers from '../config/registerCustomCanvasLayers.ts';
 import registerExtraContentConfig from '../config/registerExtraContentConfig.ts';
 import registerHomebrewContentConfig from '../config/registerHomebrewContentConfig.ts';
@@ -11,7 +10,6 @@ import updateGMTitle from './updateGMTitle.ts';
 export default async function setup() {
 	await registerSystemSettings();
 	registerLogicRollFunctions();
-	// registerConditionsConfig();
 
 	registerCustomCanvasLayers();
 	registerExtraContentConfig();
@@ -25,4 +23,5 @@ export default async function setup() {
 	game.a5e.ConditionManager = conditionManager;
 
 	conditionManager.configureStatusEffects();
+	Object.assign(CONFIG.A5E.conditions, conditionManager.getNames());
 }
