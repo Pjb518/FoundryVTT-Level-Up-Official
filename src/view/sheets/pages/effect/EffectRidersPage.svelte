@@ -3,25 +3,25 @@
   import DropArea from "#view/snippets/DropArea.svelte";
   import Section from "#view/snippets/Section.svelte";
 
-  type GrantKey = "conditions" | "effects" | "items";
+  type RiderKey = "conditions" | "effects" | "items";
 
-  function save(key: GrantKey, next: string[]) {
-    effect.update({ [`system.grants.${key}`]: next });
+  function save(key: RiderKey, next: string[]) {
+    effect.update({ [`system.riders.${key}`]: next });
   }
 
-  function add(key: GrantKey, value: string | null) {
-    if (!value || grants[key].includes(value)) return;
-    save(key, [...grants[key], value]);
+  function add(key: RiderKey, value: string | null) {
+    if (!value || riders[key].includes(value)) return;
+    save(key, [...riders[key], value]);
   }
 
-  function remove(key: GrantKey, value: string) {
-    save(key, grants[key].filter((v) => v !== value));
+  function remove(key: RiderKey, value: string) {
+    save(key, riders[key].filter((v) => v !== value));
   }
 
   function dropEffect(uuid: string) {
     const dropped = fromUuidSync(uuid) as ActiveEffect | null;
     if (dropped?.type === "passive") {
-      ui.notifications.warn("A5E.effects.grants.invalidPassive", { localize: true });
+      ui.notifications.warn("A5E.effects.riders.invalidPassive", { localize: true });
       return;
     }
 
@@ -42,14 +42,14 @@
 
   let effect: ActiveEffect.Implementation = getContext("effect");
 
-  let grants = $derived({
-    conditions: [...(effect.reactive.system.grants?.conditions ?? [])] as string[],
-    effects: [...(effect.reactive.system.grants?.effects ?? [])] as string[],
-    items: [...(effect.reactive.system.grants?.items ?? [])] as string[],
+  let riders = $derived({
+    conditions: [...(effect.reactive.system.riders?.conditions ?? [])] as string[],
+    effects: [...(effect.reactive.system.riders?.effects ?? [])] as string[],
+    items: [...(effect.reactive.system.riders?.items ?? [])] as string[],
   });
 
-  let effects = $derived(getDocuments(grants.effects));
-  let items = $derived(getDocuments(grants.items));
+  let effects = $derived(getDocuments(riders.effects));
+  let items = $derived(getDocuments(riders.items));
 
   const conditionLabels: Record<string, string> = Object.fromEntries(
     Object.entries(CONFIG.A5E.conditions as Record<string, string>)
@@ -59,21 +59,21 @@
 
   let availableConditions = $derived(
     Object.entries(conditionLabels)
-      .filter(([id]) => !grants.conditions.includes(id))
+      .filter(([id]) => !riders.conditions.includes(id))
       .sort((a, b) => a[1].localeCompare(b[1])),
   );
 </script>
 
-{#snippet documentList(key: GrantKey, docs: { uuid: string; name: string; img: string }[])}
+{#snippet documentList(key: RiderKey, docs: { uuid: string; name: string; img: string }[])}
   {#if docs.length}
-    <ul class="a5e-grant-list">
+    <ul class="a5e-rider-list">
       {#each docs as doc (doc.uuid)}
-        <li class="a5e-grant-list__item">
-          <img class="a5e-grant-list__img" src={doc.img} alt={doc.name} />
+        <li class="a5e-rider-list__item">
+          <img class="a5e-rider-list__img" src={doc.img} alt={doc.name} />
 
           <button
             type="button"
-            class="a5e-button a5e-button--transparent a5e-grant-list__name"
+            class="a5e-button a5e-button--transparent a5e-rider-list__name"
             onclick={() => openDocument(doc.uuid)}
           >
             {doc.name}
@@ -81,8 +81,8 @@
 
           <button
             type="button"
-            class="a5e-button a5e-button--transparent a5e-grant-list__delete"
-            aria-label={_loc("A5E.effects.grants.remove")}
+            class="a5e-button a5e-button--transparent a5e-rider-list__delete"
+            aria-label={_loc("A5E.effects.riders.remove")}
             onclick={() => remove(key, doc.uuid)}
           >
             <i class="fa-solid fa-trash"></i>
@@ -94,18 +94,18 @@
 {/snippet}
 
 <section class="a5e-page-wrapper a5e-page-wrapper--scrollable">
-  <p class="a5e-grant-hint">{_loc("A5E.effects.grants.hint")}</p>
+  <p class="a5e-rider-hint">{_loc("A5E.effects.riders.hint")}</p>
 
-  <Section heading="A5E.effects.grants.conditions">
-    <div class="a5e-grant-conditions">
-      {#each grants.conditions as id (id)}
-        <span class="a5e-grant-tag">
+  <Section heading="A5E.effects.riders.conditions">
+    <div class="a5e-rider-conditions">
+      {#each riders.conditions as id (id)}
+        <span class="a5e-rider-tag">
           {conditionLabels[id] ?? id}
 
           <button
             type="button"
             class="a5e-button a5e-button--transparent"
-            aria-label={_loc("A5E.effects.grants.remove")}
+            aria-label={_loc("A5E.effects.riders.remove")}
             onclick={() => remove("conditions", id)}
           >
             <i class="fa-solid fa-xmark"></i>
@@ -121,7 +121,7 @@
           currentTarget.value = "";
         }}
       >
-        <option value="">{_loc("A5E.effects.grants.addCondition")}</option>
+        <option value="">{_loc("A5E.effects.riders.addCondition")}</option>
 
         {#each availableConditions as [id, label]}
           <option value={id}>{label}</option>
@@ -130,7 +130,7 @@
     </div>
   </Section>
 
-  <Section heading="A5E.effects.grants.effects">
+  <Section heading="A5E.effects.riders.effects">
     <DropArea
       type="uuid"
       documentType="ActiveEffect"
@@ -140,7 +140,7 @@
     {@render documentList("effects", effects)}
   </Section>
 
-  <Section heading="A5E.effects.grants.items">
+  <Section heading="A5E.effects.riders.items">
     <DropArea
       type="uuid"
       documentType="Item"
@@ -152,20 +152,20 @@
 </section>
 
 <style lang="scss">
-  .a5e-grant-hint {
+  .a5e-rider-hint {
     margin: 0 0 var(--a5e-spacing-sm);
     font-size: var(--a5e-text-sm);
     color: var(--a5e-text-color-light, inherit);
   }
 
-  .a5e-grant-conditions {
+  .a5e-rider-conditions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--a5e-spacing-sm);
   }
 
-  .a5e-grant-tag {
+  .a5e-rider-tag {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
@@ -175,7 +175,7 @@
     font-size: var(--a5e-text-sm);
   }
 
-  .a5e-grant-list {
+  .a5e-rider-list {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;

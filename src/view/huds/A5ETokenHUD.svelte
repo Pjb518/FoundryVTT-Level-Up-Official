@@ -52,7 +52,7 @@
   class:status-effects-container--column-flow={conditionsFlowDirection === "column"}
 >
   {#each statusEffects as effect}
-    {@const linked = !!ConditionManager.getActorEffect(HUD.object.actor, effect.id)?.grantedBy.length}
+    {@const linked = !!ConditionManager.getActorEffect(HUD.object.actor, effect.id)?.riderOf.length}
 
     <button
       type="button"

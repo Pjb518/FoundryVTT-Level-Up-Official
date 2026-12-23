@@ -184,15 +184,9 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	// -------------------------------------------------------
 	//  Getters
 	// -------------------------------------------------------
-	/** Returns the uuids of the effects that granted this one. */
-	get grantedBy(): string[] {
-		const value = foundry.utils.getProperty(this, 'flags.a5e.grantedBy') as
-			| string
-			| string[]
-			| undefined;
-		if (!value) return [];
-
-		return Array.isArray(value) ? value : [value];
+	/** Returns the uuids of the effects this one rides on. */
+	get riderOf(): string[] {
+		return (foundry.utils.getProperty(this, 'flags.a5e.riderOf') as string[] | undefined) ?? [];
 	}
 
 	get parentItem() {

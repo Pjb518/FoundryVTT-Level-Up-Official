@@ -89,7 +89,7 @@ const triggerField = () =>
 
 const baseSchema = () => ({
 	changes: new fields.ArrayField(changeField()),
-	grants: new fields.SchemaField({
+	riders: new fields.SchemaField({
 		conditions: new fields.SetField(new fields.StringField({ required: true, blank: false })),
 		effects: new fields.SetField(
 			new fields.DocumentUUIDField({ type: 'ActiveEffect', nullable: false }),
@@ -155,36 +155,37 @@ class A5EBaseData<
 
 	protected override _onCreate(data: any, options: any, userId: string) {
 		super._onCreate(data, options, userId);
-		if (game.user?.id === userId) this.#applyGrants(options);
+		if (game.user?.id === userId) this.#applyRiders(options);
 	}
 
 	protected override _onDelete(options: any, userId: string) {
 		super._onDelete(options, userId);
-		if (game.user?.id === userId) this.#removeGrants();
+		if (game.user?.id === userId) this.#removeRiders();
 	}
 
-	/** Returns the actor that receives grants, or null when this effect can't grant */
-	#getGrantTarget(): Actor.Implementation | null {
+	/** Returns the actor that receives riders, or null when this effect can't have them */
+	#getRiderTarget(): Actor.Implementation | null {
 		const actor = this.parent.parent;
 		if (!(actor instanceof Actor) || this.parent.type === 'passive') return null;
+
 		return actor as Actor.Implementation;
 	}
 
-	/** Creates granted conditions, effects and items on the owning actor */
-	async #applyGrants(options: any) {
-		const actor = this.#getGrantTarget();
+	/** Creates rider conditions, effects and items on the owning actor */
+	async #applyRiders(options: any) {
+		const actor = this.#getRiderTarget();
 		if (!actor) return;
 
-		// Stops effects that grant each other from looping
-		const depth = (options?.a5eGrantDepth ?? 0) + 1;
+		// Stops effects that ride each other from looping
+		const depth = (options?.a5eRiderDepth ?? 0) + 1;
 		if (depth > 5) return;
 
-		const grantedBy = this.parent.uuid as string;
-		const origin = { ...this.origin, effect: grantedBy };
-		const { conditions, effects, items } = this.grants;
+		const hostUuid = this.parent.uuid as string;
+		const origin = { ...this.origin, effect: hostUuid };
+		const { conditions, effects, items } = this.riders;
 
 		for (const statusId of conditions) {
-			await this.#grantCondition(actor, statusId, origin, grantedBy);
+			await this.#addRiderCondition(actor, statusId, origin, hostUuid);
 		}
 
 		const effectData: any[] = [];
@@ -193,26 +194,26 @@ class A5EBaseData<
 			const effect = await fromUuid(uuid);
 
 			if (!(effect instanceof ActiveEffect)) {
-				ui.notifications?.warn(`Granted effect "${uuid}" could not be found.`);
+				ui.notifications?.warn(`Rider effect "${uuid}" could not be found.`);
 				continue;
 			}
 
 			if (effect.type === 'passive') {
-				ui.notifications?.warn(`Passive effect "${effect.name}" can't be granted.`);
+				ui.notifications?.warn(`Passive effect "${effect.name}" can't be a rider.`);
 				continue;
 			}
 
 			const data = effect.toObject() as any;
 			delete data._id;
 			data.system.origin = origin;
-			foundry.utils.setProperty(data, 'flags.a5e.grantedBy', grantedBy);
+			foundry.utils.setProperty(data, 'flags.a5e.riderOf', [hostUuid]);
 
 			effectData.push(data);
 		}
 
 		if (effectData.length) {
 			await actor.createEmbeddedDocuments('ActiveEffect', effectData, {
-				a5eGrantDepth: depth,
+				a5eRiderDepth: depth,
 			} as any);
 		}
 
@@ -222,12 +223,12 @@ class A5EBaseData<
 			const item = await fromUuid(uuid);
 
 			if (!(item instanceof Item)) {
-				ui.notifications?.warn(`Granted item "${uuid}" could not be found.`);
+				ui.notifications?.warn(`Rider item "${uuid}" could not be found.`);
 				continue;
 			}
 
 			const data = game.items!.fromCompendium(item as any) as any;
-			foundry.utils.setProperty(data, 'flags.a5e.grantedBy', grantedBy);
+			foundry.utils.setProperty(data, 'flags.a5e.riderOf', [hostUuid]);
 
 			itemData.push(data);
 		}
@@ -236,19 +237,19 @@ class A5EBaseData<
 	}
 
 	/**
-	 * Grants a condition, sharing it with other granting effects.
+	 * Adds a rider condition, sharing it with other effects that carry it.
 	 */
-	async #grantCondition(
+	async #addRiderCondition(
 		actor: Actor.Implementation,
 		statusId: string,
 		origin: Record<string, unknown>,
-		grantedBy: string,
+		hostUuid: string,
 	) {
 		const manager = game.a5e.ConditionManager;
 		const condition = manager.conditions.get(statusId);
 
 		if (!condition) {
-			ui.notifications?.warn(`Granted condition "${statusId}" could not be found.`);
+			ui.notifications?.warn(`Rider condition "${statusId}" could not be found.`);
 			return;
 		}
 
@@ -256,7 +257,7 @@ class A5EBaseData<
 		const existing = actor.effects.get(condition._id);
 
 		if (!existing) {
-			const updates = { 'system.origin': origin, 'flags.a5e.grantedBy': [grantedBy] };
+			const updates = { 'system.origin': origin, 'flags.a5e.riderOf': [hostUuid] };
 
 			if (leveled) await (actor as any).changeConditionLevel(statusId, 1, { updates });
 			else await (actor as any).toggleStatusEffect(statusId, { active: true, updates });
@@ -264,37 +265,37 @@ class A5EBaseData<
 			return;
 		}
 
-		const granters = A5EBaseData.#getGranters(existing);
+		const hosts = A5EBaseData.#getHosts(existing);
 
 		// Conditions applied directly stay untouched, unless they stack
-		if (!leveled && !granters.length) return;
+		if (!leveled && !hosts.length) return;
 
 		if (leveled && !(await (actor as any).changeConditionLevel(statusId, 1))) return;
 
-		await A5EBaseData.#setGranters(actor.effects.get(condition._id), [
-			...new Set([...granters, grantedBy]),
+		await A5EBaseData.#setHosts(actor.effects.get(condition._id), [
+			...new Set([...hosts, hostUuid]),
 		]);
 	}
 
-	/** Removes this effect from its granted documents, deleting those with no other granter */
-	async #removeGrants() {
-		const actor = this.#getGrantTarget();
+	/** Removes this effect from its riders, deleting those no other effect carries */
+	async #removeRiders() {
+		const actor = this.#getRiderTarget();
 		if (!actor) return;
 
-		const grantedBy = this.parent.uuid as string;
-		const isGranted = (doc: any) => A5EBaseData.#getGranters(doc).includes(grantedBy);
+		const hostUuid = this.parent.uuid as string;
+		const isRider = (doc: any) => A5EBaseData.#getHosts(doc).includes(hostUuid);
 
 		const effectIds: string[] = [];
 
-		for (const effect of actor.effects.filter(isGranted)) {
-			const remaining = A5EBaseData.#getGranters(effect).filter((uuid) => uuid !== grantedBy);
+		for (const effect of actor.effects.filter(isRider)) {
+			const remaining = A5EBaseData.#getHosts(effect).filter((uuid) => uuid !== hostUuid);
 			const status = effect.statuses.first();
 
 			if (effect.type === 'condition' && (effect.system as any).hasLevels && status) {
 				await (actor as any).changeConditionLevel(status, -1);
-				await A5EBaseData.#setGranters(actor.effects.get(effect.id!), remaining);
+				await A5EBaseData.#setHosts(actor.effects.get(effect.id!), remaining);
 			} else if (remaining.length) {
-				await A5EBaseData.#setGranters(effect, remaining);
+				await A5EBaseData.#setHosts(effect, remaining);
 			} else {
 				effectIds.push(effect.id!);
 			}
@@ -302,7 +303,7 @@ class A5EBaseData<
 
 		if (effectIds.length) await actor.deleteEmbeddedDocuments('ActiveEffect', effectIds);
 
-		const itemIds = actor.items.filter(isGranted).map((item) => item.id!);
+		const itemIds = actor.items.filter(isRider).map((item) => item.id!);
 		if (itemIds.length) await actor.deleteEmbeddedDocuments('Item', itemIds);
 	}
 
@@ -344,17 +345,14 @@ class A5EBaseData<
 		return resolved ? result : null;
 	}
 
-	/** Reads the uuids of the effects that granted a document, including the legacy single value. */
-	static #getGranters(doc: any): string[] {
-		const value = doc.getFlag('a5e', 'grantedBy');
-		if (!value) return [];
-
-		return Array.isArray(value) ? value : [value];
+	/** Reads the uuids of the effects a document rides on. */
+	static #getHosts(doc: any): string[] {
+		return doc.getFlag('a5e', 'riderOf') ?? [];
 	}
 
-	/** Writes the uuids of the effects that granted a document. */
-	static async #setGranters(doc: any, granters: string[]) {
-		await doc?.update({ 'flags.a5e.grantedBy': granters });
+	/** Writes the uuids of the effects a document rides on. */
+	static async #setHosts(doc: any, hosts: string[]) {
+		await doc?.update({ 'flags.a5e.riderOf': hosts });
 	}
 }
 

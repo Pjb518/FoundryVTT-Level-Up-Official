@@ -201,7 +201,7 @@
               </div>
             {/if}
 
-            {#if action.type === "grantCondition"}
+            {#if action.type === "applyCondition"}
               {@render selectField(
                 "A5E.effects.triggers.fields.condition",
                 action.condition ?? "",

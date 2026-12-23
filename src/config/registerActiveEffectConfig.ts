@@ -181,8 +181,8 @@ export default function registerActiveEffectConfig() {
 				return effect.update({ 'system.uses.value': value - 1 });
 			},
 		},
-		grantCondition: {
-			label: 'A5E.effects.triggers.actions.grantCondition',
+		applyCondition: {
+			label: 'A5E.effects.triggers.actions.applyCondition',
 			rollsFormula: false,
 			handler: async (actor, _total, { effect, trigger }) => {
 				const { condition } = trigger.action;

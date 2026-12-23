@@ -22,7 +22,7 @@ class Migration028MigrateEffectTypes extends MigrationBase {
 		const converted = this.#convertConditions(source, manager);
 
 		this.#syncLevels(source, manager, converted);
-		this.#linkGrants(source, manager, converted, uuid ?? `Actor.${source._id}`);
+		this.#linkRiders(source, manager, converted, uuid ?? `Actor.${source._id}`);
 	}
 
 	/** Rebuilds legacy condition effects from their definitions. */
@@ -36,11 +36,11 @@ class Migration028MigrateEffectTypes extends MigrationBase {
 			const condition = status ? manager.get(status) : undefined;
 			if (!condition) continue;
 
-			const { changes, grants, level } = condition.system;
+			const { changes, riders, level } = condition.system;
 
 			effect._id = condition._id;
 			effect.statuses = [status];
-			effect.system = { ...effect.system, effectType: 'condition', changes, grants, level };
+			effect.system = { ...effect.system, effectType: 'condition', changes, riders, level };
 
 			converted.add(effect);
 		}
@@ -73,30 +73,30 @@ class Migration028MigrateEffectTypes extends MigrationBase {
 		}
 	}
 
-	/** Records which effects granted each condition, adding any that are missing. */
-	#linkGrants(source: any, manager: ConditionManager, converted: Set<any>, uuid: string): void {
-		const granters = source.effects.filter((e: any) => converted.has(e));
+	/** Records which effects each rider condition belongs to, adding any that are missing. */
+	#linkRiders(source: any, manager: ConditionManager, converted: Set<any>, uuid: string): void {
+		const hosts = source.effects.filter((e: any) => converted.has(e));
 
-		for (const granter of granters) {
-			const grantedBy = `${uuid}.ActiveEffect.${granter._id}`;
+		for (const host of hosts) {
+			const hostUuid = `${uuid}.ActiveEffect.${host._id}`;
 
-			for (const statusId of granter.system.grants?.conditions ?? []) {
+			for (const statusId of host.system.riders?.conditions ?? []) {
 				const condition = manager.get(statusId);
 				if (!condition) continue;
 
-				let granted = source.effects.find((e: any) => e._id === condition._id);
+				let rider = source.effects.find((e: any) => e._id === condition._id);
 
-				if (!granted) {
-					granted = createEffect(condition);
-					source.effects.push(granted);
-				} else if (!granted.flags?.a5e?.source && !granted.flags?.a5e?.grantedBy) {
-					// Applied directly, so it stays when the granter is removed
+				if (!rider) {
+					rider = createEffect(condition);
+					source.effects.push(rider);
+				} else if (!rider.flags?.a5e?.source && !rider.flags?.a5e?.hostUuid) {
+					// Applied directly, so it stays when the host effect is removed
 					continue;
 				}
 
-				granted.flags ??= {};
-				granted.flags.a5e ??= {};
-				granted.flags.a5e.grantedBy = [...(granted.flags.a5e.grantedBy ?? []), grantedBy];
+				rider.flags ??= {};
+				rider.flags.a5e ??= {};
+				rider.flags.a5e.riderOf = [...(rider.flags.a5e.riderOf ?? []), hostUuid];
 			}
 		}
 	}

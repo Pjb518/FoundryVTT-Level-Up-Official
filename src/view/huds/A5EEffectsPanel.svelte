@@ -6,7 +6,7 @@
 		const statuses = effect?.statuses;
 
 		if (statuses?.size === 1) {
-			if (effect.grantedBy.length) return;
+			if (effect.riderOf.length) return;
 			const id = statuses.first();
 			const src = effect.img;
 			return token?.object?._removeStatusEffect({ id, src });
@@ -147,7 +147,7 @@
 		style="--top: {panelTop}px; --left: {panelLeft}px; --bottom: {panelBottom}px;"
 	>
 		<ul class="a5e-effect-list">
-			{#each effects as { description, grantedBy, img, _id, name, statuses } (_id)}
+			{#each effects as { description, riderOf, img, _id, name, statuses } (_id)}
 				<A5EEffectsPanelEffect
 					{actor}
 					{description}
@@ -155,7 +155,7 @@
 					{_id}
 					{name}
 					conditionId={statuses.first()}
-					linked={fromUuidSync(grantedBy[0])?.name ?? null}
+					linked={fromUuidSync(riderOf[0])?.name ?? null}
 					--icon-size={effects.length > maxIconsPerColumn
 						? iconSize[0]
 						: iconSize[1]}
