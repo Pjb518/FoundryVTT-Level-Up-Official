@@ -329,14 +329,14 @@ class SpellConsumerData extends DataModel<SpellConsumerData.Schema> {
 		}
 
 		// If no level available on item
-		if (item.system.level === null || item.system.level === undefined) {
+		if (!this.spellLevel && (item.system.level === null || item.system.level === undefined)) {
 			spellData.consume = 'noConsume';
 		}
 
 		if (spellBook?.config.disableSpellConsumers) spellData.consume = 'noConsume';
 
 		const smallestAvailable = Math.min(...availableSpellSlots.map(Number));
-		if (spellData.consume === 'spellSlot')
+		if (spellData.consume === 'spellSlot' && availableSpellSlots.length)
 			spellData.level = Math.max(defaultLevel, smallestAvailable);
 
 		spellData.charges = this.charges ?? spellData.level ?? 1;

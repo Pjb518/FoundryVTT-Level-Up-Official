@@ -178,8 +178,7 @@ class DiceResource extends DataModel<DiceResource.Schema> {
 
 		// If consume type is none decrement value
 		if (consumeType === 'none') {
-			const newValue = Math.max(value - quantity, 0);
-			updates.value = newValue;
+			updates.value = getRemainingValue(value, quantity, this.max, actor);
 		} else if (consumeType === 'number') {
 			const newValue = useType === 'decrement' ? Math.max(size - quantity, 0) : size + quantity;
 			updates.size = newValue;
@@ -317,7 +316,7 @@ class UsesResource extends DataModel<UsesResource.Schema> {
 		const { value } = this;
 		const slug = this.slug || this.name.slugify({ strict: true });
 
-		const newValue = Math.max(value - quantity, 0);
+		const newValue = getRemainingValue(value, quantity, this.max, actor);
 		const data = {
 			[`system.resources.${slug}.value`]: newValue,
 		};
@@ -342,6 +341,23 @@ class UsesResource extends DataModel<UsesResource.Schema> {
 		if (update) actor.update(data);
 		return { data, recovered: newValue - value };
 	}
+}
+
+// ======================================================
+//                       Helpers
+// ======================================================
+/** Get the value left after use, without restoring past the maximum */
+function getRemainingValue(
+	value: number,
+	quantity: number,
+	max: string,
+	actor: Actor.Implementation,
+) {
+	const newValue = Math.max(value - quantity, 0);
+	if (quantity >= 0 || !max) return newValue;
+
+	const limit = getDeterministicBonus(max, actor.getRollData()) ?? 0;
+	return Math.min(newValue, Math.max(limit, value));
 }
 
 // ======================================================
