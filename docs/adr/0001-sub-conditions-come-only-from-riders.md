@@ -11,3 +11,4 @@ Effects could add conditions in two ways: a change (`flags.a5e.effects.statusCon
 
 - Disabling an effect no longer clears its conditions. Removing it does.
 - Existing status changes, in packs and worlds, have to be migrated.
+- A rule where one condition brings another that stays after it ends, such as unconscious bringing prone, is not a sub-condition. The system applies it when the first condition is gained, not as a rider.

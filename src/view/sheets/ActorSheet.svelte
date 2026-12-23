@@ -159,6 +159,7 @@
         label: "A5E.tabs.effects",
         icon: "fa-solid fa-person-rays",
         component: ActorEffectsPage,
+        hasSubNavigation: actor.type === "character",
       },
       {
         name: "settings",

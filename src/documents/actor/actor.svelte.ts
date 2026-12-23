@@ -44,7 +44,7 @@ import { handleDocumentImportMigration } from '../../migration/handlers/handleDo
 import { MigrationRunnerBase } from '../../migration/runner/base.ts';
 import displayCascadingNumbers from '../../utils/displayCascadingNumbers.js';
 import { ActiveEffectA5E } from '../activeEffect/ae.svelte.ts';
-import automateHpConditions from '../activeEffect/utils/automateHpConditions.js';
+import { automateHpConditions } from '../activeEffect/utils/automateHpConditions.ts';
 import { generateExpandedChanges } from '../activeEffect/utils/generateExpandedChanges.ts';
 import { ActorInventory } from './ActorInventory.ts';
 import type {

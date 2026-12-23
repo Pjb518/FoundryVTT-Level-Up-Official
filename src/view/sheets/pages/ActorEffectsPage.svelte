@@ -6,6 +6,7 @@
   import { groupEffectsByType } from "#utils/view/groupEffectsByType.ts";
   import type { Tab } from "#view/navigation/data.ts";
   import SecondaryNavigationBar from "#view/navigation/SecondaryNavigationBar.svelte";
+  import ActorConditionList from "#view/sheets/components/actor/ActorConditionList.svelte";
   import EffectCategory from "#view/sheets/components/effect/EffectCategory.svelte";
   import UtilityBar from "../../snippets/UtilityBar.svelte";
 
@@ -19,19 +20,17 @@
 
   function updateCurrentTab(name: string) {
     const { uuid } = actor;
-    currentTab = tabs.find((tab) => tab.name === name) ?? tabs[0];
-
     actorSheetTempSettings[uuid].currentEffectsTab = name;
   }
 
   const tabs: Tab[] = [
     {
       name: "effects",
-      label: "Active Effects",
+      label: "A5E.effects.conditionsTab.activeEffects",
     },
     {
       name: "conditions",
-      label: "Conditions",
+      label: "A5E.effects.conditionsTab.conditions",
     },
   ];
 
@@ -49,21 +48,24 @@
   const openCompendium = game.a5e.utils.openCompendium;
   const subTypes = CONFIG.A5E.activeEffectTypes;
 
-  let currentTab = $derived(
-    tabs.find(
-      (tab) => tab.name === actorSheetTempSettings[actor.uuid]?.currentEffectsTab,
-    ) ?? tabs[0],
-  );
+  const showConditions = actor.type === "character";
 
-  const conditionManager = game.a5e.ConditionManager;
-  const conditions = [...conditionManager.conditions];
+  let currentTab = $derived(
+    (showConditions &&
+      tabs.find(
+        (tab) => tab.name === actorSheetTempSettings[actor.uuid]?.currentEffectsTab,
+      )) ||
+      tabs[0],
+  );
 </script>
 
-<!-- <SecondaryNavigationBar
+{#if showConditions}
+  <SecondaryNavigationBar
     currentTab={currentTab.name}
     {tabs}
     onTabChange={updateCurrentTab}
-/> -->
+  />
+{/if}
 
 {#if actor.isOwner && currentTab.name === "effects"}
   <UtilityBar
@@ -85,53 +87,6 @@
   </section>
 {/if}
 
-<!-- {#if currentTab.name === "conditions"}
-    <section class="a5e-actor-conditions-section">
-        {#each conditions as [conditionId, condition]}
-            <div
-                class="a5e-condition-item"
-                class:a5e-condition-item--active={actor.reactive.statuses.has(conditionId)}
-            >
-                <img
-                    class="a5e-condition-item__img"
-                    src={condition.img}
-                    alt={condition.name}
-                />
-
-                <span class="a5e-condition-item__name">
-                   {condition.name}
-                </span>
-            </div>
-        {/each}
-    </section>
-{/if} -->
-
-<style lang="scss">
-  .a5e-actor-conditions-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: var(--a5e-spacing-sm);
-  }
-
-  .a5e-condition-item {
-    display: flex;
-    gap: var(--a5e-spacing-sm);
-    justify-items: center;
-    align-items: center;
-    padding-inline: 0.75rem;
-    padding-block: 0.125rem;
-    border: var(--a5e-border-width-thin) solid var(--a5e-color-border-subtle);
-    border-radius: var(--a5e-border-radius-standard);
-    /* background-color: var(--a5e-button-regular); */
-
-    &__img {
-      border-radius: 50%;
-      width: 1.5rem;
-      aspect-ratio: 1 / 1;
-    }
-
-    &--active {
-      background-color: var(--a5e-button-primary);
-    }
-  }
-</style>
+{#if currentTab.name === "conditions"}
+  <ActorConditionList />
+{/if}

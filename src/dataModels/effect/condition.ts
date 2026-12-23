@@ -68,6 +68,26 @@ class A5EConditionData extends A5EBaseData<
 		}
 	}
 
+	protected override _onCreate(data: any, options: any, userId: string) {
+		super._onCreate(data, options, userId);
+
+		if (game.user?.id === userId) this.#addProne();
+	}
+
+	/** Knocks an unconscious creature prone, which outlasts the unconsciousness */
+	async #addProne() {
+		const effect = this.parent as ActiveEffect.Implementation;
+		const actor = effect.parent as any;
+
+		if (!(actor instanceof Actor) || !effect.statuses.has('unconscious')) return;
+		if (actor.statuses.has('prone')) return;
+
+		// Checks first, so immunity doesn't raise a warning
+		if (game.a5e.ConditionManager.isImmune(actor as any, 'prone')) return;
+
+		await actor.toggleStatusEffect('prone', { active: true });
+	}
+
 	/** Stops level increases while the actor is immune. */
 	protected override async _preUpdate(
 		changes: any,

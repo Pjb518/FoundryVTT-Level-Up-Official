@@ -120,6 +120,10 @@ _Avoid_: Status
 **Condition Immunity**:
 A trait that stops an **Actor** from gaining a **Condition**. It can cover related **Conditions** too, as immunity to blinded covers dazzled. It does not remove one the **Actor** already has.
 
+**Token Marker**:
+A numbered icon put on a token as a reminder. It has no rules meaning and is not a **Condition**.
+_Avoid_: Generic condition, generic effect
+
 **Passive Effect**:
 An **Effect** that an item confers on its owner for as long as its requirements hold.
 
@@ -129,6 +133,8 @@ An **Effect** applied when an **Action** is used.
 **Rider**:
 A **Condition**, **Effect** or **Object** that comes with an **Effect** and is removed when it is.
 _Avoid_: Grant
+
+Gaining a **Condition** can also bring another that stays after the first ends, as unconscious brings prone. That second **Condition** is not a **Rider**.
 
 **Trigger**:
 A rule on an **Effect** that does something when a game event happens, such as the start of a turn or a long rest.
