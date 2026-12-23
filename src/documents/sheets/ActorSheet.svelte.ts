@@ -12,7 +12,7 @@ import ActorSheetComponent from '#view/sheets/ActorSheet.svelte';
 export default class ActorSheet extends SvelteApplicationMixin(
 	foundry.applications.sheets.ActorSheetV2,
 ) {
-	public declare options: any;
+	declare public options: any;
 
 	public tempSettings: any;
 

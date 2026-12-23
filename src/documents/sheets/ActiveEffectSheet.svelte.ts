@@ -1,6 +1,5 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 
-
 import Sheet from '#view/sheets/ActiveEffectSheet.svelte';
 
 export default class ActiveEffectSheetA5e extends SvelteApplicationMixin(

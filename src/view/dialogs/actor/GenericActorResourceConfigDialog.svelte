@@ -121,7 +121,7 @@
     --a5e-section-padding="0 0.75rem 0.75rem 0.75rem"
   >
     {#if resource.type === "item"}
-      {let item = $derived(actor.items.get(resource.itemId))}
+      {const item = $derived(actor.items.get(resource.itemId))}
       <FieldWrapper heading="Item ID {item ? `- ${item.name}` : ''}">
         <input
           class="a5e-input a5e-input--slim"

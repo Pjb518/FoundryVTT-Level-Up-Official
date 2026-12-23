@@ -16,17 +16,17 @@
 
   const isGM = game.user!.isGM;
 
-  let enableDamageRollColors = $derived(settings["enableDamageRollColors"].value);
-  let hideDescription = $derived(settings["hideChatDescriptionsByDefault"].value);
+  let enableDamageRollColors = $derived(settings.enableDamageRollColors.value);
+  let hideDescription = $derived(settings.hideChatDescriptionsByDefault.value);
   let hideNonFriendlyNpcDescriptions = $derived(
-    settings["hideNonFriendlyNpcDescriptions"].value,
+    settings.hideNonFriendlyNpcDescriptions.value,
   );
-  let hideHpRolls = $derived(settings["hideRandomizedHPRolls"].value);
-  let protectRolls = $derived(settings["protectRolls"].value);
-  let terseRolls = $derived(settings["terseRollFormulae"].value);
-  let showCombatCards = $derived(settings["showCombatRoundCards"].value);
+  let hideHpRolls = $derived(settings.hideRandomizedHPRolls.value);
+  let protectRolls = $derived(settings.protectRolls.value);
+  let terseRolls = $derived(settings.terseRollFormulae.value);
+  let showCombatCards = $derived(settings.showCombatRoundCards.value);
   let showCombatCardsToPlayers = $derived(
-    settings["showCombatRoundCardsToPlayers"].value,
+    settings.showCombatRoundCardsToPlayers.value,
   );
   let combatCardsOn = $derived(
     updates.get("showCombatRoundCards") ?? showCombatCards ?? true,

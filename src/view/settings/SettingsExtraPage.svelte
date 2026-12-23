@@ -26,15 +26,15 @@
         CONFIG.A5E.productLines,
     );
 
-    let compendiaSources = $derived(settings["disabledCompendiaSources"].value);
-    let showFavorPoints = $derived(settings["showFavorPoints"].value);
-    let showVRCImplants = $derived(settings["showVRCImplants"].value);
-    let showVRCProficiencies = $derived(settings["showVRCProficiencies"].value);
-    let showVRCSkills = $derived(settings["showVRCSkills"].value);
-    let showVRCSpecialties = $derived(settings["showVRCSpecialties"].value);
-    let showVRCTechLevel = $derived(settings["showVRCTechLevel"].value);
-    let useCredits = $derived(settings["useCredits"].value);
-    let usePoSTables = $derived(settings["usePoSTables"].value);
+    let compendiaSources = $derived(settings.disabledCompendiaSources.value);
+    let showFavorPoints = $derived(settings.showFavorPoints.value);
+    let showVRCImplants = $derived(settings.showVRCImplants.value);
+    let showVRCProficiencies = $derived(settings.showVRCProficiencies.value);
+    let showVRCSkills = $derived(settings.showVRCSkills.value);
+    let showVRCSpecialties = $derived(settings.showVRCSpecialties.value);
+    let showVRCTechLevel = $derived(settings.showVRCTechLevel.value);
+    let useCredits = $derived(settings.useCredits.value);
+    let usePoSTables = $derived(settings.usePoSTables.value);
 </script>
 
 <Section

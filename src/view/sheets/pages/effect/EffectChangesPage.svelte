@@ -29,8 +29,8 @@
 
     // Change type and reset value if key has changed
     if (key === "key") {
-      changes[idx]["value"] = "";
-      changes[idx]["type"] = optionsList[changes[idx]?.key]?.modes?.[0] ?? null;
+      changes[idx].value = "";
+      changes[idx].type = optionsList[changes[idx]?.key]?.modes?.[0] ?? null;
     }
 
     // Update Document

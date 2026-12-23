@@ -208,7 +208,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		if (this.type === 'onUse') return false;
 
 		const { parentItem } = this;
-		if (!parentItem || parentItem?.type !== 'object') return false;
+		if (parentItem?.type !== 'object') return false;
 
 		return parentItem?.system?.equippedState !== CONFIG.A5E.EQUIPPED_STATES.EQUIPPED;
 	}

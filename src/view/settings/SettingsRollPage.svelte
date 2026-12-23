@@ -17,9 +17,9 @@
     let updates: Map<string, any> = getContext("updates");
 
     // Stores
-    let critCalculationMode = $derived(settings["critCalculationMode"].value);
+    let critCalculationMode = $derived(settings.critCalculationMode.value);
     let preventActivationRoll = $derived(
-        settings["preventActionRollOnWarning"].value,
+        settings.preventActionRollOnWarning.value,
     );
 
     let selectedCritMode = $derived(

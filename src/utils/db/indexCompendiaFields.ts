@@ -35,12 +35,7 @@ const FIELD_MAPPINGS = {
 		'system.traits.size',
 		'system.source',
 	],
-	vehicle: [
-		'system.description',
-		'system.details.terrain',
-		'system.traits.size',
-		'system.source',
-	],
+	vehicle: ['system.description', 'system.details.terrain', 'system.traits.size', 'system.source'],
 	spell: [
 		'system.concentration',
 		'system.components',
@@ -171,7 +166,7 @@ export function collectSynergies() {
 			if (doc.system?.featureType !== 'feat') continue;
 
 			const synergy = doc.system?.synergy;
-			if (synergy && synergy.trim()) synergies.add(synergy.trim());
+			if (synergy?.trim()) synergies.add(synergy.trim());
 		}
 	}
 

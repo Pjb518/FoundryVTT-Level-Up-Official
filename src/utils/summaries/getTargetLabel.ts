@@ -1,26 +1,27 @@
-import type { Action } from "types/action";
-
+import type { Action } from 'types/action';
 
 export default function getTargetLabel(action: Action) {
-  const target = action?.target;
+	const target = action?.target;
 
-  if (foundry.utils.isEmpty(target) || !target.type || target.type === "none")
-    return "";
+	if (foundry.utils.isEmpty(target) || !target.type || target.type === 'none') return '';
 
-  let heardOrSeen = '';
+	let heardOrSeen = '';
 
 	if (target.heard && !target.seen) heardOrSeen = ` (${_loc('A5E.targets.heard')})`;
 	else if (target.seen && !target.heard) heardOrSeen = ` (${_loc('A5E.targets.seen')})`;
-	else if (target.heard && target.seen) heardOrSeen = ` (${_loc('A5E.targets.heard')} or ${_loc('A5E.targets.seen')})`;
+	else if (target.heard && target.seen)
+		heardOrSeen = ` (${_loc('A5E.targets.heard')} or ${_loc('A5E.targets.seen')})`;
 
-  if (target.type === "self") return _loc("A5E.targets.self");
+	if (target.type === 'self') return _loc('A5E.targets.self');
 
-  if (target.type === 'other'  && target.otherText === '') return _loc('A5E.targets.other') + heardOrSeen;
-	else if (target.type === 'other'  && target.otherText !== '') return target.otherText + heardOrSeen;
+	if (target.type === 'other' && target.otherText === '')
+		return _loc('A5E.targets.other') + heardOrSeen;
+	else if (target.type === 'other' && target.otherText !== '')
+		return target.otherText + heardOrSeen;
 
-  if (target.quantity === 0 || target.quantity > 1) {
-    return `${target.quantity} ${CONFIG.A5E.targetTypesPlural[target.type]}` + heardOrSeen;
-  }
+	if (target.quantity === 0 || target.quantity > 1) {
+		return `${target.quantity} ${CONFIG.A5E.targetTypesPlural[target.type]}${heardOrSeen}`;
+	}
 
-  return `${target.quantity || 1} ${CONFIG.A5E.targetTypes[target.type]}` + heardOrSeen;
+	return `${target.quantity || 1} ${CONFIG.A5E.targetTypes[target.type]}${heardOrSeen}`;
 }

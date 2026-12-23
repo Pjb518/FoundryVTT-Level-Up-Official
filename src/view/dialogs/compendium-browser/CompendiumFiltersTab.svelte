@@ -45,7 +45,7 @@
 
   function onUpdateFilterSelection(detail, filterKey) {
     const wasFeatSelected =
-      filterSelections["featureType"]?.inclusive?.includes("feat") ?? false;
+      filterSelections.featureType?.inclusive?.includes("feat") ?? false;
 
     const isFeatSelected =
       filterKey === "featureType"
@@ -58,7 +58,7 @@
         : {};
 
     const wasFollowerSelected =
-      filterSelections["featureType"]?.inclusive?.includes("followerFeature") ?? false;
+      filterSelections.featureType?.inclusive?.includes("followerFeature") ?? false;
 
     const isFollowerSelected =
       filterKey === "featureType"

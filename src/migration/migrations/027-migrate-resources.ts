@@ -17,7 +17,7 @@ export class Migration027MigrateResources extends MigrationBase {
 			// Delete class resources
 			if (slug === 'classResources' && 'game' in globalThis) {
 				newResources[slug] = _del;
-        return;
+				return;
 			}
 
 			// Return if neither value nor max is set and resource is not a counter

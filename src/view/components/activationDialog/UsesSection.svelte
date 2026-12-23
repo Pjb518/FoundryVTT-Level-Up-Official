@@ -57,7 +57,7 @@
         min="0"
         max={actionUses.max}
         onchange={({ currentTarget }) =>
-          (actionUsesData.quantity = Number.parseInt(currentTarget.value))}
+          (actionUsesData.quantity = Number.parseInt(currentTarget.value, 10))}
       />
 
       <p class="small-text">
@@ -81,7 +81,7 @@
         min="0"
         max={itemUses.max}
         onchange={({ currentTarget }) =>
-          (itemUsesData.quantity = Number.parseInt(currentTarget.value))}
+          (itemUsesData.quantity = Number.parseInt(currentTarget.value, 10))}
       />
 
       <p class="small-text">

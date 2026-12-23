@@ -56,7 +56,7 @@
   <div class="a5e-item-sheet__header__summary-wrapper">
     <!-- Maneuver -->
     {#if item.isType("maneuver")}
-      {let itemData = $derived(item.reactive.system)}
+      {const itemData = $derived(item.reactive.system)}
       <!-- Degree -->
       <div class="a5e-item-sheet__header__summary">
         <span class="a5e-summary-value">
@@ -87,7 +87,7 @@
 
     <!-- Object -->
     {#if item.isType("object")}
-      {let itemData = $derived(item.reactive.system)}
+      {const itemData = $derived(item.reactive.system)}
       {#if itemData?.price?.value}
         <!-- Currency -->
         <div class="a5e-item-sheet__header__summary">

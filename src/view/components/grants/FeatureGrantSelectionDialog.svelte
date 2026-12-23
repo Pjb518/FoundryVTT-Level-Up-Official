@@ -95,7 +95,7 @@
     for (const [value] of allOptions) {
       const doc = fromUuidSync(value) as any;
       if (doc?.system.prerequisite) {
-        prereqs[value] = "<b>Prerequisite:</b> " + doc.system.prerequisite;
+        prereqs[value] = `<b>Prerequisite:</b> ${doc.system.prerequisite}`;
       }
     }
 

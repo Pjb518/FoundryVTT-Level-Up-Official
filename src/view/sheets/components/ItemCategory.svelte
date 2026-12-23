@@ -146,7 +146,7 @@
               {_loc(label)}
             {:else}
               {_loc(
-                (A5E[type] ?? {})[label] ??
+                A5E[type]?.[label] ??
                   (label === "uncategorized" ? "A5E.Uncategorized" : label),
               )}
             {/if}

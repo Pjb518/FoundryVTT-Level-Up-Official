@@ -5,8 +5,8 @@ class A5EToolsLayer extends foundry.canvas.layers.CanvasLayer {
 }
 
 export default function registerCustomCanvasLayers() {
-  CONFIG.Canvas.layers.a5eTools = {
-    layerClass: A5EToolsLayer,
-    group: "interface",
-  };
+	CONFIG.Canvas.layers.a5eTools = {
+		layerClass: A5EToolsLayer,
+		group: 'interface',
+	};
 }

@@ -71,15 +71,15 @@
   const iconSizeChoices = settings.effectsPanelIconSize.data.choices;
   const conditionFlowDirectionChoices = settings.conditionFlowDirection.data.choices;
 
-  let automateUnconscious = $derived(settings["automateUnconsciousApplication"].value);
-  let automatedConditions = $derived(settings["automatedConditions"].value);
-  let automateBloodied = $derived(settings["automateBloodiedApplication"].value);
-  let conditionFlowDirection = $derived(settings["conditionFlowDirection"].value);
-  let showEffectsPanel = $derived(settings["showEffectsPanel"].value);
-  let panelIconSize = $derived(settings["effectsPanelIconSize"].value);
-  let panelOffset = $derived(settings["effectsPanelOffset"].value);
-  let radialEffects = $derived(settings["enableRadialEffects"].value);
-  let storedCustomIcons = $derived(settings["customConditionIcons"].value);
+  let automateUnconscious = $derived(settings.automateUnconsciousApplication.value);
+  let automatedConditions = $derived(settings.automatedConditions.value);
+  let automateBloodied = $derived(settings.automateBloodiedApplication.value);
+  let conditionFlowDirection = $derived(settings.conditionFlowDirection.value);
+  let showEffectsPanel = $derived(settings.showEffectsPanel.value);
+  let panelIconSize = $derived(settings.effectsPanelIconSize.value);
+  let panelOffset = $derived(settings.effectsPanelOffset.value);
+  let radialEffects = $derived(settings.enableRadialEffects.value);
+  let storedCustomIcons = $derived(settings.customConditionIcons.value);
 
   let selectedConditionFlowDirection = $derived(
     updates.get("conditionFlowDirection") ?? conditionFlowDirection,

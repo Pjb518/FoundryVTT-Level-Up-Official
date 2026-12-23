@@ -177,7 +177,7 @@ class RecordField<
 		if (!values) return {} as InitializedType;
 
 		// Check for validation failures in the model to omit from the results
-		const path = this.fieldPath.startsWith(model.schema.fieldPath + '.')
+		const path = this.fieldPath.startsWith(`${model.schema.fieldPath}.`)
 			? this.fieldPath.substring(model.schema.fieldPath.length + 1)
 			: this.fieldPath;
 

@@ -28,7 +28,7 @@
 			await dialog.render(true);
 			dialogData = await dialog.promise;
 
-			if (!dialogData || !dialogData.confirmDeletion) return;
+			if (!dialogData?.confirmDeletion) return;
 		}
 
 		await game.settings.set(

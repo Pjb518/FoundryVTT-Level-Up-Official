@@ -11,7 +11,7 @@ function castArray(value: any): any[] {
 
 	try {
 		delta = JSON.parse(value);
-		delta = delta instanceof Array ? delta : [delta];
+		delta = Array.isArray(delta) ? delta : [delta];
 	} catch {
 		delta = [value];
 	}
