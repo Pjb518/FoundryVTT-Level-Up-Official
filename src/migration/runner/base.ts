@@ -62,12 +62,12 @@ class MigrationRunnerBase {
 		return diffs;
 	}
 
-	async getUpdatedActor(actor: any, migrations: MigrationBase[]): Promise<any> {
+	async getUpdatedActor(actor: any, migrations: MigrationBase[], uuid?: string): Promise<any> {
 		const actorData = foundry.utils.deepClone(actor);
 
 		for (const migration of migrations) {
 			try {
-				await migration?.updateActor?.(actorData);
+				await migration?.updateActor?.(actorData, uuid);
 
 				for (const item of actorData.items) {
 					try {

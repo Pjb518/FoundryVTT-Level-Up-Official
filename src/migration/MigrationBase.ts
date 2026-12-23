@@ -1,5 +1,5 @@
 interface MigrationBase {
-	updateActor?(source: Actor): Promise<void>;
+	updateActor?(source: any, uuid?: string): Promise<void>;
 
 	updateItem?(source: Item, parent?: any): Promise<void>;
 

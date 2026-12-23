@@ -1,3 +1,4 @@
+import type { Condition, ConditionManager } from '#managers/ConditionManager.ts';
 import { MigrationBase } from '../MigrationBase.ts';
 
 const EFFECT_TYPES = new Set(['condition', 'passive', 'onUse', 'augmentation']);
@@ -7,8 +8,98 @@ const LEGACY_EFFECT_TYPES: Record<string, string> = {
 	permanent: 'passive',
 };
 
-export class Migration028MigrateEffectTypes extends MigrationBase {
+class Migration028MigrateEffectTypes extends MigrationBase {
 	static override version = 0.028;
+
+	/** Moves condition state from the legacy attributes and effects to condition effects. */
+	override async updateActor(source: any, uuid?: string): Promise<void> {
+		const manager = 'game' in globalThis ? game.a5e?.ConditionManager : undefined;
+		if (!manager) return;
+
+		// Stored attributes go stale once migrated, so never read them twice
+		if (source.system?.migrationData?.version >= Migration028MigrateEffectTypes.version) return;
+
+		const converted = this.#convertConditions(source, manager);
+
+		this.#syncLevels(source, manager, converted);
+		this.#linkGrants(source, manager, converted, uuid ?? `Actor.${source._id}`);
+	}
+
+	/** Rebuilds legacy condition effects from their definitions. */
+	#convertConditions(source: any, manager: ConditionManager): Set<any> {
+		const converted = new Set<any>();
+
+		for (const effect of source.effects ?? []) {
+			if (effect.system?.effectType === undefined) continue;
+
+			const status = [...(effect.statuses ?? [])].find((s) => legacyId(s) === effect._id);
+			const condition = status ? manager.get(status) : undefined;
+			if (!condition) continue;
+
+			const { changes, grants, level } = condition.system;
+
+			effect._id = condition._id;
+			effect.statuses = [status];
+			effect.system = { ...effect.system, effectType: 'condition', changes, grants, level };
+
+			converted.add(effect);
+		}
+
+		return converted;
+	}
+
+	/** Makes the leveled effects match the legacy attributes, which were always up to date. */
+	#syncLevels(source: any, manager: ConditionManager, converted: Set<any>): void {
+		for (const id of CONFIG.A5E.conditionLevelAttributes) {
+			const value = source.system?.attributes?.[id];
+			const condition = manager.get(id);
+			if (value === undefined || !condition) continue;
+
+			const effect = source.effects.find((e: any) => e._id === condition._id);
+			if (effect && !converted.has(effect)) continue;
+
+			const level = Math.min(Math.floor(value ?? 0), manager.getMaxLevel(id) ?? Infinity);
+
+			if (level <= 0) {
+				if (effect) source.effects = source.effects.filter((e: any) => e !== effect);
+			} else if (effect) {
+				effect.system.level.value = level;
+			} else {
+				const created = createEffect(condition);
+				created.system.level.value = level;
+				source.effects.push(created);
+				converted.add(created);
+			}
+		}
+	}
+
+	/** Records which effects granted each condition, adding any that are missing. */
+	#linkGrants(source: any, manager: ConditionManager, converted: Set<any>, uuid: string): void {
+		const granters = source.effects.filter((e: any) => converted.has(e));
+
+		for (const granter of granters) {
+			const grantedBy = `${uuid}.ActiveEffect.${granter._id}`;
+
+			for (const statusId of granter.system.grants?.conditions ?? []) {
+				const condition = manager.get(statusId);
+				if (!condition) continue;
+
+				let granted = source.effects.find((e: any) => e._id === condition._id);
+
+				if (!granted) {
+					granted = createEffect(condition);
+					source.effects.push(granted);
+				} else if (!granted.flags?.a5e?.source && !granted.flags?.a5e?.grantedBy) {
+					// Applied directly, so it stays when the granter is removed
+					continue;
+				}
+
+				granted.flags ??= {};
+				granted.flags.a5e ??= {};
+				granted.flags.a5e.grantedBy = [...(granted.flags.a5e.grantedBy ?? []), grantedBy];
+			}
+		}
+	}
 
 	override async updateEffect(source: any, parent?: any): Promise<void> {
 		// A missing type is Foundry's default, 'base'
@@ -28,14 +119,14 @@ export class Migration028MigrateEffectTypes extends MigrationBase {
 			if (onActor && source.type === 'passive') source.type = 'base';
 		}
 
-		// applyToSelf was replaced by applyTo
+		// ApplyToSelf was replaced by applyTo
 		if (source.type === 'onUse' && 'applyToSelf' in system) {
 			system.applyTo ??= system.applyToSelf ? 'self' : 'targets';
 		}
 
 		delete system.applyToSelf;
 
-		// default only exists on onUse effects
+		// Default only exists on onUse effects
 		if (source.type !== 'onUse') delete system.default;
 
 		// Foundry only allows a type change when system is fully replaced
@@ -43,3 +134,18 @@ export class Migration028MigrateEffectTypes extends MigrationBase {
 		else source.system = system;
 	}
 }
+
+/** Returns the static id a condition effect had before digit-ending ids were padded apart. */
+function legacyId(statusId: string): string {
+	return statusId.padEnd(16, '0').slice(0, 16);
+}
+
+/** Returns new effect data for a condition definition. */
+function createEffect(condition: Condition): any {
+	const { id, ...data } = condition;
+	return data;
+}
+
+// Exports
+
+export { Migration028MigrateEffectTypes };

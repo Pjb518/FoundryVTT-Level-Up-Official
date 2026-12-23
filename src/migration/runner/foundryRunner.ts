@@ -54,7 +54,7 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 			const updated = await (async () => {
 				try {
 					return 'items' in source
-						? await runner.getUpdatedActor(source, runner.migrations)
+						? await runner.getUpdatedActor(source, runner.migrations, document.uuid)
 						: await runner.getUpdatedItem(source, runner.migrations);
 				} catch {
 					return null;
@@ -72,6 +72,16 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 					for (const itemSource of [...itemSources]) {
 						if (!updated.items.some((i) => i._id === itemSource._id)) {
 							itemSources.splice(itemSources.indexOf(itemSource), 1);
+						}
+					}
+				}
+
+				// Drop effects the migrations removed or re-created under another id
+				if ('effects' in updated && 'effects' in document._source) {
+					const effectSources = document._source.effects;
+					for (const effectSource of [...effectSources]) {
+						if (!updated.effects.some((e) => e._id === effectSource._id)) {
+							effectSources.splice(effectSources.indexOf(effectSource), 1);
 						}
 					}
 				}
@@ -247,7 +257,7 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 
 		const updatedActor = await (async () => {
 			try {
-				return await this.getUpdatedActor(baseActor, migrations);
+				return await this.getUpdatedActor(baseActor, migrations, actor.uuid);
 			} catch (error) {
 				// Output the error, since this means a migration threw it
 				if (error instanceof Error) {
@@ -556,6 +566,7 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 				const hasMigratableData =
 					(!!deltaSource && !!deltaSource.flags?.a5e) ||
 					(deltaSource?.items ?? []).length > 0 ||
+					(deltaSource?.effects ?? []).length > 0 ||
 					Object.keys(deltaSource?.system ?? {}).length > 0;
 
 				if (actor.isToken) {
