@@ -73,7 +73,7 @@
     const transferData = event.dataTransfer?.getData("text/plain");
     if (!transferData) return;
 
-    let dragData;
+    let dragData: any;
     try {
       dragData = JSON.parse(transferData);
     } catch {

@@ -58,6 +58,7 @@
     <img class="a5e-chat-card__header__img" src={img} alt={actorName} />
 
     <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <!-- biome-ignore lint/a11y/useSemanticElements: Foundry button styles would break the title -->
     <span
         class="a5e-chat-card__header__title"
         role="button"

@@ -42,13 +42,7 @@ export default interface A5eGame {
 		options: Record<string, any>;
 		effectsPanel: any; // TODO: Types - FIx this
 	};
-	compendiumSheets: {
-		// DND5ESpellCompendiumSheet: typeof DND5ESpellCompendiumSheet;
-		// ItemCompendiumSheet: typeof ItemCompendiumSheet;
-		// ManeuverCompendiumSheet: typeof ManeuverCompendiumSheet;
-		// MonsterCompendiumSheet: typeof MonsterCompendiumSheet;
-		// SpellCompendiumSheet: typeof SpellCompendiumSheet;
-	};
+	compendiumSheets: Record<string, never>;
 	config: typeof CONFIG.A5E;
 	dice: {
 		D20Roll: typeof D20Roll;
@@ -81,9 +75,7 @@ export default interface A5eGame {
 		TemplatePreparationManager: typeof TemplatePreparationManager;
 	};
 	migrations: any; // TODO: Types - Fix this
-	settings: {
-		// store: typeof gameSettings;
-	};
+	settings: Record<string, never>;
 	utils: {
 		getDeterministicBonus: any;
 		compendiaIndexFunctions: any;

@@ -18,6 +18,7 @@ export default function evaluateMathExpression({
 			expression = `${previousValue}${expression}`; // Combine `value` with operator-prefixed input
 		}
 
+		// biome-ignore lint/security/noGlobalEval: Input is limited to digits, + and - above
 		let result = Math.floor(eval(expression)) as number;
 		if (max !== undefined) {
 			result = Math.min(result, max);

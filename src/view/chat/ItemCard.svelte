@@ -281,6 +281,7 @@
 
 <article class="a5e-chat-card__body">
   <!-- svelte-ignore a11y_click_events_have_key_events -->
+  <!-- biome-ignore lint/a11y/useSemanticElements: A button cannot contain headings -->
   <header
     class="a5e-chat-card__body__header"
     class:a5e-chat-card__body__header--clickable={!isDescriptionRestricted}

@@ -1,6 +1,6 @@
 export default class DataProxy {
 	constructor(data) {
-		// eslint-disable-next-line no-constructor-return
+		// biome-ignore lint/correctness/noConstructorReturn: Callers construct this to get the proxy
 		return new Proxy(this, {
 			get(target, prop, receiver) {
 				if (prop in target) {

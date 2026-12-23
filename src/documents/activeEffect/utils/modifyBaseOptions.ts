@@ -1,7 +1,7 @@
 import MODES from './effectModes.ts';
 
 // const [sampleValue, modes, effectOpts, componentType, phase] = specialOptions[key];
-export default function modifyBaseOptions(options: Object) {
+export default function modifyBaseOptions(options: Record<string, any>) {
 	// Setup options for boolean values
 	options['system.attributes.inspiration'] = [
 		false,

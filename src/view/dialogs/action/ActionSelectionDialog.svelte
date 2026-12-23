@@ -28,7 +28,7 @@
     onUpdateSelection={(value) => (selectedAction = value)}
   />
 
-  <button
+  <button type="submit"
     onclick={(e) => {
       e.preventDefault();
       onSubmit();

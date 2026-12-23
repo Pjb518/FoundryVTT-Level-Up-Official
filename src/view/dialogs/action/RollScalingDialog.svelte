@@ -143,7 +143,7 @@
               {#if val === "0"}
                 <!--  -->
               {:else}
-                <option value={val} selected={val == scaling.config.cap}>
+                <option value={val} selected={val === String(scaling.config.cap)}>
                   d{denom}
                 </option>
               {/if}

@@ -746,8 +746,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	async duplicateItem() {
 		const owningActor = this.actor;
 
-		// biome-ignore lint/suspicious/noConfusingVoidType: <explanation>
-		let create: boolean | void = true;
+		let create: boolean | undefined = true;
 
 		const newItem = foundry.utils.deepClone(this);
 		newItem.name = `${newItem.name} (Copy)`;
@@ -1774,7 +1773,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		this: OriginItem,
 		...[data, options, user]: Parameters<Item['_preCreate']>
 	) {
-		let create: boolean | void = true;
+		let create: boolean | undefined = true;
 
 		// Call sub methods
 		if (this.isType('class')) create = await this._preCreateClass(data, options, user);
@@ -1842,7 +1841,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 	/** @inheritdoc */
 	override async _preUpdate(...[data, options, user]: Parameters<Item['_preUpdate']>) {
-		// biome-ignore lint/suspicious/noConfusingVoidType: <This can be void>
+		// biome-ignore lint/suspicious/noConfusingVoidType: Some sub methods return nothing
 		let update: boolean | void = true;
 
 		// Call sub methods
@@ -1927,7 +1926,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		this: OriginItem,
 		...[data, options, user]: Parameters<Item['_preUpdate']>
 	) {
-		let update: boolean | void = true;
+		let update: boolean | undefined = true;
 
 		// Call sub methods
 		if (this.isType('class')) update = await this._preUpdateClass(data, options, user);

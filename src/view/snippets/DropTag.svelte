@@ -25,8 +25,6 @@
     if (type === "object") {
       embeddedData[idx].quantityOverride = value;
       onUpdateSelection(embeddedData);
-
-      embeddedData = embeddedData;
     }
   }
 

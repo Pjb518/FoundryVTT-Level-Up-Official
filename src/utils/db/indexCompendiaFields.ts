@@ -73,7 +73,7 @@ async function updateIndex(
 		fields: FIELD_MAPPINGS[type],
 	});
 
-	const index = [...originalIndex?.values()].filter(
+	const index = [...((originalIndex?.values() ?? []) as Iterable<any>)].filter(
 		(v) => !invalidSources.includes(v.system.source),
 	);
 
@@ -137,7 +137,7 @@ export async function indexCompendiaFields() {
 		game.settings.storage.get('world')?.getItem('a5e.disabledCompendiaSources') ?? [];
 
 	// await Promise.all(
-	game.packs.map((pack) => {
+	game.packs.forEach((pack) => {
 		const id = pack.metadata.id || pack.collection;
 		if (!id) return;
 
@@ -161,7 +161,7 @@ export function collectSynergies() {
 	for (const pack of game.packs.values()) {
 		if (pack.metadata.type !== 'Item') continue;
 
-		for (const doc of pack.index.values()) {
+		for (const doc of pack.index.values() as Iterable<any>) {
 			if (doc.type !== 'feature') continue;
 			if (doc.system?.featureType !== 'feat') continue;
 

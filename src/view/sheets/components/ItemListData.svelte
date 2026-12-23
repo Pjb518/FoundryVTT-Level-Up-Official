@@ -273,9 +273,9 @@
 
   let rechargeState = $derived(
     actionId
-      ? // biome-ignore lint/suspicious/noDoubleEquals: <explanation>
+      ? // biome-ignore lint/suspicious/noDoubleEquals: Max may be stored as a string
         action.uses?.max == action.uses?.value
-      : // biome-ignore lint/suspicious/noDoubleEquals: <explanation>
+      : // biome-ignore lint/suspicious/noDoubleEquals: Max may be stored as a string
         item.reactive.system?.uses?.max == item.reactive.system?.uses?.value,
   );
 

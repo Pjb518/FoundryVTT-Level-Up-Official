@@ -113,7 +113,7 @@ export default class ForeignDocumentManager extends DataProxy {
 	async clean() {
 		const updates = {};
 		for await (const [key, value] of Object.entries(this.#doc.system[this.#attribute])) {
-			// @ts-ignore
+			// @ts-expect-error
 			const child = await fromUuid(value?.uuid);
 			if (!child) updates[`system.${this.#attribute}.${key}`] = _del;
 		}

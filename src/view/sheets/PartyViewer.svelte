@@ -43,7 +43,7 @@
     }
 
     function getGridAreaDefinition(viewMode) {
-        let base;
+        let base: string;
 
         if (showActorImagesInPartyViewer) base = "img name";
         else base = "name";
@@ -113,7 +113,7 @@
     }
 
     function getGridSizeDefinition(viewMode) {
-        let base;
+        let base: string;
 
         if (showActorImagesInPartyViewer) base = "1.75rem 1fr";
         else base = "1fr";

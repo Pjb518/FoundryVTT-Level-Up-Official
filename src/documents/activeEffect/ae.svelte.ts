@@ -217,7 +217,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	//  Apply Methods
 	// -------------------------------------------------------
 	static override applyChange(targetDoc, change, { replacementData = {}, modifyTarget = true }) {
-		let field;
+		let field: any;
 		const changes = {};
 
 		// Sub @original for current value
@@ -333,7 +333,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		const targetType = getType(targetData);
 
 		// Cast the effect change value to the correct type
-		let delta;
+		let delta: any;
 
 		try {
 			if (['Array', 'Set'].includes(targetType)) {
@@ -349,10 +349,10 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 			} else {
 				delta = this.#castDelta(change.value, targetType, replacementData);
 			}
-		} catch (err) {
+		} catch (error) {
 			const header = change.effect ? `Active Effect (${change.effect.uuid}) |` : '';
 			console.warn(
-				`${header} "${change.type}" change to "${change.key}" failed to resolve: ${error.message}`,
+				`${header} "${change.type}" change to "${change.key}" failed to resolve: ${(error as Error).message}`,
 			);
 			return;
 		}
@@ -388,7 +388,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	}
 
 	static #castDelta(raw: any, type: string, replacementData = {}) {
-		let delta;
+		let delta: any;
 		if (typeof raw === 'string') raw = super._replaceDataRefs(raw, replacementData);
 
 		if (type === 'boolean') delta = !!raw;

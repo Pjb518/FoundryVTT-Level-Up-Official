@@ -23,9 +23,9 @@
 
     const buttonElem = button.getBoundingClientRect();
 
-    const container = event.currentTarget
-      ?.closest(".window-content")
-      ?.getBoundingClientRect()!;
+    const container = event
+      .currentTarget!.closest(".window-content")!
+      .getBoundingClientRect();
 
     pos = {
       x: buttonElem.left - container.left + menuPositionProp.x,

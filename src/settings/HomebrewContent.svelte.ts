@@ -21,7 +21,7 @@ export class HomebrewContent extends SvelteApplicationMixin(
 	}
 
 	static getActiveApp(): HomebrewContent {
-		// @ts-ignore
+		// @ts-expect-error
 		return Object.values(ui.windows).find((app) => app.id === 'a5e-homebrew-content');
 	}
 

@@ -133,7 +133,7 @@ class MappingField<
 	/**
 	 * Get the formatted label for the specified field within the element of the provided key.
 	 */
-	getFieldLabel(key: string, parts: string[] = []): string | void {
+	getFieldLabel(key: string, parts: string[] = []): string | undefined {
 		// @ts-expect-error
 		const field = this.element._getField(parts);
 		if (!field) return;

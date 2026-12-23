@@ -22,7 +22,7 @@ export function getDeterministicBonus(
 
 	options.strict ??= false;
 
-	let roll;
+	let roll: Roll<any>;
 	try {
 		roll = new Roll(formula, rollData);
 		if (!Roll.validate(roll.formula)) throw Error('Invalid roll formula');

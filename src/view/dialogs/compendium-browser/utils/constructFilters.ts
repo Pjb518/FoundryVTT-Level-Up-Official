@@ -294,13 +294,11 @@ function rangeFilter(key, { min, max }) {
 
 function valueFilter(key, value, mode) {
 	if (mode) {
-		// Intentionally using == instead of ===
-		// biome-ignore lint/suspicious/noDoubleEquals: <explanation>
+		// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, document values may be numbers
 		return (doc) => foundry.utils.getProperty(doc, key) == value;
 	}
 
-	// Intentionally using == instead of ===
-	// biome-ignore lint/suspicious/noDoubleEquals: <explanation>
+	// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, document values may be numbers
 	return (doc) => foundry.utils.getProperty(doc, key) != value;
 }
 
@@ -329,7 +327,7 @@ export function constructFilters(filtersSelections: Record<string, any>, compend
 			const { inclusive, inclusiveMode, exclusive, exclusiveMode } = filterData;
 			// Start with the inclusive filters
 			inclusive.forEach((value) => {
-				let filter;
+				let filter: any;
 
 				if (type === 'array') filter = arrayFilter(key, value, true);
 				else if (subFilters?.[value]?.type === 'boolean') {
@@ -344,7 +342,7 @@ export function constructFilters(filtersSelections: Record<string, any>, compend
 
 			// Then do the exclusive filters
 			exclusive.forEach((value) => {
-				let filter;
+				let filter: any;
 
 				if (type === 'array') filter = arrayFilter(key, value, false);
 				else if (subFilters?.[value]?.type === 'boolean') {

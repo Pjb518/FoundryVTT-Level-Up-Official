@@ -6,7 +6,7 @@ export default function prepareToolChecks(
 	const counts: Record<string, number> = {};
 
 	// Flatten the tools config object and extract just the inner tools keys
-	const tools = Object.values(CONFIG.A5E.tools).reduce((acc, curr) => ({ ...acc, ...curr }), {});
+	const tools = Object.assign({}, ...Object.values(CONFIG.A5E.tools));
 
 	if (!rolls.length) return [];
 

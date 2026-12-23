@@ -17,9 +17,6 @@
 
     if (initialSpellBookQuantity === 0) {
       updateCurrentSpellBook(newSpellBookId);
-    } else {
-      // biome-ignore lint/correctness/noSelfAssign: <explanation>
-      currentSpellBook = currentSpellBook;
     }
 
     configureSpellBook(newSpellBookId);

@@ -23,7 +23,6 @@ export function groupItemsByType(items: Item[], property: string): Record<string
 	}
 
 	return items.reduce((categories, item) => {
-		//@ts-ignore
 		const type = getItemType(item, property);
 
 		categories[type] ??= [] as Item[];

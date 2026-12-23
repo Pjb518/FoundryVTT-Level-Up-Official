@@ -39,7 +39,7 @@
     data-tooltip-direction="UP"
   />
 
-  <svg
+  <svg aria-hidden="true"
     class="a5e-actor-ac__background"
     version="1.1"
     x="0px"

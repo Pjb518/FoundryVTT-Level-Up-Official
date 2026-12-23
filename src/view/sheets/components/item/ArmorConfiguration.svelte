@@ -135,7 +135,7 @@
                 </dt>
 
                 <dd class="a5e-dl-box__content">
-                    {#if repairabilityDC != "0"}
+                    {#if repairabilityDC !== 0}
                         DC {repairabilityDC},
                     {/if}
 

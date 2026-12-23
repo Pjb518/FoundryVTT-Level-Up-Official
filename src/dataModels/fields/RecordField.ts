@@ -162,7 +162,7 @@ class RecordField<
 	override _validateType(
 		values: InitializedType,
 		options: foundry.data.fields.DataField.ValidationOptions<foundry.data.fields.DataField.Any> = {},
-	): boolean | void {
+	): boolean | undefined {
 		super._validateType(values, options);
 
 		// @ts-expect-error

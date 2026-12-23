@@ -1,4 +1,3 @@
-/* eslint-disable eqeqeq */
 /**
  *
  * @param {String} key
@@ -22,9 +21,11 @@ function booleanFilter(key, type = 'inclusive') {
  */
 function valueBasedFilter(key, value, type = 'inclusive') {
 	if (type === 'exclusive') {
+		// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, item values may be numbers
 		return (item) => foundry.utils.getProperty(item, key) != value;
 	}
 
+	// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, item values may be numbers
 	return (item) => foundry.utils.getProperty(item, key) == value;
 }
 
@@ -34,9 +35,11 @@ function actionBasedFilter(_key, value, type = 'inclusive') {
 		if (!actionKeys) return false;
 
 		if (type === 'exclusive') {
+			// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, item values may be numbers
 			return actionKeys.some((actionValue) => value != actionValue);
 		}
 
+		// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, item values may be numbers
 		return actionKeys.some((actionValue) => value == actionValue);
 	};
 
@@ -54,9 +57,9 @@ export default function updateFilters(reducer, type, filterKeys) {
 	reducer.filters.removeById(...removeIds);
 
 	// Get filterData
-	const filterData = Object.values(CONFIG.A5E.filters[type]).reduce(
-		(acc, curr) => ({ ...acc, ...curr.filters }),
+	const filterData = Object.assign(
 		{},
+		...Object.values(CONFIG.A5E.filters[type]).map((curr) => curr.filters),
 	);
 
 	const andFilters = [];

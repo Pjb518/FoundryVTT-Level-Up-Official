@@ -19,7 +19,7 @@ class TokenLayerA5E extends TokenLayer {
 
 	refreshDistanceLine(): void;
 	refreshDistanceLine(from: TokenA5E, to: TokenA5E): Canvas.Point;
-	refreshDistanceLine(from?: TokenA5E, to?: TokenA5E): Canvas.Point | void {
+	refreshDistanceLine(from?: TokenA5E, to?: TokenA5E): Canvas.Point | undefined {
 		this.#hoverDistanceLine.clear();
 		if (!(from && to)) return;
 		this._rulerPaths.addChild(this._rulerPaths.removeChild(this.#hoverDistanceLine));

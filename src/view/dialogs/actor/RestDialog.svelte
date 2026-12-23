@@ -175,7 +175,7 @@
     </Section>
   {/if}
 
-  <button class="a5e-button" onclick={(e) => onSubmit(e)}>
+  <button type="submit" class="a5e-button" onclick={(e) => onSubmit(e)}>
     <i class="icon fas fa-campground"></i>
     {_loc("A5E.rest.title")}
   </button>

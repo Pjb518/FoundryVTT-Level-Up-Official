@@ -27,7 +27,7 @@
 
 <article>
   {#each movement as [mode, movementData]}
-    {#if mode != "traits"}
+    {#if mode !== "traits"}
       <FieldWrapper
         heading={headings[mode]}
         --a5e-field-wrapper-direction="row"

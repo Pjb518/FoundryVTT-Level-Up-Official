@@ -1,3 +1,4 @@
+<!-- biome-ignore-all lint/a11y/noNoninteractiveElementToInteractiveRole: Mouse-only list items, a button would break the layout -->
 <script lang="ts">
   type Props = {
     roll: any;
@@ -80,6 +81,7 @@
       {#each damageButtons as { label, multiplier, temp, icon }}
         <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
+        <!-- biome-ignore lint/a11y: Mouse-only list items, a button would break the layout -->
         <li
           class="damage-buttons__item"
           role="button"
