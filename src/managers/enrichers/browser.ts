@@ -17,7 +17,13 @@ const browser: EnricherDefinition<Record<string, string>> = {
 	name: 'browser',
 	parse: parseBrowser,
 
-	async render({ tab, label = 'Compendium Browser', search, description, selections }) {
+	async render({
+		tab,
+		label = _loc('A5E.enrichers.browserLabel'),
+		search,
+		description,
+		selections,
+	}) {
 		const span = createEnricherElement('browser', {
 			tab,
 			search,
@@ -25,7 +31,7 @@ const browser: EnricherDefinition<Record<string, string>> = {
 			selections,
 		});
 
-		span.dataset.tooltip = 'Open Compendium Browser';
+		span.dataset.tooltip = _loc('A5E.enrichers.openBrowser');
 		span.innerHTML = `<i class="icon fa-solid fa-book-open"></i>${foundry.utils.escapeHTML(label)}`;
 
 		return span;
@@ -43,7 +49,7 @@ const browser: EnricherDefinition<Record<string, string>> = {
 			try {
 				filters.selections = JSON.parse(selections);
 			} catch {
-				ui.notifications?.warn('Compendium browser link has invalid selections.');
+				ui.notifications?.warn(_loc('A5E.enrichers.invalidSelections'));
 				return;
 			}
 		}
