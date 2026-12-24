@@ -1,4 +1,4 @@
-// biome-ignore lint/correctness/noUnusedVariables: Merges with the class below
+// oxlint-disable-next-line no-unused-vars -- Merges with the class below
 interface MigrationBase {
 	updateActor?(source: any): Promise<void>;
 

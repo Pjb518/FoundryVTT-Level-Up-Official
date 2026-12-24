@@ -381,6 +381,7 @@ class TokenDocumentA5E extends TokenDocument {
 	) {
 		const data = super.getBarAttribute(barName, { alternative });
 
+		// oxlint-disable-next-line typescript/prefer-optional-chain -- Biome allows this null guard
 		if (data && data.attribute === 'attributes.hp') {
 			const temp = parseInt(
 				foundry.utils.getProperty(this.actor.system, 'attributes.hp.temp') || 0,

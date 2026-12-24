@@ -707,7 +707,7 @@ declare namespace RollPreparationManager {
 
 type ExtraRollData = RollPreparationManager.ExtraRollData;
 
-// biome-ignore lint/complexity/noBannedTypes: Matches the roll data type Roll expects
+// oxlint-disable-next-line typescript/ban-types -- Matches the roll data type Roll expects
 type EvaluatedRoll = Awaited<ReturnType<InstanceType<typeof Roll<{}>>['evaluate']>>;
 
 interface PreparedDamageData {

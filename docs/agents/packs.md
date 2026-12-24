@@ -18,3 +18,9 @@
 `npm run type-check` runs `tsc` alone and prints every error, `.svelte` included, with no baseline.
 
 Fix new errors in the code. `npm run type-check:update` rewrites both baselines and would hide them.
+
+## Lint and oxlint-tsgolint
+
+`npm run lint` runs type-aware oxlint on `src/` (`build/checkLint.mjs`, which fails on any finding except the promise findings in `build/lintBaseline.txt`) and Biome on `.svelte` files and JSON outside `packs/`.
+
+`oxlint-tsgolint` is pinned to `~7.0.2009`. Do not upgrade it to 7.1.x: oxlint's type-aware rules refuse a tsconfig that has `contentMappers`, and 7.1.x rejects `contentMappers` until oxc-project/oxc#31011 ships. The 7.0.2009 backend reports one fewer `no-floating-promises` finding than 7.1.2000 (`src/managers/HitDiceManager.ts`, `applyHealing` without `await`), so the baseline counts come from 7.0.2009. Recheck the counts when the pin changes.

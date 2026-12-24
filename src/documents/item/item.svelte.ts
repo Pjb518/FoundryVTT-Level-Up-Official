@@ -1706,7 +1706,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			await handleDocumentImportMigration(this);
 		}
 
-		// biome-ignore lint/suspicious/noConfusingVoidType: <This can be void>
+		// oxlint-disable-next-line typescript/no-invalid-void-type -- This can be void
 		let create: boolean | void = true;
 
 		if (!this.system.source) {
@@ -1840,7 +1840,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 	/** @inheritdoc */
 	override async _preUpdate(...[data, options, user]: Parameters<Item['_preUpdate']>) {
-		// biome-ignore lint/suspicious/noConfusingVoidType: Some sub methods return nothing
+		// oxlint-disable-next-line typescript/no-invalid-void-type -- Some sub methods return nothing
 		let update: boolean | void = true;
 
 		// Call sub methods
