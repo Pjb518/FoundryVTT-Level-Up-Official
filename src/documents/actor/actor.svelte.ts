@@ -2914,7 +2914,11 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	) {
 		const defaultRollMode = options?.rollMode ?? CONFIG.A5E.ROLL_MODE.NORMAL;
 
-		const src = abilityKey ? this.system.abilities[abilityKey].save : this.system.rolls.death;
+		const { saveType } = options;
+
+		let src: any = this.system.rolls.death;
+		if (abilityKey && saveType === 'concentration') src = this.system.attributes.concentration;
+		else if (abilityKey) src = this.system.abilities[abilityKey].save;
 
 		const rollMode = RollOverrideManager.resolveRollMode(src, defaultRollMode).value;
 		const expertiseDie = RollOverrideManager.resolveExpertiseDie(src, {
@@ -2925,7 +2929,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			ability: abilityKey,
 			expertiseDie,
 			rollMode,
-			saveType: options.saveType,
+			saveType,
 			situationalMods: options.situationalMods,
 			selectedAbilityBonuses: this.BonusesManager?.getDefaultSelections('abilities', {
 				abilityKey,
@@ -2938,6 +2942,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			expertiseDie,
 			rollMode,
 			rollFormula,
+			saveType,
 			visibilityMode: options.visibilityMode ?? null,
 		};
 	}
