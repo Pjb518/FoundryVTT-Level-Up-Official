@@ -8,8 +8,8 @@ env:
   node_version: 24
 
 jobs:
-  typecheck:
-    name: Type Check
+  checks:
+    name: Format, lint, type check and pack validation
     runs-on: ubuntu-latest
     steps:
       - name: checkout code
@@ -27,26 +27,5 @@ jobs:
             ${{ runner.OS }}-node-
             ${{ runner.OS }}-
       - run: npm ci
-      - name: type check TypeScript and Svelte
-        run: npm run type-check:new
-
-  lint:
-    name: Lint
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: install node
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.node_version }}
-      - name: Cache Node.js modules
-        uses: actions/cache@v3
-        with:
-          path: ~/.npm
-          key: ${{ runner.OS }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.OS }}-node-
-            ${{ runner.OS }}-
-      - run: npm ci
-      - name: run biome lint
-        run: npm run lint
+      - name: run the same checks as the pre-push hook
+        run: npm run check
