@@ -32,7 +32,7 @@ const condition: EnricherDefinition<Record<string, string>> = {
 		const { id } = link.dataset;
 		if (!id) return;
 
-		for (const actor of getRollers()) actor.toggleStatusEffect(id);
+		for (const actor of getRollers(link)) actor.toggleStatusEffect(id);
 	},
 };
 

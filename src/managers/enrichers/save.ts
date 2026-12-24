@@ -26,11 +26,16 @@ const save: EnricherDefinition<Record<string, string>> = {
 		return createRollEnricher(args, options, args.label || `${name} Saving Throw`);
 	},
 
-	click(link) {
+	click(link, event) {
 		const { type, ability } = link.dataset;
-		const rollOptions = getRollOptions(link, { type: { name: 'saveType', type: 'string' } });
+		const rollOptions = getRollOptions(link, event, {
+			type: { name: 'saveType', type: 'string' },
+		});
 
-		for (const actor of getRollers()) {
+		// Leaves other saves to the targets, not to the actor that forces them
+		const canRoll = type ? (actor: any) => canRollSaveType(actor, type) : undefined;
+
+		for (const actor of getRollers(link, canRoll)) {
 			if (type === 'death') actor.rollDeathSavingThrow(rollOptions);
 			else if (type === 'concentration') actor.rollSavingThrow('con', rollOptions);
 			else if (ability) actor.rollSavingThrow(ability, rollOptions);
@@ -41,6 +46,11 @@ const save: EnricherDefinition<Record<string, string>> = {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+
+function canRollSaveType(actor: any, type: string) {
+	if (type === 'death') return Boolean(actor.system.attributes?.death);
+	return Boolean(actor.system.abilities?.con);
+}
 
 const SAVE_TYPES = ['death', 'concentration'];
 

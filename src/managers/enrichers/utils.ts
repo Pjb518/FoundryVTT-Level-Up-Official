@@ -1,3 +1,5 @@
+import { getKeyPressAsOptions } from '../../utils/view/getKeyPressAsOptions.ts';
+import { prepareSelectedTokenActors } from '../../utils/view/helpers/prepareSelectedTokenActors.ts';
 import type { EnricherDefinition, Owner } from '../A5eEnricherManager.ts';
 
 /**
@@ -67,40 +69,47 @@ function activateEnricher(
  * Finds the item and actor whose text is being enriched.
  */
 function getOwner(options?: TextEditor.EnrichmentOptions): Owner {
-	const document = options?.relativeTo;
-	const item = document?.documentName === 'Item' ? (document as Item.OfType<'base'>) : null;
-	let actor = document?.documentName === 'Actor' ? (document as Creature) : null;
-
-	if (item?.isEmbedded) actor = item.actor as Creature;
-
-	return { item, actor };
+	return getDocumentOwner(options?.relativeTo);
 }
 
 /**
  * Lists the actors a clicked link applies to, and reports when there are none.
+ *
+ * Pass `canSheetActorRoll` for enrichers that are about the actor whose sheet they are on.
  */
-function getRollers(): Creature[] {
-	const tokens = canvas?.tokens?.controlled;
-	if (!tokens?.length) {
-		ui.notifications?.error('No tokens selected.');
-		return [];
+function getRollers(link: HTMLElement, canSheetActorRoll?: (actor: any) => boolean): Creature[] {
+	if (canSheetActorRoll) {
+		const { actor } = getSheetOwner(link);
+		if (actor?.isOwner && canSheetActorRoll(actor)) return [actor];
 	}
 
-	const actors: Creature[] = [];
-	for (const token of tokens) {
-		if (token.actor) actors.push(token.actor as unknown as Creature);
-		else ui.notifications?.error(`No actor found on given token "${token.name}"`);
-	}
+	const selected = prepareSelectedTokenActors().filter(Boolean) as unknown as Creature[];
+	if (selected.length) return selected;
 
-	return actors;
+	const character = game.user?.character as unknown as Creature | null | undefined;
+	if (character) return [character];
+
+	ui.notifications?.error(_loc('A5E.enrichers.noRoller'));
+	return [];
 }
 
 /**
- * Reads the roll options stored on a link.
+ * Reads the roll options stored on a link, letting held keys win over them.
  */
-function getRollOptions(link: HTMLElement, extraOptions: OptionMap = {}): Record<string, any> {
+function getRollOptions(
+	link: HTMLElement,
+	event: MouseEvent,
+	extraOptions: OptionMap = {},
+): Record<string, any> {
 	const validOptions = { ...UNIVERSAL_OPTIONS, ...extraOptions };
-	const rollOptions: Record<string, any> = {};
+	// Reads the event, as the key store doesn't follow detached windows
+	const keys = {
+		Shift: event.shiftKey,
+		Control: event.ctrlKey || event.metaKey,
+		Alt: event.altKey,
+	};
+	const fromKeys = getKeyPressAsOptions(keys);
+	const rollOptions: Record<string, any> = { skipRollDialog: fromKeys.skipRollDialog };
 
 	for (const [key, value] of Object.entries(link.dataset)) {
 		if (!value || !(key in validOptions)) continue;
@@ -111,12 +120,37 @@ function getRollOptions(link: HTMLElement, extraOptions: OptionMap = {}): Record
 		else rollOptions[name] = value;
 	}
 
+	if (keys.Shift || keys.Control) rollOptions.rollMode = fromKeys.rollMode;
+	if (keys.Alt) rollOptions.skipRollDialog = fromKeys.skipRollDialog;
+
 	return rollOptions;
 }
 
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+
+/**
+ * Finds the owner of the sheet holding an element, which chat cards and journals don't have.
+ */
+function getSheetOwner(element: HTMLElement): Owner {
+	const id = element.closest('.application')?.id;
+	const app: any = id ? foundry.applications.instances.get(id) : null;
+	const isDocumentSheet = app instanceof foundry.applications.api.DocumentSheetV2;
+
+	// Reads the item of the action sheet, which is not a document sheet
+	return getDocumentOwner(isDocumentSheet ? app.document : app?.item);
+}
+
+function getDocumentOwner(document: any): Owner {
+	const item =
+		document?.documentName === 'Item' ? (document as unknown as Item.OfType<'base'>) : null;
+	let actor = document?.documentName === 'Actor' ? (document as unknown as Creature) : null;
+
+	if (item?.isEmbedded) actor = item.actor as Creature;
+
+	return { item, actor };
+}
 
 const UNIVERSAL_OPTIONS: OptionMap = {
 	dc: { name: 'dc', type: 'number' },

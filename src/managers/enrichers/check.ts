@@ -26,16 +26,19 @@ const check: EnricherDefinition<Record<string, string>> = {
 		return createRollEnricher(args, options, args.label || `${name} Check`);
 	},
 
-	click(link) {
+	click(link, event) {
 		const { ability, skill } = link.dataset;
 		const rollOptions = skill
-			? getRollOptions(link, {
+			? getRollOptions(link, event, {
 					ability: { name: 'abilityKey', type: 'string' },
 					minroll: { name: 'minRoll', type: 'number' },
 				})
-			: getRollOptions(link);
+			: getRollOptions(link, event);
 
-		for (const actor of getRollers()) {
+		const canRoll = (actor: any) =>
+			Boolean(skill ? actor.system.skills?.[skill] : actor.system.abilities?.[ability!]);
+
+		for (const actor of getRollers(link, canRoll)) {
 			if (skill) actor.rollSkillCheck(skill, rollOptions);
 			else if (ability) actor.rollAbilityCheck(ability, rollOptions);
 		}
