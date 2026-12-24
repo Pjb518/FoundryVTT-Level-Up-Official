@@ -106,7 +106,10 @@ function runSvelteCheck() {
 		const match = /^\d+ ERROR "([^"]+\.svelte)" (\d+):(\d+) (.*)$/.exec(line);
 		if (match) {
 			const [, file, row, col, message] = match;
-			errors.push({ line: `${file}(${row},${col}): ${message}`, key: `${file}: ${message}` });
+			errors.push({
+				line: `${file}(${row},${col}): ${message}`,
+				key: `${file}: ${relativeToRoot(message)}`,
+			});
 		}
 	}
 
@@ -115,6 +118,11 @@ function runSvelteCheck() {
 
 /** Drop line numbers and the checkout path so keys survive edits and CI */
 function toKey(line) {
+	return relativeToRoot(line.replace(/\(\d+,\d+\)/, ''));
+}
+
+/** Replaces the checkout path with '.', so messages that embed absolute paths match on any checkout */
+function relativeToRoot(text) {
 	const root = process.cwd().replaceAll('\\', '/');
-	return line.replace(/\(\d+,\d+\)/, '').replaceAll(root, '.');
+	return text.replaceAll(root, '.');
 }
