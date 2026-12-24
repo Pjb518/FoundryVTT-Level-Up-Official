@@ -1,0 +1,35 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"tabWidth": 2,
+	"printWidth": 100,
+	"endOfLine": "lf",
+	"singleQuote": true,
+	"semi": true,
+	"trailingComma": "all",
+	"arrowParens": "always",
+	"bracketSpacing": true,
+	"sortImports": true,
+	"sortPackageJson": false,
+	"overrides": [
+		{
+			"files": ["**/*.scss"],
+			"options": {
+				"useTabs": false
+			}
+		}
+	],
+	"ignorePatterns": [
+		"packs/**",
+		"public/packs/**",
+		"graphify-out/**",
+		"**/*.md",
+		"**/*.yml",
+		"**/*.yaml",
+		"**/*.svelte",
+		"**/*.html",
+		"**/*.hbs",
+		"**/*.css",
+		"package-lock.json"
+	]
+}

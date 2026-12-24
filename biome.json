@@ -11,23 +11,12 @@
 			"!!**/public/fonts/**/*",
 			"!!**/public/packs/**/*",
 			"!!**/*.scss",
-			"!!**/src/scss/main.css"
+			"!!**/src/scss/main.css",
+			"!!**/graphify-out/**/*"
 		]
 	},
 	"formatter": {
-		"enabled": true,
-		"attributePosition": "auto",
-		"indentStyle": "tab",
-		"indentWidth": 2,
-		"lineWidth": 100,
-		"lineEnding": "lf"
-	},
-	"assist": {
-		"actions": {
-			"source": {
-				"organizeImports": "on"
-			}
-		}
+		"enabled": false
 	},
 	"linter": {
 		"enabled": true,
@@ -64,14 +53,6 @@
 			}
 		}
 	},
-	"json": {
-		"formatter": {
-			"enabled": true,
-			"trailingCommas": "none",
-			"indentStyle": "tab",
-			"indentWidth": 2
-		}
-	},
 	"overrides": [
 		{
 			"includes": ["**/*.svelte"],
@@ -89,13 +70,6 @@
 		}
 	],
 	"javascript": {
-		"formatter": {
-			"arrowParentheses": "always",
-			"bracketSpacing": true,
-			"trailingCommas": "all",
-			"semicolons": "always",
-			"quoteStyle": "single"
-		},
 		"globals": [
 			"ChatMessage",
 			"TokenHUD",
@@ -386,10 +360,7 @@
 	"html": {
 		"experimentalFullSupportEnabled": true,
 		"formatter": {
-			"enabled": true,
-			"indentScriptAndStyle": true,
-			"indentStyle": "tab",
-			"lineWidth": 80
+			"enabled": false
 		}
 	}
 }
