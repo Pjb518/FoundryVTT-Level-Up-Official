@@ -1,4 +1,5 @@
 import type { EnricherDefinition } from '../A5eEnricherManager.ts';
+import { area } from './area.ts';
 import { browser } from './browser.ts';
 import { check } from './check.ts';
 import { choose } from './choose.ts';
@@ -16,6 +17,7 @@ const enrichers: EnricherDefinition[] = [
 	browser,
 	choose,
 	damage,
+	area,
 ];
 
 // ----------------------------------------------

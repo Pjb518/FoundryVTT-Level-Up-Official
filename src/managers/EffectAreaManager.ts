@@ -1,5 +1,6 @@
 import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel.ts';
 import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { getAreaRegionData } from '../utils/getAreaRegionData.ts';
 import type { RollStateManager } from './RollStateManager.ts';
 
 class EffectAreaManager {
@@ -136,77 +137,16 @@ class EffectAreaManager {
 	#getRegionData(area) {
 		if (!canvas.grid) return {};
 
-		const { shape, quantity } = area;
-
-		const regionData = {
+		const value = getAreaRegionData(area, {
 			name: this.#item.name,
+			actor: this.#actor,
+			token: this.#actor.getActiveTokens(true, true).at(0),
 			behaviors: this.#getBehaviors(),
-			shapes: [] as any[],
-			color: game.user.color.toString(),
-			highlightMode: 'coverage',
-			displayMeasurements: true,
-			ownership: { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
-			visibility: CONST.REGION_VISIBILITY.ALWAYS,
-			flags: {
-				a5e: {
-					isAura: area?.isAura ?? false,
-					actorId: this.#actor.id ?? '',
-					origin: {
-						actor: this.#actor.uuid ?? null,
-						item: this.#item.uuid ?? null,
-						action: this.#state.actionId ?? null,
-					},
-				},
-			},
-		};
+			origin: this.#item,
+			actionId: this.#state.actionId ?? null,
+		});
 
-		const { x, y } = canvas.mousePosition;
-
-		switch (shape) {
-			case 'circle':
-			case 'cylinder':
-			case 'sphere': {
-				const radius = (area.radius / 5) * canvas.grid.size;
-				regionData.shapes = [{ type: 'circle', radius, x, y }];
-				break;
-			}
-			case 'cone': {
-				const radius = (area.length / 5) * canvas.grid.size;
-				regionData.shapes = [{ type: 'cone', angle: 90, radius, x, y }];
-				break;
-			}
-			case 'cube':
-			case 'square': {
-				const width = (area.width / 5) * canvas.grid.size;
-				const height = width;
-				regionData.shapes = [{ type: 'rectangle', width, height, x, y }];
-				break;
-			}
-			case 'line':
-			case 'wall': {
-				const length = (area.length / 5) * canvas.grid.size;
-				const width = (area.width / 5) * canvas.grid.size;
-				regionData.shapes = [{ type: 'line', length, width, x, y }];
-				break;
-			}
-			case 'emanation': {
-				const tokenSource = this.#actor.getActiveTokens(true, true).at(0)?._source;
-				if (!tokenSource) return null;
-				const base = {
-					width: tokenSource.width,
-					height: tokenSource.height,
-					x: tokenSource.x,
-					y: tokenSource.y,
-					shape: tokenSource.shape,
-					type: 'token',
-				};
-				const radius = (area.radius / 5) * canvas.grid.size;
-				regionData.shapes = [{ type: 'emanation', radius, base, x, y }];
-				break;
-			}
-		}
-
-		return { value: regionData, quantity };
+		return value ? { value, quantity: area.quantity } : null;
 	}
 
 	#applyTemplateScaling(area) {
