@@ -34,19 +34,17 @@ export default class Pack {
 		this.dirPath = dirName;
 		/** @type {string} */
 		this.dirName = path.basename(dirName);
-		/** @type {Map<string, any>} */
-		this.data = new Map([...files].map(([file, { json }]) => [file, json]));
-		/** @type {Map<string, string>} */
-		this.texts = new Map([...files].map(([file, { text }]) => [file, text]));
+		/** @type {Map<string, { text: string, json: any }>} */
+		this.files = files;
 	}
 
 	// Writes a file only when its cleaned content differs from the text read from disk
 	cleanAndValidate() {
-		for (const [file, source] of this.data) {
-			this.#cleanDocument(source);
+		for (const [file, { text, json }] of this.files) {
+			this.#cleanDocument(json);
 
-			const text = `${JSON.stringify(source, null, '\t')}\n`;
-			if (text !== this.texts.get(file)) fs.writeFileSync(file, text, { encoding: 'utf-8' });
+			const cleaned = `${JSON.stringify(json, null, '\t')}\n`;
+			if (cleaned !== text) fs.writeFileSync(file, cleaned, { encoding: 'utf-8' });
 		}
 	}
 
@@ -99,8 +97,8 @@ export default class Pack {
 		this.cleanAndValidate();
 
 		const db = new LevelDatabase(outDir, { packName: this.dirName });
-		await db.createPack([...this.data.values()]);
-		const count = this.data.size;
+		await db.createPack([...this.files.values()].map(({ json }) => json));
+		const count = this.files.size;
 
 		console.log(`[INFO] - Pack "${this.packId}" with ${count} documents built successfully.`);
 

@@ -1,9 +1,10 @@
 /**
- * Fail on any lint finding, except promise findings already in the baseline.
- * Runs type-aware oxlint on src/. Pass --update to rewrite the baseline.
+ * Fail on any lint error, except promise findings already in the baseline.
+ *
+ * Runs type-aware oxlint on src/ and prints warnings without failing.
+ * Pass --update to rewrite the baseline.
  */
-import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { compareToBaseline, runTool, writeBaseline } from './lib/baseline.mjs';
 
 const BASELINE = new URL('./lintBaseline.txt', import.meta.url);
 const BASELINED_RULES = new Set([
@@ -11,43 +12,37 @@ const BASELINED_RULES = new Set([
 	'typescript(no-misused-promises)',
 ]);
 
-const findings = runOxlint();
+const {
+	warnings = [],
+	baselined = [],
+	strict = [],
+} = Object.groupBy(runOxlint(), ({ code, severity }) => {
+	if (severity === 'warning') return 'warnings';
+	return BASELINED_RULES.has(code) ? 'baselined' : 'strict';
+});
 
 if (process.argv.includes('--update')) {
-	const keys = findings
-		.filter(({ code }) => BASELINED_RULES.has(code))
-		.map(({ key }) => key)
-		.sort();
-	writeFileSync(BASELINE, `${keys.join('\n')}\n`);
-	console.log(`Lint baseline written with ${keys.length} findings`);
+	writeBaseline(BASELINE, baselined);
+	console.log(`Lint baseline written with ${baselined.length} findings`);
 } else {
-	compareToBaseline(findings);
+	report();
 }
 
 // -------------------------
 // Helpers
 // -------------------------
 
-function compareToBaseline(findings) {
-	const unbaselined = findings.filter(({ code }) => !BASELINED_RULES.has(code));
-	const remaining = countKeys(readFileSync(BASELINE, 'utf8').split('\n').filter(Boolean));
-	const exceeded = new Set();
-
-	for (const { key, code } of findings) {
-		if (!BASELINED_RULES.has(code)) continue;
-		if (remaining.get(key)) remaining.set(key, remaining.get(key) - 1);
-		else exceeded.add(key);
+function report() {
+	if (warnings.length) {
+		console.warn('Lint warnings:');
+		for (const { line } of warnings) console.warn(line);
 	}
 
-	const fixed = [...remaining.values()].reduce((total, count) => total + count, 0);
-	if (fixed)
-		console.log(`${fixed} baselined lint findings are gone, run node build/checkLint.mjs --update`);
+	const { added, gone } = compareToBaseline(BASELINE, baselined);
+	if (gone)
+		console.log(`${gone} baselined lint findings are gone, run node build/checkLint.mjs --update`);
 
-	const failing = [
-		...unbaselined,
-		// Identical older findings can't be told apart, so list every occurrence
-		...findings.filter(({ key, code }) => BASELINED_RULES.has(code) && exceeded.has(key)),
-	];
+	const failing = [...strict, ...added];
 	if (!failing.length) {
 		console.log('No new lint findings');
 		return;
@@ -58,21 +53,17 @@ function compareToBaseline(findings) {
 	process.exitCode = 1;
 }
 
-function countKeys(keys) {
-	const counts = new Map();
-	for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
-	return counts;
-}
-
-/** Keys hold file, rule and message, but no line numbers, so they survive edits */
+/** Builds keys from file, rule and message without line numbers, so they survive edits */
 function runOxlint() {
-	const { stdout, stderr, error } = spawnSync(
-		'npx',
-		['oxlint', '--type-aware', '--format=json', '--config=.oxlintrc.json', 'src'],
-		{ encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, shell: process.platform === 'win32' },
-	);
+	const { stdout, stderr, error } = runTool([
+		'oxlint',
+		'--type-aware',
+		'--format=json',
+		'--config=.oxlintrc.json',
+		'src',
+	]);
 
-	// oxlint exits non-zero whenever it finds errors, so only unparsable output means it did not run
+	// Treats only unparsable output as a failed run, since any error finding exits non-zero
 	let report;
 	try {
 		report = JSON.parse(stdout);
@@ -81,10 +72,10 @@ function runOxlint() {
 	}
 
 	return report.diagnostics.map((d) => {
-		const line = `${d.filename}: ${d.code}: ${d.message}`;
 		return {
 			code: d.code,
-			key: line,
+			severity: d.severity,
+			key: `${d.filename}: ${d.code}: ${d.message}`,
 			line: `${d.filename}:${d.labels?.[0]?.span?.line ?? '?'} ${d.code} ${d.message}`,
 		};
 	});

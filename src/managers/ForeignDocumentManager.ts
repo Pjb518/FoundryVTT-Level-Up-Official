@@ -20,13 +20,13 @@ export default class ForeignDocumentManager extends DataProxy {
 
 	constructor(doc: any, attribute: string, options: ForeignDocumentManagerOptions) {
 		if (!(doc instanceof Item)) {
-			throw Error('ForeignDocumentManager: Document must be an instance of Item!');
+			throw new Error('ForeignDocumentManager: Document must be an instance of Item!');
 		}
 		if (typeof attribute !== 'string') {
-			throw Error('ForeignDocumentManager: Attribute is required!');
+			throw new Error('ForeignDocumentManager: Attribute is required!');
 		}
 		if (typeof doc.system[attribute] !== 'object') {
-			throw Error(`ForeignDocumentManager: Document must have 'system.${attribute}'`);
+			throw new Error(`ForeignDocumentManager: Document must have 'system.${attribute}'`);
 		}
 
 		super(foundry.utils.getProperty(doc, `system.${attribute}`));

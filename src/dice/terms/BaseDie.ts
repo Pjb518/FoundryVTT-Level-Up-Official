@@ -31,7 +31,7 @@ class BaseDie extends terms.Die {
 		const expansion = this.options.pending?.rollMode;
 		if (!expansion) return;
 		const { count, adv, size } = expansion;
-		const sets = Array(count + 1);
+		const sets = new Array(count + 1);
 		let targetTotal = adv ? -Infinity : Infinity;
 		const selectedResults = this.results.filter((r) => r.active);
 		for (const index of sets.keys()) {

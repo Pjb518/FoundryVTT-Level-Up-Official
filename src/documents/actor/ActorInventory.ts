@@ -105,8 +105,7 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 					valueToRemove += (10 - toRemove) * rate;
 					addResult[type] += 10;
 					removeResult[type] += toRemove;
-				} else if (type === 'ep') {
-				} else {
+				} else if (type !== 'ep') {
 					const toRemove = (valueToRemove / rate) % 10;
 					valueToRemove -= toRemove * rate;
 					const newValue = availableCoins[type] - toRemove;

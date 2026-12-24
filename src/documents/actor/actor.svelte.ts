@@ -2226,8 +2226,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			data.item = item.getRollData();
 		}
 
-		// oxlint-disable-next-line typescript/prefer-optional-chain -- Biome allows this null guard
-		if (item && item.type === 'spell') {
+		if (item?.type === 'spell') {
 			const spellBook = this.spellBooks?.get(item.system.spellBook!);
 			if (spellBook) {
 				data.spell = { mod: spellBook.stats.mod };
@@ -2594,10 +2593,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (!targetActor.canUserModify(game.user, 'update')) {
 			ui.notifications.error('Target actor cannot be modified by user.');
 			return null;
-		}
-
-		// If Transaction update coins
-		if (isPurchase) {
 		}
 
 		// Update source actor item quantity

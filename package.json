@@ -14,7 +14,7 @@
 		"format:check": "oxfmt --check",
 		"generate-wiki": "npx tsx ./build/generateWikiContent.ts",
 		"lint": "node ./build/checkLint.mjs && npx @biomejs/biome lint && npx stylelint \"src/**/*.{scss,svelte}\"",
-		"lint-fix": "npx oxlint --type-aware --fix --config=.oxlintrc.json src && npx @biomejs/biome lint --write",
+		"lint-fix": "npx oxlint --type-aware --fix --config=.oxlintrc.json src && npx @biomejs/biome lint --write && npx stylelint --fix \"src/**/*.{scss,svelte}\"",
 		"migrate-module": "node ./build/moduleMigration/migrateModule.mjs",
 		"migrate-packs": "npx tsx ./build/migratePacks.ts",
 		"prepare": "husky",

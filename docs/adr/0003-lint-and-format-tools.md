@@ -1,6 +1,6 @@
 # Linting and formatting are split across four tools
 
-Code is linted by oxlint (type-aware, with oxlint-tsgolint), formatted by oxfmt, JSON is linted by Biome and SCSS by Stylelint. No single tool covered all of it: oxlint does not lint JSON or SCSS, and Biome does not lint the `<style lang="scss">` blocks in Svelte components, where many of our styles live. `packs/` is neither linted nor formatted, because formatting would rewrite thousands of files.
+Code is linted by oxlint (type-aware, with oxlint-tsgolint), formatted by oxfmt, JSON and `.svelte` files are linted by Biome and SCSS by Stylelint. No single tool covered all of it: oxlint does not lint JSON, SCSS or Svelte markup, and Biome does not lint the `<style lang="scss">` blocks in Svelte components, where many of our styles live. `packs/` is neither linted nor formatted, because formatting would rewrite thousands of files.
 
 ## Considered options
 

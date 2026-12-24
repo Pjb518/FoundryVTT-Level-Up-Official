@@ -48,7 +48,7 @@ class ConditionManager {
 
 	/** Replaces the core status effects with the conditions, sorted by name. */
 	configureStatusEffects() {
-		if (!this.#ready) throw Error('Conditions are not ready yet.');
+		if (!this.#ready) throw new Error('Conditions are not ready yet.');
 
 		const statusEffects = [...this.#conditions.values()].sort((a, b) =>
 			a.name.localeCompare(b.name),

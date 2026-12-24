@@ -3,7 +3,10 @@ import path from 'node:path';
 import url from 'node:url';
 
 import { MigrationList } from '../src/migration/MigrationList.ts';
-import { MigrationRunnerCompendium } from '../src/migration/runner/compendiumRunner.ts';
+import {
+	type MigrationFailure,
+	MigrationRunnerCompendium,
+} from '../src/migration/runner/compendiumRunner.ts';
 import * as utils from './helpers.mjs';
 
 // ---------------------------------------------------
@@ -57,7 +60,7 @@ const migrationRunner = new MigrationRunnerCompendium(migrationList);
 
 console.log(`[INFO] - Migrating to version ${CURRENT_VERSION}...`);
 
-const failures: { filePath: string; error: unknown }[] = [];
+const failures: MigrationFailure[] = [];
 
 for (const dirPath of dirPaths) {
 	console.log(`[INFO] - Running Migration for ${dirPath.split('\\').at(-1)}...`);
@@ -66,7 +69,7 @@ for (const dirPath of dirPaths) {
 
 if (failures.length > 0) {
 	console.error(`[ERROR] - ${failures.length} file(s) failed to migrate:`);
-	for (const { filePath } of failures) console.error(`  - ${filePath}`);
+	for (const { filePath, error } of failures) console.error(`  - ${filePath}: ${error}`);
 	process.exitCode = 1;
 } else {
 	console.log(`[INFO] - Successfully Migrated to version ${CURRENT_VERSION}.`);

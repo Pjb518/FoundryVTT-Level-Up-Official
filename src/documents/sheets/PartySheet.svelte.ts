@@ -127,7 +127,7 @@ class PartySheetA5E extends SvelteApplicationMixin(foundry.applications.sheets.A
 		recipient: Actor.Implementation,
 	) {
 		const sourceActor = item.actor;
-		if (!sourceActor) throw Error('Missing Actor');
+		if (!sourceActor) throw new Error('Missing Actor');
 
 		const dialog = new GenericConfigDialog(
 			item,

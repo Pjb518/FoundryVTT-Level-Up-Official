@@ -8,11 +8,11 @@ class ContainerManager extends Collection<ObjectA5E> {
 
 	constructor(item: ObjectA5E) {
 		if (!item) {
-			throw Error('Item is required to create a ContainerManager');
+			throw new Error('Item is required to create a ContainerManager');
 		}
 
 		if (item.system?.objectType !== 'container') {
-			throw Error('Item must be a container to create a ContainerManager');
+			throw new Error('Item must be a container to create a ContainerManager');
 		}
 
 		// Check if the container has an actor. If it does we generate the items if not we check stored items.

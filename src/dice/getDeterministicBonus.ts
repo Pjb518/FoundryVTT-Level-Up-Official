@@ -25,7 +25,7 @@ export function getDeterministicBonus(
 	let roll: Roll<any>;
 	try {
 		roll = new Roll(formula, rollData);
-		if (!Roll.validate(roll.formula)) throw Error('Invalid roll formula');
+		if (!Roll.validate(roll.formula)) throw new Error('Invalid roll formula');
 	} catch {
 		ui.notifications?.error(`Invalid roll formula: ${formula}`);
 		return null;

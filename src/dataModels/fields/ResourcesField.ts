@@ -271,9 +271,7 @@ class ItemResource extends DataModel<ItemResource.Schema> {
 	}
 
 	/** Logic to apply when using this resource */
-	resetResource(update = true) {
-		if (update) {
-		}
+	resetResource(_update = true) {
 		return { data: {}, recovered: 0 };
 	}
 }

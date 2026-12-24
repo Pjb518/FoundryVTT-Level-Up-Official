@@ -10,7 +10,7 @@
 export default function validateTerms(terms: any[]): string[] {
 	return terms.reduce((errors: string[], { value, message }: { value: any; message: string }) => {
 		try {
-			if (value && !Roll.validate(value.toString())) throw Error(message);
+			if (value && !Roll.validate(value.toString())) throw new Error(message);
 		} catch (err: any) {
 			errors.push(err.message);
 		}
