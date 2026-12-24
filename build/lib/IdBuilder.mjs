@@ -65,7 +65,7 @@ export default class IdBuilder {
         if (!originalId) {
           let id;
 
-          const idPath = IdBuilder.getIdKey(file);
+          const idPath = IdBuilder.getIdKey(path.relative(dataPath, file));
           const existingId = getProperty(savedIdData, idPath);
 
           if (existingId) {
@@ -93,7 +93,7 @@ export default class IdBuilder {
         }
 
         // This is for creating the ids file
-        // const idPath = IdBuilder.getIdKey(file);
+        // const idPath = IdBuilder.getIdKey(path.relative(dataPath, file));
         // setProperty(savedIdData, idPath, jsonData._id);
         // this.generatedIds += 1;
       }
@@ -146,13 +146,13 @@ export default class IdBuilder {
   }
 
   /**
-   * @param {string} filePath
+   * Builds the ids.json key from a path relative to packs/
+   * @param {string} relativePath
    * @returns {string}
    */
-  static getIdKey(filePath) {
-    const parts = filePath.split(path.sep);
-    parts.shift();
-    parts.push(parts.pop().replace('.json', ''));
+  static getIdKey(relativePath) {
+    const parts = relativePath.split(path.sep);
+    parts.push(parts.pop().slice(0, -'.json'.length));
 
     return parts.join('.');
   }
