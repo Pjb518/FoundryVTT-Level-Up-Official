@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 
 /**
- * Parses every file and throws once, listing each file that fails
+ * Reads and parses every file once, and throws once listing each file that fails
  * @param {string[]} files
- * @returns {Map<string, any>} parsed content keyed by file path
+ * @returns {Map<string, { text: string, json: any }>} raw text and parsed content keyed by file path
  */
 export default function parseJSONFiles(files) {
 	const parsed = new Map();
@@ -11,7 +11,8 @@ export default function parseJSONFiles(files) {
 
 	for (const file of files) {
 		try {
-			parsed.set(file, JSON.parse(fs.readFileSync(file, { encoding: 'utf-8' })));
+			const text = fs.readFileSync(file, { encoding: 'utf-8' });
+			parsed.set(file, { text, json: JSON.parse(text) });
 		} catch (err) {
 			failures.push(`${file}: ${err.message}`);
 		}
