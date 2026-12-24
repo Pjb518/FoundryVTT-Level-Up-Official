@@ -1,3 +1,5 @@
+import { getOldEnricherPattern } from '#managers/enrichers/syntax.ts';
+
 const knownInlineCommands = new Set([
 	'r',
 	'roll',
@@ -10,11 +12,6 @@ const knownInlineCommands = new Set([
 	'selfroll',
 	'pr',
 	'publicroll',
-	'check',
-	'save',
-	'condition',
-	'ref',
-	'browser',
 ]);
 
 export function scanInlineCommands(text, context, report) {
@@ -26,6 +23,13 @@ export function scanInlineCommands(text, context, report) {
 		const start = match.index;
 		context.stats.enrichersChecked += 1;
 
+		// Matches only enrichers that had an old form
+		const isOldLink = Boolean(getOldEnricherPattern(commandName.toLowerCase()));
+		if (isOldLink) {
+			const message = `"[[/${commandName}" is the old enricher syntax, use the @ form.`;
+			report('error', 'enricher-old-syntax', message, start, start + match[0].length);
+		}
+
 		const closeIndex = text.indexOf(']]', start + 3);
 		const nextOpenIndex = text.indexOf('[[', start + 2);
 		const isNestedBeforeClose =
@@ -36,7 +40,7 @@ export function scanInlineCommands(text, context, report) {
 			continue;
 		}
 
-		if (!knownInlineCommands.has(commandName.toLowerCase())) {
+		if (!isOldLink && !knownInlineCommands.has(commandName.toLowerCase())) {
 			const message = `Unknown inline command "[[/${commandName}".`;
 			report('error', 'inline-unknown-command', message, start, closeIndex + 2);
 		}
