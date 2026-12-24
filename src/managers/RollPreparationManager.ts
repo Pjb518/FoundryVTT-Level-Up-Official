@@ -235,7 +235,7 @@ class RollPreparationManager {
 
 	async #prepareDamageRoll(
 		_roll: DamageRollData,
-		{ applyGenericBonus = false, context = {} }: RollPreparationManager.DamageRollOptions = {},
+		{ applyGenericBonus = false }: RollPreparationManager.DamageRollOptions = {},
 	): Promise<PreparedDamageData | null> {
 		const isCrit = this.#isCrit;
 		const { canCrit, critBonus, damageType } = _roll ?? {};
@@ -443,7 +443,7 @@ class RollPreparationManager {
 		const modifiers: { value: string; label?: string }[] = [];
 
 		// Flatten the tools array
-		const tools = Object.values(CONFIG.A5E.tools).reduce((acc, curr) => ({ ...acc, ...curr }), {});
+		const tools = Object.assign({}, ...Object.values(CONFIG.A5E.tools));
 
 		const label = _loc('A5E.actions.labels.toolCheckSpecific', {
 			tool: _loc(tools[_roll?.tool] ?? ''),
@@ -707,7 +707,7 @@ declare namespace RollPreparationManager {
 
 type ExtraRollData = RollPreparationManager.ExtraRollData;
 
-// biome-ignore lint/complexity/noBannedTypes: <explanation>
+// biome-ignore lint/complexity/noBannedTypes: Matches the roll data type Roll expects
 type EvaluatedRoll = Awaited<ReturnType<InstanceType<typeof Roll<{}>>['evaluate']>>;
 
 interface PreparedDamageData {

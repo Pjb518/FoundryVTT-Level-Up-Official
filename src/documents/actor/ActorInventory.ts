@@ -128,7 +128,7 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 		await this.addCurrency(addResult);
 
 		// Step 5: Resolve
-		const updates = this.actor.createGroupUpdate();
+		this.actor.createGroupUpdate();
 
 		// Remove from actor first, then containers
 		// TODO:

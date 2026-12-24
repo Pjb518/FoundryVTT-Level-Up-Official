@@ -51,7 +51,6 @@ class Predicate extends Array<Statement> {
 			const pattern = new RegExp(`^${operand}:([^:]+)$`);
 			const values = domain
 				.values()
-				// @ts-expect-error
 				.map((s) => Number(pattern.exec(s)?.[1] || NaN))
 				.filter((v) => !Number.isNaN(v))
 				.toArray();

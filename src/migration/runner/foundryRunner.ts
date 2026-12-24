@@ -76,6 +76,16 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 					}
 				}
 
+				// Drop effects the migrations removed or re-created under another id
+				if ('effects' in updated && 'effects' in document._source) {
+					const effectSources = document._source.effects;
+					for (const effectSource of [...effectSources]) {
+						if (!updated.effects.some((e) => e._id === effectSource._id)) {
+							effectSources.splice(effectSources.indexOf(effectSource), 1);
+						}
+					}
+				}
+
 				document.updateSource(updated);
 			}
 		}
@@ -556,6 +566,7 @@ class MigrationRunnerFoundry extends MigrationRunnerBase {
 				const hasMigratableData =
 					(!!deltaSource && !!deltaSource.flags?.a5e) ||
 					(deltaSource?.items ?? []).length > 0 ||
+					(deltaSource?.effects ?? []).length > 0 ||
 					Object.keys(deltaSource?.system ?? {}).length > 0;
 
 				if (actor.isToken) {

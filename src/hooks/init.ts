@@ -25,7 +25,6 @@ import { BaseRoll } from '../dice/rolls/BaseRoll.ts';
 import { D20Roll } from '../dice/rolls/D20Roll.ts';
 import { DamageRoll } from '../dice/rolls/DamageRoll.ts';
 import { BaseDie } from '../dice/terms/BaseDie.ts';
-import { CountDownPool } from '../dice/terms/CountDownPool.ts';
 import { D20Die } from '../dice/terms/D20Die.ts';
 import { ExpertiseDie } from '../dice/terms/ExpertiseDie.ts';
 import { ActiveEffectA5E } from '../documents/activeEffect/ae.svelte.ts';
@@ -53,6 +52,7 @@ import { MigrationRunnerFoundry } from '../migration/runner/foundryRunner.ts';
 import prepareDetectionModes from '../pixi/visionModes/prepareDetectionModes.js';
 import { SceneA5E } from '../scene/scene.ts';
 import { TokenDocumentA5E } from '../scene/token/tokenDocument.ts';
+import registerSystemSettings from '../settings.ts';
 import preloadHandlebarsTemplates from '../templates.js';
 import performPreLocalization from '../utils/localization/performLocalization.js';
 
@@ -60,7 +60,6 @@ import performPreLocalization from '../utils/localization/performLocalization.js
 
 export default function init() {
 	CONFIG.A5E = A5E;
-	// CONFIG.ActiveEffect.documentClass = ActiveEffectA5e;
 	CONFIG.ActiveEffect.documentClass = ActiveEffectA5E;
 	CONFIG.Actor.documentClass = ActorA5E;
 	CONFIG.Actor.trackableAttributes = trackableAttributes;
@@ -115,6 +114,9 @@ export default function init() {
 		conditional: 60,
 	};
 	CONFIG.ActiveEffect.expiryAction = 'delete';
+
+	// Lets core convert round durations to seconds
+	CONFIG.time.roundTime = 6;
 
 	// Layers
 	CONFIG.Canvas.layers.regions.layerClass = RegionLayerA5E;
@@ -180,27 +182,29 @@ export default function init() {
 		},
 	};
 
+	// Create before world documents prepare, which happens ahead of the setup hook
+	registerSystemSettings();
+	const conditionManager = new ConditionManager();
+	conditionManager.init();
+	game.a5e.ConditionManager = conditionManager;
+
 	// Register sheet application classes
 	foundry.documents.collections.Actors.unregisterSheet(
 		'core',
-		// @ts-expect-error
 		foundry.applications.sheets.ActorSheetV2,
 	);
-	// @ts-expect-error
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
 		types: ['character'],
 		makeDefault: true,
 		label: 'A5E.sheetClasses.character',
 	});
 
-	// @ts-expect-error
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
 		types: ['npc'],
 		makeDefault: true,
 		label: 'A5E.sheetClasses.npc',
 	});
 
-	// @ts-expect-error
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
 		types: ['vehicle'],
 		makeDefault: true,
@@ -214,7 +218,6 @@ export default function init() {
 		label: 'A5E.sheetClasses.party',
 	});
 
-	// @ts-expect-error
 	foundry.documents.collections.Actors.registerSheet('a5e', FollowerSheetA5E, {
 		types: ['follower'],
 		makeDefault: true,
@@ -223,10 +226,8 @@ export default function init() {
 
 	foundry.documents.collections.Items.unregisterSheet(
 		'core',
-		// @ts-expect-error
 		foundry.applications.sheets.ItemSheetV2,
 	);
-	// @ts-expect-error
 	foundry.documents.collections.Items.registerSheet('a5e', ItemSheetA5e, {
 		makeDefault: true,
 		label: 'A5E.sheetClasses.item',

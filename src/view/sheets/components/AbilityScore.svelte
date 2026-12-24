@@ -17,7 +17,7 @@
   let actor: any = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
-  let { ability, abilityKey, idx, fromDriver = false }: Props = $props();
+  let { ability, abilityKey, fromDriver = false }: Props = $props();
 
   function handleCheckClick(abilityKey: string) {
     if (!sheetIsLocked()) return;

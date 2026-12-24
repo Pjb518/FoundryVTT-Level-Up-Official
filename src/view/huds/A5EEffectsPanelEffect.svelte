@@ -13,8 +13,21 @@
     onDeleteEffect,
   } = $props();
 
+  function getCombatDurationText({ units, value, remaining, expired }) {
+    // Core reports no remaining count outside combat
+    const count = Number.isFinite(remaining) ? remaining : value;
+
+    if (!Number.isFinite(count)) return "Infinite";
+    if (expired || count < 0) return null;
+
+    const key = `A5E.durations.${units.slice(0, -1)}`;
+    return `Remaining ${count} ${_loc(count === 1 ? key : `${key}Plural`)}`;
+  }
+
   function getEffectDuration() {
     const effect = actor?.effects.get(_id);
+    effect?.updateDuration();
+
     const duration = effect?.duration ?? {};
 
     let notes =
@@ -22,7 +35,13 @@
 
     notes += '<i class="icon fa-regular fa-clock"></i>';
 
-    const { secondsRemaining } = duration;
+    const { units, secondsRemaining } = duration;
+    const expiredTag = '<p class="a5e-tag a5e-tag--red a5e-tag--tight">Expired</p>';
+
+    if (units === "rounds" || units === "turns") {
+      const text = getCombatDurationText(duration);
+      return text ? `${notes}${text}</p>` : expiredTag;
+    }
 
     if (secondsRemaining === Infinity) {
       notes += "Infinite</p>";
@@ -30,7 +49,7 @@
     }
 
     if (secondsRemaining <= 0) {
-      return '<p class="a5e-tag a5e-tag--red a5e-tag--tight">Expired</p>';
+      return expiredTag;
     }
 
     notes += `${secondsRemaining ? "Remaining" : ""} ${getFormattedTimeFromSeconds(secondsRemaining)}`;
@@ -58,7 +77,7 @@
 
     if (linked) {
       notes += `<p class="a5e-tag a5e-tag--active a5e-tag--tight">
-                Applied by: ${conditions?.[linked]}
+                Applied by: ${linked}
                 </p>`;
     }
 
@@ -148,17 +167,15 @@
     7: "#e00006",
   };
 
-  const { conditions } = CONFIG.A5E;
-
   let duration = $state(getEffectDuration(actor));
 
   $effect(() => {
-    const durationHook = Hooks.on(
-      "updateWorldTime",
-      () => (duration = getEffectDuration(actor)),
+    const hooks = ["updateWorldTime", "updateCombat", "updateActiveEffect"];
+    const ids = hooks.map((hook) =>
+      Hooks.on(hook, () => (duration = getEffectDuration(actor))),
     );
 
-    return () => Hooks.off("updateWorldTime", durationHook);
+    return () => hooks.forEach((hook, i) => Hooks.off(hook, ids[i]));
   });
 
   let actorData = $derived(actor?.reactive?.system);

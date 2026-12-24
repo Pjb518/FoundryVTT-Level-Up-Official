@@ -54,12 +54,8 @@ export default class TokenHUDA5e extends foundry.applications.hud.TokenHUD {
 			if (existing.length) removals.push(...existing);
 		}
 
-		this.object.actor.deleteEmbeddedDocuments('ActiveEffect', removals);
-		this.object.actor.update({
-			'system.attributes.fatigue': 0,
-			'system.attributes.strife': 0,
-			'flags.a5e.autoApplyFSConditions': false,
-		});
+		await this.object.actor.deleteEmbeddedDocuments('ActiveEffect', removals);
+		this.object.actor.update({ 'flags.a5e.autoApplyFSConditions': false });
 	}
 
 	/**

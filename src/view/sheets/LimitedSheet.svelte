@@ -1,5 +1,5 @@
 <script lang="ts">
-  let { actor, item, sheet } = $props();
+  let { actor, item } = $props();
   let document = actor ?? item;
 
   const description = document.system.unidentified

@@ -119,6 +119,7 @@
       ...(data.flags?.a5e ?? {}),
       originItem: message.system.itemId ?? null,
     });
+    foundry.utils.setProperty(data, "flags.a5e.origin.message", message.uuid);
 
     canvas.regions.placeRegion(data);
   }
@@ -169,8 +170,15 @@
       return;
     }
 
+    const origin = {
+      actor: message.system.actorId,
+      item: message.system.itemId,
+      action: message.system.actionId,
+      message: message.uuid,
+    };
+
     tokenActors.forEach((actor) => {
-      effect.transferEffect(actor);
+      effect.transferEffect(actor, origin);
     });
   }
 
@@ -217,6 +225,10 @@
     item.activate(actionId);
   }
 
+  function toggleDescription() {
+    if (!isDescriptionRestricted) hideDescription = !hideDescription;
+  }
+
   let { messageDocument }: Props = $props();
 
   const message = messageDocument;
@@ -224,7 +236,7 @@
 
   const promptTypes = ["abilityCheck", "savingThrow", "skillCheck", "generic", "effect"];
 
-  const { actionName, actorName, img } = system;
+  const { actionName, img } = system;
   const { actionDescription, itemDescription, unidentifiedDescription } = system;
 
   const { isGM } = game.user!;
@@ -242,6 +254,12 @@
   const itemName = item.name ?? "";
   let subtitle = getSubtitle(itemName, actionName);
 
+  const isDescriptionRestricted =
+    !isGM &&
+    system.fromNonFriendlyNpc &&
+    !message.actor?.isOwner &&
+    (game.settings.get("a5e", "hideNonFriendlyNpcDescriptions") as boolean);
+
   let isCrit = $derived(getCritState());
 
   let hideDescription = $state(
@@ -257,18 +275,21 @@
 <ItemCardHeader
   {isCrit}
   onRepeatCard={repeatRoll}
-  onToggleDescription={() => (hideDescription = !hideDescription)}
+  onToggleDescription={toggleDescription}
   onToggleCriticalDamage={toggleCriticalDamage}
 />
 
 <article class="a5e-chat-card__body">
   <!-- svelte-ignore a11y_click_events_have_key_events -->
+  <!-- biome-ignore lint/a11y/useSemanticElements: A button cannot contain headings -->
   <header
-    class="a5e-chat-card__body__header a5e-chat-card__body__header--clickable"
+    class="a5e-chat-card__body__header"
+    class:a5e-chat-card__body__header--clickable={!isDescriptionRestricted}
     class:a5e-chat-card__body__header--subtitle={!!subtitle}
     role="button"
     tabindex="0"
-    onclick={() => (hideDescription = !hideDescription)}
+    aria-disabled={isDescriptionRestricted}
+    onclick={toggleDescription}
   >
     <img class="a5e-chat-card__body__header__img" src={img} alt={itemName} />
 
@@ -287,7 +308,7 @@
     <ItemSummary {summaryData} />
   {/if}
 
-  {#if (itemDescription || unidentifiedDescription || actionDescription) && !hideDescription}
+  {#if (itemDescription || unidentifiedDescription || actionDescription) && !hideDescription && !isDescriptionRestricted}
     <section
       class="description-block"
       in:slide={{ duration: 150 }}

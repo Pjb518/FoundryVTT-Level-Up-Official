@@ -227,8 +227,6 @@
   }
 
   let actor: any = getContext("actor");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
-  let actorStore = $derived(actor.reactive.system);
   let itemStore = $derived(item.reactive.system);
 
   const {
@@ -275,9 +273,9 @@
 
   let rechargeState = $derived(
     actionId
-      ? // biome-ignore lint/suspicious/noDoubleEquals: <explanation>
+      ? // biome-ignore lint/suspicious/noDoubleEquals: Max may be stored as a string
         action.uses?.max == action.uses?.value
-      : // biome-ignore lint/suspicious/noDoubleEquals: <explanation>
+      : // biome-ignore lint/suspicious/noDoubleEquals: Max may be stored as a string
         item.reactive.system?.uses?.max == item.reactive.system?.uses?.value,
   );
 
@@ -679,7 +677,7 @@
   </div>
 {/if}
 
-{#if (actor.isCreature() || actor.isVehicle()) && ((!actionId && itemStore?.uses?.max) || (action && action.uses?.max))}
+{#if (actor.isCreature() || actor.isVehicle()) && ((!actionId && itemStore?.uses?.max) || (action?.uses?.max))}
   <div class="uses-wrapper">
     <input
       class="number-input"

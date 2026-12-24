@@ -20,7 +20,6 @@
   import { prepareWeaponProficiencies } from "#utils/view/helpers/prepareWeaponProficiencies.ts";
 
   import Pill from "#view/snippets/Pill.svelte";
-  import Tag from "#view/snippets/Tag.svelte";
 
   let actor: any = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");

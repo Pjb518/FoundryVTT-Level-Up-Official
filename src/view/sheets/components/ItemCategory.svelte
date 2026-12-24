@@ -117,7 +117,6 @@
 
   const { A5E } = CONFIG;
 
-  let actorStore = $derived(actor.reactive.system);
 
   let headingTemplateConfiguration = $derived(getHeadingTemplateConfiguration());
   let itemTemplateConfiguration = $derived(getItemTemplateConfiguration());
@@ -147,7 +146,7 @@
               {_loc(label)}
             {:else}
               {_loc(
-                (A5E[type] ?? {})[label] ??
+                A5E[type]?.[label] ??
                   (label === "uncategorized" ? "A5E.Uncategorized" : label),
               )}
             {/if}

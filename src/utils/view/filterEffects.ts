@@ -22,7 +22,7 @@ export function filterEffects(document: Actor | Item, type: string, options: Fil
 	return effects
 		.filter((effect) => {
 			// Filter by type first
-			if (type.length && effect.system.effectType !== type) return false;
+			if (type.length && effect.type !== type) return false;
 
 			// Filter by search term
 			if (searchTerm) {

@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { svelte, vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import type { Plugin, UserConfig } from 'vite';
@@ -26,6 +27,17 @@ function langHotReload(): Plugin {
 	};
 }
 
+/** Collects the condition effect definitions so ConditionManager can read them synchronously. */
+function collectConditionSources() {
+	const dir = path.resolve(ROOT_DIR, 'packs/conditions');
+
+	return fs
+		.readdirSync(dir)
+		.filter((file) => file.endsWith('.json'))
+		.sort()
+		.map((file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8')));
+}
+
 const config: UserConfig = {
 	root: 'src/',
 	base: '/systems/a5e/',
@@ -52,6 +64,9 @@ const config: UserConfig = {
 			formats: ['es'],
 			fileName: 'a5e',
 		},
+	},
+	define: {
+		CONDITION_SOURCES: JSON.stringify(collectConditionSources()),
 	},
 	esbuild: {
 		keepNames: true,

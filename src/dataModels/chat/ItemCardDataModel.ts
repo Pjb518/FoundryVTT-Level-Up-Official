@@ -19,6 +19,11 @@ const itemCardSchema = () => ({
 		new fields.StringField({ required: true, nullable: false, initial: '' }),
 		{ required: true, nullable: false },
 	),
+	fromNonFriendlyNpc: new fields.BooleanField({
+		required: true,
+		nullable: false,
+		initial: false,
+	}),
 	itemDescription: new fields.HTMLField({
 		required: true,
 		nullable: false,

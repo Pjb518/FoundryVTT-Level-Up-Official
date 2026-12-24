@@ -1,4 +1,6 @@
 import { createSubscriber } from 'svelte/reactivity';
+import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
+import getActionDuration from '#utils/getActionDuration.ts';
 import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import evaluateConditional from './utils/evaluateConditional.ts';
 
@@ -92,7 +94,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 				targetDoc: ActiveEffect.ChangeTarget,
 				change: ActiveEffect.ChangeData,
 				changes: ActiveEffect.ChangeData[],
-				{ field, replacementData, modifyTarget } = {} as ActiveEffect.ApplyChangeFieldOptions,
+				{ modifyTarget } = {} as ActiveEffect.ApplyChangeFieldOptions,
 			) => {
 				if (!change.key) return;
 				if (!change.key!.startsWith('flags.a5e.effects')) return;
@@ -182,19 +184,9 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	// -------------------------------------------------------
 	//  Getters
 	// -------------------------------------------------------
-	override get active() {
-		if (this.disabled) return false;
-		if (this.isSuppressed) return false;
-
-		// If not a passive effect then early return
-		if (this.system.effectType !== 'passive') return true;
-
-		const item = this.item;
-		if (!item || item.type !== 'object') return true;
-
-		if (item.system.equippedState !== CONFIG.A5E.EQUIPPED_STATES.EQUIPPED) return false;
-
-		return true;
+	/** Returns the ids of the effects this one rides on. */
+	get riderOf(): string[] {
+		return (foundry.utils.getProperty(this, 'flags.a5e.riderOf') as string[] | undefined) ?? [];
 	}
 
 	get parentItem() {
@@ -208,39 +200,24 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	}
 
 	get isLocked() {
+		// Passive effects can always be disabled by hand; item state suppresses them separately
+		if (this.type === 'passive') return false;
+
 		if (!['Actor', 'ActorDelta', 'Token'].includes(this.parent.documentName)) return true;
 
-		if (this.system.effectType === 'onUse') return false;
+		if (this.type === 'onUse') return false;
 
 		const { parentItem } = this;
-		if (!parentItem || parentItem?.type !== 'object') return false;
+		if (parentItem?.type !== 'object') return false;
 
 		return parentItem?.system?.equippedState !== CONFIG.A5E.EQUIPPED_STATES.EQUIPPED;
-	}
-
-	getStatuses(): Set<string> {
-		const statuses = new Set<string>();
-		const direct = this.statuses;
-
-		this.system.changes.forEach((change) => {
-			if (change.key !== 'flags.a5e.effects.statusConditions') return;
-			if (foundry.utils.getType(change.value) !== 'Array') return;
-			const values = (change.value as string[]) ?? [];
-			values.forEach((val) => {
-				const statusEffect = game.a5e.ConditionManager?.get(val);
-				if (!statusEffect) return;
-				statuses.add(statusEffect.id);
-			});
-		});
-
-		return statuses.union(direct);
 	}
 
 	// -------------------------------------------------------
 	//  Apply Methods
 	// -------------------------------------------------------
 	static override applyChange(targetDoc, change, { replacementData = {}, modifyTarget = true }) {
-		let field;
+		let field: any;
 		const changes = {};
 
 		// Sub @original for current value
@@ -356,7 +333,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		const targetType = getType(targetData);
 
 		// Cast the effect change value to the correct type
-		let delta;
+		let delta: any;
 
 		try {
 			if (['Array', 'Set'].includes(targetType)) {
@@ -372,10 +349,10 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 			} else {
 				delta = this.#castDelta(change.value, targetType, replacementData);
 			}
-		} catch (err) {
+		} catch (error) {
 			const header = change.effect ? `Active Effect (${change.effect.uuid}) |` : '';
 			console.warn(
-				`${header} "${change.type}" change to "${change.key}" failed to resolve: ${error.message}`,
+				`${header} "${change.type}" change to "${change.key}" failed to resolve: ${(error as Error).message}`,
 			);
 			return;
 		}
@@ -411,7 +388,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	}
 
 	static #castDelta(raw: any, type: string, replacementData = {}) {
-		let delta;
+		let delta: any;
 		if (typeof raw === 'string') raw = super._replaceDataRefs(raw, replacementData);
 
 		if (type === 'boolean') delta = !!raw;
@@ -427,60 +404,114 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		return delta.map((d) => this.#castDelta(d, type, replacementData));
 	}
 
-	static override _applyChangeCustom(targetDoc, change, current, delta, changes) {}
+	static override _applyChangeCustom(_targetDoc, _change, _current, _delta, _changes) {}
+
+	// -------------------------------------------------------
+	//  Static Methods
+	// -------------------------------------------------------
+	/** Builds status effects from the condition definition as condition effects. */
+	protected static override async _fromStatusEffect(
+		statusId: string,
+		effectData: ActiveEffect.CreateData,
+		options?: ActiveEffect.ConstructionContext,
+	) {
+		const condition = game.a5e.ConditionManager?.get(statusId);
+
+		if (condition) {
+			const { id, ...source } = condition;
+			effectData = foundry.utils.mergeObject(source, effectData, { inplace: false });
+		}
+
+		effectData.type ??= 'condition';
+		return super._fromStatusEffect(statusId, effectData, options);
+	}
 
 	// -------------------------------------------------------
 	//  CRUD Methods
 	// -------------------------------------------------------
 	override async _preCreate(data, options, user) {
 		if (this.parent?.documentName === 'Actor' && this.parent?.isParty()) {
-			const members = this.parent.members;
-			members.forEach((m) => {
+			const conditionId = this.statuses.first()!;
+			const origin = this.system.origin?.effect ?? null;
+
+			// Compares name and origin, since a pending effect has no uuid
+			const isHeld = (effect: any) => {
+				if (effect.type !== this.type) return false;
+				if (this.type === 'condition') return effect.statuses.has(conditionId);
+
+				return effect.name === this.name && (effect.system.origin?.effect ?? null) === origin;
+			};
+
+			this.parent.members.forEach((m) => {
+				if (m.effects.contents.some(isHeld)) return;
 				m.createEmbeddedDocuments('ActiveEffect', [this.toObject()]);
 			});
 			return false;
 		}
 
-		super._preCreate(data, options, user);
+		if (this.type === 'condition' && this.parent?.documentName === 'Actor') {
+			const conditionId = this.statuses.first();
+
+			const manager = game.a5e.ConditionManager;
+			if (conditionId && manager.blockIfImmune(this.parent, conditionId)) return false;
+		}
+
+		return super._preCreate(data, options, user);
 	}
 
 	override _onCreate(data, options, userId) {
 		super._onCreate(data, options, userId);
-		this.#handleSubConditions(data, userId, true);
+		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('apply', this);
 	}
 
 	override _onDelete(options, userId) {
 		super._onDelete(options, userId);
 
-		this, this.#handleSubConditions({}, userId, false);
+		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('remove', this);
+		if (this.statuses.has('concentration') && game.users.activeGM?.isSelf) {
+			this.#endConcentrationEffects();
+		}
 	}
 
-	#handleSubConditions(data, userId, active) {
-		if (game.user.id !== userId) return;
-
-		const statuses = data.statuses ?? [...(this?.statuses ?? [])];
-		const subConditions = new Set();
-
-		statuses.forEach((statusId) => {
-			const statusEffect = CONFIG.statusEffects.find((e) => e.id === statusId);
-			if (!statusEffect) return;
-
-			subConditions.add(...(statusEffect?.statuses ?? []));
-		});
-
-		if (!subConditions.size) return;
-		const actor = this.parent;
+	/** Deletes effects bound to this concentration effect's cast */
+	#endConcentrationEffects() {
+		const { actor, item, action, message } = this.system.origin ?? {};
 		if (!actor) return;
 
-		subConditions.forEach(async (c) => {
-			const effect = CONFIG.statusEffects.find((e) => e.id === c);
-			if (!effect) return;
+		const deleteBound = (target: any, effects: any[]) => {
+			const ids = effects
+				.filter((effect) => {
+					if (effect.type !== 'onUse' || !effect.system.endsWithConcentration) return false;
 
-			const newEffect = await actor.toggleStatusEffect(effect.id, { active });
-			if (!newEffect) return;
+					const origin = effect.system.origin;
+					if (message) return origin.message === message;
 
-			newEffect.update({ 'flags.a5e.source': statuses[0] });
-		});
+					return origin.actor === actor && origin.item === item && origin.action === action;
+				})
+				.map((effect) => effect.id);
+
+			if (ids.length) target.deleteEmbeddedDocuments('ActiveEffect', ids);
+		};
+
+		for (const worldActor of game.actors) deleteBound(worldActor, worldActor.effects.contents);
+
+		for (const scene of game.scenes) {
+			for (const token of scene.tokens as any) {
+				if (token.actorLink) continue;
+
+				// Read source data to avoid building needless synthetic actors
+				const ownIds: string[] = (token._source.delta?.effects ?? [])
+					.filter((effect) => !effect._tombstone)
+					.map((effect) => effect._id);
+
+				const tokenActor = ownIds.length ? token.actor : null;
+				if (!tokenActor) continue;
+
+				// Skip inherited effects, which the world actor pass removes
+				const ownEffects = ownIds.map((id) => tokenActor.effects.get(id)).filter(Boolean);
+				deleteBound(tokenActor, ownEffects);
+			}
+		}
 	}
 
 	// -------------------------------------------------------
@@ -504,44 +535,113 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		}
 	}
 
+	/** Builds `system.origin` for copies of this effect from its parent document */
+	getOriginData(): ActiveEffectA5E.OriginData {
+		const parent = this.parent;
+		const item = parent?.documentName === 'Item' ? parent : null;
+		const actor = item ? item.actor : parent?.documentName === 'Actor' ? parent : null;
+
+		return {
+			actor: actor?.uuid ?? null,
+			item: item?.uuid ?? null,
+			action: null,
+			effect: this.uuid,
+			message: null,
+			behavior: null,
+		};
+	}
+
 	async toggleActiveState() {
 		await this.update({ disabled: !this.disabled });
+	}
+
+	/** Builds the data of a copy of this effect to be applied to an actor */
+	getAppliedData(origin: Partial<ActiveEffectA5E.OriginData> = {}) {
+		const effectData = foundry.utils.deepClone(this.toObject()) as any;
+		delete effectData._id;
+		effectData.origin = this.parent.uuid;
+		const overrides = Object.entries(origin).filter(([, value]) => value);
+		effectData.system.origin = { ...this.getOriginData(), ...Object.fromEntries(overrides) };
+
+		if (this.type === 'onUse') {
+			const own = effectData.duration as any;
+
+			// Effects without their own duration borrow the action's
+			// @ts-expect-error Will fix when effects are typed
+			if (this.system.durationSource === 'action' || !(own?.value > 0)) {
+				const { item, action } = effectData.system.origin;
+				const duration = getActionDuration((fromUuidSync(item) as any)?.actions?.get(action));
+				if (duration) {
+					const expiry = own?.expiry ?? 'turnStart';
+					effectData.duration = { ...own, ...duration, expiry };
+				}
+			}
+
+			// @ts-expect-error Will fix when effects are typed
+			if (this.system.uses.max != null) effectData.system.uses.value = this.system.uses.max;
+		}
+
+		return effectData;
+	}
+
+	/** Returns whether the given effect is an applied copy of this one */
+	isCopy(effect: any): boolean {
+		if (effect.type !== this.type) return false;
+
+		// Match on template too, since source data may have been resolved into the copy
+		return effect.system.origin?.effect === this.uuid || this.equals(effect);
+	}
+
+	/** Finds the copy of this effect that an actor already holds */
+	findCopy(actor: any): any {
+		return actor.effects.contents.find((effect) => this.isCopy(effect));
 	}
 
 	/**
 	 *  Transfer effect to another document
 	 */
-	transferEffect(document) {
+	async transferEffect(document, origin: Partial<ActiveEffectA5E.OriginData> = {}) {
 		if (!['Actor', 'ActorDelta', 'Token'].includes(document.documentName)) {
 			ui.notifications.error(
 				`Document of type ${document.documentName} is not supported by this operation.`,
 			);
 		}
 
-		const effectData = foundry.utils.deepClone(this.toObject());
-		effectData.origin = this.parent.uuid;
-
-		// Check if effect already exists
-		const effects =
+		const effectData = this.getAppliedData(origin);
+		const actor =
 			document.documentName === 'Token'
-				? document.actor.effects.contents
-				: document.effects.contents;
+				? document.actor
+				: document.documentName === 'ActorDelta'
+					? document.syntheticActor
+					: document;
 
-		for (const effect of effects) {
-			if (this.equals(effect)) {
-				effect.update({ disabled: false });
-				return;
-			}
-		}
+		const targets = actor.isParty() ? actor.members : [actor];
 
-		if (document.isParty() || document.actor?.isParty()) {
-			const members = document.members ?? document.actor.members ?? [];
-			members.forEach((a) => {
-				a.createEmbeddedDocuments('ActiveEffect', [effectData]);
-			});
-		} else {
-			document.createEmbeddedDocuments('ActiveEffect', [effectData]);
-		}
+		await Promise.all(
+			targets.map((target) => {
+				const copy = this.findCopy(target);
+				if (copy) return this.#overwriteCopy(copy, effectData);
+
+				return target.createEmbeddedDocuments('ActiveEffect', [effectData]);
+			}),
+		);
+	}
+
+	/** Restarts an applied copy with new data, without creating or removing it */
+	async #overwriteCopy(copy, effectData) {
+		const Effect = foundry.documents.ActiveEffect.implementation as any;
+		const fresh = new Effect(effectData, { parent: copy.parent });
+		fresh.system.resolveSourceChanges();
+
+		const { _id, _stats, sort, folder, ...data } = fresh.toObject();
+
+		return copy.update({
+			...data,
+			disabled: false,
+			duration: { ...data.duration, expired: false },
+			start: Effect.getEffectStart(),
+			system: _replace(data.system),
+		});
 	}
 
 	equals(other) {
@@ -563,11 +663,33 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		delete e1.flags?.a5e?.actionId;
 		delete e2.flags?.a5e?.actionId;
 
+		delete e1.system.origin;
+		delete e2.system.origin;
+
 		e1.system.changes.forEach((c) => delete c.priority);
 		e2.system.changes.forEach((c) => delete c.priority);
 
 		return foundry.utils.equals(e1, e2);
 	}
 }
+
+// ----------------------------------------------
+// Types
+// ----------------------------------------------
+
+declare namespace ActiveEffectA5E {
+	type OriginData = {
+		actor: string | null;
+		item: string | null;
+		action: string | null;
+		effect: string | null;
+		message: string | null;
+		behavior: string | null;
+	};
+}
+
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 
 export { ActiveEffectA5E };

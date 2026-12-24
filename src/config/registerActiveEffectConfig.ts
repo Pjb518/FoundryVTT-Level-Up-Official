@@ -69,7 +69,6 @@ export default function registerActiveEffectConfig() {
 		unconscious: 'icons/svg/unconscious.svg',
 	};
 
-	// eslint-disable-next-line no-return-assign
 	Array.from(
 		{ length: 10 },
 		(_, i) =>
@@ -103,6 +102,134 @@ export default function registerActiveEffectConfig() {
 		hours: 'A5E.effects.durationUnits.plural.hours',
 	};
 
+	const effectApplyTo = {
+		targets: 'A5E.effects.applyTo.targets',
+		self: 'A5E.effects.applyTo.self',
+		both: 'A5E.effects.applyTo.both',
+	};
+
+	const effectDurationSource = {
+		effect: 'A5E.effects.durationSource.effect',
+		action: 'A5E.effects.durationSource.action',
+	};
+
+	const effectActiveWhen = {
+		always: 'A5E.effects.activeWhen.always',
+		carried: 'A5E.effects.activeWhen.carried',
+		equipped: 'A5E.effects.activeWhen.equipped',
+		attuned: 'A5E.effects.activeWhen.attuned',
+	};
+
+	const effectMinLevelSource = {
+		character: 'A5E.effects.minLevel.character',
+		class: 'A5E.effects.minLevel.class',
+	};
+
+	const effectTriggerActions: Record<
+		string,
+		{
+			label: string;
+			/** Skips rolling action.formula when false, passing a total of 0. */
+			rollsFormula?: boolean;
+			/** Hides the action on events that fire after the effect is gone. */
+			requiresEffect?: boolean;
+			handler: (
+				actor: any,
+				total: number,
+				context: { effect: any; trigger: any; extraData: Record<string, unknown> },
+			) => Promise<unknown>;
+		}
+	> = {
+		tempHp: {
+			label: 'A5E.effects.triggers.actions.tempHp',
+			handler: async (actor, total) => {
+				// Skips rolls that don't beat current temp HP
+				if (total <= (actor.system.attributes.hp.temp ?? 0)) return;
+				return actor.applyHealing(total, 'temporaryHealing');
+			},
+		},
+		healing: {
+			label: 'A5E.effects.triggers.actions.healing',
+			handler: async (actor, total) => actor.applyHealing(total),
+		},
+		damage: {
+			label: 'A5E.effects.triggers.actions.damage',
+			handler: async (actor, total, { trigger }) =>
+				actor.applyDamage(total, trigger.action.damageType),
+		},
+		save: {
+			label: 'A5E.effects.triggers.actions.save',
+			rollsFormula: false,
+			requiresEffect: true,
+			handler: async (actor, _total, { effect, trigger }) => {
+				const { ability, dc } = trigger.action;
+				if (!ability) return;
+
+				const card = await actor.rollSavingThrow(ability, { skipRollDialog: true });
+				const result = card?.rolls?.[0]?.total;
+
+				// Leaves the effect for manual handling when there's no DC to compare
+				if (dc == null || result == null || result < dc) return;
+				return effect.delete();
+			},
+		},
+		removeEffect: {
+			label: 'A5E.effects.triggers.actions.removeEffect',
+			rollsFormula: false,
+			requiresEffect: true,
+			handler: async (_actor, _total, { effect }) => {
+				if (!effect.parent?.effects?.has(effect.id)) return;
+				return effect.delete();
+			},
+		},
+		consumeUse: {
+			label: 'A5E.effects.triggers.actions.consumeUse',
+			rollsFormula: false,
+			requiresEffect: true,
+			handler: async (_actor, _total, { effect }) => {
+				const { value, max } = effect.system.uses;
+				if (max == null || !effect.parent?.effects?.has(effect.id)) return;
+				if (value <= 1) return effect.delete();
+				return effect.update({ 'system.uses.value': value - 1 });
+			},
+		},
+		applyCondition: {
+			label: 'A5E.effects.triggers.actions.applyCondition',
+			rollsFormula: false,
+			handler: async (actor, _total, { effect, trigger }) => {
+				const { condition } = trigger.action;
+				if (!condition) return;
+
+				const updates = effect
+					? { 'system.origin': { ...effect.system.origin, effect: effect.uuid } }
+					: undefined;
+
+				return actor.toggleStatusEffect(condition, { active: true, updates });
+			},
+		},
+		macro: {
+			label: 'A5E.effects.triggers.actions.macro',
+			rollsFormula: false,
+			handler: async (actor, _total, { effect, trigger, extraData }) => {
+				const macro = trigger.action.macro ? await fromUuid(trigger.action.macro) : null;
+				if (!(macro instanceof Macro)) return;
+				return macro.execute({ actor, effect, trigger, ...extraData } as any);
+			},
+		},
+	};
+
+	const effectTriggerEvents = {
+		turnStart: 'A5E.effects.triggers.events.turnStart',
+		turnEnd: 'A5E.effects.triggers.events.turnEnd',
+		apply: 'A5E.effects.triggers.events.apply',
+		remove: 'A5E.effects.triggers.events.remove',
+		damageTaken: 'A5E.effects.triggers.events.damageTaken',
+		shortRest: 'A5E.effects.triggers.events.shortRest',
+		longRest: 'A5E.effects.triggers.events.longRest',
+		combatStart: 'A5E.effects.triggers.events.combatStart',
+		combatEnd: 'A5E.effects.triggers.events.combatEnd',
+	};
+
 	const EXPANDED_EFFECTS = new Set([
 		'system.attributes.spellDC',
 		'flags.a5e.effects.movement.allDistances',
@@ -133,6 +260,12 @@ export default function registerActiveEffectConfig() {
 		itemActiveEffectTypes,
 		itemActiveEffectTypesPlural,
 		effectDurationTypes,
+		effectApplyTo,
+		effectDurationSource,
+		effectActiveWhen,
+		effectMinLevelSource,
+		effectTriggerActions,
+		effectTriggerEvents,
 		effectDurationUnits,
 		EXPANDED_EFFECTS,
 	};

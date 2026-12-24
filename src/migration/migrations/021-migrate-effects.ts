@@ -14,7 +14,7 @@ const MODES_TO_TYPES = {
 export class Migration021MigrateEffects extends MigrationBase {
 	static override version = 0.021;
 
-	override async updateEffect(source: any, parent?: any): Promise<void> {
+	override async updateEffect(source: any, _parent?: any): Promise<void> {
 		const changes = foundry.utils.duplicate(source.changes);
 		if (!changes) return;
 		const migratedChanges = [] as any[];

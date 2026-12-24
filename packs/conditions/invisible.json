@@ -1,0 +1,37 @@
+{
+	"_id": "invisible0000000",
+	"name": "Invisible",
+	"img": "icons/svg/invisible.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>An invisible creature is impossible to see without the aid of magic or a special sense (it gains no benefits from this condition against creatures still able to see it).</li><li>An invisible creature is heavily obscured for the purpose of hiding.</li><li>An invisible creature's location can be detected by noises it makes or tracks it leaves.</li><li>Attack rolls against an invisible creature are made with disadvantage.</li><li>An invisible creature makes attack rolls with advantage.</li></ul>",
+	"statuses": [
+		"invisible"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.rollMode.attack.all",
+				"value": 1,
+				"type": "override"
+			},
+			{
+				"key": "flags.a5e.effects.grants.rollMode.attack.all",
+				"value": -1,
+				"type": "override"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

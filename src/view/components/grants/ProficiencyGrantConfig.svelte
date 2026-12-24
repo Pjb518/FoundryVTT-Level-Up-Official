@@ -100,7 +100,7 @@
     onUpdateValue("config.keys.options", opts);
   }
 
-  function onUpdateSelections(values: string[], toggled?: boolean | string) {
+  function onUpdateSelections(values: string[], _toggled?: boolean | string) {
     // Convert base values
     const converted = values.map((val) => {
       return `${proficiencyType}:${val}`;

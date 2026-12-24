@@ -1,5 +1,6 @@
 import type { ActionActivationOptions } from '#documents/item/data.ts';
 import { computeSaveDC } from '#utils/computeSaveDC.ts';
+import getActionDuration from '#utils/getActionDuration.ts';
 import getAttackAbility from '#utils/getAttackAbility.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
 import type {
@@ -286,6 +287,7 @@ class RollStateManager {
 			actor: this.#actor,
 			item: this.#item,
 			action: this.#action,
+			actionId: this.#actionId,
 			options: this.#options,
 
 			// State Data
@@ -321,20 +323,25 @@ class RollStateManager {
 		const validShape = eAManager.validateBaseTemplateData();
 		const shapeData = validShape ? eAManager.getShapeData() : null;
 
-		// Prepare effects
-		this.handleEffects(state.effects);
-
-		return { prompts, rolls, shapeData };
+		return { prompts, rolls, shapeData, effects: state.effects };
 	}
 
-	async handleEffects(effectIds: string[]) {
-		effectIds.forEach((uuid) => {
+	/** Applies self-targeted effects and concentration once the chat card exists */
+	async handleEffects(effectIds: string[], message: string | null = null) {
+		const origin = {
+			actor: this.#actor.uuid,
+			item: this.#item.uuid,
+			action: this.#actionId,
+			message,
+		};
+
+		for (const uuid of effectIds) {
 			const effect = fromUuidSync(uuid) as ActiveEffect | undefined;
-			if (!effect) return;
-			if (!effect.system.applyToSelf) return;
+			if (!effect) continue;
+			if (effect.type !== 'onUse' || effect.system.applyTo === 'targets') continue;
 			// @ts-expect-error Will fix when effects are typed
-			effect.transferEffect(this.#actor);
-		});
+			await effect.transferEffect(this.#actor, origin);
+		}
 
 		// Handle Concentration automation
 		if (this.#action.requiresConcentration) {
@@ -345,15 +352,14 @@ class RollStateManager {
 
 			// Construct Updates
 			const updates: Record<string, any> = {};
-			const duration = this.#action.duration;
-			// @ts-expect-error
-			const validUnit = CONST.ACTIVE_EFFECT_DURATION_UNITS.includes(`${duration.unit}s`);
-			if (duration.value && validUnit) {
+			const duration = getActionDuration(this.#action);
+			if (duration) {
 				updates['duration.value'] = duration.value;
-				updates['duration.units'] = `${duration.unit}s`;
+				updates['duration.units'] = duration.units;
 			}
 
 			updates.origin = this.#item.uuid;
+			updates['system.origin'] = origin;
 
 			// Add concentration condition
 			this.#actor.toggleStatusEffect('concentration', { active: true, updates });

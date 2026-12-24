@@ -1,0 +1,63 @@
+{
+	"_id": "fatigue000000000",
+	"name": "Fatigue",
+	"img": "systems/a5e/assets/icons/fatigue.svg",
+	"type": "condition",
+	"description": "",
+	"statuses": [
+		"fatigue"
+	],
+	"system": {
+		"changes": [],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": 7,
+			"levelType": "additive",
+			"levelChanges": {
+				"2": [
+					{
+						"key": "flags.a5e.effects.rollMode.abilityCheck.con",
+						"value": -1,
+						"type": "override"
+					},
+					{
+						"key": "flags.a5e.effects.rollMode.abilityCheck.dex",
+						"value": -1,
+						"type": "override"
+					},
+					{
+						"key": "flags.a5e.effects.rollMode.abilityCheck.str",
+						"value": -1,
+						"type": "override"
+					}
+				],
+				"3": [
+					{
+						"key": "flags.a5e.effects.movement.allDistances",
+						"value": 0.5,
+						"type": "multiply"
+					}
+				],
+				"6": [
+					{
+						"key": "flags.a5e.effects.movement.allDistances",
+						"value": {
+							"comparisonOperator": "==",
+							"comparisonValue": 0,
+							"positiveValue": "0",
+							"negativeValue": "5"
+						},
+						"type": "conditional"
+					}
+				]
+			}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

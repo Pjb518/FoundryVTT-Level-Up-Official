@@ -189,7 +189,7 @@
   </section>
 
   <section>
-    <button
+    <button type="submit"
       class="a5e-button"
       onclick={(e) => {
         e.preventDefault();

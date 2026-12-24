@@ -43,7 +43,7 @@
   }
 
   function showXP() {
-    if (actor.type == "npc") return true;
+    if (actor.type === "npc") return true;
     return actor.flags?.a5e?.showXP ?? true;
   }
 

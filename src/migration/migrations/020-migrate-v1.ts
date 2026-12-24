@@ -16,7 +16,7 @@ export class Migration020MigrateToV1 extends MigrationBase {
 		foundry.utils.setProperty(source, 'system.actions', this.#migrateActionData(source));
 	}
 
-	override async updateEffect(source: any, parent?: any): Promise<void> {
+	override async updateEffect(source: any, _parent?: any): Promise<void> {
 		// Migrate applyToSelf
 		foundry.utils.setProperty(
 			source,

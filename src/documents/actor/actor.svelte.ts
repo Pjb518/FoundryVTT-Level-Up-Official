@@ -5,7 +5,9 @@ import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
 import type { RollModeData } from '#data/fields/RollModeField.ts';
 import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
+import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import HitDiceManager from '#managers/HitDiceManager.ts';
+import { calculateCarryCapacity } from '#utils/calculateCarryCapacity.ts';
 import { RestManager } from '#managers/RestManager.ts';
 import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
 import { RollPreparationManager } from '#managers/RollPreparationManager.ts';
@@ -16,8 +18,8 @@ import AttackBonusConfigDialog from '#view/components/bonuses/AttackBonusConfigD
 import DamageBonusConfigDialog from '#view/components/bonuses/DamageBonusConfigDialog.svelte';
 import ExertionBonusConfigDialog from '#view/components/bonuses/ExertionBonusConfigDialog.svelte';
 import HealingBonusConfigDialog from '#view/components/bonuses/HealingBonusConfigDialog.svelte';
+import HitDiceBonusConfigDialog from '#view/components/bonuses/HitDiceBonusConfigDialog.svelte';
 import HitPointsBonusConfigDialog from '#view/components/bonuses/HitPointsBonusConfigDialog.svelte';
-import HitDiceBonusConfigDialog from "#view/components/bonuses/HitDiceBonusConfigDialog.svelte";
 import InitiativeBonusConfigDialog from '#view/components/bonuses/InitiativeBonusConfigDialog.svelte';
 import MovementBonusConfigDialog from '#view/components/bonuses/MovementBonusConfigDialog.svelte';
 import SensesBonusConfigDialog from '#view/components/bonuses/SensesBonusConfigDialog.svelte';
@@ -43,8 +45,7 @@ import { handleDocumentImportMigration } from '../../migration/handlers/handleDo
 import { MigrationRunnerBase } from '../../migration/runner/base.ts';
 import displayCascadingNumbers from '../../utils/displayCascadingNumbers.js';
 import { ActiveEffectA5E } from '../activeEffect/ae.svelte.ts';
-import automateHpConditions from '../activeEffect/utils/automateHpConditions.js';
-import automateMultiLevelConditions from '../activeEffect/utils/automateMultiLevelConditions.js';
+import { automateHpConditions } from '../activeEffect/utils/automateHpConditions.ts';
 import { generateExpandedChanges } from '../activeEffect/utils/generateExpandedChanges.ts';
 import { ActorInventory } from './ActorInventory.ts';
 import type {
@@ -89,7 +90,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		damageVulnerabilities: DetailsConfigDialog,
 		exertionBonus: ExertionBonusConfigDialog,
 		healingBonus: HealingBonusConfigDialog,
-    hitDiceBonus: HitDiceBonusConfigDialog,
+		hitDiceBonus: HitDiceBonusConfigDialog,
 		hitPointsBonus: HitPointsBonusConfigDialog,
 		health: HitPointsConfigDialog,
 		initiative: InitiativeConfigDialog,
@@ -120,6 +121,9 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 	declare inventory: ActorInventory;
 
+	/** Holds the winning ability and bulky bonus of creatures */
+	declare carryingCapacity?: { ability: string; bulkyBonus: number };
+
 	declare grants: ActorGrantsManager;
 
 	declare spellBooks: SpellBookManager;
@@ -144,6 +148,11 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	effectPhases: { beforeDerived: any[]; afterDerived: any[] };
 
 	#subscribe: () => void;
+
+	/** Serializes rider updates, which effect data models run */
+	riderQueue = new foundry.utils.Semaphore(1);
+
+	#conditionQueue = new foundry.utils.Semaphore(1);
 
 	// *****************************************************************************************
 
@@ -296,7 +305,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const effects: ActiveEffect[] = [];
 
 		for (const effect of this.allApplicableEffects()) {
-			if (effect.active && (effect.isTemporary || effect?.system?.effectType === 'onUse')) {
+			if (effect.active && (effect.isTemporary || effect.type === 'onUse')) {
 				// @ts-expect-error
 				effects.push(effect);
 			}
@@ -506,7 +515,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		for (const item of this.items) {
 			for (const effect of item.effects) {
-				if (effect.transfer || effect.system.effectType === 'passive') yield effect;
+				if (effect.transfer || effect.type === 'passive') yield effect;
 			}
 		}
 	}
@@ -572,6 +581,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		// Apply Derived effects after armor class data
 		this.applyActiveEffects('final');
+		this.dropImmuneStatuses();
 		if (this.isCreature()) this.prepareArmorClass();
 
 		// Apply special statuses that changed to active tokens
@@ -586,6 +596,25 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 			// @ts-expect-error
 			for (const token of tokens) token._onApplyStatusEffect(statusId, isActive);
+		}
+	}
+
+	/** Rebuilds statuses without those the actor is immune to */
+	protected dropImmuneStatuses() {
+		const manager = game.a5e.ConditionManager;
+		this.statuses.clear();
+
+		for (const effect of this.allApplicableEffects()) {
+			// Restore from source so a status returns when immunity ends
+			if (effect.type !== 'condition') {
+				effect.statuses.clear();
+				for (const statusId of effect._source.statuses) {
+					if (!manager.isImmune(this, statusId)) effect.statuses.add(statusId);
+				}
+			}
+
+			if (!effect.active) continue;
+			for (const statusId of effect.statuses) this.statuses.add(statusId);
 		}
 	}
 
@@ -649,9 +678,25 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			bonuses: { components: [], value: 0 },
 		};
 
+		this.mirrorConditionLevels();
+
 		// Call Sub Methods
 		if (this.type === 'character') this.prepareCharBaseData();
 		if (this.type === 'npc') this.prepareNPCBaseData();
+	}
+
+	/** Mirrors condition levels into `system.attributes`, runs in the base constructor so not `#` */
+	mirrorConditionLevels(this: Creature) {
+		const conditions = game.a5e.ConditionManager.conditions;
+
+		for (const id of CONFIG.A5E.conditionLevelAttributes) {
+			const condition = conditions.get(id);
+			if (!condition) continue;
+
+			const effect = this.effects.get(condition._id);
+			(this.system.attributes as any)[id] =
+				effect?.type === 'condition' ? (effect.system as any).level.value : 0;
+		}
 	}
 
 	prepareCharBaseData(this: Actor.OfType<'character'>) {
@@ -966,12 +1011,20 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		this.prepareSkills();
 		this.prepareMovement();
 		this.prepareSenses();
+		this.prepareCarryingCapacity();
 
 		foundry.utils.setProperty(this, 'system.attributes.ac.changes', this.prepareArmorChanges());
 
 		// Call Sub Methods
 		if (this.type === 'character') this.prepareCharDerivedData();
 		if (this.type === 'npc') this.prepareNPCDerivedData();
+	}
+
+	prepareCarryingCapacity(this: Creature) {
+		const { value, ability, bulkyBonus } = calculateCarryCapacity(this);
+
+		this.system.attributes.carryingCapacity.value = value;
+		this.carryingCapacity = { ability, bulkyBonus };
 	}
 
 	prepareCharDerivedData(this: Actor.OfType<'character'>) {
@@ -1532,16 +1585,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			});
 		});
 
-		// Set max to 0 if not defined
+		// Apply overrides even when no class grants the resource
 		Object.values(actorData.spellResources.slots).forEach((slot: any) => {
-			if (slot.max === undefined) slot.max = 0;
+			slot.max = slot.override || slot.max || 0;
 		});
 
-		actorData.spellResources.points.max = spellResources.points.max ?? 0;
-		// @ts-expect-error
-		actorData.spellResources.inventions.max = spellResources.inventions.max ?? 0;
-		// @ts-expect-error
-		actorData.spellResources.artifactCharges.max = spellResources.artifactCharges.max ?? 0;
+		const { points, inventions, artifactCharges } = actorData.spellResources as any;
+
+		[points, inventions, artifactCharges].forEach((resource) => {
+			resource.max = resource.override || resource.max || 0;
+		});
 
 		// @ts-expect-error
 		actorData.spellResources.maxSpellLevel = Object.values(classes).reduce((acc, cls) => {
@@ -1872,10 +1925,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 					? game.a5e.activeEffects.options.npc.allOptions
 					: game.a5e.activeEffects.options.all.allOptions;
 
+		const rollData = this.getRollData() ?? {};
+		const dataByEffect = new Map<unknown, Record<string, unknown>>();
+
 		for (const effect of this.allApplicableEffects()) {
 			if (!effect.active) continue;
+			dataByEffect.set(effect, effect.system.getReplacementData(rollData));
 
-			for (const change of effect.system.changes) {
+			for (const change of effect.system.getChanges()) {
 				if (change.key === '') continue;
 				// Phase check
 				const effectConfig = effectOptions[change.key];
@@ -1889,6 +1946,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				const copy = foundry.utils.deepClone(change);
 				// @ts-expect-error
 				copy.effect = effect;
+				// Level changes are not prepared by the effect, so they may lack a priority.
+				copy.priority ??= ActiveEffect.CHANGE_TYPES[copy.type]?.defaultPriority ?? 0;
 
 				// Keep Token changes separate for later application
 				if (copy.key?.startsWith('@token.')) {
@@ -1900,9 +1959,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			}
 
 			if (phase === 'initial') {
-				const statuses = effect.getStatuses();
-				for (const statusId of statuses) this.statuses.add(statusId);
-				effect.statuses = statuses;
+				for (const statusId of effect.statuses) this.statuses.add(statusId);
 			}
 		}
 
@@ -1912,7 +1969,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		// Apply all changes
 		const overrides = {};
-		const replacementData = this.getRollData() ?? {};
 
 		// TODO: Figure out why this fails on token npc
 		// this.overrides ??= {};
@@ -1920,7 +1976,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		for (const change of changes) {
 			// TODO: Adds support for `@original`
 			const result = ActiveEffect.applyChange(this, change, {
-				replacementData,
+				replacementData: dataByEffect.get(change.effect) ?? rollData,
 			});
 			if (foundry.utils.isPlainObject(result)) Object.assign(overrides, result);
 		}
@@ -1969,7 +2025,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			prevHp: { value, temp },
 			damageRolls,
 		});
-		return this.update(updates);
+
+		const result = await this.update(updates);
+
+		if (totalDamage > 0) {
+			await EffectTriggerManager.dispatchActorEvent('damageTaken', this, { damage: totalDamage });
+		}
+
+		return result;
 	}
 
 	/**
@@ -2000,7 +2063,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			damage,
 			damageType,
 		});
-		return this.update(updates);
+
+		const result = await this.update(updates);
+
+		if (damage > 0) {
+			await EffectTriggerManager.dispatchActorEvent('damageTaken', this, { damage, damageType });
+		}
+
+		return result;
 	}
 
 	/** Apply Multiple healing at ones */
@@ -2275,7 +2345,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 	/** Update Death Saving Data for Creatures */
 	async updateDeathSavingThrowFigures(this: Creature, roll: D20Roll) {
-		const { death, fatigue, strife } = this.system.attributes;
+		const { death } = this.system.attributes;
 		const { success, failure } = death;
 		const d20Result = roll.dice[0].total!;
 
@@ -2288,8 +2358,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				updates['system.attributes.death'].failure += 2;
 			} else {
 				updates['system.attributes.death'].failure += 1;
-				updates['system.attributes.fatigue'] = fatigue + 1;
-				updates['system.attributes.strife'] = strife + 1;
+				updates['system.attributes.fatigue'] = this.getConditionLevel('fatigue') + 1;
+				updates['system.attributes.strife'] = this.getConditionLevel('strife') + 1;
 			}
 		} else if (d20Result === 20) updates['system.attributes.hp.value'] = 1;
 		else if (d20Result < (this.getFlag('a5e', 'deathSaveThreshold') || 10))
@@ -2304,7 +2374,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	async rechargeGenericResource(this: Creature, resource: string) {
 		if (!this.system.resources[resource]) return;
 
-		// eslint-disable-next-line max-len
 		const max = getDeterministicBonus(this.system.resources[resource].max, this.getRollData()) ?? 0;
 		const current = this.system.resources[resource].value;
 		const formula = this.system.resources[resource]?.recharge?.formula || '1d6';
@@ -2441,7 +2510,11 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ================================================================= */
 
 	/** Modify based on actor type. */
-	override canUserModify(...[user, action, data]: Parameters<Actor['canUserModify']>): boolean {
+	override canUserModify<Action extends foundry.abstract.Document.Database.OperationAction>(
+		user: User.Implementation,
+		action: Action,
+		data?: foundry.abstract.Document.CanUserModifyData<'Actor', Action>,
+	): boolean {
 		const result = super.canUserModify(user, action, data);
 
 		if (this.isParty()) {
@@ -2744,15 +2817,16 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		this.rollSavingThrow(undefined, options);
 	}
 
-  async rollHitDice(this: Creature,
-                    dieSize: string | null = null,
-                    quantity = 1,
-                    heal = true,
-                    hitDiceType = heal ? 'healing' : 'other'
-                    ) {
-    const chatCard = await this.HitDiceManager?.rollHitDice(dieSize, quantity, heal, hitDiceType);
-    return chatCard;
-  }
+	async rollHitDice(
+		this: Creature,
+		dieSize: string | null = null,
+		quantity = 1,
+		heal = true,
+		hitDiceType = heal ? 'healing' : 'other',
+	) {
+		const chatCard = await this.HitDiceManager?.rollHitDice(dieSize, quantity, heal, hitDiceType);
+		return chatCard;
+	}
 
 	async rollSavingThrow(this: Creature, abilityKey?: string, options: SavingThrowRollOptions = {}) {
 		let dialogData: any;
@@ -3254,7 +3328,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const title = _loc('A5E.hitPoints.configurationPrompt', {
 			name: this.name,
 		});
-		options.width ??= 380;
+		options.width ??= 400;
 		this.#configure('health', title, data, options);
 	}
 
@@ -3634,6 +3708,86 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	}
 
 	/** ================================================================= */
+	// Conditions
+	/** ================================================================= */
+
+	/** Returns a condition's own level, without bonuses from other effects. */
+	getConditionLevel(this: Creature, statusId: string): number {
+		const condition = game.a5e.ConditionManager.conditions.get(statusId);
+
+		// Without a definition the stored attribute is the level
+		if (!condition) return (this._source.system as any).attributes[statusId] ?? 0;
+
+		const effect = this.effects.get(condition._id);
+		return effect?.type === 'condition' ? (effect.system as any).level.value : 0;
+	}
+
+	/** Sets a condition to a level, creating the effect at 1 and deleting it at 0. */
+	async setConditionLevel(
+		statusId: string,
+		level: number,
+		options: { updates?: Record<string, unknown> } = {},
+	): Promise<ActiveEffect.Implementation | false | undefined> {
+		return this.#conditionQueue.add(() =>
+			this.#applyConditionLevel(statusId, level, options),
+		) as any;
+	}
+
+	async #applyConditionLevel(
+		statusId: string,
+		level: number,
+		{ updates = {} }: { updates?: Record<string, unknown> } = {},
+	): Promise<ActiveEffect.Implementation | false | undefined> {
+		const manager = game.a5e.ConditionManager;
+		const condition = manager.conditions.get(statusId);
+
+		if (!condition) {
+			throw new Error(`Invalid condition ID "${statusId}" provided to Actor#setConditionLevel`);
+		}
+
+		const next = Math.min(Math.floor(level), manager.getMaxLevel(statusId) ?? Infinity);
+		const find = () => this.effects.get(condition._id) as ActiveEffect.Implementation | undefined;
+
+		if (next <= 0) {
+			await find()?.delete();
+			return false;
+		}
+
+		const existing = find();
+		if (existing) return (existing.system as any).setLevel(next, updates);
+
+		const effect = await ActiveEffect.implementation.fromStatusEffect(statusId);
+		effect.updateSource({ 'system.level.value': next, ...updates } as any);
+
+		return ActiveEffect.implementation.create(effect, { parent: this, keepId: true }) as any;
+	}
+
+	/** Raises or lowers a condition level by a delta, staying within 0 and its max. */
+	async changeConditionLevel(
+		statusId: string,
+		delta: number,
+		options: { updates?: Record<string, unknown> } = {},
+	) {
+		const manager = game.a5e.ConditionManager;
+		const condition = manager.conditions.get(statusId);
+
+		if (!condition) {
+			throw new Error(`Invalid condition ID "${statusId}" provided to Actor#changeConditionLevel`);
+		}
+
+		// Reads inside the queue so concurrent changes add up
+		return this.#conditionQueue.add(async () => {
+			const current = (this as Creature).getConditionLevel(statusId);
+			const max = manager.getMaxLevel(statusId) ?? Infinity;
+
+			if (delta > 0 && current >= max) return undefined;
+			if (delta < 0 && current <= 0) return undefined;
+
+			return this.#applyConditionLevel(statusId, current + delta, options);
+		});
+	}
+
+	/** ================================================================= */
 	// Functionality Patches
 	/** ================================================================= */
 	// @ts-expect-error
@@ -3650,6 +3804,13 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const status = CONFIG.statusEffects.find((e) => e.id === statusId);
 		if (!status)
 			throw new Error(`Invalid status ID "${statusId}" provided to Actor#toggleStatusEffect`);
+
+		// Leveled conditions step up or down instead of toggling
+		if (game.a5e.ConditionManager.isLeveled(statusId)) {
+			return this.changeConditionLevel(statusId, active === false ? -1 : 1, {
+				updates: options.updates,
+			});
+		}
 
 		const existing: string[] = [];
 		const existingEffects: ActiveEffect[] = [];
@@ -3676,69 +3837,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			}
 		}
 
-		// Handle multi-leveled effects
-		if (['corruption', 'fatigue', 'exhaustion', 'inebriated', 'strife'].includes(statusId)) {
-			const delta = active ? 1 : -1;
-			const currLevel = (this.system as any).attributes[statusId];
-			const maxLevel = CONFIG.A5E.multiLevelConditionsMaxLevel[statusId] ?? 7;
-			if (delta === 1 && currLevel >= maxLevel) return undefined;
-			if (delta === -1 && currLevel <= 0) return undefined;
-
-			const changeKey =
-				statusId === 'fatigue' && game.settings.get('a5e', 'replaceFatigueAndStrife')
-					? 'exhaustion'
-					: statusId;
-
-			const changes = Object.entries(CONFIG.A5E.multiLevelConditions[changeKey] ?? {}).reduce(
-				(acc, [level, change]) => {
-					if (level > currLevel + delta) return acc;
-					// @ts-expect-error
-					acc.push(...change);
-					return acc;
-				},
-				[] as any[],
-			);
-
-			// Update actor values
-			const actorValue = active ? Math.min(currLevel + 1, maxLevel) : Math.max(currLevel - 1, 0);
-
-			this.update(
-				{
-					[`system.attributes.${statusId}`]: actorValue,
-				},
-				// @ts-expect-error
-				{ fromCondition: true },
-			);
-
-			// Delete Existing effect
-			if (existing.length && currLevel === 1 && !active) {
-				await this.deleteEmbeddedDocuments('ActiveEffect', existing);
-				return false;
-			}
-
-			// Update the existing effect
-			if (existing.length && currLevel > 0) {
-				const effect = existingEffects[0];
-				// @ts-expect-error
-				const doc = await effect.update({ 'system.changes': changes });
-				return doc;
-			}
-
-			// Create a new effect
-			if (active) {
-				const effect = await ActiveEffect.implementation.fromStatusEffect(statusId);
-				effect.updateSource({
-					'system.changes': changes,
-					'system.effectType': 'condition',
-					...options.updates,
-				});
-				return ActiveEffect.implementation.create(effect, {
-					parent: this,
-					keepId: true,
-				});
-			}
-		}
-
 		// Remove the existing effects unless the status effect is forced active
 		if (existing.length) {
 			if (active) return true;
@@ -3749,7 +3847,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		// Create a new effect unless the status effect is forced inactive
 		if (!active && active !== undefined) return undefined;
 		const effect = await ActiveEffect.implementation.fromStatusEffect(statusId);
-		effect.updateSource({ 'system.effectType': 'condition', ...options.updates });
+		if (options.updates) effect.updateSource(options.updates);
 		// @ts-expect-error
 		if (overlay) effect.updateSource({ 'flags.core.overlay': true });
 		return ActiveEffect.implementation.create(effect, {
@@ -3982,13 +4080,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 	/** @inheritdoc */
 	override async _preUpdate(...[changed, options, user]: Parameters<Actor['_preUpdate']>) {
-		// This should happen before super takes place
-		if (['character', 'npc'].includes('this.type')) {
-			// @ts-expect-error
-			if (!options.fromCondition) {
-				automateMultiLevelConditions(this, foundry.utils.deepClone(changed), user.id);
-			}
-		}
+		const levels = this.isCreature() ? this.#extractConditionLevels(changed, options, user) : {};
 
 		await super._preUpdate(changed, options, user);
 
@@ -3996,6 +4088,28 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (this.isCreature()) this._preUpdateCreature(changed, options, user);
 		if (this.isParty()) this._preUpdateParty(changed, options, user);
 		if (this.isVehicle()) this._preUpdateVehicle(changed, options, user);
+
+		for (const [id, level] of Object.entries(levels)) this.setConditionLevel(id, level);
+	}
+
+	/** Removes condition attribute writes from an update and returns them as levels. */
+	#extractConditionLevels(
+		changed: Record<string, any>,
+		options: Record<string, any>,
+		user: User.Implementation,
+	) {
+		const attributes = changed.system?.attributes;
+		const levels: Record<string, number> = {};
+		if (!attributes || options.fromCondition) return levels;
+
+		for (const id of CONFIG.A5E.conditionLevelAttributes) {
+			if (!(id in attributes)) continue;
+			if (!game.a5e.ConditionManager.conditions.has(id)) continue;
+			if (game.user.id === user.id) levels[id] = Number(attributes[id]) || 0;
+			delete attributes[id];
+		}
+
+		return levels;
 	}
 
 	/** ---------------------------------- */

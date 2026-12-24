@@ -226,7 +226,7 @@ class TokenDocumentA5E extends TokenDocument {
 	}
 
 	/** Get movement cost of a specific type  */
-	static getMovementCostFunction(type: string, token: TokenDocument, options?: any) {
+	static getMovementCostFunction(type: string, token: TokenDocument, _options?: any) {
 		const automate = game.settings.get('a5e', 'automateMovement');
 		const { actor } = token;
 		const movement = actor?.system?.attributes?.movement;

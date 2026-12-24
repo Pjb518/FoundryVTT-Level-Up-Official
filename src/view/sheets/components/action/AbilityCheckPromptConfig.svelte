@@ -24,7 +24,6 @@
     let item: any = getContext("item");
     let actionId: string = getContext("actionId");
 
-    const { abilities } = CONFIG.A5E;
 
     let selectedAbility = $derived(prompt.ability ?? "none");
 </script>

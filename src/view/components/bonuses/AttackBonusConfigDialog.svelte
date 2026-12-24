@@ -59,7 +59,7 @@
       obj.default = obj.default ?? true;
       obj.img = obj.img || "icons/svg/upgrade.svg";
       return obj;
-    } catch (error) {
+    } catch {
       return {
         label: "",
         formula: "",

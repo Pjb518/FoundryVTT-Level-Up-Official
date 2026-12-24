@@ -1,3 +1,4 @@
+import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import { RestManager } from '#managers/RestManager.ts';
 
 class EncounterA5e extends Combat {
@@ -34,6 +35,10 @@ class EncounterA5e extends Combat {
 		super._onUpdate(changed, options, userId);
 		if (options.a5eRoundCard === 'started') {
 			this.#postChatCard('A5E.combat.chatCard.started', this.round || 1);
+
+			if (game.users.activeGM?.isSelf) {
+				EffectTriggerManager.dispatchCombatEvent('combatStart', this);
+			}
 		} else if (options.a5eRoundCard === 'round') {
 			this.#postChatCard(null, this.round);
 		}
@@ -42,7 +47,12 @@ class EncounterA5e extends Combat {
 	/** @inheritdoc */
 	protected override _onDelete(options, userId) {
 		super._onDelete(options, userId);
+
 		if (this.round) this.#postChatCard('A5E.combat.chatCard.ended', this.round);
+
+		if (this.started && game.users.activeGM?.isSelf) {
+			EffectTriggerManager.dispatchCombatEvent('combatEnd', this);
+		}
 	}
 
 	// -------------------------------------------
@@ -77,17 +87,21 @@ class EncounterA5e extends Combat {
 
 	/** @inheritdoc */
 	protected override async _onEndTurn(combatant, context) {
+		await EffectTriggerManager.dispatchTurnEvent('turnEnd', this, combatant, context);
+
 		if (!this.started || !context.skipped) return;
-		const roundOfLastTurnEnd = combatant.flags.a5e.roundOfLastTurnEnd;
-		const alreadyWent = typeof context.round === 'number' && roundOfLastTurnEnd === context.round;
+		const roundOfLastTurn = combatant.flags.a5e?.roundOfLastTurn;
+		const alreadyWent = typeof context.round === 'number' && roundOfLastTurn === context.round;
 		if (!alreadyWent) return combatant.onEndTurn({ round: context.round });
 	}
 
 	/** @inheritdoc */
 	protected override async _onStartTurn(combatant, context) {
 		const alreadyWent =
-			typeof context.round === 'number' && combatant.roundOfLastTurnEnd === context.round;
+			typeof context.round === 'number' && combatant.flags.a5e?.roundOfLastTurn === context.round;
 		if (!alreadyWent) await combatant.onStartTurn();
+
+		await EffectTriggerManager.dispatchTurnEvent('turnStart', this, combatant, context);
 
 		for (const other of this.combatants) {
 			if (combatant !== other && other.actor) {

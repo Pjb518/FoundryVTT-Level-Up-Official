@@ -18,11 +18,9 @@
         partyHasSupply = false,
         partyIsLocked = false,
         showActorImagesInPartyViewer = true,
-        onActorUpdated,
         onRemoveActor,
     } = $props();
 
-    const actorId = actor.uuid;
     const { isGM } = game.user;
 </script>
 
@@ -79,6 +77,7 @@
     {#if isGM && !partyIsLocked}
         <span class="a5e-party-viewer__delete-wrapper">
             <button
+                type="button"
                 class="a5e-button a5e-button--delete a5e-party-viewer__delete-button icon fas fa-trash"
                 data-tooltip="Remove Actor from the Party"
                 data-tooltip-direction="UP"

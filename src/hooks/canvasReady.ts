@@ -1,24 +1,24 @@
-import { mount } from 'svelte';
+import { mount, unmount } from 'svelte';
 import A5EEffectsPanel from '#view/huds/A5EEffectsPanel.svelte';
 
 let effectsPanelInstance = null;
 
 function renderEffectsPanel() {
-  const target = document.body.querySelector("#ui-right");
-  if (!target) return;
+	const target = document.body.querySelector('#ui-right');
+	if (!target) return;
 
-  // Unmount existing instance if it exists
-  if (effectsPanelInstance) {
-    effectsPanelInstance.unmount();
-  }
+	// Unmount existing instance if it exists
+	if (effectsPanelInstance) {
+		unmount(effectsPanelInstance);
+	}
 
-  effectsPanelInstance = mount(A5EEffectsPanel, { target });
+	effectsPanelInstance = mount(A5EEffectsPanel, { target });
 }
 
 export default function canvasReady() {
-  // Render Effects Panel
+	// Render Effects Panel
 
-  if (game.settings.get("a5e", "showEffectsPanel") ?? true) {
-    renderEffectsPanel();
-  }
+	if (game.settings.get('a5e', 'showEffectsPanel') ?? true) {
+		renderEffectsPanel();
+	}
 }

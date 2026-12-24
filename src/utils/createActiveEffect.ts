@@ -1,53 +1,45 @@
-
-import { ActionsManager } from "#managers/ActionsManager.ts";
+import { ActionsManager } from '#managers/ActionsManager.ts';
 
 type Options = {
-  effectType?: "onUse" | "passive" | "inactive";
-  actionId?: string;
+	effectType?: 'onUse' | 'passive' | 'inactive';
+	actionId?: string;
 };
 
 export async function createEffect(
-  document: Actor | Item,
-  { effectType, actionId }: Options = {},
+	document: Actor.Implementation | Item.Implementation,
+	{ effectType, actionId }: Options = {},
 ) {
-  const action = document?.actions?.get(actionId) ?? {};
+	const action = document?.actions?.get(actionId) ?? {};
 
-  const updateData = {
-    name: _loc("A5E.effects.new"),
-    img:
-      document.documentName === "Item"
-        ? (action?.img ?? document.img)
-        : "icons/svg/aura.svg",
-    origin: document.uuid,
-  };
+	const updateData = {
+		name: _loc('A5E.effects.new'),
+		img: document.documentName === 'Item' ? (action?.img ?? document.img) : 'icons/svg/aura.svg',
+		origin: document.uuid,
+	} as Record<string, unknown>;
 
-  if (document.documentName === "Item") {
-    updateData.transfer = false;
-    if (effectType === "onUse") {
-      if (!actionId) {
-        ui.notifications.error(
-          _loc("A5E.notifications.effects.noActionId"),
-        );
-        return;
-      }
+	// Passive effects can only live on items.
+	updateData.type = document.documentName === 'Item' ? 'passive' : 'base';
 
-      // Set related flags
-      foundry.utils.setProperty(updateData, "system.effectType", "onUse");
-    } else {
-      foundry.utils.setProperty(updateData, "system.effectType", "passive");
-    }
-  }
+	if (document.documentName === 'Item') {
+		updateData.transfer = false;
+		if (effectType === 'onUse') {
+			if (!actionId) {
+				ui.notifications.error(_loc('A5E.notifications.effects.noActionId'));
+				return;
+			}
 
-  if (effectType === "inactive") updateData.disabled = true;
+			updateData.type = 'onUse';
+		}
+	}
 
-  const documents = await document.createEmbeddedDocuments("ActiveEffect", [
-    updateData,
-  ]);
-  documents.forEach((d) => d?.sheet?.render(true));
+	if (effectType === 'inactive') updateData.disabled = true;
 
-  // Create prompt on action for effect
-  if (effectType === "onUse") {
-    if (!action) return;
-    ActionsManager.addEffect(document, actionId, documents[0].id);
-  }
+	const documents = await document.createEmbeddedDocuments('ActiveEffect', [updateData]);
+	documents.forEach((d) => d?.sheet?.render(true));
+
+	// Create prompt on action for effect
+	if (effectType === 'onUse') {
+		if (!action) return;
+		ActionsManager.addEffect(document, actionId, documents[0].id);
+	}
 }

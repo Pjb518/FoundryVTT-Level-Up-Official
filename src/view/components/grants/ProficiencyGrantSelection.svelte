@@ -46,7 +46,6 @@
     grant,
     base,
     choices,
-    selected: preSelected,
     updateSelectionFunc = undefined,
   }: Props = $props();
 
@@ -85,8 +84,8 @@
   <!-- Choices -->
   {#each choices as opt, idx (idx)}
     {const candidates = [...opt.candidates]}
-    {let optSelected: string[] = $derived(globalOptsSelected[idx])}
-    {let remainingSelections = $derived(opt.count - optSelected.length)}
+    {const optSelected: string[] = $derived(globalOptsSelected[idx])}
+    {const remainingSelections = $derived(opt.count - optSelected.length)}
     <FieldWrapper
       warning={remainingSelections === 1
         ? `1 choice remaining`

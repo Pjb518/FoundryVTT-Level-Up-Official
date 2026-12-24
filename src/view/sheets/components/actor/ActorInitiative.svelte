@@ -15,8 +15,6 @@
   let actor: Actor = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
-  let actorStore = $derived(actor.reactive.system);
-  let abilityKey = $derived(actorStore.attributes.initiative.ability ?? "dex");
 </script>
 
 <li class="a5e-actor-initiative__wrapper">

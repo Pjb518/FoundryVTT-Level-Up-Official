@@ -13,7 +13,7 @@ export class SystemSettings extends SvelteApplicationMixin(foundry.applications.
 
 	public resolve = null;
 
-	constructor(options = {}, dialogData = {}) {
+	constructor(_options = {}, _dialogData = {}) {
 		super({
 			id: 'a5e-system-settings',
 			classes: ['a5e-sheet', 'a5e-sheet--settings'],

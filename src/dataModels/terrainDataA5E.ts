@@ -34,8 +34,8 @@ class TerrainDataA5E extends TerrainData<TerrainDataA5E.Schema> {
 	/** @inheritdoc */
 	static override getMovementCostFunction(
 		token: TokenDocument.Implementation,
-		options?: TokenDocument.MeasureMovementPathOptions,
-	): TokenDocument.MovementCostFunction | void {
+		_options?: TokenDocument.MeasureMovementPathOptions,
+	): TokenDocument.MovementCostFunction | undefined {
 		if (token.actor?.isCreature()) {
 			return (_from, _to, distance, segment) => {
 				let difficulty = segment.terrain?.difficulty;

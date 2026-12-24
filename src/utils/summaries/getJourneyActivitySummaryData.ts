@@ -1,7 +1,7 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function getJourneyActivitySummaryData(
 	item: ActionItem,
-	options: Record<string, any>,
+	_options: Record<string, any>,
 ) {
 	const summaryData: {
 		criticalFailure?: string;

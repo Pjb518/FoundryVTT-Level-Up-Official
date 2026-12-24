@@ -10,7 +10,6 @@
   import DestinyFeaturesPage from "./pages/item/DestinyFeaturesPage.svelte";
   import ItemGrantsPage from "./pages/item/ItemGrantsPage.svelte";
   import OriginCorePage from "./pages/item/OriginCorePage.svelte";
-  import OriginResourcesPage from "./pages/item/OriginResourcesPage.svelte";
 
   type Props = {
     item: any;
@@ -74,7 +73,7 @@
     const transferData = event.dataTransfer?.getData("text/plain");
     if (!transferData) return;
 
-    let dragData;
+    let dragData: any;
     try {
       dragData = JSON.parse(transferData);
     } catch {
@@ -91,7 +90,6 @@
 
   let { item, sheet }: Props = $props();
 
-  let itemStore = $state(item.reactive.system);
 
   let tabs = $state(getTabs());
   let currentTab = $derived(tabs[0]);

@@ -1,5 +1,4 @@
 <script lang="ts">
-    import type { Action } from "#types/action.d.ts";
     import type { ActionComponentType } from "#view/sheets/components/action/data.ts";
 
     import { getContext } from "svelte";

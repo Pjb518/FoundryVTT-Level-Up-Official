@@ -1,5 +1,6 @@
+// biome-ignore lint/correctness/noUnusedVariables: Merges with the class below
 interface MigrationBase {
-	updateActor?(source: Actor): Promise<void>;
+	updateActor?(source: any): Promise<void>;
 
 	updateItem?(source: Item, parent?: any): Promise<void>;
 

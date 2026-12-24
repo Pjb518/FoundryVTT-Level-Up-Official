@@ -25,6 +25,14 @@ globalThis.foundry = {
 	},
 };
 
+// Load condition definitions from disk, since vite doesn't inline them here
+const conditionDir = url.fileURLToPath(new URL('../packs/conditions', import.meta.url));
+
+// @ts-expect-error
+globalThis.CONDITION_SOURCES = fs
+	.globSync(`${conditionDir}/*.json`)
+	.map((file) => JSON.parse(fs.readFileSync(file, 'utf-8')));
+
 // ---------------------------------------------------
 //
 // ---------------------------------------------------

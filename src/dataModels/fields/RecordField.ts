@@ -162,7 +162,7 @@ class RecordField<
 	override _validateType(
 		values: InitializedType,
 		options: foundry.data.fields.DataField.ValidationOptions<foundry.data.fields.DataField.Any> = {},
-	): boolean | void {
+	): boolean | undefined {
 		super._validateType(values, options);
 
 		// @ts-expect-error
@@ -177,7 +177,7 @@ class RecordField<
 		if (!values) return {} as InitializedType;
 
 		// Check for validation failures in the model to omit from the results
-		const path = this.fieldPath.startsWith(model.schema.fieldPath + '.')
+		const path = this.fieldPath.startsWith(`${model.schema.fieldPath}.`)
 			? this.fieldPath.substring(model.schema.fieldPath.length + 1)
 			: this.fieldPath;
 

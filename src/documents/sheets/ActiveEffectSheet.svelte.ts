@@ -1,6 +1,5 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 
-
 import Sheet from '#view/sheets/ActiveEffectSheet.svelte';
 
 export default class ActiveEffectSheetA5e extends SvelteApplicationMixin(
@@ -10,7 +9,7 @@ export default class ActiveEffectSheetA5e extends SvelteApplicationMixin(
 
 	protected root = Sheet;
 
-	constructor(activeEffect: { document: ActiveEffect }, options = {}) {
+	constructor(activeEffect: { document: ActiveEffect }, _options = {}) {
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = ActiveEffectSheetA5e.DEFAULT_OPTIONS.position.width * scale;
 

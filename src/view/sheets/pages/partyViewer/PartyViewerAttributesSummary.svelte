@@ -1,7 +1,7 @@
 <script>
     import { replaceHyphenWithMinusSign } from "#utils/replaceHyphenWithMinusSign";
 
-    let { actor, propData = {} } = $props();
+    let { actor } = $props();
 
     const actorData = $derived(actor?.reactive?.system);
     const abilities = CONFIG.A5E.abilities;

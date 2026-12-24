@@ -18,10 +18,10 @@
     const isGM = game.user!.isGM;
 
     let playersCanAccess = $derived(
-        settings["playersCanAccessPartyViewer"].value,
+        settings.playersCanAccessPartyViewer.value,
     );
     let showActorImages = $derived(
-        settings["showActorImagesInPartyViewer"].value,
+        settings.showActorImagesInPartyViewer.value,
     );
 </script>
 

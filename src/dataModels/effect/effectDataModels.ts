@@ -1,7 +1,13 @@
-import { A5EBaseActiveEffectData } from './base.ts';
+import { A5EBaseData } from './base.ts';
+import { A5EConditionData } from './condition.ts';
+import { A5EOnUseData } from './onUse.ts';
+import { A5EPassiveData } from './passive.ts';
 
 const activeEffectModels = {
-	base: A5EBaseActiveEffectData,
+	base: A5EBaseData,
+	condition: A5EConditionData,
+	passive: A5EPassiveData,
+	onUse: A5EOnUseData,
 };
 
 export default activeEffectModels;
@@ -9,7 +15,10 @@ export default activeEffectModels;
 declare module 'fvtt-types/configuration' {
 	interface DataModelConfig {
 		ActiveEffect: {
-			base: typeof A5EBaseActiveEffectData;
+			base: typeof A5EBaseData;
+			condition: typeof A5EConditionData;
+			passive: typeof A5EPassiveData;
+			onUse: typeof A5EOnUseData;
 		};
 	}
 }

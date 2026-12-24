@@ -12,3 +12,5 @@ export { Migration024MigrateConcentration } from './024-migrate-concentration.ts
 export { Migration025MigrateGrants } from './025-migrate-grants.ts';
 export { Migration026MigrateGrants } from './026-migrate-grants.ts';
 export { Migration027MigrateResources } from './027-migrate-resources.ts';
+export { Migration028MigrateEffectTypes } from './028-migrate-effect-types.ts';
+export { Migration029MigrateCarryingCapacity } from './029-migrate-carrying-capacity.ts';

@@ -100,9 +100,9 @@ class ActorGrantsManager extends Map<string, Grant> {
 	// *************************************************************
 	// Update Methods
 	// *************************************************************
-	async createInitialGrants(item: GRANT_ITEM, isPreCreate = false): Promise<void> {
-		if (!item) return;
-		if (!this.#allowedTypes.has(item.type)) return;
+	async createInitialGrants(item: GRANT_ITEM, isPreCreate = false): Promise<boolean> {
+		if (!item) return true;
+		if (!this.#allowedTypes.has(item.type)) return true;
 
 		const applicableGrants: Grant[] = [];
 		const optionalGrants: Grant[] = [];
@@ -163,13 +163,16 @@ class ActorGrantsManager extends Map<string, Grant> {
 		if (item.isType('class')) cls = item;
 		else if (item.isType('archetype')) cls = this.actor?.classes?.[item.system.class] ?? null;
 
-		await this.#applyGrants(applicableGrants, optionalGrants, {
+		const applied = await this.#applyGrants(applicableGrants, optionalGrants, {
 			item,
 			cls,
 			charLevel: characterLevel,
 			clsLevel: classLevel,
 			useUpdateSource: isPreCreate,
 		});
+
+		// Keeps classes and archetypes, which are created even when cancelled
+		return applied || !!cls;
 	}
 
 	async createLeveledGrants(
@@ -359,7 +362,7 @@ class ActorGrantsManager extends Map<string, Grant> {
 		optionalGrants: Grant[],
 		options: DefaultApplyOptions,
 	): Promise<boolean> {
-		if (!allGrants.length && !options.cls) return false;
+		if (!allGrants.length && !options.cls) return true;
 
 		const requiresConfig = [...allGrants].some((grant) => grant.requiresConfig());
 		const isClass = options.cls && options.item.type === 'class';
@@ -407,10 +410,7 @@ class ActorGrantsManager extends Map<string, Grant> {
 			await dialog.render(true);
 			dialogData = await dialog.promise;
 
-			if (!dialogData?.success) {
-				if (options?.item && options.useUpdateSource && !options.cls) options.item.delete();
-				return false;
-			}
+			if (!dialogData?.success) return false;
 		}
 
 		// Create sub items
@@ -622,7 +622,7 @@ class ActorGrantsManager extends Map<string, Grant> {
 
 	async removeGrantsByItem(item: Item): Promise<void> {
 		const updates: Record<string, any> = {};
-		for (const [id, grant] of Object.entries(item.system.grants)) {
+		for (const [, grant] of Object.entries(item.system.grants)) {
 			foundry.utils.mergeObject(updates, this.#getRemoveUpdates(grant));
 		}
 
@@ -808,7 +808,6 @@ class ActorGrantsManager extends Map<string, Grant> {
 				const removals = new Set(values);
 				const profs = new Set((foundry.utils.getProperty(this.actor, propKey) as string[]) ?? []);
 
-				// @ts-expect-error
 				updates[propKey] = [...profs.difference(removals)];
 			});
 
@@ -829,7 +828,7 @@ class ActorGrantsManager extends Map<string, Grant> {
 			const prevSettings = Object.entries(grant.applied.previous ?? {});
 
 			prevSettings.forEach(([id, val]) => {
-				if (val) updates[`flags.a5e.${id}`] = val;
+				if (val !== null && val !== undefined) updates[`flags.a5e.${id}`] = val;
 			});
 
 			return updates;
@@ -852,7 +851,6 @@ class ActorGrantsManager extends Map<string, Grant> {
 							(foundry.utils.getProperty(this.actor, key) as string[]) ??
 							[],
 					);
-					// @ts-expect-error
 					updates[key] = [...current.difference(removals)];
 				});
 
@@ -866,7 +864,6 @@ class ActorGrantsManager extends Map<string, Grant> {
 
 			const removals: Set<string> = new Set(grant.applied.selected);
 
-			// @ts-expect-error
 			updates[`system.skills.${skill}.specialties`] = [...existing.difference(removals)];
 
 			return updates;
@@ -913,12 +910,10 @@ class ActorGrantsManager extends Map<string, Grant> {
 					updates['system.traits.damageImmunities'] = [...immunities];
 				}
 
-				// @ts-expect-error
 				updates[propertyKey] = [...traits.difference(removals)];
 
 				// Other
 			} else {
-				// @ts-expect-error
 				updates[propertyKey] = [...traits.difference(removals)];
 			}
 

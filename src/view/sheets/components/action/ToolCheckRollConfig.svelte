@@ -24,7 +24,7 @@
     let actionId: string = getContext("actionId");
 
     const tools = Object.entries(CONFIG.A5E.tools)
-        // @ts-ignore
+        // @ts-expect-error
         .flatMap(([, tools]) => Object.entries(tools))
         .sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
 

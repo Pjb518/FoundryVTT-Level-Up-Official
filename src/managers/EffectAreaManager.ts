@@ -151,6 +151,11 @@ class EffectAreaManager {
 				a5e: {
 					isAura: area?.isAura ?? false,
 					actorId: this.#actor.id ?? '',
+					origin: {
+						actor: this.#actor.uuid ?? null,
+						item: this.#item.uuid ?? null,
+						action: this.#state.actionId ?? null,
+					},
 				},
 			},
 		};

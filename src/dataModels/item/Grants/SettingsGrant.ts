@@ -55,13 +55,16 @@ class SettingsGrant extends BaseGrant<SettingsGrant.Schema> {
 	override getApplyData(actor: Character): any {
 		if (!actor) return {};
 
-		const settings = Object.entries(this.config.settings ?? {});
+		// Skips carrying capacity settings, which the actor reads live
+		const settings = Object.entries(this.config.settings ?? {}).filter(
+			([id]) => !id.startsWith('carryingCapacity'),
+		);
 
 		const previousSettings = settings.reduce((acc, [id]) => {
 			// @ts-expect-error
-			const val = actor.getFlag('a5e', id);
-			if (val) acc[id] = val;
-			else acc[id] = CONFIG.A5E.settingsGrantConfig[id]?.default ?? null;
+			const current = actor.getFlag('a5e', id);
+			const fallback = CONFIG.A5E.settingsGrantConfig[id]?.default;
+			acc[id] = current ?? fallback ?? null;
 
 			return acc;
 		}, {});

@@ -1,222 +1,222 @@
 <script lang="ts">
-  import { getContext } from "svelte";
-  import { DeletionConfirmationDialog } from "#view/dialogs/initializers/DeletionConfirmationDialog.svelte.ts";
-  import { itemControls } from "../../../../stores/itemControlsStore.svelte.ts";
+	import { getContext } from 'svelte';
+	import { DeletionConfirmationDialog } from '#view/dialogs/initializers/DeletionConfirmationDialog.svelte.ts';
+	import { itemControls } from '../../../../stores/itemControlsStore.svelte.ts';
 
-  type Props = {
-    effect: ActiveEffect;
-  };
+	type Props = {
+		effect: ActiveEffect;
+	};
 
-  let { effect }: Props = $props();
+	let { effect }: Props = $props();
 
-  function onEffectActivate() {}
+	function onEffectActivate() {}
 
-  function onConfigure() {
-    effect.sheet?.render(true);
-  }
+	function onConfigure() {
+		effect.sheet?.render(true);
+	}
 
-  function onDuplicate() {
-    effect.duplicateEffect(actionId);
-  }
+	function onDuplicate() {
+		effect.duplicateEffect(actionId);
+	}
 
-  async function onDelete() {
-    let dialogData: any;
+	async function onDelete() {
+		let dialogData: any;
 
-    if (!game.settings.get("a5e", "hideDeleteConfirmation")) {
-      const itemDocument = { name: effect.name, type: "Active Effect" };
-      const dialog = new DeletionConfirmationDialog(itemDocument);
-      await dialog.render(true);
-      dialogData = await dialog.promise;
+		if (!game.settings.get('a5e', 'hideDeleteConfirmation')) {
+			const itemDocument = { name: effect.name, type: 'Active Effect' };
+			const dialog = new DeletionConfirmationDialog(itemDocument);
+			await dialog.render(true);
+			dialogData = await dialog.promise;
 
-      if (!dialogData || !dialogData.confirmDeletion) return;
-    }
+			if (!dialogData?.confirmDeletion) return;
+		}
 
-    await game.settings.set(
-      "a5e",
-      "hideDeleteConfirmation",
-      dialogData?.hideDeleteConfirmation ??
-        game.settings.get("a5e", "hideDeleteConfirmation"),
-    );
+		await game.settings.set(
+			'a5e',
+			'hideDeleteConfirmation',
+			dialogData?.hideDeleteConfirmation ??
+				game.settings.get('a5e', 'hideDeleteConfirmation'),
+		);
 
-    const effectId = effect.id;
-    effect.delete();
+		const effectId = effect.id;
+		effect.delete();
 
-    // Remove Prompt config
-    if (!actionId || doc.documentName !== "Item") return;
+		// Remove Prompt config
+		if (!actionId || doc.documentName !== 'Item') return;
 
-    const action = doc.actions.get(actionId);
-    const updatedEffects = [...action.effects].filter((id) => id !== effectId);
+		const action = doc.actions.get(actionId);
+		const updatedEffects = [...action.effects].filter((id) => id !== effectId);
 
-    doc.update({
-      [`system.actions.${actionId}.effects`]: updatedEffects,
-    });
-  }
+		doc.update({
+			[`system.actions.${actionId}.effects`]: updatedEffects,
+		});
+	}
 
-  function onDragStart(event) {
-    const dragData = effect.toDragData();
-    if (!dragData) return;
+	function onDragStart(event) {
+		const dragData = effect.toDragData();
+		if (!dragData) return;
 
-    dragData.parentId = effect?.parent?.id;
+		dragData.parentId = effect?.parent?.id;
 
-    return event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
-  }
+		return event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+	}
 
-  const doc: any = getContext("item") ?? getContext("actor");
-  const actionId = (getContext("actionId") as string | undefined) ?? undefined;
-  let sheetIsLocked: () => boolean =
-    getContext("sheetIsLocked") ??
-    (() => {
-      return false;
-    });
+	const doc: any = getContext('item') ?? getContext('actor');
+	const actionId = (getContext('actionId') as string | undefined) ?? undefined;
+	let sheetIsLocked: () => boolean =
+		getContext('sheetIsLocked') ??
+		(() => {
+			return false;
+		});
 
-  let rightClickConfigure =
-    (game.settings.get("a5e", "itemRightClickConfigure") as boolean) ?? false;
+	let rightClickConfigure =
+		(game.settings.get('a5e', 'itemRightClickConfigure') as boolean) ?? false;
 
-  let allowTransfer = $derived(
-    effect.system.effectType === "passive" &&
-      doc.documentName === "Item" &&
-      ["Actor", "ActorDelta"].includes(doc.parent?.documentName),
-  );
+	let allowTransfer = $derived(
+		effect.type === 'passive' &&
+			doc.documentName === 'Item' &&
+			['Actor', 'ActorDelta'].includes(doc.parent?.documentName),
+	);
 
-  const legacyCheck = (effect) => {
-    const isActorBased = effect.parent?.documentName === "Actor";
-    const isPassive = effect.system?.effectType === "passive";
-    const isItemOrigin = effect.origin?.includes("Item");
+	const legacyCheck = (effect) => {
+		const isActorBased = effect.parent?.documentName === 'Actor';
+		const isPassive = effect.type === 'passive';
+		const isItemOrigin = effect.origin?.includes('Item');
 
-    return isActorBased && isPassive && isItemOrigin;
-  };
+		return isActorBased && isPassive && isItemOrigin;
+	};
 </script>
 
 <li
-  class="a5e-item a5e-item--effect"
-  draggable="true"
-  ondragstart={onDragStart}
-  onauxclick={(e) => {
-    e.preventDefault();
-    if (rightClickConfigure) onConfigure();
-  }}
+	class="a5e-item a5e-item--effect"
+	draggable="true"
+	ondragstart={onDragStart}
+	onauxclick={(e) => {
+		e.preventDefault();
+		if (rightClickConfigure) onConfigure();
+	}}
 >
-  <button
-    type="button"
-    class="effect-activate-button"
-    class:disable-pointer-events={!doc.isOwner}
-    disabled={true}
-    onclick={(e) => {
-      e.stopPropagation();
-      e.currentTarget.blur();
-      onEffectActivate();
-    }}
-  >
-    <img
-      class="effect-image"
-      src={effect?.reactive?.img ?? doc.reactive.img ?? "icons/svg/aura.svg"}
-      alt={effect?.reactive?.name ?? _loc("A5E.effects.new")}
-    />
-  </button>
+	<button
+		type="button"
+		class="effect-activate-button"
+		class:disable-pointer-events={!doc.isOwner}
+		disabled={true}
+		onclick={(e) => {
+			e.stopPropagation();
+			e.currentTarget.blur();
+			onEffectActivate();
+		}}
+	>
+		<img
+			class="effect-image"
+			src={effect?.reactive?.img ?? doc.reactive.img ?? 'icons/svg/aura.svg'}
+			alt={effect?.reactive?.name ?? _loc('A5E.effects.new')}
+		>
+	</button>
 
-  <div class="name-wrapper">
-    <div class="name">
-      {effect.name}
-      {#if legacyCheck(effect)}
-        (Legacy - Please Delete)
-      {/if}
-    </div>
-  </div>
+	<div class="name-wrapper">
+		<div class="name">
+			{effect.name}
+			{#if legacyCheck(effect)}
+				(Legacy - Please Delete)
+			{/if}
+		</div>
+	</div>
 
-  <div class="indicator-wrapper">
-    {#if effect.isTemporary}
-      <div class="component-wrapper">
-        <div
-          class="component"
-          data-tooltip="A5E.effects.types.singular.temporary"
-          data-tooltip-direction="UP"
-        >
-          <i class="icon fa-solid fa-hourglass-half"></i>
-        </div>
-      </div>
-    {/if}
+	<div class="indicator-wrapper">
+		{#if effect.isTemporary}
+			<div class="component-wrapper">
+				<div
+					class="component"
+					data-tooltip="A5E.effects.types.singular.temporary"
+					data-tooltip-direction="UP"
+				>
+					<i class="icon fa-solid fa-hourglass-half"></i>
+				</div>
+			</div>
+		{/if}
 
-    <div class="button-wrapper">
-      {#if allowTransfer}
-        <button
-          type="button"
-          class="a5e-button a5e-button--transparent effect-button"
-          data-tooltip="A5E.effects.applyToActor"
-          data-tooltip-direction="UP"
-          aria-label="A5E.effects.applyToActor"
-          onclick={() => effect.transferEffect(doc.parent)}
-        >
-          <i class="fa-solid fa-circle-down"></i>
-        </button>
-      {/if}
+		<div class="button-wrapper">
+			{#if allowTransfer}
+				<button
+					type="button"
+					class="a5e-button a5e-button--transparent effect-button"
+					data-tooltip="A5E.effects.applyToActor"
+					data-tooltip-direction="UP"
+					aria-label="A5E.effects.applyToActor"
+					onclick={() => effect.transferEffect(doc.parent)}
+				>
+					<i class="fa-solid fa-circle-down"></i>
+				</button>
+			{/if}
 
-      {#if doc.documentName === "Actor"}
-        <button
-          type="button"
-          class="a5e-button a5e-button--transparent effect-button effect-button--active-toggle"
-          data-tooltip={effect.isLocked
-            ? "Originating item is not equipped."
-            : "A5E.effects.toggleActiveState"}
-          data-tooltip-direction="UP"
-          aria-label="Toggle Active State"
-          onclick={() => effect.toggleActiveState()}
-        >
-          <i
-            class="fa-solid fa-circle-down"
-            class:fa-toggle-off={effect.isSuppressed}
-            class:fa-toggle-on={!effect.isSuppressed}
-            class:active={!effect.isSuppressed}
-            class:locked={effect.isLocked}
-          ></i>
-        </button>
-      {/if}
-    </div>
-  </div>
+			{#if doc.documentName === 'Actor'}
+				<button
+					type="button"
+					class="a5e-button a5e-button--transparent effect-button effect-button--active-toggle"
+					data-tooltip={effect.isLocked
+						? 'This effect is controlled by its item.'
+						: 'A5E.effects.toggleActiveState'}
+					data-tooltip-direction="UP"
+					aria-label="Toggle Active State"
+					onclick={() => !effect.isLocked && effect.toggleActiveState()}
+				>
+					<i
+						class="fa-solid fa-circle-down"
+						class:fa-toggle-off={!effect.active}
+						class:fa-toggle-on={effect.active}
+						class:active={effect.active}
+						class:locked={effect.isLocked}
+					></i>
+				</button>
+			{/if}
+		</div>
+	</div>
 
-  <!-- Summary -->
+	<!-- Summary -->
 
-  {#if doc.isOwner}
-    {#if !sheetIsLocked()}
-      <div class="track" class:open={itemControls.open}>
-        <i class="track-icon icon fa-solid fa-ellipsis-vertical"></i>
+	{#if doc.isOwner}
+		{#if !sheetIsLocked()}
+			<div class="track" class:open={itemControls.open}>
+				<i class="track-icon icon fa-solid fa-ellipsis-vertical"></i>
 
-        <ul class="track-items">
-          <li>
-            <button
-              type="button"
-              class="action-button icon fas fa-cog"
-              data-tooltip="A5E.buttons.tooltips.configure"
-              data-tooltip-direction="UP"
-              aria-label="A5E.buttons.tooltips.configure"
-              onclick={onConfigure}
-            ></button>
-          </li>
+				<ul class="track-items">
+					<li>
+						<button
+							type="button"
+							class="action-button icon fas fa-cog"
+							data-tooltip="A5E.buttons.tooltips.configure"
+							data-tooltip-direction="UP"
+							aria-label="A5E.buttons.tooltips.configure"
+							onclick={onConfigure}
+						></button>
+					</li>
 
-          <li>
-            <button
-              type="button"
-              class="action-button icon fa-solid fa-clone"
-              data-tooltip="A5E.buttons.tooltips.duplicate"
-              data-tooltip-direction="UP"
-              aria-label="A5E.buttons.tooltips.duplicate"
-              onclick={onDuplicate}
-            ></button>
-          </li>
+					<li>
+						<button
+							type="button"
+							class="action-button icon fa-solid fa-clone"
+							data-tooltip="A5E.buttons.tooltips.duplicate"
+							data-tooltip-direction="UP"
+							aria-label="A5E.buttons.tooltips.duplicate"
+							onclick={onDuplicate}
+						></button>
+					</li>
 
-          <li>
-            <button
-              type="button"
-              class="action-button delete-button icon fas fa-trash"
-              data-tooltip="A5E.buttons.tooltips.delete"
-              data-tooltip-direction="UP"
-              aria-label="A5E.buttons.tooltips.delete"
-              onclick={onDelete}
-            ></button>
-          </li>
-        </ul>
-      </div>
-    {/if}
-  {/if}
+					<li>
+						<button
+							type="button"
+							class="action-button delete-button icon fas fa-trash"
+							data-tooltip="A5E.buttons.tooltips.delete"
+							data-tooltip-direction="UP"
+							aria-label="A5E.buttons.tooltips.delete"
+							onclick={onDelete}
+						></button>
+					</li>
+				</ul>
+			</div>
+		{/if}
+	{/if}
 </li>
 
 <style lang="scss">

@@ -1,8 +1,6 @@
 import path from 'path';
 
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { ClassicLevel } from 'classic-level';
-// eslint-disable-next-line import/extensions
 import systemJSON from '../../public/system.json' with { type: 'json'};
 
 export default class LevelDatabase extends ClassicLevel {
@@ -43,6 +41,7 @@ export default class LevelDatabase extends ClassicLevel {
     let dbKey = null;
     if (metadata.type === 'JournalEntry') dbKey = 'journal';
     else if (metadata.type === 'RollTable') dbKey = 'tables';
+    else if (metadata.type === 'ActiveEffect') dbKey = 'effects';
     else dbKey = `${metadata.type.toLowerCase()}s`;
 
     let embeddedKeys = [];
@@ -55,8 +54,11 @@ export default class LevelDatabase extends ClassicLevel {
   }
 
   async createPack(docs) {
+    await this.open();
+    await Promise.all([this.#documentDb, ...(this.#embeddedDbs ?? []).map(({ db }) => db)].map((db) => db.open()));
+
     const docBatch = this.#documentDb.batch();
-    const embeddedBatches = this.#embeddedDbs.reduce((acc, { key, db }) => {
+    const embeddedBatches = (this.#embeddedDbs ?? []).reduce((acc, { key, db }) => {
       acc[key] = db.batch();
       return acc;
     }, {});

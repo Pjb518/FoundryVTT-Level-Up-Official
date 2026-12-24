@@ -1,0 +1,47 @@
+{
+	"_id": "restrained000000",
+	"name": "Restrained",
+	"img": "icons/svg/net.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>A restrained creature's Speed becomes 0, and it can't benefit from bonuses to speed.</li><li>Attack rolls against a restrained creature are made with advantage.</li><li>A restrained creature makes attack rolls with disadvantage.</li><li>The restrained creature has disadvantage on Dexterity saving throws.</li></ul>",
+	"statuses": [
+		"restrained"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.grants.rollMode.attack.all",
+				"value": 1,
+				"type": "override"
+			},
+			{
+				"key": "flags.a5e.effects.rollMode.attack.all",
+				"value": -1,
+				"type": "override"
+			},
+			{
+				"key": "flags.a5e.effects.rollMode.abilitySave.dex",
+				"value": -1,
+				"type": "override"
+			},
+			{
+				"key": "flags.a5e.effects.movement.allDistances",
+				"value": 0,
+				"type": "override"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

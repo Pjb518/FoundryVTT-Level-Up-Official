@@ -211,7 +211,7 @@ class A5EActionData extends foundry.abstract.DataModel<A5EActionData.Schema, A5E
 		};
 	}
 
-	protected init(options?: any): void {
+	protected init(_options?: any): void {
 		this.prepareBaseData();
 	}
 
@@ -367,7 +367,7 @@ class ActionField<
 		options?: fields.DataField.InitializeOptions,
 	): InitializedType | (() => InitializedType | null) {
 		const init = super.initialize(value, model, options);
-		for (const [id, model] of Object.entries(init)) {
+		for (const [, model] of Object.entries(init)) {
 			model.init(options);
 		}
 		return init;

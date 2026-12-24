@@ -1,7 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { ActionsManager } from "#managers/ActionsManager.ts";
-  import type { Action } from "#types/action.d.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import handleDeterministicInput from "#utils/handleDeterministicInput.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";

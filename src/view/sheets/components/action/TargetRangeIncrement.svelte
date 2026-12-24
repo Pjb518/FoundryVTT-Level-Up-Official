@@ -66,7 +66,6 @@
 
   let { index, id }: Props = $props();
 
-  let actor: Creature = getContext("actor");
   let item: ActionItem = getContext("item");
   let actionId: string = getContext("actionId");
   let action: A5EActionData = $derived(item.reactive.actions.get(actionId)!);

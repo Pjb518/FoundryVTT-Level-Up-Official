@@ -11,7 +11,9 @@ export default async function createMacro(data, slot) {
 	const action = item.actions.get(data.actionId);
 
 	if (foundry.utils.isEmpty(item) || item.parent === null) {
-		return ui.notifications.warn(game.i18n.localize('A5E.actions.warnings.noMacrosForUnownedItems'));
+		return ui.notifications.warn(
+			game.i18n.localize('A5E.actions.warnings.noMacrosForUnownedItems'),
+		);
 	}
 
 	// Create the macro command
@@ -34,7 +36,7 @@ export default async function createMacro(data, slot) {
 			name: `${item.name} ${action ? `(${action.name})` : ''}`,
 			type: 'script',
 			scope: 'actor',
-			img: action && action?.img ? action.img : item.img,
+			img: action?.img ? action.img : item.img,
 			command,
 			flags: { 'a5e.itemMacro': true },
 		});

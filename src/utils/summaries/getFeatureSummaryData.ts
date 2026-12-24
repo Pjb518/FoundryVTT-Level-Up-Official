@@ -1,7 +1,7 @@
 export default function getFeatureSummaryData(
 	item: ActionItem,
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	options: Record<string, any>,
+	_options: Record<string, any>,
 ) {
 	if (item.system.featureType !== 'followerFeature') return {};
 

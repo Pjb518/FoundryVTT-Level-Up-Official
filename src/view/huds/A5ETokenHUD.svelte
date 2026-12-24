@@ -19,23 +19,13 @@
     return classList.includes("active");
   }
 
-  let { HUD, token }: Props = $props();
+  let { HUD }: Props = $props();
 
   let actorData = $derived(HUD?.object?.actor?.reactive?.system);
 
   const { statusEffects, genericEffects } = HUD._getOverrideStatusEffectChoices();
 
-  const activeConditions = HUD.object._getActiveConditions();
-
-  const subConditions = CONFIG.statusEffects.reduce((acc, c) => {
-    if (!c?.statuses?.length) return acc;
-
-    c.statuses.forEach((s) => {
-      acc[s] ??= [];
-      acc[s].push(c.id);
-    });
-    return acc;
-  }, {});
+  const { ConditionManager } = game.a5e;
 
   const colors = {
     1: "#919f00",
@@ -47,7 +37,17 @@
     7: "#e00006",
   };
 
-  let conditionImmunities = $derived(actorData?.traits?.conditionImmunities ?? []);
+  // Lock only immune conditions the actor lacks
+  let lockedIds = $derived.by(() => {
+    const actor = HUD?.object?.actor?.reactive;
+    const ids = statusEffects.map(({ id }) => id);
+
+    return new Set(
+      ids.filter(
+        (id) => actor && !actor.statuses.has(id) && ConditionManager.isImmune(actor, id),
+      ),
+    );
+  });
 
   let conditionsFlowDirection = game.settings.get("a5e", "conditionFlowDirection");
 
@@ -62,20 +62,20 @@
   class:status-effects-container--column-flow={conditionsFlowDirection === "column"}
 >
   {#each statusEffects as effect}
-    {@const linked = subConditions[effect.id]?.some((c) => activeConditions.includes(c))}
+    {@const linked = !!ConditionManager.getActorEffect(HUD.object.actor, effect.id)?.riderOf.length}
 
     <button
       type="button"
       class="condition-container {effect.cssClass}"
       class:linked
-      class:locked={conditionImmunities.includes(effect.id)}
+      class:locked={lockedIds.has(effect.id)}
       class:corruption-counter={effect.id === "corruption" && corruption > 0}
       class:fatigue-counter={effect.id === "fatigue" && fatigue > 0}
       class:inebriated-counter={effect.id === "inebriated" && inebriated > 0}
       class:strife-counter={effect.id === "strife" && strife > 0}
       title={effect.title ?? ""}
       data-status-id={effect.id}
-      disabled={conditionImmunities.includes(effect.id) || linked}
+      disabled={linked}
       onclick={(e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -209,7 +209,8 @@
       box-shadow: none;
     }
 
-    &:disabled {
+    &:disabled,
+    &.locked {
       img,
       h3 {
         cursor: not-allowed;

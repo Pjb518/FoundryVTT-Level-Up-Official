@@ -13,7 +13,6 @@
 
   let actor: any = getContext("actor");
   let sheet: any = getContext("sheet");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
   let filterOptions = $state({
     searchTerm: "",
@@ -28,7 +27,6 @@
     },
   );
 
-  let actorStore = $derived(actor.reactive.system);
 
   let filterFunction = $derived.by(() => {
     const { inclusive, exclusive } = activeFilters;
@@ -65,10 +63,8 @@
 
   let categorizedItems = $derived(groupItemsByType(items, "featureType"));
 
-  const openCompendium = game.a5e.utils.openCompendium;
 
   let showDescription = $derived(filterOptions.showDescription);
-  let showFavorPoints = (game.settings.get("a5e", "showFavorPoints") as boolean) ?? false;
   let showUses = $derived(usesRequired(items));
 
   let featureTypes = Object.entries(CONFIG.A5E.featureTypes).filter(

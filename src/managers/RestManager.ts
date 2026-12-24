@@ -1,4 +1,5 @@
 import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { EffectTriggerManager } from './EffectTriggerManager.ts';
 
 const SHORT_REST_TRIGGERS = ['shortRest', 'recharge', 'round', 'turn', 'minute', 'hour'];
 
@@ -51,7 +52,6 @@ class RestManager {
 			this.#adjustInebriated();
 			this.#restoreHitDice();
 			this.#restoreHitPoints();
-			await this.#removeTemporaryActiveEffects();
 		}
 
 		// Consume supply
@@ -76,6 +76,12 @@ class RestManager {
 		// Update documents
 		await this.#actor.update(this.#updates.actor);
 		await this.#actor.updateEmbeddedDocuments('Item', this.#updates.items);
+
+		await EffectTriggerManager.dispatchActorEvent('shortRest', this.#actor);
+
+		if (this.#restType === 'long') {
+			await EffectTriggerManager.dispatchActorEvent('longRest', this.#actor);
+		}
 
 		// Generate Summary
 		let content = `${this.#actor.name} completed a ${this.#restType.capitalize()} rest!<br /> <br />`;
@@ -104,12 +110,17 @@ class RestManager {
 
 	#adjustFatigueAndStrife() {
 		const { consumeSupply, haven, ignoreSupply } = this.#data;
-		const { fatigue, strife } = this.#actor.system.attributes;
+		const fatigue = this.#actor.getConditionLevel('fatigue');
+		const strife = this.#actor.getConditionLevel('strife');
 
 		// If supply is not consumed add one level of fatigue.
 		if ((!consumeSupply || !this.#actor.totalSupply) && !ignoreSupply) {
 			this.#updates.actor['system.attributes.fatigue'] = Math.min(fatigue + 1, 7);
-			this.#summary.push('Gained 1 level of fatigue.');
+
+			if (!game.a5e.ConditionManager.isImmune(this.#actor, 'fatigue')) {
+				this.#summary.push('Gained 1 level of fatigue.');
+			}
+
 			return;
 		}
 
@@ -133,7 +144,7 @@ class RestManager {
 	}
 
 	#adjustInebriated() {
-		const { inebriated } = this.#actor.system.attributes;
+		const inebriated = this.#actor.getConditionLevel('inebriated');
 
 		if (inebriated) {
 			this.#updates.actor['system.attributes.inebriated'] = 0;
@@ -363,21 +374,6 @@ class RestManager {
 			updates['system.uses.value'] = maxUses;
 			this.#updates.items.push(updates);
 		});
-	}
-
-	async #removeTemporaryActiveEffects() {
-		if (!game.settings.get('a5e', 'removeActiveEffectsOnLongRest')) return;
-
-		const effects = Array.from(this.#actor.effects)
-			.filter((e) => e.system.effectType === 'onUse')
-			.map((e) => e.id);
-
-		if (!effects.length) return;
-
-		await this.#actor.deleteEmbeddedDocuments('ActiveEffect', effects);
-
-		// Update Summary
-		this.#summary.push(`Removed ${effects.length} temporary active effects.`);
 	}
 
 	// -----------------------------------------------------------

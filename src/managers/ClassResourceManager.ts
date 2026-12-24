@@ -66,7 +66,7 @@ export default class ClassResourceManager extends Map<string, ClassResource> {
 					doc.getRollData(this.item),
 					{ strict: true },
 				);
-			} catch (e) {
+			} catch {
 				value = rawValue as string;
 			}
 

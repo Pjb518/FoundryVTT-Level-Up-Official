@@ -14,7 +14,7 @@
     const headerBackgroundColor = messageDocument.author.color;
     const headerTextColor = calculateHeaderTextColor(headerBackgroundColor);
 
-    const isGM = game.user?.isGM!;
+    const isGM = game.user!.isGM;
 
     const { timeSince } = foundry.utils;
 </script>

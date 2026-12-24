@@ -70,8 +70,6 @@ declare namespace ExertionGrant {
 }
 
 class ExertionGrant extends BaseGrant<ExertionGrant.Schema> {
-	#component = null;
-
 	#configComponent = ExertionGrantConfig;
 
 	#type = 'exertion';

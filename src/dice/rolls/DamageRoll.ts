@@ -104,7 +104,7 @@ class DamageRoll<D extends AnyObject = EmptyObject> extends BaseRoll {
 	/** ===================================== */
 	//  Crit Methods
 	/** ===================================== */
-	#applyCriticalTermPost(term: terms.RollTerm, critical: DamageRoll.CritConfiguration, index) {
+	#applyCriticalTermPost(term: terms.RollTerm, _critical: DamageRoll.CritConfiguration, _index) {
 		return [term];
 	}
 

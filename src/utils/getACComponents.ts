@@ -37,7 +37,7 @@ export function getACComponents(actor: Actor) {
 	/**
 	 * We don't need to worry about base ac overrides here because the property is changed by effects.
 	 */
-	let changes;
+	let changes: typeof effectChanges;
 	if (effectChanges.find(({ mode }) => mode === CONFIG.A5E.ACTIVE_EFFECT_TYPES.OVERRIDE)) {
 		changes = effectChanges;
 	} else {

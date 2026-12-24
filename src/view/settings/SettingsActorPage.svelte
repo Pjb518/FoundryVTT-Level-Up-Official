@@ -22,27 +22,27 @@
         settings.skillListFlowDirection.data.choices;
 
     // Stores
-    let trackCurrency = $derived(settings["currencyWeight"].value);
-    let randomHP = $derived(settings["randomizeNPCHitPoints"].value);
+    let trackCurrency = $derived(settings.currencyWeight.value);
+    let randomHP = $derived(settings.randomizeNPCHitPoints.value);
     let automateTokenSize = $derived(
-        settings["automatePrototypeTokenSize"].value,
+        settings.automatePrototypeTokenSize.value,
     );
-    let blindDeathSaves = $derived(settings["blindDeathSaves"].value);
-    let hideActionList = $derived(settings["collapseActionList"].value);
-    let hideDeleteDialog = $derived(settings["hideDeleteConfirmation"].value);
+    let blindDeathSaves = $derived(settings.blindDeathSaves.value);
+    let hideActionList = $derived(settings.collapseActionList.value);
+    let hideDeleteDialog = $derived(settings.hideDeleteConfirmation.value);
     let hideCompendiumSelection = $derived(
-        settings["hideActorCompendiumSelectionDialog"].value,
+        settings.hideActorCompendiumSelectionDialog.value,
     );
-    let rightClickConfig = $derived(settings["itemRightClickConfigure"].value);
-    let reverseAlt = $derived(settings["reverseAltBehavior"].value);
+    let rightClickConfig = $derived(settings.itemRightClickConfigure.value);
+    let reverseAlt = $derived(settings.reverseAltBehavior.value);
     let reverseInitAlt = $derived(
-        settings["reverseInitiativeAltBehavior"].value,
+        settings.reverseInitiativeAltBehavior.value,
     );
     let skillListFlowDirection = $derived(
-        settings["skillListFlowDirection"].value,
+        settings.skillListFlowDirection.value,
     );
     let useNPCPassive = $derived(
-        settings["useNPCExpertisePassiveRulesForCharacters"].value,
+        settings.useNPCExpertisePassiveRulesForCharacters.value,
     );
 
     let selectedSkillListFlowDirection = $derived(
@@ -50,13 +50,13 @@
     );
 
     let consumeSupplyByDefault = $derived(
-        settings["consumeSupplyByDefault"].value,
+        settings.consumeSupplyByDefault.value,
     );
 
     const droppedObjectEquippedStateChoices =
         settings.droppedObjectEquippedState.data.choices;
     let droppedObjectEquippedState = $derived(
-        settings["droppedObjectEquippedState"].value,
+        settings.droppedObjectEquippedState.value,
     );
     let selectedDroppedObjectEquippedState = $derived(
         updates.get("droppedObjectEquippedState") ??

@@ -1,0 +1,32 @@
+{
+	"_id": "grappled00000000",
+	"name": "Grappled",
+	"img": "systems/a5e/assets/icons/grappled.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</li><li>If the grappler becomes incapacitated the condition ends.</li><li>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the Doubleteam combat maneuver) the condition ends.</li></ul>",
+	"statuses": [
+		"grappled"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.movement.allDistances",
+				"value": 0,
+				"type": "override"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

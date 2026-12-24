@@ -29,7 +29,7 @@
 
 <div class="a5e-resources-wrapper">
   {#each Object.entries(resources ?? {}) as [id, resource] (id)}
-    {let slug = $derived(resource.slug || resource.name.slugify({ strict: true }))}
+    {const slug = $derived(resource.slug || resource.name.slugify({ strict: true }))}
 
     <div class="a5e-resource a5e-resource--{resource.type}">
       <span class="a5e-resource__name">
@@ -104,7 +104,7 @@
           </button>
         {:else if resource.type === "item"}
           <!-- Item Type -->
-          {let item = $derived(actor.items.get(resource.itemId))}
+          {const item = $derived(actor.items.get(resource.itemId))}
           {#if item}
             <input
               class="a5e-input a5e-resource__input"
@@ -150,7 +150,7 @@
       </div>
 
       {#if !sheetIsLocked()}
-        {let grantedBy = $derived(fromUuidSync(resource.grantedBy))}
+        {const grantedBy = $derived(fromUuidSync(resource.grantedBy))}
         <button
           type="button"
           class="a5e-button a5e-button--transparent a5e-resource__button"

@@ -22,7 +22,7 @@
   let settings: Record<string, { data: any; value: any }> = getContext("settings");
 
   const conditionName = getConditionName();
-  const iconStore = settings["customConditionIcons"].value;
+  const iconStore = settings.customConditionIcons.value;
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->

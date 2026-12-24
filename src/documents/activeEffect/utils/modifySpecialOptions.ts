@@ -76,13 +76,5 @@ export default function modifySpecialOptions(options: object) {
 	options['flags.a5e.effects.damageVulnerabilities.all'] = [[], MODES.CUSTOM_ONLY, null, 'NONE'];
 	options['flags.a5e.effects.conditionImmunities.all'] = [[], MODES.CUSTOM_ONLY, null, 'NONE'];
 
-	const statusConditions = Object.entries(CONFIG.A5E.conditions);
-	options['flags.a5e.effects.statusConditions'] = [
-		[],
-		MODES.CUSTOM_ONLY,
-		statusConditions,
-		'CHECKBOX',
-	];
-
 	// TODO: Maybe add something to automatically fail?
 }

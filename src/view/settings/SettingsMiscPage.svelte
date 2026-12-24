@@ -25,16 +25,16 @@
   ];
 
   // Stores
-  let actionNameType = $derived(settings["newActionNameType"].value);
-  let gamemasterTitle = $derived(settings["gamemasterTitle"].value);
+  let actionNameType = $derived(settings.newActionNameType.value);
+  let gamemasterTitle = $derived(settings.gamemasterTitle.value);
   let showLimitedDesc = $derived(
-    settings["showDescriptionOnLimitedPerms"].value,
+    settings.showDescriptionOnLimitedPerms.value,
   );
   let cascadingDamageAndHealingDelay = $derived(
-    settings["cascadingDamageAndHealingDelay"].value,
+    settings.cascadingDamageAndHealingDelay.value,
   );
   let enableCascadingDamageAndHealing = $derived(
-    settings["enableCascadingDamageAndHealing"].value,
+    settings.enableCascadingDamageAndHealing.value,
   );
 
   let newCascadingDamageAndHealingDelay = $derived(

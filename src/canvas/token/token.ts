@@ -233,7 +233,7 @@ class TokenA5E extends foundry.canvas.placeables.Token {
 
 	// @ts-expect-error
 	_addStatusEffect({ id, src }, { overlay } = {}) {
-		if (['corruption', 'fatigue', 'exhaustion', 'inebriated', 'strife'].includes(id)) {
+		if (game.a5e.ConditionManager.isLeveled(id)) {
 			return this.actor?.toggleStatusEffect(id, { active: true, overlay });
 		}
 
@@ -243,11 +243,7 @@ class TokenA5E extends foundry.canvas.placeables.Token {
 	}
 
 	// @ts-expect-error
-	_removeStatusEffect({ id, src }, { overlay } = {}) {
-		if (['corruption', 'fatigue', 'exhaustion', 'inebriated', 'strife'].includes(id)) {
-			return this.actor?.toggleStatusEffect(id, { active: false, overlay });
-		}
-
+	_removeStatusEffect({ id }: { id: any; src?: any }, { overlay } = {}) {
 		return this.actor?.toggleStatusEffect(id, { active: false, overlay });
 	}
 
@@ -453,8 +449,7 @@ declare namespace TokenA5E {
 	}
 
 	type TokenOrPoint =
-		| TokenA5E
-		| (Canvas.Point & { actor?: never; document?: never; mechanicalBounds?: never });
+		TokenA5E | (Canvas.Point & { actor?: never; document?: never; mechanicalBounds?: never });
 }
 
 export { TokenA5E };

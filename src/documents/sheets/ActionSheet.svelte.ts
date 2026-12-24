@@ -14,7 +14,7 @@ export class ActionSheet extends SvelteApplicationMixin(foundry.applications.api
 
 	protected root = ActionSheetComponent;
 
-	constructor(item: Item, actionId: string, actor?: Actor, options = {}) {
+	constructor(item: Item, actionId: string, actor?: Actor, _options = {}) {
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = ActionSheet.DEFAULT_OPTIONS.position.width * scale;
 		//

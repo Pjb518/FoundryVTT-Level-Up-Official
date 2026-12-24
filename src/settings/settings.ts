@@ -353,18 +353,6 @@ export const settings = [
 			type: Boolean,
 		},
 	},
-	{
-		namespace,
-		key: 'removeActiveEffectsOnLongRest',
-		options: {
-			name: 'A5E.settings.removeActiveEffectsOnLongRest',
-			hint: 'A5E.settings.hints.removeActiveEffectsOnLongRest',
-			scope: scope.world,
-			config: false,
-			type: Boolean,
-			default: false,
-		},
-	},
 	// Chat Card Settings
 	{
 		namespace,
@@ -420,6 +408,18 @@ export const settings = [
 		options: {
 			name: 'A5E.settings.hideRandomizedHPRolls',
 			hint: 'A5E.settings.hints.hideRandomizedHPRolls',
+			scope: scope.world,
+			config: false,
+			default: false,
+			type: Boolean,
+		},
+	},
+	{
+		namespace,
+		key: 'hideNonFriendlyNpcDescriptions',
+		options: {
+			name: 'A5E.settings.hideNonFriendlyNpcDescriptions',
+			hint: 'A5E.settings.hints.hideNonFriendlyNpcDescriptions',
 			scope: scope.world,
 			config: false,
 			default: false,

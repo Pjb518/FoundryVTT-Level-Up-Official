@@ -26,7 +26,7 @@ export function constructRollFormula({ actor, formula, item, modifiers }: Option
 			let modifier: any;
 			try {
 				modifier = new Roll(value.toString(), rollData);
-			} catch (err) {
+			} catch {
 				return null;
 			}
 

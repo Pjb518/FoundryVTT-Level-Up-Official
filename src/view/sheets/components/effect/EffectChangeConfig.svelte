@@ -11,6 +11,7 @@
     onchangeType?: (type: string) => void;
     onchangeKey?: (key: string) => void;
     onchangePriority?: (priority: number) => void;
+    onchangeDataTarget?: (dataTarget: string) => void;
   };
 
   let {
@@ -21,6 +22,7 @@
     onchangeKey,
     onchangeType,
     onchangePriority,
+    onchangeDataTarget,
   }: Props = $props();
 
   let effect: ActiveEffect = getContext("effect");
@@ -41,10 +43,11 @@
   <Select
     {clearable}
     {items}
+    itemId="key"
     value={effectKeyLocalizations[key]}
     {groupBy}
-    on:change={({ detail }) => onchangeKey?.(detail.key)}
-    on:clear={() => onchangeKey?.("")}
+    onchange={(item) => onchangeKey?.(item.key)}
+    onclear={() => onchangeKey?.("")}
     --border="1px solid var(--a5e-border-color)"
     --border-focused="1px solid var(--a5e-border-color)"
     --border-hover="1px solid var(--a5e-border-color)"
@@ -83,6 +86,24 @@
     onchange={({ currentTarget }) => onchangePriority?.(Number(currentTarget.value))}
   />
 </div>
+
+<!-- Roll Data - Passive effects always use the owner's data -->
+{#if effect.type !== "passive"}
+  <div class="a5e-effect-change-section">
+    <h3 class="a5e-effect-change-section__heading">
+      {_loc("A5E.effects.triggers.fields.dataTarget")}
+    </h3>
+
+    <select
+      class="a5e-input a5e-input--slim a5e-input--fit"
+      value={changes[idx]?.dataTarget ?? "source"}
+      onchange={({ currentTarget }) => onchangeDataTarget?.(currentTarget.value)}
+    >
+      <option value="source">{_loc("A5E.effects.triggers.dataTarget.source")}</option>
+      <option value="self">{_loc("A5E.effects.triggers.dataTarget.self")}</option>
+    </select>
+  </div>
+{/if}
 
 <!-- Type - Show only if available -->
 {#if optionsList[key]?.modes?.length > 1}

@@ -1,5 +1,11 @@
 {
 	"TYPES": {
+		"ActiveEffect": {
+			"base": "Effect",
+			"condition": "Condition",
+			"passive": "Passive",
+			"onUse": "On Use"
+		},
 		"Actor": {
 			"character": "Player Character",
 			"npc": "Non-Player Character",
@@ -451,6 +457,33 @@
 			"bulk": "Bulk",
 			"count": "Count",
 			"weight": "Weight"
+		}
+	},
+	"A5E.carryingCapacity": {
+		"title": "Carrying Capacity",
+		"ability": "Ability",
+		"scoreBonus": "Ability Score Bonus",
+		"sizeSteps": "Size Steps",
+		"multiplier": "Multiplier",
+		"bonus": "Flat Bonus (lbs)",
+		"bulkyBonus": "Bulky Limit Bonus",
+		"override": "Override (lbs)",
+		"grantLabels": {
+			"ability": "Carrying Capacity Ability",
+			"scoreBonus": "Carrying Capacity Ability Score Bonus",
+			"sizeSteps": "Carrying Capacity Size Steps",
+			"multiplier": "Carrying Capacity Multiplier",
+			"bonus": "Carrying Capacity Flat Bonus (lbs)",
+			"bulkyBonus": "Carrying Capacity Bulky Limit Bonus"
+		},
+		"hints": {
+			"ability": "The ability score that determines carrying capacity.",
+			"scoreBonus": "Added to the ability score for carrying only.",
+			"sizeSteps": "Sizes larger or smaller to count as for carrying only.",
+			"multiplier": "Multiplies the calculated capacity.",
+			"bonus": "Added after multiplying.",
+			"bulkyBonus": "Added to the number of bulky items that can be carried.",
+			"override": "Replaces the total. Leave empty to calculate it."
 		}
 	},
 	"A5E.characterClasses": {
@@ -967,7 +1000,112 @@
 		"webs": "Webs"
 	},
 	"A5E.effects": {
+		"conditionImmune": "{actor} is immune to {condition}.",
+		"conditionsTab": {
+			"activeEffects": "Active Effects",
+			"conditions": "Conditions",
+			"comesWith": "Comes with {effects}.",
+			"anotherEffect": "another effect",
+			"passiveEffect": "Granted by a passive effect.",
+			"immune": "{actor} is immune.",
+			"lower": "Lower {condition}",
+			"raise": "Raise {condition}"
+		},
+		"riders": {
+			"hint": "Added to the affected creature when this effect is applied, and removed with it.",
+			"conditions": "Conditions",
+			"effects": "Effects",
+			"items": "Items",
+			"addCondition": "Add Condition",
+			"remove": "Remove",
+			"invalidPassive": "Passive effects can't be riders."
+		},
+		"triggers": {
+			"label": "Triggers",
+			"add": "Add Trigger",
+			"delete": "Delete Trigger",
+			"macroHint": "Drop a macro or paste its UUID",
+			"fields": {
+				"event": "Trigger",
+				"whose": "Whose Turn",
+				"action": "Action",
+				"formula": "Formula",
+				"dataTarget": "Roll Data",
+				"damageType": "Damage Type",
+				"ability": "Ability",
+				"dc": "DC",
+				"condition": "Condition",
+				"macro": "Macro"
+			},
+			"dataTarget": {
+				"self": "Affected Creature",
+				"source": "Source"
+			},
+			"actions": {
+				"tempHp": "Temporary Hit Points",
+				"healing": "Healing",
+				"damage": "Damage",
+				"save": "Saving Throw",
+				"removeEffect": "Remove Effect",
+				"consumeUse": "Consume Use",
+				"applyCondition": "Apply Condition",
+				"macro": "Run Macro"
+			},
+			"events": {
+				"turnStart": "Start of Turn",
+				"turnEnd": "End of Turn",
+				"apply": "Effect Applied",
+				"remove": "Effect Removed",
+				"damageTaken": "Damage Taken",
+				"shortRest": "Short Rest",
+				"longRest": "Long Rest",
+				"combatStart": "Start of Combat",
+				"combatEnd": "End of Combat"
+			},
+			"whose": {
+				"self": "Own Turn",
+				"source": "Source's Turn"
+			}
+		},
+		"applyTo": {
+			"label": "Apply To",
+			"targets": "Targets",
+			"self": "Self",
+			"both": "Targets and Self"
+		},
 		"applyToActor": "Apply effect to actor",
+		"durationSource": {
+			"label": "Duration Source",
+			"effect": "Effect",
+			"action": "Action"
+		},
+		"endsWithConcentration": "Ends with concentration",
+		"config": "Effect Config",
+		"duration": {
+			"heading": "Effect Duration",
+			"label": "Duration",
+			"expiry": "Expiry Event"
+		},
+		"activeWhen": {
+			"label": "Active When",
+			"hint": "Only objects can be carried, equipped or attuned. Effects on other items are always active.",
+			"always": "Always",
+			"carried": "Carried",
+			"equipped": "Equipped",
+			"attuned": "Attuned"
+		},
+		"minLevel": {
+			"label": "Minimum Level",
+			"source": "Level Source",
+			"character": "Character",
+			"class": "Class"
+		},
+		"uses": {
+			"label": "Uses",
+			"value": "Remaining",
+			"max": "Max",
+			"unlimited": "Leave max blank for unlimited uses"
+		},
 		"applyToSelf": "Apply effect to self",
 		"default": "Select by default",
 		"duplicate": "Effect already exists on actor",
@@ -987,12 +1125,14 @@
 			}
 		},
 		"new": "New Effect",
+		"passiveRequiresItem": "Passive effects can only be created on items.",
 		"groups": {
 			"abilityChecks": "Ability Checks",
 			"ac": "Armor Class",
 			"attackRollModes": "Attack Roll Modes",
 			"attunement": "Attunement",
 			"bonuses": "Bonuses",
+			"carryingCapacity": "Carrying Capacity",
 			"conditions": "Conditions",
 			"currency": "Currency",
 			"creatureTraits": "Creature Traits",
@@ -1115,6 +1255,15 @@
 				"skill": "Skill Bonus",
 				"spellDC": "Spell DC Bonus"
 			},
+			"carryingCapacity": {
+				"ability": "Carrying Capacity Ability",
+				"scoreBonus": "Carrying Capacity Ability Score Bonus",
+				"sizeSteps": "Carrying Capacity Size Steps",
+				"multiplier": "Carrying Capacity Multiplier",
+				"bonus": "Carrying Capacity Flat Bonus",
+				"bulkyBonus": "Carrying Capacity Bulky Limit Bonus",
+				"override": "Carrying Capacity Override"
+			},
 			"casterLevel": "Caster Level",
 			"currency": {
 				"cp": "Copper Pieces",
@@ -1132,7 +1281,6 @@
 				"isSwarm": "Swarm"
 			},
 			"flags": {
-				"carryCapacityAbility": "Carry Capacity Ability",
 				"conditionImmunities.all": "All Condition Immunities ",
 				"conditionResistances": "Condition Resistances",
 				"criticalHitThresholdSpell": "Spell Crit Hit Threshold",
@@ -1152,7 +1300,6 @@
 					"allDistances": "All Movement Distances",
 					"allUnits": "All Movement Units"
 				},
-				"statusConditions": "Status Conditions",
 				"grantsRollMode": {
 					"all": "Roll Mode of Attacks against You",
 					"meleeSpellAttack": "Roll Mode of Melee Spell Attacks against You",
@@ -2440,7 +2587,6 @@
 			"automateVisionRules": "Automatically apply vision rules to tokens when they are placed on the canvas.",
 			"visionRulesApplyToCharactersOnly": "Automatic application of vision rules will only be applied to characters.",
 			"blindDeathSaves": "When enabled, death saving rolls in chat cards and results on the actor will be hidden from players.",
-			"carryCapacityAbility": "Select which ability score determines the carrying capacity for this actor.",
 			"cascadingDamageAndHealingDelay": "When multiple damage and healing rolls are being applied in bulk, this value will set the delay between the start of one cascading value being displayed and the next. The value indicates a number of milliseconds.",
 			"collapseActionList": "When enabled, the action list will be hidden on locked sheets to reduce clutter. If an item has actions with uses, the actions will remain visible for that item.",
 			"conditionFlowDirection": "Setting this option to 'Row' causes the conditions to flow alphabetically left to right, row by row. Setting this option 'Column' causes the conditions to flow alphabetically top to bottom, column by column.",
@@ -2464,6 +2610,7 @@
 			"hideExpertiseDice": "When enabled, expertise dice will no longer be selectable in configuration windows and roll dialogs, and they will not be included in any roll formulae.",
 			"showCombatRoundCards": "Post a chat card when combat starts, a new round begins, and combat ends.",
 			"showCombatRoundCardsToPlayers": "When enabled, combat round chat cards are visible to players.",
+			"hideNonFriendlyNpcDescriptions": "When enabled, players cannot view descriptions on item chat cards from NPCs that are not friendly, unless they own the NPC. Descriptions shared on purpose are always visible.",
 			"hideRandomizedHPRolls": "Hide the roll chat card for generating random NPC hit points.",
 			"hideSkillCriticalPrompt": "Hide the prompt button to roll on skill critical failure or success table.",
 			"hideSkillSpecialties": "When enabled, this will remove the ability to select skill specialties and will hide the skill specialties interface on the Actor skills tab.",
@@ -2481,7 +2628,6 @@
 			"preventActionRollOnWarning": "Prevent users from rolling if a validation warning is present.",
 			"protectRolls": "When enabled, players will be unable to see roll formulae for any rolls made by actors they do not have at least observer permissions for. The DCs of any saving throws will also be hidden from them",
 			"randomizeNPCHitPoints": "When enabled, the hit points of NPCs with be randomly rolled based on their hit point formula when an actor is dragged to a scene.",
-			"removeActiveEffectsOnLongRest": "When enabled, all onUse active effects will be removed from the actor when a long rest is taken.",
 			"replaceFatigueAndStrife": "When enabled, the Fatigue and Strife conditions will be replaced with the Exhaustion condition.",
 			"reverseAltBehavior": "By default, holding the left alt key will skip the roll dialog for rolls. If this setting is checked, the roll dialog will be skipped unless the alt key is held when clicking the roll button.",
 			"reverseInitiativeAltBehavior": "By default, holding the left alt key will skip the roll dialog for initiative rolls. If this setting is checked, the initiative roll dialog will be skipped unless the alt key is held when clicking the roll button. Note this settings is affected by the 'Reverse Alt Behavior' setting. If the 'Reverse Alt Behavior' setting is enabled, this setting will flip the alt behavior of initiative rolls.",
@@ -2550,7 +2696,6 @@
 		"visionRulesApplyToCharactersOnly": "Apply Vision Automation to Characters Only",
 		"automateConditions": "Automate Condition Effects",
 		"blindDeathSaves": "Enable Blind Death Saves",
-		"carryCapacityAbility": "Carry Capacity Ability",
 		"cascadingDamageAndHealingDelay": "Cascading Damage and Healing Delay",
 		"collapseActionList": "Hide action list in locked mode",
 		"conditionFlowDirection": "Condition Interface Flow Direction",
@@ -2569,7 +2714,6 @@
 		"diagonalRuleEuclidean": "Euclidean (7/7/7)",
 		"diagonalRuleAlternating": "Alternating (5/10/5)",
 		"disabledCompendiaSources": "Hidden Compendium Sources",
-		"doubleCarryingCapacity": "Double carrying capacity",
 		"enableCascadingDamageAndHealing": "Enable Cascading Damage And Healing",
 		"enableDamageRollColors": "Enable Damage Roll Colors",
 		"droppedObjectEquippedState": "Default Equipped State for Dropped Objects",
@@ -2588,6 +2732,7 @@
 		"hideExpertiseDice": "Hide Expertise Dice",
 		"showCombatRoundCards": "Post combat round chat cards",
 		"showCombatRoundCardsToPlayers": "Show combat round chat cards to players",
+		"hideNonFriendlyNpcDescriptions": "Hide non-friendly NPC descriptions from players",
 		"hideRandomizedHPRolls": "Hide NPC randomized hit point rolls",
 		"hideSkillCriticalPrompt": "Hide Skill Critical Prompt",
 		"hideSkillSpecialties": "Hide Skill Specialties",
@@ -2608,7 +2753,6 @@
 		"preventActionRollOnWarning": "Prevent action activation roll",
 		"protectRolls": "Enable protected roll mode",
 		"randomizeNPCHitPoints": "Randomize NPC hit points",
-		"removeActiveEffectsOnLongRest": "Remove active effects on long rest",
 		"replaceFatigueAndStrife": "Replace Fatigue and Strife with Exhaustion",
 		"restoreSpellPointsOnShortRest": "Restore spell points on a short rest",
 		"restoreSpellSlotsOnShortRest": "Restore spell slots on a short rest",
@@ -2992,6 +3136,7 @@
 		"biography": "Bio",
 		"containerProperties": "Container Properties",
 		"core": "Core",
+		"changes": "Changes",
 		"description": "Description",
 		"effects": "Effects",
 		"favoriteItems": "Favorites",
@@ -3002,11 +3147,13 @@
 		"hackingProperties": "Hacking Maneuver Properties",
 		"inventory": "Inventory",
 		"languages": "Languages",
+		"levels": "Levels",
 		"macro": "Macro",
 		"maneuvers": "Maneuvers",
 		"maneuverProperties": "Maneuver Properties",
 		"notes": "Notes",
 		"objectProperties": "Object Properties",
+		"riders": "Riders",
 		"prompts": "Prompts",
 		"properties": "Properties",
 		"ranges": "Ranges",
@@ -3018,6 +3165,7 @@
 		"spells": "Spells",
 		"spellConfiguration": "Spell Configuration",
 		"targeting": "Targeting",
+		"triggers": "Triggers",
 		"weaponProperties": "Weapon Properties"
 	},
 	"A5E.targets": {

@@ -103,7 +103,7 @@
     <img
       class="a5e-action-sheet__header-image"
       src={action.img || item.reactive.img}
-      alt="{action.name} image"
+      alt={action.name}
       onclick={() => editDocumentImage(item, { actionId })}
     />
 

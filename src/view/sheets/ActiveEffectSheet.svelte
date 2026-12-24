@@ -6,7 +6,10 @@
   import EffectSheetHeader from "./components/effect/EffectSheetHeader.svelte";
   import EffectChangesPage from "./pages/effect/EffectChangesPage.svelte";
   import EffectDescriptionPage from "./pages/effect/EffectDescriptionPage.svelte";
+  import EffectLevelsPage from "./pages/effect/EffectLevelsPage.svelte";
   import EffectPropertiesPage from "./pages/effect/EffectPropertiesPage.svelte";
+  import EffectRidersPage from "./pages/effect/EffectRidersPage.svelte";
+  import EffectTriggersPage from "./pages/effect/EffectTriggersPage.svelte";
 
   type Props = {
     document: ActiveEffect;
@@ -34,13 +37,32 @@
       label: "A5E.tabs.properties",
       icon: "fa-solid fa-cog",
       component: EffectPropertiesPage,
-      display: effect.system.effectType === "onUse",
     },
     {
       name: "effects",
-      label: "A5E.tabs.effects",
+      label: "A5E.tabs.changes",
       icon: "fa-solid fa-magic",
       component: EffectChangesPage,
+    },
+    {
+      name: "levels",
+      label: "A5E.tabs.levels",
+      icon: "fa-solid fa-layer-group",
+      component: EffectLevelsPage,
+      display: effect.type === "condition",
+    },
+    {
+      name: "triggers",
+      label: "A5E.tabs.triggers",
+      icon: "fa-solid fa-bolt",
+      component: EffectTriggersPage,
+    },
+    {
+      name: "riders",
+      label: "A5E.tabs.riders",
+      icon: "fa-solid fa-gift",
+      component: EffectRidersPage,
+      display: effect.type !== "passive",
     },
   ]);
 

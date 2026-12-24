@@ -94,7 +94,6 @@
 
   let categorizedItems = $derived(groupItemsByType(items, "objectType"));
 
-  const openCompendium = game.a5e.utils.openCompendium;
 
   let showDescription = $state(false);
   let showUses = $derived(usesRequired(items));

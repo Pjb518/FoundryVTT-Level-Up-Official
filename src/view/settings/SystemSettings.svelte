@@ -104,7 +104,7 @@
   let { appId, settings, dialog }: Props = $props();
 
   let playersCanAccessPartyViewer = $derived(
-    settings["playersCanAccessPartyViewer"].value,
+    settings.playersCanAccessPartyViewer.value,
   );
 
   let tabs = getTabs();

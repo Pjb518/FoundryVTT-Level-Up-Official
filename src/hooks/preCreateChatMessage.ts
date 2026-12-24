@@ -1,4 +1,4 @@
-export default function preCreateChatMessage(message, user, options, userId) {
+export default function preCreateChatMessage(message, _user, _options, userId) {
 	if (game.user.id !== userId) return;
 
 	message.updateSource({

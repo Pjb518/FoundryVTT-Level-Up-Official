@@ -45,7 +45,7 @@
 
   function onUpdateFilterSelection(detail, filterKey) {
     const wasFeatSelected =
-      filterSelections["featureType"]?.inclusive?.includes("feat") ?? false;
+      filterSelections.featureType?.inclusive?.includes("feat") ?? false;
 
     const isFeatSelected =
       filterKey === "featureType"
@@ -58,7 +58,7 @@
         : {};
 
     const wasFollowerSelected =
-      filterSelections["featureType"]?.inclusive?.includes("followerFeature") ?? false;
+      filterSelections.featureType?.inclusive?.includes("followerFeature") ?? false;
 
     const isFollowerSelected =
       filterKey === "featureType"
@@ -126,11 +126,11 @@
           data-tooltip-direction="UP"
           onclick={() =>
             onUpdateInclusiveMode(
-              !filterSelections[filterKey].inclusiveMode == 1,
+              !filterSelections[filterKey].inclusiveMode,
               filterKey,
             )}
         >
-          {filterSelections[filterKey]?.inclusiveMode == 1 ? "AND" : "OR"}
+          {filterSelections[filterKey]?.inclusiveMode ? "AND" : "OR"}
         </button>
 
         <button
@@ -140,11 +140,11 @@
           data-tooltip-direction="UP"
           onclick={() =>
             onUpdateExclusiveMode(
-              !filterSelections[filterKey].exclusiveMode == 1,
+              !filterSelections[filterKey].exclusiveMode,
               filterKey,
             )}
         >
-          {filterSelections[filterKey]?.exclusiveMode == 1 ? "AND" : "OR"}
+          {filterSelections[filterKey]?.exclusiveMode ? "AND" : "OR"}
         </button>
       </div>
     </header>

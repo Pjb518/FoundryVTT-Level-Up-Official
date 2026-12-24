@@ -1,0 +1,42 @@
+{
+	"_id": "slowed0000000000",
+	"name": "Slowed",
+	"img": "systems/a5e/assets/icons/slowed.svg",
+	"type": "condition",
+	"description": "<ul class=\"a5e-tooltip__list\"><li>A slowed creature's Speed is halved.</li><li>A slowed creature takes a −2 penalty to AC and Dexterity saving throws.</li><li>A slowed creature cannot take reactions.</li><li>On its turn, a slowed creature can take either an action or a bonus action, not both. In addition, it can't make more than one melee or ranged attack during its turn.</li></ul>",
+	"statuses": [
+		"slowed"
+	],
+	"system": {
+		"changes": [
+			{
+				"key": "system.attributes.ac.changes.bonuses.value",
+				"value": "-2",
+				"type": "add"
+			},
+			{
+				"key": "system.abilities.dex.save.bonus",
+				"value": "-2",
+				"type": "add"
+			},
+			{
+				"key": "flags.a5e.effects.movement.allDistances",
+				"value": "0.5",
+				"type": "multiply"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": null,
+			"levelType": "none",
+			"levelChanges": {}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

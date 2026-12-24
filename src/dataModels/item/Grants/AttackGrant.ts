@@ -77,8 +77,6 @@ class AttackGrant extends BaseGrant<AttackGrant.Schema> {
 
 	#configComponent = NumericalGrantConfig;
 
-	#type = 'attack';
-
 	static override type = 'attack';
 
 	static override defineSchema(): AttackGrant.Schema {

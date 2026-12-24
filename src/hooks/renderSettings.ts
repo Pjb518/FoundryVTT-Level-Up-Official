@@ -4,10 +4,10 @@ import { PremiumContentListDialog } from '#view/dialogs/initializers/PremiumCont
 export default function renderSettings(_app, html: HTMLElement) {
 	const systemTitle = html.querySelector('.info .system .label') as HTMLElement | null;
 
-	systemTitle!.innerText = 'Level Up: Advanced 5th Edition';
+	systemTitle!.textContent = 'Level Up: Advanced 5th Edition';
 
 	const systemRow = html.querySelector('.info div.system');
-	const systemInfo = systemRow?.cloneNode(false)! as HTMLElement;
+	const systemInfo = systemRow?.cloneNode(false) as HTMLElement;
 
 	systemInfo.classList.remove('system');
 	systemInfo.classList.add('a5e-community-links');
@@ -46,7 +46,7 @@ export default function renderSettings(_app, html: HTMLElement) {
 
 	const header = document.createElement('h4');
 	header.classList.add('divider');
-	header.innerText = 'Level Up: Advanced 5th Edition';
+	header.textContent = 'Level Up: Advanced 5th Edition';
 	a5eSettings.append(header);
 
 	html.querySelector('section.settings')?.after(a5eSettings);

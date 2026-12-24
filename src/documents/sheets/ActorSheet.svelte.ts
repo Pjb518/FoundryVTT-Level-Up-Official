@@ -12,7 +12,7 @@ import ActorSheetComponent from '#view/sheets/ActorSheet.svelte';
 export default class ActorSheet extends SvelteApplicationMixin(
 	foundry.applications.sheets.ActorSheetV2,
 ) {
-	public declare options: any;
+	declare public options: any;
 
 	public tempSettings: any;
 
@@ -267,7 +267,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	async #onDropObject(
 		event: DragEvent,
 		item: Item.OfType<'object'>,
-		data: any,
+		_data: any,
 		context: SheetDropContext,
 	) {
 		if (item.actor && item.actor?.uuid !== this.actor.uuid) {
@@ -315,7 +315,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 	/** Move an object from another actor */
 	protected async moveItemBetweenActors(
-		event: DragEvent,
+		_event: DragEvent,
 		item: Item.OfType<'object'>,
 		recipient: Actor.Implementation,
 		context: SheetDropContext = {},
@@ -628,13 +628,12 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			redirectToRoot: defaultImg ? [defaultImg] : [],
 			callback: async (path: string) => actor.update({ img: path }),
 			position: { top: this.position.top + 40, left: this.position.left + 10 },
-			// @ts-expect-error
 			document: actor,
 		}).browse();
 	}
 
 	/** Open link to document source */
-	static #onSourceLinkClick(this: ActorSheet, event: Event, target) {
+	static #onSourceLinkClick(this: ActorSheet, _event: Event, target) {
 		const url = target.dataset.url;
 		if (!url) return;
 		window.open(url, '_blank')?.focus();

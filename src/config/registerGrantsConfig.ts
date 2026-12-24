@@ -9,7 +9,7 @@ export default function registerGrantsConfig(config: Record<string, any>) {
 		feature: 'A5E.grants.headings.feature',
 		healing: 'A5E.grants.headings.healing',
 		hitPoint: 'A5E.grants.headings.hitPoint',
-    hitDice: 'A5E.grants.headings.hitDice',
+		hitDice: 'A5E.grants.headings.hitDice',
 		item: 'A5E.grants.headings.item',
 		initiative: 'A5E.grants.headings.initiative',
 		maneuver: 'A5E.grants.headings.maneuver',
@@ -70,7 +70,10 @@ export default function registerGrantsConfig(config: Record<string, any>) {
 		},
 		conditionImmunities: {
 			label: 'A5E.traits.headings.conditions.immunities',
-			config: Object.entries(config.conditions),
+			// A getter, because the condition names are only filled in during setup
+			get config() {
+				return Object.entries(config.conditions);
+			},
 			propertyKey: 'system.traits.conditionImmunities',
 		},
 		creatureTypes: {
@@ -105,17 +108,33 @@ export default function registerGrantsConfig(config: Record<string, any>) {
 		},
 	};
 
-	const settingsGrantConfig = {
-		carryCapacityAbility: {
+	const settingsGrantConfig: Record<string, SettingsGrantConfigEntry> = {
+		carryingCapacityAbility: {
 			type: 'radio',
-			label: 'Carry Capacity Ability',
+			label: 'A5E.carryingCapacity.grantLabels.ability',
 			config: config.abilities,
-			default: 'str',
+		},
+		carryingCapacityScoreBonus: {
+			type: 'formula',
+			label: 'A5E.carryingCapacity.grantLabels.scoreBonus',
+		},
+		carryingCapacitySizeSteps: {
+			type: 'number',
+			label: 'A5E.carryingCapacity.grantLabels.sizeSteps',
+		},
+		carryingCapacityMultiplier: {
+			type: 'number',
+			label: 'A5E.carryingCapacity.grantLabels.multiplier',
+			step: 'any',
+		},
+		carryingCapacityBonus: { type: 'formula', label: 'A5E.carryingCapacity.grantLabels.bonus' },
+		carryingCapacityBulkyBonus: {
+			type: 'formula',
+			label: 'A5E.carryingCapacity.grantLabels.bulkyBonus',
 		},
 		criticalHitThresholdSpell: { type: 'number', label: 'Spell Crit Hit Threshold', default: 20 },
 		criticalHitThresholdWeapon: { type: 'number', label: 'Weapon Crit Hit Threshold', default: 20 },
 		deathSaveThreshold: { type: 'number', label: 'Death Save Threshold', default: 10 },
-		doubleCarryCapacity: { type: 'boolean', label: 'Double Carry Capacity', default: false },
 		halflingLuck: { type: 'boolean', label: 'Enable Halfling Luck', default: false },
 		jackOfAllTrades: { type: 'boolean', label: 'Enable Jack of All Trades', default: false },
 		restoreSpellPointsOnShortRest: {
@@ -137,3 +156,14 @@ export default function registerGrantsConfig(config: Record<string, any>) {
 		settingsGrantConfig,
 	};
 }
+
+// ===============================
+// Types
+// ===============================
+type SettingsGrantConfigEntry = {
+	type: 'boolean' | 'formula' | 'number' | 'radio';
+	label: string;
+	config?: Record<string, string>;
+	default?: boolean | number;
+	step?: string;
+};

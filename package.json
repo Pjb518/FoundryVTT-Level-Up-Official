@@ -16,6 +16,8 @@
 		"migrate-module": "node ./build/moduleMigration/migrateModule.mjs",
 		"migrate-packs": "npx tsx ./build/migratePacks.ts",
 		"type-check": "tsc --noEmit",
+		"type-check:new": "node ./build/checkTypes.mjs",
+		"type-check:update": "node ./build/checkTypes.mjs --update",
 		"validation": "node ./build/validation/validatePacks.mjs"
 	},
 	"imports": {
@@ -68,7 +70,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tsconfig/svelte": "^5.0.9",
 		"@types/node": "^26.6.12",
-		"classic-level": "^1.4.1",
+		"classic-level": "^3.0.0",
 		"fvtt-types": "^14.370.0-beta.20261211044445",
 		"glob": "^15.0.5",
 		"jszip": "^3.10.2",
@@ -94,7 +96,7 @@
 		"github:League-of-Foundry-Developers/foundry-vtt-types#0a62d5d4dc84d70a77c7a9c8360e1e2ead5de242": true,
 		"postinstall-postinstall@2.1.0": true,
 		"svelte-preprocess@6.0.5": true,
-		"classic-level@1.4.1": true,
+		"classic-level@3.0.0": true,
 		"@parcel/watcher@2.6.0": true,
 		"esbuild@0.28.2": true
 	}

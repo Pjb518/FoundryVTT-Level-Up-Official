@@ -1,7 +1,7 @@
 import MODES from './effectModes.ts';
 
 // const [sampleValue, modes, effectOpts, componentType, phase] = specialOptions[key];
-export default function modifyBaseOptions(options: Object) {
+export default function modifyBaseOptions(options: Record<string, any>) {
 	// Setup options for boolean values
 	options['system.attributes.inspiration'] = [
 		false,
@@ -216,7 +216,7 @@ export default function modifyBaseOptions(options: Object) {
 	options['flags.a5e.effects.bonuses.attacks'] = [{}, MODES.CUSTOM_ONLY, null, 'ATTACK_BONUS'];
 	options['flags.a5e.effects.bonuses.damage'] = [{}, MODES.CUSTOM_ONLY, null, 'DAMAGE_BONUS'];
 	options['flags.a5e.effects.bonuses.healing'] = [{}, MODES.CUSTOM_ONLY, null, 'HEALING_BONUS'];
-  options['flags.a5e.effects.bonuses.hitDice'] = [{}, MODES.CUSTOM_ONLY, null, 'HIT_DICE_BONUS'];
+	options['flags.a5e.effects.bonuses.hitDice'] = [{}, MODES.CUSTOM_ONLY, null, 'HIT_DICE_BONUS'];
 	options['flags.a5e.effects.bonuses.initiative'] = [
 		{},
 		MODES.CUSTOM_ONLY,
@@ -233,12 +233,13 @@ export default function modifyBaseOptions(options: Object) {
 		'CONDITION_RESISTANCE',
 	];
 
-	options['flags.a5e.carryCapacityAbility'] = [
-		'',
+	options['system.attributes.carryingCapacity.ability'] = [
+		'str',
 		MODES.OVERRIDE_ONLY,
 		Object.entries(CONFIG.A5E.abilities),
 		'RADIO',
 	];
+	options['system.attributes.carryingCapacity.override'] = [0, MODES.OVERRIDE_ONLY];
 
 	// Removes these when data model is fixes
 	delete options['system.attributes.initiative.bonus'];
@@ -259,6 +260,7 @@ export default function modifyBaseOptions(options: Object) {
 	delete options['system.attributes.initiative.bonus'];
 	delete options['system.attributes.ac.baseFormula'];
 	delete options['system.attributes.ac.value'];
+	delete options['system.attributes.carryingCapacity.value'];
 	delete options['system.attributes.keyKnowledge'];
 	delete options['system.attributes.projectName'];
 	delete options['system.attributes.projectTime'];

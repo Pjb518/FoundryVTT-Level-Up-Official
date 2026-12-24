@@ -1,5 +1,5 @@
 <script lang="ts">
-    let { actor, propData = {} } = $props();
+    let { actor } = $props();
 
     const actorData = $derived(actor?.reactive?.system ?? {});
 

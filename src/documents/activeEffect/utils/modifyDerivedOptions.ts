@@ -1,7 +1,7 @@
 import MODES from './effectModes.ts';
 
 // const [sampleValue, modes, effectOpts, componentType, phase] = specialOptions[key];
-export default function modifyDerivedOptions(options: Object) {
+export default function modifyDerivedOptions(options: Record<string, any>) {
 	options['system.attributes.ac.baseFormula'] = ['', MODES.OVERRIDE_ONLY];
 	options['system.attributes.ac.changes.bonuses.value'] = [0, MODES.DEFAULT_MODES];
 	options['system.attributes.ac.value'] = [0, MODES.CONDITIONAL_AND_OVERRIDE];

@@ -45,7 +45,7 @@
 
         <div class="a5e-item-sheet__aside__toggles">
           {#each itemToggles as { label, property }}
-            {let propVal = $derived(foundry.utils.getProperty(itemData, property))}
+            {const propVal = $derived(foundry.utils.getProperty(itemData, property))}
 
             <Pill
               onclick={() =>

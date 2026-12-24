@@ -14,7 +14,7 @@
   const message = messageDocument;
   const { system } = message;
 
-  const { tableName, tableId, resultTitle, img, description } = system;
+  const { tableName, resultTitle, img, description } = system;
   const rolls = prepareRolls(message);
 
   setContext("message", message);

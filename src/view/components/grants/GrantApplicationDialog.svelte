@@ -219,7 +219,6 @@
     actor,
     item,
     cls,
-    charLevel,
     clsLevel,
   }: Props = $props();
 

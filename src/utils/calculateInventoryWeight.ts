@@ -4,25 +4,19 @@ export function calculateInventoryWeight(actor: Actor) {
 	const items = actor.items.map((i) => i);
 
 	const isVehicle = actor.type === 'vehicle';
-	const carryAbility = actor.getFlag('a5e', 'carryCapacityAbility') ?? 'str';
-	const abilityValue = actorData.abilities[carryAbility].value;
 
 	const totalItemWeight = items.reduce((acc, curr) => {
-		let container = null;
-		if (curr.system.containerId) {
-			container = items.find((i) => i.uuid === curr.system.containerId);
-			if (!container) return acc;
-		}
+		// Contained items never count here
+		if (curr.system.containerId) return acc;
 
-		const equipped = [EQUIPPED_STATES.EQUIPPED, EQUIPPED_STATES.CARRIED].includes(
-			curr.system.equippedState,
-		);
+		const { equippedState } = curr.system;
+		const equipped =
+			equippedState === EQUIPPED_STATES.EQUIPPED || equippedState === EQUIPPED_STATES.CARRIED;
 
-		if (!equipped && !container) return acc;
-		if (container) return acc;
+		if (!equipped) return acc;
 
 		const { quantity } = curr.system;
-		const itemWeight = parseFloat(curr.weight || 0, 10) ?? 0;
+		const itemWeight = parseFloat(String(curr.weight || 0)) || 0;
 
 		return acc + (quantity ? itemWeight * quantity : itemWeight);
 	}, 0);
@@ -31,6 +25,11 @@ export function calculateInventoryWeight(actor: Actor) {
 		(acc, curr) => acc + Number(curr),
 		0,
 	);
+
+	const { carryingCapacity } = actor as unknown as Creature;
+	const carryAbility = carryingCapacity?.ability ?? 'str';
+
+	const abilityValue = actorData.abilities?.[carryAbility]?.value ?? 0;
 
 	const excessSupplyWeight = isVehicle
 		? 0

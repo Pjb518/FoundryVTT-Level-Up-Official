@@ -118,7 +118,6 @@
 
   let {
     compendiumType,
-    enableGrouping,
     filterOptions,
     shownDocuments = $bindable(),
     totalDocuments = $bindable(),
@@ -127,7 +126,7 @@
   const packs = [...game.packs.values()];
 
   let visibleDocumentCount = $state(100);
-  let { filters, filterCount } = $derived(
+  let { filters } = $derived(
     constructFilters(filterOptions.selections, compendiumType),
   );
   let documents = $derived(getDocuments());

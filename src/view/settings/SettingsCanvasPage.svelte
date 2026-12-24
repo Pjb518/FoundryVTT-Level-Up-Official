@@ -18,10 +18,10 @@
     );
     let updates: SvelteMap<string, any> = $derived(getContext("updates"));
 
-    let automateMovement = $derived(settings["automateMovement"].value);
-    let visionRules = $derived(settings["automateVisionRules"].value);
+    let automateMovement = $derived(settings.automateMovement.value);
+    let visionRules = $derived(settings.automateVisionRules.value);
     let charOnlyVisionRules = $derived(
-        settings["visionRulesApplyToCharactersOnly"].value,
+        settings.visionRulesApplyToCharactersOnly.value,
     );
 </script>
 

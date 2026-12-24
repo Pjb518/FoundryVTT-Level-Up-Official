@@ -22,10 +22,9 @@
         return tooltip;
     }
 
-    let { actor, propData = {} } = $props();
+    let { actor } = $props();
 
     const actorData = $derived(actor?.system);
-    let actorStore = $derived(actor.reactive.system);
 </script>
 
 {#each Object.entries(actorData.skills ?? {}) as [key, attribute]}

@@ -24,12 +24,10 @@
         abilities,
         classes,
         classes5e,
-        featClasses,
         featTypes,
         followerExperienceTypes,
         followerTypes,
         featureTypes,
-        synergies,
     } = CONFIG.A5E;
 
     const newAbilityList = {

@@ -14,12 +14,6 @@
   let favorPoints = $derived(actorStore.attributes.favorPoints);
   let projectName = $derived(actorStore.attributes.projectName);
 
-  type FooterField = {
-    label: string;
-    name: string;
-    value: number;
-  };
-
   let footerFields = $derived([
     {
       label: "A5E.interactions.footers.keyKnowledge",

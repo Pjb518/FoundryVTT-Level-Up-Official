@@ -1,4 +1,3 @@
-
 export default function getFormattedTimeFromSeconds(seconds: number): string {
 	if (seconds >= 63_072_000) {
 		// two years
@@ -34,7 +33,7 @@ export default function getFormattedTimeFromSeconds(seconds: number): string {
 	}
 	if (seconds >= 6) {
 		// one round
-		return `1 ${_loc('A5E.durations.Round')}`;
+		return `1 ${_loc('A5E.durations.round')}`;
 	}
 	if (seconds >= 2) {
 		// two seconds

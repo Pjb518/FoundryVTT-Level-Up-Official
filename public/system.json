@@ -25,6 +25,13 @@
 	"styles": ["a5e.css"],
 	"packs": [
 		{
+			"name": "a5e-conditions",
+			"label": "A5E Conditions",
+			"path": "packs/conditions.db",
+			"type": "ActiveEffect",
+			"system": "a5e"
+		},
+		{
 			"name": "a5e-monsters",
 			"label": "A5E Monsters",
 			"path": "packs/monsters.db",
@@ -247,6 +254,7 @@
 			"name": "A5E",
 			"sorting": "m",
 			"packs": [
+				"a5e-conditions",
 				"a5e-monsters",
 				"a5e-adventuring-gear",
 				"a5e-maneuvers",
@@ -303,6 +311,11 @@
 	"primaryTokenAttribute": "attributes.hp",
 	"secondaryTokenAttribute": null,
 	"documentTypes": {
+		"ActiveEffect": {
+			"condition": {},
+			"passive": {},
+			"onUse": {}
+		},
 		"Actor": {
 			"character": {},
 			"npc": {},

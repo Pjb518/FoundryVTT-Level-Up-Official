@@ -16,18 +16,18 @@
     let updates: Map<string, any> = getContext("updates");
 
     let deathSaves = $derived(settings["5eStyleDeathSaves"].value);
-    let exhaustion = $derived(settings["replaceFatigueAndStrife"].value);
+    let exhaustion = $derived(settings.replaceFatigueAndStrife.value);
     let expertise = $derived(settings["5eStyleExpertise"].value);
     let jackOfAllTrades = $derived(settings["5eStyleJackOfAllTrades"].value);
-    let hideA5eSkills = $derived(settings["hideA5eSkills"].value);
-    let hideBrokenAndDamaged = $derived(settings["hideBrokenAndDamaged"].value);
-    let hideExpertiseDice = $derived(settings["hideExpertiseDice"].value);
+    let hideA5eSkills = $derived(settings.hideA5eSkills.value);
+    let hideBrokenAndDamaged = $derived(settings.hideBrokenAndDamaged.value);
+    let hideExpertiseDice = $derived(settings.hideExpertiseDice.value);
     let hideSkillCriticalPrompt = $derived(
-        settings["hideSkillCriticalPrompt"].value,
+        settings.hideSkillCriticalPrompt.value,
     );
-    let hideSkillSpecialties = $derived(settings["hideSkillSpecialties"].value);
-    let simpleInitiative = $derived(settings["simpleInitiative"].value);
-    let simpleRests = $derived(settings["simpleRests"].value);
+    let hideSkillSpecialties = $derived(settings.hideSkillSpecialties.value);
+    let simpleInitiative = $derived(settings.simpleInitiative.value);
+    let simpleRests = $derived(settings.simpleRests.value);
 </script>
 
 <Section

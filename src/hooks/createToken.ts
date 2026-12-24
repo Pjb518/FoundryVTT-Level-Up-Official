@@ -20,10 +20,7 @@ async function rollTokenHitDie(token, userID) {
 
 	const hpRoll = new Roll(hitPointFormula);
 	if (!game.settings.get('a5e', 'hideRandomizedHPRolls')) {
-		await hpRoll.toMessage(
-			{ flavor: `Rolling hit points for ${token.name}.` },
-			{ rollMode: 'gm' },
-		);
+		await hpRoll.toMessage({ flavor: `Rolling hit points for ${token.name}.` }, { rollMode: 'gm' });
 	} else await hpRoll.evaluate();
 
 	// Update token with new information
@@ -35,6 +32,6 @@ async function rollTokenHitDie(token, userID) {
 	});
 }
 
-export default async function createToken(token, options, userId) {
+export default async function createToken(token, _options, userId) {
 	rollTokenHitDie(token, userId);
 }

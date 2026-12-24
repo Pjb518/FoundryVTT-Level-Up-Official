@@ -9,7 +9,6 @@
   import PartyAttributesPage from "./pages/party/PartyAttributesPage.svelte";
   import PartyCorePage from "./pages/party/PartyCorePage.svelte";
   import PartyInventoryPage from "./pages/party/PartyInventoryPage.svelte";
-  import PartyResourcesPage from "./pages/party/PartyResourcesPage.svelte";
 
   type Props = {
     party: Actor.OfType<"party">;

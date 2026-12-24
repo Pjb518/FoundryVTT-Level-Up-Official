@@ -1,12 +1,10 @@
 <script lang="ts">
-  import { RollPreparationManager } from "#managers/RollPreparationManager.ts";
   import type { RollStateManager } from "#managers/RollStateManager.ts";
 
   import { getDamageRollLabel } from "#utils/summaries/getDamageLabel.ts";
 
   import CheckboxGroup from "#view/snippets/CheckboxGroup.svelte";
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
-  import type { RollHandlerReturnType } from "../../../apps/dataPreparationHelpers/itemActivationRolls/prepareRolls.ts";
 
   type Props = {
     selectedRolls: string[];

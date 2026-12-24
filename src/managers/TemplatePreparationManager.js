@@ -47,7 +47,7 @@ export default class TemplatePreparationManager {
 
 		try {
 			for (let i = 0; i < quantity; i += 1) {
-				const templateDocument = this.#createTemplateDocument(scaledArea);
+				this.#createTemplateDocument(scaledArea);
 
 				// const template = new ItemMeasuredTemplate(templateDocument);
 				const template = null;
@@ -72,7 +72,7 @@ export default class TemplatePreparationManager {
 					Hooks.callAll('a5e.measuredTemplatePlaced', this.#item, templateData, game.user.id);
 				}
 			}
-		} catch (err) {
+		} catch {
 			// Empty Block
 			// console.error(err);
 		} finally {

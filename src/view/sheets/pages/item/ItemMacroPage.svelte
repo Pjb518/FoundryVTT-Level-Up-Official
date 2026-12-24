@@ -1,7 +1,6 @@
 <script lang="ts">
     import { getContext } from "svelte";
 
-    import Section from "#view/snippets/Section.svelte";
     import CodeEditor from "#view/components/CodeEditor.svelte";
 
     let item: any = getContext("item");

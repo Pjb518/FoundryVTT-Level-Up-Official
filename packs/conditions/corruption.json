@@ -1,0 +1,72 @@
+{
+	"_id": "corruption000000",
+	"name": "Corruption",
+	"img": "systems/a5e/assets/icons/corruption.svg",
+	"type": "condition",
+	"description": "",
+	"statuses": [
+		"corruption"
+	],
+	"system": {
+		"changes": [],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		},
+		"level": {
+			"value": 1,
+			"max": 7,
+			"levelType": "additive",
+			"levelChanges": {
+				"2": [
+					{
+						"key": "system.abilities.str.check.bonus",
+						"value": -2,
+						"type": "add"
+					}
+				],
+				"4": [
+					{
+						"key": "flags.a5e.effects.rollMode.abilitySave.con",
+						"value": -1,
+						"type": "override"
+					}
+				],
+				"5": [
+					{
+						"key": "flags.a5e.effects.rollMode.abilitySave.wis",
+						"value": -1,
+						"type": "override"
+					}
+				],
+				"6": [
+					{
+						"key": "system.abilities.cha.value",
+						"value": -2,
+						"type": "add"
+					},
+					{
+						"key": "system.traits.damageImmunities",
+						"value": "poison",
+						"type": "add"
+					},
+					{
+						"key": "system.traits.damageImmunities",
+						"value": "necrotic",
+						"type": "add"
+					}
+				],
+				"7": [
+					{
+						"key": "system.traits.alignment.0",
+						"value": "evil",
+						"type": "add"
+					}
+				]
+			}
+		}
+	},
+	"flags": {},
+	"folder": null
+}

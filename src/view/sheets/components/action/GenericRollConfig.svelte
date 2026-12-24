@@ -11,11 +11,6 @@
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import RollScalingDialog from "#view/dialogs/action/RollScalingDialog.svelte";
   import Section from "#view/snippets/Section.svelte";
-  import type { GenericRollData } from "../../../../dataModels/item/actions/ActionRollsDataModel.ts";
-
-  type Props = Omit<RollProps, "roll"> & {
-    roll: GenericRollData;
-  };
 
   function configureScaling() {
     let dialog = item.dialogs.rollScaling[rollId];
