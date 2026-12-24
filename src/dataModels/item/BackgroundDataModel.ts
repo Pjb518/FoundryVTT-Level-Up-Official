@@ -3,8 +3,6 @@ import { createInitialGrant } from '#utils/createInitialGrant.ts';
 import { A5EBaseItemData } from './base.ts';
 import { GrantsField } from './Grants/GrantsField.ts';
 
-import fields = foundry.data.fields;
-
 const schema = {
 	grants: new GrantsField({
 		nullable: false,
