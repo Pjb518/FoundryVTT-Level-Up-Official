@@ -1,10 +1,10 @@
 /**
  * Fail only on type errors missing from the baselines.
+ *
  * Checks .ts with tsc and .svelte with svelte-check (content mapper, TypeScript 7.1+).
  * Pass --update to rewrite the baselines.
  */
-import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { compareToBaseline, runTool, writeBaseline } from './lib/baseline.mjs';
 
 const CHECKS = [
 	{
@@ -25,11 +25,10 @@ for (const check of CHECKS) {
 	const current = check.run();
 
 	if (update) {
-		const keys = current.map(({ key }) => key).sort();
-		writeFileSync(check.baseline, `${keys.join('\n')}\n`);
-		console.log(`${check.name} baseline written with ${keys.length} errors`);
+		writeBaseline(check.baseline, current);
+		console.log(`${check.name} baseline written with ${current.length} errors`);
 	} else {
-		compareToBaseline(check, current);
+		report(check, current);
 	}
 }
 
@@ -37,44 +36,32 @@ for (const check of CHECKS) {
 // Helpers
 // -------------------------
 
-function compareToBaseline({ name, baseline }, errors) {
-	const remaining = countKeys(readFileSync(baseline, 'utf8').split('\n').filter(Boolean));
-	const exceeded = new Set();
+function report({ name, baseline }, errors) {
+	const { added, gone } = compareToBaseline(baseline, errors);
+	if (gone) console.log(`${gone} ${name} baseline errors are gone, run npm run type-check:update`);
 
-	for (const { key } of errors) {
-		if (remaining.get(key)) remaining.set(key, remaining.get(key) - 1);
-		else exceeded.add(key);
-	}
-
-	const fixed = [...remaining.values()].reduce((total, count) => total + count, 0);
-	if (fixed)
-		console.log(`${fixed} ${name} baseline errors are gone, run npm run type-check:update`);
-
-	if (!exceeded.size) {
+	if (!added.length) {
 		console.log(`No new ${name} type errors`);
 		return;
 	}
 
-	// Identical errors can't be told apart, so list every occurrence
 	console.error(`New ${name} type errors (identical older ones are listed too):`);
-	for (const { key, line } of errors) if (exceeded.has(key)) console.error(line);
+	for (const { line } of added) console.error(line);
 	process.exitCode = 1;
 }
 
-function countKeys(keys) {
-	const counts = new Map();
-	for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
-	return counts;
-}
-
 function runTypeCheck() {
-	const { status, stdout, error } = spawnSync(
-		'npx',
-		['tsc', '--noEmit', '--pretty', 'false', '--incremental', 'false', '--runExternalCode'],
-		{ encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, shell: process.platform === 'win32' },
-	);
+	const { status, stdout, error } = runTool([
+		'tsc',
+		'--noEmit',
+		'--pretty',
+		'false',
+		'--incremental',
+		'false',
+		'--runExternalCode',
+	]);
 
-	// tsc also checks .svelte through the content mapper, svelte-check owns those
+	// Drops .svelte errors, which tsc reports through the content mapper but svelte-check owns
 	const errors = (stdout ?? '')
 		.split(/\r?\n/)
 		.filter((line) => /(^|: )error TS\d+:/.test(line) && !/\.svelte\(\d+,\d+\)/.test(line))
@@ -89,13 +76,15 @@ function runTypeCheck() {
 
 /** Keeps only .svelte errors: svelte-check also reports .ts files, which tsc already covers */
 function runSvelteCheck() {
-	const { stdout, error } = spawnSync(
-		'npx',
-		['svelte-check', '--tsconfig', './tsconfig.json', '--output', 'machine'],
-		{ encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, shell: process.platform === 'win32' },
-	);
+	const { stdout, error } = runTool([
+		'svelte-check',
+		'--tsconfig',
+		'./tsconfig.json',
+		'--output',
+		'machine',
+	]);
 
-	// svelte-check exits non-zero whenever it finds errors, so only a missing COMPLETED line means it did not run
+	// Treats only a missing COMPLETED line as a failed run, since any type error exits non-zero
 	const output = stdout ?? '';
 	if (error || !/ COMPLETED /.test(output)) {
 		throw new Error(`Svelte check did not run: ${error?.message ?? output}`);
@@ -116,7 +105,7 @@ function runSvelteCheck() {
 	return errors;
 }
 
-/** Drop line numbers and the checkout path so keys survive edits and CI */
+/** Drops line numbers and the checkout path so keys survive edits and CI */
 function toKey(line) {
 	return relativeToRoot(line.replace(/\(\d+,\d+\)/, ''));
 }
