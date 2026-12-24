@@ -271,6 +271,7 @@
       .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase())),
   );
 
+  // oxlint-disable eqeqeq -- Max may be stored as a string
   let rechargeState = $derived(
     actionId
       ? // biome-ignore lint/suspicious/noDoubleEquals: Max may be stored as a string
@@ -278,6 +279,7 @@
       : // biome-ignore lint/suspicious/noDoubleEquals: Max may be stored as a string
         item.reactive.system?.uses?.max == item.reactive.system?.uses?.value,
   );
+  // oxlint-enable eqeqeq
 
   let activationCost = $derived(getActivationCost());
   let activationCostLabel = $derived(getActivationCostLabel(activationCost));

@@ -115,7 +115,7 @@ export function setProperty(object, key, value) {
 		const parts = key.split('.');
 		key = parts.pop();
 		target = parts.reduce((o, i) => {
-			// biome-ignore lint/suspicious/noPrototypeBuiltins: <explanation>
+			// oxlint-disable-next-line no-prototype-builtins
 			if (!o.hasOwnProperty(i)) o[i] = {};
 			return o[i];
 		}, object);
@@ -317,7 +317,7 @@ export function mergeObject(
 	// Iterate over the other object
 	for (const k of Object.keys(other)) {
 		const v = other[k];
-		// biome-ignore lint/suspicious/noPrototypeBuiltins: <explanation>
+		// oxlint-disable-next-line no-prototype-builtins
 		if (original.hasOwnProperty(k)) _mergeUpdate(original, k, v, options, _d + 1);
 		else _mergeInsert(original, k, v, options, _d + 1);
 	}

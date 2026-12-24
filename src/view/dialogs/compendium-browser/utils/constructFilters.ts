@@ -294,11 +294,11 @@ function rangeFilter(key, { min, max }) {
 
 function valueFilter(key, value, mode) {
 	if (mode) {
-		// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, document values may be numbers
+		// oxlint-disable-next-line eqeqeq -- Filter values are strings, document values may be numbers
 		return (doc) => foundry.utils.getProperty(doc, key) == value;
 	}
 
-	// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, document values may be numbers
+	// oxlint-disable-next-line eqeqeq -- Filter values are strings, document values may be numbers
 	return (doc) => foundry.utils.getProperty(doc, key) != value;
 }
 

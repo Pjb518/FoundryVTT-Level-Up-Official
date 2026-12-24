@@ -126,7 +126,7 @@ class Predicate extends Array<Statement> {
 /** --------------------------------------*/
 
 /** Validates a provided statement */
-// biome-ignore lint/complexity/noStaticOnlyClass: <>
+// oxlint-disable-next-line typescript/no-extraneous-class
 class StatementValidator {
 	/** Checks if the provided statement is a valid statement */
 	static isStatement(statement: unknown): statement is Statement {

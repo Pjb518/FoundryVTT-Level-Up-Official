@@ -21,11 +21,11 @@ function booleanFilter(key, type = 'inclusive') {
  */
 function valueBasedFilter(key, value, type = 'inclusive') {
 	if (type === 'exclusive') {
-		// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, item values may be numbers
+		// oxlint-disable-next-line eqeqeq -- Filter values are strings, item values may be numbers
 		return (item) => foundry.utils.getProperty(item, key) != value;
 	}
 
-	// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, item values may be numbers
+	// oxlint-disable-next-line eqeqeq -- Filter values are strings, item values may be numbers
 	return (item) => foundry.utils.getProperty(item, key) == value;
 }
 
@@ -35,11 +35,11 @@ function actionBasedFilter(_key, value, type = 'inclusive') {
 		if (!actionKeys) return false;
 
 		if (type === 'exclusive') {
-			// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, item values may be numbers
+			// oxlint-disable-next-line eqeqeq -- Filter values are strings, item values may be numbers
 			return actionKeys.some((actionValue) => value != actionValue);
 		}
 
-		// biome-ignore lint/suspicious/noDoubleEquals: Filter values are strings, item values may be numbers
+		// oxlint-disable-next-line eqeqeq -- Filter values are strings, item values may be numbers
 		return actionKeys.some((actionValue) => value == actionValue);
 	};
 

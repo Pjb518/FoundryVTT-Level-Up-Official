@@ -1,4 +1,4 @@
-// biome-ignore lint/complexity/noStaticOnlyClass: <Groups trigger dispatch like other managers>
+// oxlint-disable-next-line typescript/no-extraneous-class -- Groups trigger dispatch like other managers
 class EffectTriggerManager {
 	static #running = new Set<string>();
 

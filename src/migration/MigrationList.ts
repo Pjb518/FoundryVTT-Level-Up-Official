@@ -2,7 +2,7 @@ import type { MigrationBase } from './MigrationBase.ts';
 import * as Migrations from './migrations/index.ts';
 import { MigrationRunnerFoundry } from './runner/foundryRunner.ts';
 
-// biome-ignore lint/complexity/noStaticOnlyClass: Groups the migration list with its accessors
+// oxlint-disable-next-line typescript/no-extraneous-class -- Groups the migration list with its accessors
 class MigrationList {
 	static #list: { new (): MigrationBase; version: number }[] = Object.values(Migrations);
 

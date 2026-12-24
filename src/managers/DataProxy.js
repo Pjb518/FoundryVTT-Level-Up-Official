@@ -1,6 +1,6 @@
 export default class DataProxy {
 	constructor(data) {
-		// biome-ignore lint/correctness/noConstructorReturn: Callers construct this to get the proxy
+		// oxlint-disable-next-line no-constructor-return -- Callers construct this to get the proxy
 		return new Proxy(this, {
 			get(target, prop, receiver) {
 				if (prop in target) {
