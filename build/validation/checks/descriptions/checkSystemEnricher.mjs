@@ -33,6 +33,8 @@ export function checkSystemEnricher(name, text, start, context, report) {
 		abilities: [...context.abilityKeys],
 		skills: [...context.skillKeys],
 		conditions: context.conditionIds,
+		damageTypes: [...context.damageTypeKeys],
+		healingTypes: [...context.healingTypeKeys],
 	};
 	const result = parsers[name.toLowerCase()]({ parts: splitParts(argString), label }, known);
 	if (result.error) report('error', 'enricher-invalid', `@${name}: ${result.error}`, start, end);

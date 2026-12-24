@@ -30,6 +30,8 @@ export async function createValidationContext({
 		featureTypeKeys: readConfigKeys('featureTypes'),
 		abilityKeys: readConfigKeys('abilities'),
 		skillKeys: readConfigKeys('skills'),
+		damageTypeKeys: readConfigKeys('damageTypes'),
+		healingTypeKeys: readConfigKeys('healingTypes'),
 		conditionIds: collectConditionIds(documentsByPack),
 		stats: { filesScanned: 0, enrichersChecked: 0, formulasChecked: 0 },
 		suppressedCounts: { SKIP_DND5E: 0 },

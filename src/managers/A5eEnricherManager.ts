@@ -104,6 +104,8 @@ interface KnownValues {
 	abilities: string[];
 	skills: string[];
 	conditions: string[];
+	damageTypes: string[];
+	healingTypes: string[];
 }
 
 interface Owner {

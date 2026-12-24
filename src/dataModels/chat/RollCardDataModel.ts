@@ -8,7 +8,7 @@ const rollCardSchema = () => ({
 		required: true,
 		nullable: false,
 		initial: 'abilityCheck',
-		choices: ['abilityCheck', 'hitDice', 'initiative', 'savingThrow', 'skillCheck'],
+		choices: ['abilityCheck', 'damage', 'hitDice', 'initiative', 'savingThrow', 'skillCheck'],
 	}),
 });
 

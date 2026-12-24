@@ -117,6 +117,34 @@ const SKILL_NAMES: Record<string, string> = {
 };
 
 /**
+ * Checks the shape of a formula without Foundry, so that pack validation can too.
+ */
+function isFormula(formula: string): boolean {
+	const tokens = formula.match(/@?[\w.<>=!]+|\S/g) ?? [];
+	let depth = 0;
+	let needsOperand = true;
+
+	for (const [index, token] of tokens.entries()) {
+		if (needsOperand) {
+			if (token === '(') depth += 1;
+			// Skips the name of a function such as `floor(`
+			else if (/^[a-z]+$/i.test(token) && tokens[index + 1] === '(') continue;
+			else if (OPERAND.test(token)) needsOperand = false;
+			else if (token !== '+' && token !== '-') return false;
+		} else if (token === ')') {
+			depth -= 1;
+			if (depth < 0) return false;
+		} else if (/^[+\-*/%]$/.test(token) || (token === ',' && depth > 0)) {
+			needsOperand = true;
+		}
+		// Allows dice after parentheses, as in `(@prof)d6`
+		else if (!(tokens[index - 1] === ')' && /^d\d/.test(token))) return false;
+	}
+
+	return depth === 0 && !needsOperand;
+}
+
+/**
  * Collects the roll options shared by checks and saves.
  */
 function readRollArguments({ options, flags }: Parameters): ParseResult<Record<string, string>> {
@@ -214,34 +242,6 @@ function formatBrowserParameters({
 
 function escapeValue(value: string): string {
 	return value.replace(/[\\|[\],!]/g, '\\$&');
-}
-
-/**
- * Checks the shape of a formula without Foundry, so that pack validation can too.
- */
-function isFormula(formula: string): boolean {
-	const tokens = formula.match(/@?[\w.<>=!]+|\S/g) ?? [];
-	let depth = 0;
-	let needsOperand = true;
-
-	for (const [index, token] of tokens.entries()) {
-		if (needsOperand) {
-			if (token === '(') depth += 1;
-			// Skips the name of a function such as `floor(`
-			else if (/^[a-z]+$/i.test(token) && tokens[index + 1] === '(') continue;
-			else if (OPERAND.test(token)) needsOperand = false;
-			else if (token !== '+' && token !== '-') return false;
-		} else if (token === ')') {
-			depth -= 1;
-			if (depth < 0) return false;
-		} else if (/^[+\-*/%]$/.test(token) || (token === ',' && depth > 0)) {
-			needsOperand = true;
-		}
-		// Allows dice after parentheses, as in `(@prof)d6`
-		else if (!(tokens[index - 1] === ')' && /^d\d/.test(token))) return false;
-	}
-
-	return depth === 0 && !needsOperand;
 }
 
 // Matches a roll data path, a number, or dice with their modifiers
@@ -351,6 +351,7 @@ export {
 	formatBrowserParameters,
 	getEnricherPattern,
 	getOldEnricherPattern,
+	isFormula,
 	ROLL_FLAGS,
 	ROLL_OPTIONS,
 	readParameters,

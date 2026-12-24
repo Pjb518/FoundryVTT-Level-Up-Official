@@ -25,6 +25,16 @@ function createInvalidEnricher(hint: string) {
 }
 
 /**
+ * Creates the element of a link that rolls, with the die icon before its label.
+ */
+function createRollElement(label: string, args: Record<string, string | undefined>) {
+	const span = createEnricherElement('roll', args);
+	span.innerHTML = `<i class="icon fa-solid fa-dice-d20"></i>${foundry.utils.escapeHTML(label)}`;
+
+	return span;
+}
+
+/**
  * Creates a link that rolls.
  *
  * Its DC is computed here, but only shown per viewer by `showDC`.
@@ -37,12 +47,11 @@ async function createRollEnricher(
 	const { dc: written, ...rest } = args;
 	const dc = written ? await computeDC(written, getOwner(options)) : null;
 
-	const span = createEnricherElement('roll', {
+	const span = createRollElement(label, {
 		...rest,
 		dc: dc === null ? undefined : String(dc),
 		documentUuid: (options?.relativeTo as any)?.uuid,
 	});
-	span.innerHTML = `<i class="icon fa-solid fa-dice-d20"></i>${foundry.utils.escapeHTML(label)}`;
 
 	// Names a DC that has no owner to give it a number
 	if (dc === null && Object.hasOwn(DC_NAMES, written ?? '')) {
@@ -119,10 +128,20 @@ async function getEnricherOwner(link: HTMLElement): Promise<Owner> {
 
 /**
  * Lists the actors a clicked link applies to, and reports when there are none.
+ */
+function getRollers(link: HTMLElement, canSheetActorRoll?: (actor: any) => boolean): Creature[] {
+	const rollers = findRollers(link, canSheetActorRoll);
+	if (!rollers.length) ui.notifications?.error(_loc('A5E.enrichers.noRoller'));
+
+	return rollers;
+}
+
+/**
+ * Lists the actors a clicked link applies to, for links that can work without one.
  *
  * Pass `canSheetActorRoll` for enrichers that are about the actor whose sheet they are on.
  */
-function getRollers(link: HTMLElement, canSheetActorRoll?: (actor: any) => boolean): Creature[] {
+function findRollers(link: HTMLElement, canSheetActorRoll?: (actor: any) => boolean): Creature[] {
 	if (canSheetActorRoll) {
 		const { actor } = getSheetOwner(link);
 		if (actor?.isOwner && canSheetActorRoll(actor)) return [actor];
@@ -132,10 +151,7 @@ function getRollers(link: HTMLElement, canSheetActorRoll?: (actor: any) => boole
 	if (selected.length) return selected;
 
 	const character = game.user?.character as unknown as Creature | null | undefined;
-	if (character) return [character];
-
-	ui.notifications?.error(_loc('A5E.enrichers.noRoller'));
-	return [];
+	return character ? [character] : [];
 }
 
 /**
@@ -198,6 +214,12 @@ function getKnownValues(): KnownValues {
 		},
 		get conditions() {
 			return [...game.a5e.ConditionManager.conditions.keys()];
+		},
+		get damageTypes() {
+			return Object.keys(CONFIG.A5E.damageTypes);
+		},
+		get healingTypes() {
+			return Object.keys(CONFIG.A5E.healingTypes);
 		},
 	};
 }
@@ -315,7 +337,9 @@ export {
 	activateEnricher,
 	createEnricherElement,
 	createInvalidEnricher,
+	createRollElement,
 	createRollEnricher,
+	findRollers,
 	getEnricherOwner,
 	getKnownValues,
 	getOwner,
