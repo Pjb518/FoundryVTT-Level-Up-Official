@@ -157,4 +157,5 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 	}
 }
 
+export type { MigrationFailure };
 export { MigrationRunnerCompendium };
