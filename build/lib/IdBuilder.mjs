@@ -28,7 +28,7 @@ export default class IdBuilder {
 	/**
 	 * Sets the saved or a new _id on each document without one, and records every id.
 	 * The ids are written to the sources by Pack when it cleans them.
-	 * @param {Array<{ data: Map<string, any> }>} packs parsed packs
+	 * @param {Array<{ files: Map<string, { json: any }> }>} packs parsed packs
 	 */
 	assignIds(packs) {
 		const dirName = fileURLToPath(new URL('.', import.meta.url));
@@ -38,7 +38,7 @@ export default class IdBuilder {
 		const savedIdData = JSON.parse(fs.readFileSync(savedIdsPath, { encoding: 'utf-8' }).toString());
 
 		for (const pack of packs) {
-			for (const [file, jsonData] of pack.data) {
+			for (const [file, { json: jsonData }] of pack.files) {
 				const originalId = jsonData._id;
 
 				const docType = IdBuilder.documentType(jsonData);
@@ -69,11 +69,6 @@ export default class IdBuilder {
 				} else {
 					this.ids[docType].add(originalId);
 				}
-
-				// This is for creating the ids file
-				// const idPath = IdBuilder.getIdKey(path.relative(dataPath, file));
-				// setProperty(savedIdData, idPath, jsonData._id);
-				// this.generatedIds += 1;
 			}
 		}
 
