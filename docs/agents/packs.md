@@ -13,7 +13,7 @@
 `npm run type-check:new` is the PR check. It runs two checks and fails only on errors missing from their baselines:
 
 - `.ts` files, with `tsc` against `build/typeErrorBaseline.txt`.
-- `.svelte` files, with `svelte-check` against `build/svelteErrorBaseline.txt`. `tsconfig.json` sets `contentMappers` (`@sveltejs/ts-content-mapper`), so TypeScript 7.1 can read Svelte files. That is why `tsc` needs `--runExternalCode`.
+- `.svelte` files, with `svelte-check` against `build/svelteErrorBaseline.txt`. `tsconfig.json` sets `contentMappers` (`@sveltejs/ts-content-mapper`), so TypeScript 7.1 can read Svelte files. That is why `tsc` needs `--runExternalCode`. `svelte-check` does the `.svelte` check, the checker the Svelte project ships; `tsc` also reports `.svelte` errors through the mapper, and the check drops them so each file type has one checker and one baseline.
 
 `npm run type-check` runs `tsc` alone and prints every error, `.svelte` included, with no baseline.
 
