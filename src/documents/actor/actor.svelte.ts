@@ -2226,8 +2226,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			data.item = item.getRollData();
 		}
 
-		// oxlint-disable-next-line typescript/prefer-optional-chain -- Biome allows this null guard
-		if (item && item.type === 'spell') {
+		if (item?.type === 'spell') {
 			const spellBook = this.spellBooks?.get(item.system.spellBook!);
 			if (spellBook) {
 				data.spell = { mod: spellBook.stats.mod };

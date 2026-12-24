@@ -74,8 +74,7 @@ class RollStateManager {
 			const additional = this.#prepareAmmunitionData(consumers.ammunition);
 			//
 			// Add if type is bonus
-			// oxlint-disable-next-line typescript/prefer-optional-chain -- Biome allows this null guard
-			if (additional !== null && additional.type === 'bonus') {
+			if (additional?.type === 'bonus') {
 				// Merge prompts
 				Object.entries(additional.prompts).forEach(([type, p]) => {
 					prompts[type] ??= [];
@@ -96,8 +95,7 @@ class RollStateManager {
 				defaultEffects.push(...additional.defaultEffects);
 
 				// Override rolls and prompts if ammo is of type override
-				// oxlint-disable-next-line typescript/prefer-optional-chain -- Biome allows this null guard
-			} else if (additional !== null && additional.type === 'override') {
+			} else if (additional?.type === 'override') {
 				prompts = additional.prompts;
 				defaultPrompts = additional.defaultPrompts;
 
