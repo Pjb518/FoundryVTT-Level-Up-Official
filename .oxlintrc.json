@@ -1,0 +1,137 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": [
+		"typescript",
+		"unicorn",
+		"oxc"
+	],
+	"categories": {
+		"correctness": "off"
+	},
+	"rules": {
+		"eqeqeq": [
+			"error",
+			"always",
+			{
+				"null": "ignore"
+			}
+		],
+		"prefer-const": [
+			"error",
+			{
+				"destructuring": "all"
+			}
+		],
+		"no-case-declarations": "error",
+		"no-useless-constructor": "error",
+		"no-unused-vars": [
+			"error",
+			{
+				"args": "after-used",
+				"caughtErrors": "none",
+				"argsIgnorePattern": "^_",
+				"varsIgnorePattern": "^_",
+				"ignoreRestSiblings": true
+			}
+		],
+		"no-unreachable": "error",
+		"no-constant-condition": "error",
+		"no-fallthrough": "error",
+		"no-debugger": "error",
+		"no-compare-neg-zero": "error",
+		"no-dupe-keys": "error",
+		"no-duplicate-case": "error",
+		"no-prototype-builtins": "error",
+		"no-self-assign": "error",
+		"no-unsafe-finally": "error",
+		"no-async-promise-executor": "error",
+		"no-sparse-arrays": "error",
+		"no-shadow-restricted-names": "error",
+		"no-constructor-return": "error",
+		"no-useless-catch": "error",
+		"no-extra-boolean-cast": "error",
+		"no-sequences": "error",
+		"no-unneeded-ternary": "error",
+		"no-empty-pattern": "error",
+		"no-control-regex": "error",
+		"no-useless-escape": "error",
+		"no-eval": "error",
+		"no-restricted-globals": [
+			"error",
+			"isNaN",
+			"isFinite"
+		],
+		"use-isnan": "error",
+		"valid-typeof": "error",
+		"require-yield": "error",
+		"array-callback-return": [
+			"error",
+			{
+				"allowImplicit": true,
+				"checkForEach": false
+			}
+		],
+		"unicorn/no-thenable": "error",
+		"unicorn/no-useless-switch-case": "error",
+		"unicorn/prefer-array-flat-map": "error",
+		"oxc/no-accumulating-spread": "error",
+		"typescript/no-empty-interface": [
+			"error",
+			{
+				"allowSingleExtends": true
+			}
+		],
+		"typescript/ban-types": "error",
+		"typescript/no-extraneous-class": [
+			"error",
+			{
+				"allowConstructorOnly": true,
+				"allowEmpty": true
+			}
+		],
+		"typescript/no-invalid-void-type": "error",
+		"typescript/prefer-optional-chain": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-floating-promises": [
+			"error",
+			{
+				"allowForKnownSafeCalls": [
+					{
+						"from": "package",
+						"package": "fvtt-types",
+						"name": [
+							"render",
+							"close",
+							"maximize"
+						]
+					}
+				]
+			}
+		],
+		"typescript/no-misused-promises": "error"
+	},
+	"overrides": [
+		{
+			"files": [
+				"**/*.svelte"
+			],
+			"rules": {
+				"prefer-const": "off",
+				"no-sequences": "off",
+				"typescript/consistent-type-imports": "off"
+			}
+		},
+		{
+			"files": [
+				"**/*.svelte.ts",
+				"**/*.svelte.js"
+			],
+			"rules": {
+				"prefer-const": "off"
+			}
+		}
+	],
+	"ignorePatterns": [
+		"src/a5e.js"
+	]
+}
