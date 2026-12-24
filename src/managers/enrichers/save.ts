@@ -1,21 +1,23 @@
-import type { EnricherDefinition } from '../A5eEnricherManager.ts';
-import { parseArguments } from './syntax.ts';
+import type {
+	EnricherDefinition,
+	EnricherText,
+	KnownValues,
+	ParseResult,
+} from '../A5eEnricherManager.ts';
+import {
+	ABILITY_NAMES,
+	ROLL_FLAGS,
+	ROLL_OPTIONS,
+	readParameters,
+	readRollArguments,
+	resolveName,
+} from './syntax.ts';
 import { createRollEnricher, getRollers, getRollOptions } from './utils.ts';
 
 const save: EnricherDefinition<Record<string, string>> = {
 	name: 'save',
 
-	parse(argString) {
-		const args = parseArguments(argString);
-		const { type, ability } = args;
-
-		if (!type && !ability) return { error: 'No type or ability provided.' };
-		if (type && !SAVE_TYPES.includes(type)) return { error: `Invalid save type ${type}.` };
-		if (!type && !(ability in CONFIG.A5E.abilities))
-			return { error: `Invalid ability: ${ability}.` };
-
-		return { args };
-	},
+	parse: parseSave,
 
 	render(args, options) {
 		const { type, ability } = args;
@@ -47,12 +49,38 @@ const save: EnricherDefinition<Record<string, string>> = {
 // Helpers
 // ----------------------------------------------
 
+function parseSave(
+	{ parts, label }: EnricherText,
+	known: KnownValues,
+): ParseResult<Record<string, string>> {
+	const parameters = readParameters(parts, ROLL_FLAGS, ROLL_OPTIONS);
+	if ('error' in parameters) return parameters;
+
+	const result = readRollArguments(parameters.args);
+	if ('error' in result) return result;
+
+	const { args } = result;
+	const { first } = parameters.args;
+	if (!first) return { error: 'No type or ability provided.' };
+
+	const type = resolveName(first, SAVE_TYPES);
+	const ability = resolveName(first, known.abilities, ABILITY_NAMES);
+
+	if (type) args.type = type;
+	else if (ability) args.ability = ability;
+	else return { error: `Invalid save: ${first}.` };
+
+	if (label) args.label = label;
+
+	return { args };
+}
+
+const SAVE_TYPES = ['death', 'concentration'];
+
 function canRollSaveType(actor: any, type: string) {
 	if (type === 'death') return Boolean(actor.system.attributes?.death);
 	return Boolean(actor.system.abilities?.con);
 }
-
-const SAVE_TYPES = ['death', 'concentration'];
 
 // ----------------------------------------------
 // Exports

@@ -1,21 +1,25 @@
-import type { EnricherDefinition } from '../A5eEnricherManager.ts';
-import { parseArguments } from './syntax.ts';
+import type {
+	EnricherDefinition,
+	EnricherText,
+	KnownValues,
+	ParseResult,
+} from '../A5eEnricherManager.ts';
+import {
+	ABILITY_NAMES,
+	ROLL_FLAGS,
+	ROLL_OPTIONS,
+	readParameters,
+	readRollArguments,
+	resolveName,
+	SKILL_NAMES,
+	unescapeValue,
+} from './syntax.ts';
 import { createRollEnricher, getRollers, getRollOptions } from './utils.ts';
 
 const check: EnricherDefinition<Record<string, string>> = {
 	name: 'check',
 
-	parse(argString) {
-		const args = parseArguments(argString);
-		const { ability, skill } = args;
-
-		if (!skill && !ability) return { error: 'No ability or skill provided.' };
-		if (ability && !(ability in CONFIG.A5E.abilities))
-			return { error: `Invalid ability: ${ability}.` };
-		if (skill && !(skill in CONFIG.A5E.skills)) return { error: `Invalid skill: ${skill}.` };
-
-		return { args };
-	},
+	parse: parseCheck,
 
 	render(args, options) {
 		const { ability, skill } = args;
@@ -44,6 +48,44 @@ const check: EnricherDefinition<Record<string, string>> = {
 		}
 	},
 };
+
+// ----------------------------------------------
+// Helpers
+// ----------------------------------------------
+
+function parseCheck(
+	{ parts, label }: EnricherText,
+	known: KnownValues,
+): ParseResult<Record<string, string>> {
+	const parameters = readParameters(parts, ROLL_FLAGS, [...ROLL_OPTIONS, 'ability', 'minroll']);
+	if ('error' in parameters) return parameters;
+
+	const result = readRollArguments(parameters.args);
+	if ('error' in result) return result;
+
+	const { args } = result;
+	const { first, options } = parameters.args;
+	if (!first) return { error: 'No ability or skill provided.' };
+
+	const skill = resolveName(first, known.skills, SKILL_NAMES);
+	const abilityName = skill ? unescapeValue(options.ability ?? '') : first;
+
+	if (skill) {
+		args.skill = skill;
+		if (options.minroll) args.minroll = unescapeValue(options.minroll);
+	} else if (options.ability) return { error: 'Only a skill check can name a second ability.' };
+	else if (options.minroll) return { error: 'Unknown key: minroll.' };
+
+	if (abilityName) {
+		const ability = resolveName(abilityName, known.abilities, ABILITY_NAMES);
+		if (!ability) return { error: `Invalid ability or skill: ${abilityName}.` };
+		args.ability = ability;
+	}
+
+	if (label) args.label = label;
+
+	return { args };
+}
 
 // ----------------------------------------------
 // Exports

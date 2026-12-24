@@ -1,4 +1,8 @@
 import { checkEnricherTarget } from '#validation/checks/descriptions/checkEnricherTarget.mjs';
+import {
+	checkSystemEnricher,
+	isSystemEnricher,
+} from '#validation/checks/descriptions/checkSystemEnricher.mjs';
 import { findClosingBracket } from '#validation/checks/descriptions/findClosingBracket.mjs';
 
 const knownEnrichers = new Set(['UUID', 'Compendium', 'Embed', 'prof']);
@@ -12,6 +16,11 @@ export function scanAtEnrichers(text, context, report) {
 		const start = match.index;
 		const openIndex = start + match[0].length - 1;
 		context.stats.enrichersChecked += 1;
+
+		if (isSystemEnricher(enricherName)) {
+			enricherPattern.lastIndex = checkSystemEnricher(enricherName, text, start, context, report);
+			continue;
+		}
 
 		if (!knownEnrichers.has(enricherName)) {
 			const closeIndex = text.indexOf(']', openIndex);

@@ -1,24 +1,7 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
+import type { COMPENDIUM_BROWSER_TABS } from '#managers/enrichers/browser.ts';
 
 import CompendiumBrowserComponent from '../compendium-browser/CompendiumBrowser.svelte';
-
-export const COMPENDIUM_BROWSER_TABS = [
-	'archetype',
-	'background',
-	'class',
-	'culture',
-	'destiny',
-	'feature',
-	'hacking',
-	'heritage',
-	'interaction',
-	'maneuver',
-	'npc',
-	'monsterFeature',
-	'object',
-	'spell',
-	'vehicle',
-] as const;
 
 export type CompendiumBrowserTab = (typeof COMPENDIUM_BROWSER_TABS)[number];
 

@@ -1,6 +1,6 @@
 import { getKeyPressAsOptions } from '../../utils/view/getKeyPressAsOptions.ts';
 import { prepareSelectedTokenActors } from '../../utils/view/helpers/prepareSelectedTokenActors.ts';
-import type { EnricherDefinition, Owner } from '../A5eEnricherManager.ts';
+import type { EnricherDefinition, KnownValues, Owner } from '../A5eEnricherManager.ts';
 
 /**
  * Creates the element of an enricher, storing its arguments for the click.
@@ -32,14 +32,17 @@ async function createRollEnricher(
 	options: TextEditor.EnrichmentOptions | undefined,
 	label: string,
 ) {
-	const span = createEnricherElement('roll', args);
+	// Leaves out DCs that are not formulas, such as `spell`
+	const { dc: formula, ...rest } = args;
+	const hasFormula = !!formula && Roll.validate(formula);
+	const span = createEnricherElement('roll', hasFormula ? args : rest);
 
 	let dc: number | undefined;
-	if (args.dc) dc = (await new Roll(args.dc, options?.rollData as any).evaluate()).total;
+	if (hasFormula) dc = (await new Roll(formula, options?.rollData as any).evaluate()).total;
 
 	const showDC = (game.user?.isGM || options?.secrets) && dc;
 	const dcTag = showDC ? `<span class="a5e-enricher__dc">DC ${dc}</span>` : '';
-	span.innerHTML = `<i class="icon fa-solid fa-dice-d20"></i>${dcTag}${label}`;
+	span.innerHTML = `<i class="icon fa-solid fa-dice-d20"></i>${dcTag}${foundry.utils.escapeHTML(label)}`;
 
 	return span;
 }
@@ -126,6 +129,23 @@ function getRollOptions(
 	return rollOptions;
 }
 
+/**
+ * Lists the codes the running game accepts in an enricher.
+ */
+function getKnownValues(): KnownValues {
+	return {
+		get abilities() {
+			return Object.keys(CONFIG.A5E.abilities);
+		},
+		get skills() {
+			return Object.keys(CONFIG.A5E.skills);
+		},
+		get conditions() {
+			return [...game.a5e.ConditionManager.conditions.keys()];
+		},
+	};
+}
+
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
@@ -176,6 +196,7 @@ export {
 	createEnricherElement,
 	createInvalidEnricher,
 	createRollEnricher,
+	getKnownValues,
 	getOwner,
 	getRollers,
 	getRollOptions,

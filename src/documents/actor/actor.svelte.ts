@@ -3130,7 +3130,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		let content = `${this.name} has taken ${damage} damage. `;
 		content += 'Please roll a concentration saving throw. <br />';
-		content += `[[/save ability="con" type="concentration" dc="${dc}"]]`;
+		content += `@Save[concentration|dc:${dc}]`;
 
 		const chatData = {
 			author: game.user?.id,

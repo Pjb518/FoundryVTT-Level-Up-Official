@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Tab } from "#view/navigation/data.ts";
 
+  import { formatBrowserEnricher } from "#managers/enrichers/browser.ts";
   import NavigationBar from "#view/navigation/NavigationBar.svelte";
   import CompendiumFiltersTab from "./CompendiumFiltersTab.svelte";
   import CompendiumItemList from "./CompendiumItemList.svelte";
@@ -17,45 +18,17 @@
     shownDocuments = 0;
   }
 
-  /** Builds a `[[/browser ...]]` enricher from the current tab and filters and copies it. */
+  /** Builds an `@Browser[...]` enricher from the current tab and filters and copies it. */
   async function copyEnricher() {
-    const clean = (value: string) => value.replaceAll('"', "").trim();
+    const link = formatBrowserEnricher({
+      tab: currentTab.name,
+      label: currentTab.label,
+      search: (filterOptions.searchTerm ?? "").trim(),
+      searchDescription: filterOptions.searchDescription,
+      selections: filterOptions.selections,
+    });
 
-    const selections: Record<string, any> = {};
-    for (const [key, value] of Object.entries(filterOptions.selections ?? {})) {
-      if (!value) continue;
-      const {
-        inclusive = [],
-        exclusive = [],
-        inclusiveMode,
-        exclusiveMode,
-        min,
-        max,
-      } = value;
-      if (!inclusive.length && !exclusive.length && min == null && max == null) continue;
-
-      selections[key] = {
-        ...(inclusive.length && { inclusive }),
-        ...(inclusive.length && inclusiveMode && { inclusiveMode }),
-        ...(exclusive.length && { exclusive }),
-        ...(exclusive.length && exclusiveMode && { exclusiveMode }),
-        ...(min != null && { min }),
-        ...(max != null && { max }),
-      };
-    }
-
-    const parts = [`tab=${currentTab.name}`, `label="${clean(currentTab.label)}"`];
-
-    const search = clean(filterOptions.searchTerm ?? "");
-    if (search) parts.push(`search="${search}"`);
-    if (search && filterOptions.searchDescription) parts.push("description=true");
-
-    if (Object.keys(selections).length) {
-      const json = JSON.stringify(selections).replaceAll("'", "\\u0027");
-      parts.push(`selections='${json}'`);
-    }
-
-    await game.clipboard.copyPlainText(`[[/browser ${parts.join(" ")}]]`);
+    await game.clipboard.copyPlainText(link);
     ui.notifications?.info("Copied compendium browser enricher to clipboard.");
   }
 

@@ -1,6 +1,11 @@
 import { enrichers } from './enrichers/index.ts';
-import { getEnricherPattern } from './enrichers/syntax.ts';
-import { activateEnricher, createInvalidEnricher } from './enrichers/utils.ts';
+import {
+	getEnricherPattern,
+	getOldEnricherPattern,
+	splitParts,
+	translateOldEnricher,
+} from './enrichers/syntax.ts';
+import { activateEnricher, createInvalidEnricher, getKnownValues } from './enrichers/utils.ts';
 
 class A5eEnricherManager {
 	/**
@@ -8,17 +13,20 @@ class A5eEnricherManager {
 	 */
 	registerCustomEnrichers() {
 		for (const definition of enrichers) {
-			CONFIG.TextEditor.enrichers.push({
-				// Lets core wrap the link and call onRender when it is shown
-				id: `a5e.${definition.name}`,
-				pattern: getEnricherPattern(definition),
-				enricher: (match: RegExpMatchArray, options?: TextEditor.EnrichmentOptions) =>
-					enrichMatch(definition, match, options),
-				onRender: definition.click
-					? (element: HTMLElement, { signal }: { signal: AbortSignal }) =>
-							activateEnricher(definition, element, signal)
-					: undefined,
-			} as any);
+			const { name } = definition;
+
+			registerEnricher(definition, `a5e.${name}`, getEnricherPattern(name), (match, options) => {
+				const { argString = '', label } = match.groups ?? {};
+				return enrichMatch(definition, argString, label, options);
+			});
+
+			const oldPattern = getOldEnricherPattern(name);
+			if (!oldPattern) continue;
+
+			registerEnricher(definition, `a5e.${name}.old`, oldPattern, (match, options) => {
+				const { argString, label } = translateOldEnricher(name, match.groups?.argString ?? '');
+				return enrichMatch(definition, argString, label, options);
+			});
 		}
 	}
 }
@@ -27,12 +35,34 @@ class A5eEnricherManager {
 // Helpers
 // ----------------------------------------------
 
+function registerEnricher(
+	definition: EnricherDefinition,
+	id: string,
+	pattern: RegExp,
+	enricher: (match: RegExpMatchArray, options?: TextEditor.EnrichmentOptions) => unknown,
+) {
+	CONFIG.TextEditor.enrichers.push({
+		// Lets core wrap the link and call onRender when it is shown
+		id,
+		pattern,
+		enricher,
+		onRender: definition.click
+			? (element: HTMLElement, { signal }: { signal: AbortSignal }) =>
+					activateEnricher(definition, element, signal)
+			: undefined,
+	} as any);
+}
+
 async function enrichMatch(
 	definition: EnricherDefinition,
-	match: RegExpMatchArray,
+	argString: string,
+	label: string | undefined,
 	options?: TextEditor.EnrichmentOptions,
 ) {
-	const result = definition.parse(match.groups?.argString ?? '');
+	const result = definition.parse(
+		{ parts: splitParts(argString), label: label || undefined },
+		getKnownValues(),
+	);
 	if ('error' in result) return createInvalidEnricher(result.error);
 
 	return definition.render(result.args, options);
@@ -45,15 +75,26 @@ async function enrichMatch(
 interface EnricherDefinition<Args = any> {
 	/** Names the enricher as written in text, in lowercase. */
 	name: string;
-	/** Overrides how the text after the name is matched. */
-	argsPattern?: string;
-	parse(argString: string): ParseResult<Args>;
+	parse(link: EnricherText, known: KnownValues): ParseResult<Args>;
 	/** Returns null to leave the written text in place. */
 	render(args: Args, options?: TextEditor.EnrichmentOptions): Promise<HTMLElement | string | null>;
 	click?(link: HTMLElement, event: MouseEvent): void;
 }
 
 type ParseResult<Args> = { args: Args } | { error: string };
+
+/** Holds a link as written, before its enricher has read it. */
+interface EnricherText {
+	parts: string[];
+	label?: string;
+}
+
+/** Holds the codes an enricher may name, which differ between the game and validation. */
+interface KnownValues {
+	abilities: string[];
+	skills: string[];
+	conditions: string[];
+}
 
 interface Owner {
 	item: Item.OfType<'base'> | null;
@@ -64,5 +105,5 @@ interface Owner {
 // Exports
 // ----------------------------------------------
 
-export type { EnricherDefinition, Owner };
+export type { EnricherDefinition, EnricherText, KnownValues, Owner, ParseResult };
 export { A5eEnricherManager };

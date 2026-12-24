@@ -1,15 +1,11 @@
-import type { EnricherDefinition } from '../A5eEnricherManager.ts';
+import type { EnricherDefinition, EnricherText, ParseResult } from '../A5eEnricherManager.ts';
+import { unescapeValue } from './syntax.ts';
 import { getOwner } from './utils.ts';
 
 const reference: EnricherDefinition<{ key: string }> = {
 	name: 'ref',
 
-	parse(argString) {
-		const key = argString.trim();
-		if (!key) return { error: 'No key provided.' };
-
-		return { args: { key } };
-	},
+	parse: parseReference,
 
 	async render({ key }, options) {
 		const { item, actor } = getOwner(options);
@@ -27,6 +23,17 @@ const reference: EnricherDefinition<{ key: string }> = {
 		return String(value);
 	},
 };
+
+// ----------------------------------------------
+// Helpers
+// ----------------------------------------------
+
+function parseReference({ parts }: EnricherText): ParseResult<{ key: string }> {
+	const key = unescapeValue(parts.join('|').trim());
+	if (!key) return { error: 'No key provided.' };
+
+	return { args: { key } };
+}
 
 // ----------------------------------------------
 // Exports

@@ -4,17 +4,17 @@
   import Section from "#view/snippets/Section.svelte";
 
   function requestAbilityCheck() {
-    const rollString = `[[/check ability="${selectedCheckAbility}" dc="${abilityCheckDC}"]]`;
+    const rollString = `@Check[${selectedCheckAbility}|dc:${abilityCheckDC}]`;
     toCard(rollString);
   }
 
   function requestSavingThrow() {
-    const rollString = `[[/save ability="${selectedSaveAbility}" dc="${abilitySaveDC}"]]`;
+    const rollString = `@Save[${selectedSaveAbility}|dc:${abilitySaveDC}]`;
     toCard(rollString);
   }
 
   function requestSkillCheck() {
-    const rollString = `[[/check skill="${selectedSkill}" dc="${skillDC}"]]`;
+    const rollString = `@Check[${selectedSkill}|dc:${skillDC}]`;
     toCard(rollString);
   }
 

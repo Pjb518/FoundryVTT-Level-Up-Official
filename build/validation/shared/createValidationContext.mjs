@@ -1,5 +1,6 @@
 import { projectPaths } from '#moduleMigration/shared/projectPaths.mjs';
 import { readJsonFile } from '#moduleMigration/shared/readJsonFile.mjs';
+import { collectConditionIds } from '#validation/shared/collectConditionIds.mjs';
 import { collectRollDataKeys } from '#validation/shared/collectRollDataKeys.mjs';
 import { indexIdsJson } from '#validation/shared/indexIdsJson.mjs';
 import { indexPackDocuments } from '#validation/shared/indexPackDocuments.mjs';
@@ -29,6 +30,7 @@ export async function createValidationContext({
 		featureTypeKeys: readConfigKeys('featureTypes'),
 		abilityKeys: readConfigKeys('abilities'),
 		skillKeys: readConfigKeys('skills'),
+		conditionIds: collectConditionIds(documentsByPack),
 		stats: { filesScanned: 0, enrichersChecked: 0, formulasChecked: 0 },
 		suppressedCounts: { SKIP_DND5E: 0 },
 	};
