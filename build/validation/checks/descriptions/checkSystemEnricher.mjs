@@ -1,5 +1,6 @@
 import { enrichers } from '#managers/enrichers/index.ts';
 import { getEnricherPattern, splitParts } from '#managers/enrichers/syntax.ts';
+import { checkEnricherTarget } from '#validation/checks/descriptions/checkEnricherTarget.mjs';
 
 const parsers = Object.fromEntries(enrichers.map(({ name, parse }) => [name, parse]));
 
@@ -35,6 +36,13 @@ export function checkSystemEnricher(name, text, start, context, report) {
 	};
 	const result = parsers[name.toLowerCase()]({ parts: splitParts(argString), label }, known);
 	if (result.error) report('error', 'enricher-invalid', `@${name}: ${result.error}`, start, end);
+
+	if (name.toLowerCase() === 'choose' && result.args) {
+		const reportTarget = (severity, rule, message) => report(severity, rule, message, start, end);
+		for (const { uuid } of result.args.options) {
+			if (uuid) checkEnricherTarget('UUID', uuid, context, reportTarget);
+		}
+	}
 
 	return end;
 }

@@ -5,7 +5,12 @@ import {
 	splitParts,
 	translateOldEnricher,
 } from './enrichers/syntax.ts';
-import { activateEnricher, createInvalidEnricher, getKnownValues } from './enrichers/utils.ts';
+import {
+	activateEnricher,
+	createInvalidEnricher,
+	getKnownValues,
+	setEnricherOwner,
+} from './enrichers/utils.ts';
 
 class A5eEnricherManager {
 	/**
@@ -65,7 +70,10 @@ async function enrichMatch(
 	);
 	if ('error' in result) return createInvalidEnricher(result.error);
 
-	return definition.render(result.args, options);
+	const link = await definition.render(result.args, options);
+	if (link instanceof HTMLElement) setEnricherOwner(link, options);
+
+	return link;
 }
 
 // ----------------------------------------------

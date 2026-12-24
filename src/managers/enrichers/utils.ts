@@ -69,10 +69,44 @@ function activateEnricher(
 }
 
 /**
+ * Posts a message for a link, using the current user's message mode.
+ */
+async function postEnricherMessage(actor: Creature | null, data: Record<string, unknown>) {
+	const chatData = {
+		author: game.user?.id,
+		speaker: ChatMessage.getSpeaker({ actor: actor as any }),
+		...data,
+	};
+
+	// @ts-expect-error
+	ChatMessage.applyMode(chatData, game.settings.get('core', 'messageMode'));
+	await ChatMessage.create(chatData as any);
+}
+
+/**
  * Finds the item and actor whose text is being enriched.
  */
 function getOwner(options?: TextEditor.EnrichmentOptions): Owner {
 	return getDocumentOwner(options?.relativeTo);
+}
+
+/**
+ * Stores on a link whose text it is in, for when it is clicked later.
+ */
+function setEnricherOwner(link: HTMLElement, options?: TextEditor.EnrichmentOptions) {
+	const { item, actor } = getOwner(options);
+	const uuid = (item ?? actor)?.uuid;
+	if (uuid) link.dataset.ownerUuid = uuid;
+}
+
+/**
+ * Finds the owner of a clicked link, loading it if it is inside a compendium.
+ */
+async function getEnricherOwner(link: HTMLElement): Promise<Owner> {
+	const { ownerUuid } = link.dataset;
+	if (!ownerUuid) return getSheetOwner(link);
+
+	return getDocumentOwner(await fromUuid(ownerUuid as any));
 }
 
 /**
@@ -196,8 +230,11 @@ export {
 	createEnricherElement,
 	createInvalidEnricher,
 	createRollEnricher,
+	getEnricherOwner,
 	getKnownValues,
 	getOwner,
 	getRollers,
 	getRollOptions,
+	postEnricherMessage,
+	setEnricherOwner,
 };
