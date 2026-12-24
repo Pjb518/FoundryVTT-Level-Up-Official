@@ -2595,10 +2595,6 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			return null;
 		}
 
-		// If Transaction update coins
-		if (isPurchase) {
-		}
-
 		// Update source actor item quantity
 		const newQuantity = item.system.quantity - quantity;
 		const removeFromSource = newQuantity < 1;

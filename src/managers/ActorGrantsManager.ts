@@ -38,10 +38,7 @@ class ActorGrantsManager extends Map<string, Grant> {
 
 			Object.values(item.system.grants ?? {}).forEach((grant) => {
 				// Only add applied grants
-				if (!grant.applied.isApplied) {
-					if (grant.type === 'resource') {
-					} else return;
-				}
+				if (!grant.applied.isApplied && grant.type !== 'resource') return;
 
 				this.set(grant.fullId, grant);
 			});

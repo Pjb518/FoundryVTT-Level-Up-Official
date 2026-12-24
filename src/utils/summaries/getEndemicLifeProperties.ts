@@ -7,15 +7,11 @@ export default function getEndemicLifeProperties(item: Item.OfType<'object'>) {
 	if (item.system.endemicLifeProperties.size) {
 		if (item.system.endemicLifeProperties.creatureType) {
 			summaryProperties.push(
-				actorSizes[item.system.endemicLifeProperties.size] +
-					' ' +
-					creatureTypes[item.system.endemicLifeProperties.creatureType],
+				`${actorSizes[item.system.endemicLifeProperties.size]} ${creatureTypes[item.system.endemicLifeProperties.creatureType]}`,
 			);
 		} else if (item.system.endemicLifeProperties.type) {
 			summaryProperties.push(
-				actorSizes[item.system.endemicLifeProperties.size] +
-					' ' +
-					_loc(endemicTypes[item.system.endemicLifeProperties.type]),
+				`${actorSizes[item.system.endemicLifeProperties.size]} ${_loc(endemicTypes[item.system.endemicLifeProperties.type])}`,
 			);
 		} else summaryProperties.push(actorSizes[item.system.endemicLifeProperties.size]);
 	}

@@ -1,6 +1,4 @@
 export default class TokenPreviewManager {
-	private initialLayer: any;
-
 	private moveTime: number = 0;
 
 	private events: any = {};
@@ -9,8 +7,6 @@ export default class TokenPreviewManager {
 
 	constructor(token: Token) {
 		this.token = token;
-
-		this.initialLayer = canvas.activeLayer;
 	}
 
 	async preview() {

@@ -28,7 +28,7 @@ class SocketManager {
 				case 'placeBehaviorRegion':
 					return this.#placeBehaviorRegion(message);
 				default:
-					throw Error(`Received unsupported socket emission: ${message.request}`);
+					throw new Error(`Received unsupported socket emission: ${message.request}`);
 			}
 		});
 	}

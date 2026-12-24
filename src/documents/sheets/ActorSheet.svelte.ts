@@ -322,7 +322,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		context: SheetDropContext = {},
 	) {
 		const sourceActor = item.actor;
-		if (!sourceActor) throw Error('Missing Actor');
+		if (!sourceActor) throw new Error('Missing Actor');
 
 		// TODO: Trading via purchase
 

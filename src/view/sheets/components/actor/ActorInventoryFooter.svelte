@@ -64,8 +64,8 @@
   let bulkyItems = $derived(
     actor.reactive.items.reduce((bulkyCount: number, item: Item) => {
       if (item.system.bulky && item.system.equippedState) {
-        if (item.system.objectType === "armor" && item.system.equippedState === 2) {
-        } else bulkyCount += 1;
+        if (!(item.system.objectType === "armor" && item.system.equippedState === 2))
+          bulkyCount += 1;
       }
       return bulkyCount;
     }, 0),
