@@ -40,7 +40,7 @@ Use a5e's `--a5e-*` variables (defined under `src/scss/base/`) for fonts, colour
 ## Formatting
 
 - Format touched `.ts`, `.js`, `.json` and `.scss` files with `npx oxfmt --write <files>`. `npm run format:check` lists files that are not formatted.
-- Edit `.svelte` files by hand in their existing style. Reformatting one with Biome is a finding.
+- Edit `.svelte` files by hand in their existing style. Reformatting a whole file is a finding.
 
 ## Packs
 
