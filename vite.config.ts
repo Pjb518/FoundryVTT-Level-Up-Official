@@ -58,6 +58,11 @@ const config: UserConfig = {
 		outDir: path.resolve(ROOT_DIR, 'dist'),
 		emptyOutDir: true,
 		sourcemap: true,
+		rolldownOptions: {
+			output: {
+				keepNames: true,
+			},
+		},
 		lib: {
 			name: 'Level Up: Advanced 5e',
 			entry: path.resolve(ROOT_DIR, 'src/a5e.ts'),
@@ -67,9 +72,6 @@ const config: UserConfig = {
 	},
 	define: {
 		CONDITION_SOURCES: JSON.stringify(collectConditionSources()),
-	},
-	esbuild: {
-		keepNames: true,
 	},
 	plugins: [
 		langHotReload(),
@@ -81,7 +83,7 @@ const config: UserConfig = {
 			onwarn: (warning, handler) => {
 				// Foundry doesn't follow accessibility rules.
 				if (warning.message.includes('<a> element should have an href attribute')) return;
-				if (warning.code === 'a11y-click-events-have-key-events') return;
+				if (warning.code === 'a11y_click_events_have_key_events') return;
 
 				handler?.(warning);
 			},
