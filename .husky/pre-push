@@ -1,1 +1,4 @@
+# Skips the checks in CI, so the release workflow can push its changelog commit
+[ -n "${CI-}" ] && exit 0
+
 npm run check
