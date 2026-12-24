@@ -1,7 +1,7 @@
 import { configObjectFiles } from '#moduleMigration/indexConfig/configObjectFiles.mjs';
 import { formatLiteral } from '#moduleMigration/indexConfig/formatLiteral.mjs';
-import { projectPaths } from '#moduleMigration/shared/projectPaths.mjs';
 import { isPlainObject } from '#moduleMigration/shared/isPlainObject.mjs';
+import { projectPaths } from '#moduleMigration/shared/projectPaths.mjs';
 
 const TABLE_NAME_PATTERN = /^[A-Z][A-Z0-9_]+$/;
 
@@ -16,7 +16,12 @@ export function createConfigEdits(assignments) {
 		const objectPath = innerPath.slice(0, -1);
 
 		if (keyPath.length === 1 && TABLE_NAME_PATTERN.test(constName) && isPlainObject(value)) {
-			edits.push({ kind: 'table', file: projectPaths.classesConfig, constName, valueText: formatLiteral(value) });
+			edits.push({
+				kind: 'table',
+				file: projectPaths.classesConfig,
+				constName,
+				valueText: formatLiteral(value),
+			});
 			return;
 		}
 
@@ -26,7 +31,14 @@ export function createConfigEdits(assignments) {
 		}
 
 		if (constName === 'casterProgression' && isPlainObject(value)) {
-			edits.push({ kind: 'entry', file, constName, objectPath, key, valueText: formatLiteral(value) });
+			edits.push({
+				kind: 'entry',
+				file,
+				constName,
+				objectPath,
+				key,
+				valueText: formatLiteral(value),
+			});
 			return;
 		}
 

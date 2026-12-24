@@ -1,5 +1,6 @@
 import ManeuverGrantConfig from '#view/components/grants/ManeuverGrantConfig.svelte';
 import ManeuverGrantSelectionDialog from '#view/components/grants/ManeuverGrantSelectionDialog.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { documentGrantSchema, filterSchema } from './common.ts';
 
@@ -114,8 +115,7 @@ class ManeuverGrant extends BaseGrant<ManeuverGrant.Schema> {
 		};
 
 		// Construct documents
-		const uuids: string[] =
-			data?.uuids ?? this.config.maneuvers.base.map(({ uuid }) => uuid) ?? [];
+		const uuids: string[] = data?.uuids ?? this.config.maneuvers.base.map(({ uuid }) => uuid) ?? [];
 
 		const consumerData = this.config.consumerData;
 		const isExertion = ['exertionDefault', 'exertionFixed', 'exertionReduce'].includes(
@@ -175,15 +175,11 @@ class ManeuverGrant extends BaseGrant<ManeuverGrant.Schema> {
 
 							// Add uses consumer
 							const consumerId = foundry.utils.randomID();
-							foundry.utils.setProperty(
-								doc,
-								`system.actions.${actionId}.consumers.${consumerId}`,
-								{
-									id: consumerId,
-									quantity: 1,
-									type: consumerData.type || 'itemUses',
-								},
-							);
+							foundry.utils.setProperty(doc, `system.actions.${actionId}.consumers.${consumerId}`, {
+								id: consumerId,
+								quantity: 1,
+								type: consumerData.type || 'itemUses',
+							});
 
 							// Add action uses
 							if (consumerData.type === 'actionUses') {

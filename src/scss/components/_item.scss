@@ -28,17 +28,13 @@
   border: solid transparent;
   border-width: 0 0 1px;
   border-image: linear-gradient(
-    90deg,
-    var(--item-border-color-start) 0%,
-    var(--item-border-color-end) 55%
-  )
+      90deg,
+      var(--item-border-color-start) 0%,
+      var(--item-border-color-end) 55%
+    )
     1 repeat;
   border-radius: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--item-background, transparent) 70%
-  );
+  background: linear-gradient(90deg, transparent, var(--item-background, transparent) 70%);
   cursor: pointer;
 
   &--action,
@@ -63,15 +59,15 @@
 
   &--compendium-document {
     grid-template-areas:
-      'img name components import delete'
-      'img details components import delete';
+      "img name components import delete"
+      "img details components import delete";
     grid-template-columns: max-content 1fr max-content min-content;
   }
 
   &--compendium-spell-document {
     grid-template-areas:
-      'img name components import delete'
-      'img details components import delete';
+      "img name components import delete"
+      "img details components import delete";
     grid-template-columns: max-content 1fr max-content min-content min-content;
   }
 
@@ -95,86 +91,42 @@
     --icon-color: var(--a5e-item-list-item-icon-color-highlight);
     --icon-color-fav: var(--a5e-item-list-item-icon-color-fav-highlight);
     --icon-color-active: var(--a5e-item-list-item-icon-color-active-highlight);
-    --indicator-background: var(
-      --a5e-item-list-item-indicator-background-highlight
-    );
+    --indicator-background: var(--a5e-item-list-item-indicator-background-highlight);
     --indicator-text-color: var(--a5e-item-list-item-indicator-color-highlight);
-    --item-input-border-color: var(
-      --a5e-item-list-item-input-border-color-highlight
-    );
+    --item-input-border-color: var(--a5e-item-list-item-input-border-color-highlight);
     --item-background: var(--a5e-item-list-item-background-end-highlight);
-    --item-border-color-end: var(
-      --a5e-item-list-item-border-color-end-highlight
-    );
-    --item-border-color-start: var(
-      --a5e-item-list-item-border-color-start-highlight
-    );
+    --item-border-color-end: var(--a5e-item-list-item-border-color-end-highlight);
+    --item-border-color-start: var(--a5e-item-list-item-border-color-start-highlight);
     --track-background: var(--a5e-item-list-item-track-background-highlight);
-    --track-border-color: var(
-      --a5e-item-list-item-track-border-color-highlight
-    );
+    --track-border-color: var(--a5e-item-list-item-track-border-color-highlight);
   }
 
   &--purple-highlight {
     --icon-color: var(--a5e-item-list-item-icon-color-highlight-purple);
     --icon-color-fav: var(--a5e-item-list-item-icon-color-fav-highlight-purple);
-    --icon-color-active: var(
-      --a5e-item-list-item-icon-color-active-highlight-purple
-    );
-    --indicator-background: var(
-      --a5e-item-list-item-indicator-background-highlight-purple
-    );
-    --indicator-text-color: var(
-      --a5e-item-list-item-indicator-color-highlight-purple
-    );
-    --item-input-border-color: var(
-      --a5e-item-list-item-input-border-color-highlight-purple
-    );
-    --item-background: var(
-      --a5e-item-list-item-background-end-highlight-purple
-    );
-    --item-border-color-end: var(
-      --a5e-item-list-item-border-color-end-highlight-purple
-    );
-    --item-border-color-start: var(
-      --a5e-item-list-item-border-color-start-highlight-purple
-    );
-    --track-background: var(
-      --a5e-item-list-item-track-background-highlight-purple
-    );
-    --track-border-color: var(
-      --a5e-item-list-item-track-border-color-highlight-purple
-    );
+    --icon-color-active: var(--a5e-item-list-item-icon-color-active-highlight-purple);
+    --indicator-background: var(--a5e-item-list-item-indicator-background-highlight-purple);
+    --indicator-text-color: var(--a5e-item-list-item-indicator-color-highlight-purple);
+    --item-input-border-color: var(--a5e-item-list-item-input-border-color-highlight-purple);
+    --item-background: var(--a5e-item-list-item-background-end-highlight-purple);
+    --item-border-color-end: var(--a5e-item-list-item-border-color-end-highlight-purple);
+    --item-border-color-start: var(--a5e-item-list-item-border-color-start-highlight-purple);
+    --track-background: var(--a5e-item-list-item-track-background-highlight-purple);
+    --track-border-color: var(--a5e-item-list-item-track-border-color-highlight-purple);
   }
 
   &--red-highlight {
     --icon-color: var(--a5e-item-list-item-icon-color-highlight-red);
     --icon-color-fav: var(--a5e-item-list-item-icon-color-fav-highlight-red);
-    --icon-color-active: var(
-      --a5e-item-list-item-icon-color-active-highlight-red
-    );
-    --indicator-background: var(
-      --a5e-item-list-item-indicator-background-highlight-red
-    );
-    --indicator-text-color: var(
-      --a5e-item-list-item-indicator-color-highlight-red
-    );
-    --item-input-border-color: var(
-      --a5e-item-list-item-input-border-color-highlight-red
-    );
+    --icon-color-active: var(--a5e-item-list-item-icon-color-active-highlight-red);
+    --indicator-background: var(--a5e-item-list-item-indicator-background-highlight-red);
+    --indicator-text-color: var(--a5e-item-list-item-indicator-color-highlight-red);
+    --item-input-border-color: var(--a5e-item-list-item-input-border-color-highlight-red);
     --item-background: var(--a5e-item-list-item-background-end-highlight-red);
-    --item-border-color-end: var(
-      --a5e-item-list-item-border-color-end-highlight-red
-    );
-    --item-border-color-start: var(
-      --a5e-item-list-item-border-color-start-highlight-red
-    );
-    --track-background: var(
-      --a5e-item-list-item-track-background-highlight-red
-    );
-    --track-border-color: var(
-      --a5e-item-list-item-track-border-color-highlight-red
-    );
+    --item-border-color-end: var(--a5e-item-list-item-border-color-end-highlight-red);
+    --item-border-color-start: var(--a5e-item-list-item-border-color-start-highlight-red);
+    --track-background: var(--a5e-item-list-item-track-background-highlight-red);
+    --track-border-color: var(--a5e-item-list-item-track-border-color-highlight-red);
   }
 
   &__details {
@@ -259,13 +211,13 @@
     }
 
     &--shift:hover {
-      filter: brightness(0) saturate(100%) invert(58%) sepia(10%)
-        saturate(2832%) hue-rotate(73deg) brightness(88%) contrast(76%);
+      filter: brightness(0) saturate(100%) invert(58%) sepia(10%) saturate(2832%) hue-rotate(73deg)
+        brightness(88%) contrast(76%);
     }
 
     &--ctrl:hover {
-      filter: brightness(0) saturate(100%) invert(18%) sepia(80%)
-        saturate(5142%) hue-rotate(348deg) brightness(74%) contrast(94%);
+      filter: brightness(0) saturate(100%) invert(18%) sepia(80%) saturate(5142%) hue-rotate(348deg)
+        brightness(74%) contrast(94%);
     }
   }
 

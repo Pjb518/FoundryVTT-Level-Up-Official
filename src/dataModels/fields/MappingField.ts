@@ -16,8 +16,9 @@ declare namespace MappingField {
 		}
 	>;
 
-	interface Options<BaseAssignmentType>
-		extends fields.TypedObjectField.Options<BaseAssignmentType> {
+	interface Options<
+		BaseAssignmentType,
+	> extends fields.TypedObjectField.Options<BaseAssignmentType> {
 		initialKeys?: string[] | undefined;
 
 		initialValue?: (key: string, initial: any) => Element | undefined;
@@ -36,10 +37,8 @@ class MappingField<
 	const Options extends MappingField.Options<AnyObject> = MappingField.DefaultOptions,
 	const AssignmentType = fields.TypedObjectField.AssignmentType<Element, Options>,
 	const InitializedType = fields.TypedObjectField.InitializedType<Element, Options>,
-	const PersistedType extends
-		| AnyObject
-		| null
-		| undefined = fields.TypedObjectField.InitializedType<Element, Options>,
+	const PersistedType extends AnyObject | null | undefined =
+		fields.TypedObjectField.InitializedType<Element, Options>,
 > extends fields.TypedObjectField<
 	Element,
 	Options,

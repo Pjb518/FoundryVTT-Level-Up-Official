@@ -1,4 +1,3 @@
-
 export default function getClassesLabel(item: Item.OfType<'spell'>) {
 	const { classSpellLists } = CONFIG.A5E;
 	const classes = [...(item.system.classes ?? [])];

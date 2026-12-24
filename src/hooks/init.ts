@@ -5,6 +5,7 @@ import { ItemA5E } from '#documents/item/item.svelte.ts';
 import { ConditionManager } from '#managers/ConditionManager.ts';
 import { managers } from '#managers/index.ts';
 import { CompendiumBrowser } from '#view/dialogs/initializers/CompendiumBrowser.svelte.ts';
+
 import { RegionLayerA5E } from '../canvas/layers/region.ts';
 import { TokenLayerA5E } from '../canvas/layers/token.ts';
 import { TokenA5E } from '../canvas/token/token.ts';

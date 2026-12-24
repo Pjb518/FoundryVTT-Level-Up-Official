@@ -1,61 +1,55 @@
 import type { A5EActionData } from '../src/dataModels/item/actions/ActionDataModel';
 
-type ActionConsumer = {
+type ActionConsumer = {};
 
-};
+type ActionRoll = {};
 
-type ActionRoll = {
-
-};
-
-type ActionPrompt = {
-
-};
+type ActionPrompt = {};
 
 interface ActionRange {
-  range: string | number;
-  unit?: string
+	range: string | number;
+	unit?: string;
 }
 
 interface ActivationProperties {
-  cost?: number;
-  type: string;
-  reactionTrigger?: string;
+	cost?: number;
+	type: string;
+	reactionTrigger?: string;
 }
 
 interface DurationProperties {
-  unit: string;
-  value?: number;
+	unit: string;
+	value?: number;
 }
 
 interface RechargeProperties {
-  formula: string;
-  threshold: number;
+	formula: string;
+	threshold: number;
 }
 
 interface CountdownProperties {
-  size: number;
-  threshold: number;
+	size: number;
+	threshold: number;
 }
 
 interface ScalingProperties {
-  formula: string;
-  mode: string;
-  step?: number;
+	formula: string;
+	mode: string;
+	step?: number;
 }
 
 interface TargetProperties {
-  quantity?: number;
-  scaling: ScalingProperties;
-  type: string;
+	quantity?: number;
+	scaling: ScalingProperties;
+	type: string;
 }
 
 interface UsesProperties {
-  value: number;
-  max: string;
-  per: string;
-  recharge?: RechargeProperties;
-  countdown?: CountdownProperties;
+	value: number;
+	max: string;
+	per: string;
+	recharge?: RechargeProperties;
+	countdown?: CountdownProperties;
 }
 
 // +++++++++++++++++++++++++++++++++++++++++++++++++++

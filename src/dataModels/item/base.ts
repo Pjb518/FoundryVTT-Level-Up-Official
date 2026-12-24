@@ -11,7 +11,8 @@ import type {
 
 declare namespace A5EBaseItemData {
 	interface Schema
-		extends DataSchema,
+		extends
+			DataSchema,
 			DescriptionData,
 			FavoriteData,
 			MacroData,

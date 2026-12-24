@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+
 import { MigrationRunnerBase } from './base.ts';
 
 interface MigrationFailure {

@@ -1,4 +1,3 @@
-
 import getPsionicDisciplines from './getPsionicDisciplines.ts';
 import getSpellClassesLabel from './getSpellClassesLabel.ts';
 import getSpellComponentsLabel from './getSpellComponentsLabel.ts';

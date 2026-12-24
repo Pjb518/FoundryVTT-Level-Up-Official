@@ -1,5 +1,5 @@
-import { FormulaSyntaxError } from '#validation/checks/formulas/FormulaSyntaxError.mjs';
 import { findReferenceProblem } from '#validation/checks/formulas/findReferenceProblem.mjs';
+import { FormulaSyntaxError } from '#validation/checks/formulas/FormulaSyntaxError.mjs';
 import { parseFormula } from '#validation/checks/formulas/parseFormula.mjs';
 import { suggestReferenceFix } from '#validation/checks/formulas/suggestReferenceFix.mjs';
 

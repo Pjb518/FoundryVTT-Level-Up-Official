@@ -26,7 +26,8 @@ export function validateMigrationTemplate(template, manifest, premiumContent) {
 	requireValue('category');
 
 	if (!isBlankValue(template.productKey)) {
-		if (!/^[a-z][A-Za-z0-9]*$/.test(template.productKey)) problems.push('productKey must be camelCase.');
+		if (!/^[a-z][A-Za-z0-9]*$/.test(template.productKey))
+			problems.push('productKey must be camelCase.');
 		if (template.productKey in products) {
 			problems.push(`productKey "${template.productKey}" already exists in data.ts.`);
 		}
@@ -37,7 +38,9 @@ export function validateMigrationTemplate(template, manifest, premiumContent) {
 	}
 
 	problems.push(...validateNewRegistryEntry('newPublisher', template.newPublisher, publishers));
-	problems.push(...validateNewRegistryEntry('newProductLine', template.newProductLine, productLines));
+	problems.push(
+		...validateNewRegistryEntry('newProductLine', template.newProductLine, productLines),
+	);
 
 	const publisher = template.newPublisher?.key ?? template.publisher;
 	if (isBlankValue(publisher)) problems.push('publisher (or newPublisher) is required.');
@@ -53,7 +56,9 @@ export function validateMigrationTemplate(template, manifest, premiumContent) {
 
 	for (const [moduleUuid, decision] of Object.entries(template.duplicateDecisions ?? {})) {
 		if (!DUPLICATE_DECISIONS.includes(decision)) {
-			problems.push(`duplicateDecisions["${moduleUuid}"] must be one of ${DUPLICATE_DECISIONS.join(', ')}.`);
+			problems.push(
+				`duplicateDecisions["${moduleUuid}"] must be one of ${DUPLICATE_DECISIONS.join(', ')}.`,
+			);
 		}
 	}
 

@@ -1,5 +1,4 @@
 import type { ItemA5e } from '../../../documents/item/item.svelte.ts';
-
 import prepareAbilityChecks from './prepareAbilityChecks.ts';
 import prepareAttackRolls from './prepareAttackRolls.ts';
 import prepareDamageRolls from './prepareDamageRolls.ts';

@@ -22,14 +22,22 @@ export function planModuleAssetCopies(assetPaths, modulePath, moduleId) {
 		const sourceBytes = fs.readFileSync(sourcePath);
 		const plannedSource = plannedTargets.get(fileName);
 		const isConflictingPlan = plannedSource && !plannedSource.equals(sourceBytes);
-		const isConflictingFile = fs.existsSync(targetPath) && !fs.readFileSync(targetPath).equals(sourceBytes);
+		const isConflictingFile =
+			fs.existsSync(targetPath) && !fs.readFileSync(targetPath).equals(sourceBytes);
 		if (isConflictingPlan || isConflictingFile) {
-			problems.push(`public/assets/${fileName} already exists with different content (from ${assetPath}).`);
+			problems.push(
+				`public/assets/${fileName} already exists with different content (from ${assetPath}).`,
+			);
 			continue;
 		}
 
 		plannedTargets.set(fileName, sourceBytes);
-		assetCopies.push({ assetPath, sourcePath, targetPath, systemPath: `systems/a5e/assets/${fileName}` });
+		assetCopies.push({
+			assetPath,
+			sourcePath,
+			targetPath,
+			systemPath: `systems/a5e/assets/${fileName}`,
+		});
 	}
 
 	return { assetCopies, problems };

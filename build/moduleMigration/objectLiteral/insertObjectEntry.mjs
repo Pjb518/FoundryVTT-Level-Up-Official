@@ -5,7 +5,9 @@ import { readLineIndent } from '#moduleMigration/objectLiteral/readLineIndent.mj
 export function insertObjectEntry(text, objectLiteral, key, valueText, { isJson = false } = {}) {
 	const { entries, openIndex, closeIndex } = objectLiteral;
 	const closingIndent = readLineIndent(text, openIndex);
-	const entryIndent = entries.length ? readLineIndent(text, entries[0].lineStart) : `${closingIndent}\t`;
+	const entryIndent = entries.length
+		? readLineIndent(text, entries[0].lineStart)
+		: `${closingIndent}\t`;
 	const formattedKey = formatObjectKey(key, isJson);
 	const entryText =
 		valueText === null
@@ -27,7 +29,9 @@ export function insertObjectEntry(text, objectLiteral, key, valueText, { isJson 
 
 	const lastEntry = entries.at(-1);
 	const { hasTrailingComma } = lastEntry;
-	const insertIndex = hasTrailingComma ? text.indexOf(',', lastEntry.valueEnd) + 1 : lastEntry.valueEnd;
+	const insertIndex = hasTrailingComma
+		? text.indexOf(',', lastEntry.valueEnd) + 1
+		: lastEntry.valueEnd;
 	const separator = hasTrailingComma ? '' : ',';
 	const trailingComma = hasTrailingComma ? ',' : '';
 

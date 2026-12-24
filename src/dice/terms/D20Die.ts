@@ -1,4 +1,5 @@
 import type { InexactPartial } from 'fvtt-types/utils';
+
 import { BaseDie } from './BaseDie.ts';
 
 import terms = foundry.dice.terms;

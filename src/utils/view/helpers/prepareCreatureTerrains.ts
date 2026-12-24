@@ -1,12 +1,9 @@
-
 export function prepareCreatureTerrains(actor: any): string[] {
-  if (actor.type !== "npc") return [];
+	if (actor.type !== 'npc') return [];
 
-  const terrains: string[] = actor.system.details.terrain.sort((a, b) =>
-    a.toLowerCase().localeCompare(b.toLowerCase()),
-  );
+	const terrains: string[] = actor.system.details.terrain.sort((a, b) =>
+		a.toLowerCase().localeCompare(b.toLowerCase()),
+	);
 
-  return terrains.map((terrain) =>
-    _loc(CONFIG.A5E.terrainTypes[terrain] ?? terrain),
-  );
+	return terrains.map((terrain) => _loc(CONFIG.A5E.terrainTypes[terrain] ?? terrain));
 }

@@ -1,6 +1,8 @@
 import type { AnyObject } from 'fvtt-types/utils';
+
 import { getBehaviorModels } from '#utils/getBehaviorModels.ts';
 import { groupBy } from '#utils/groupBy.ts';
+
 import { scalingFieldBase } from '../../fields/ScalingField.ts';
 import type { A5EObjectData } from '../ObjectDataModel.ts';
 import { ACTION_CONSUMER_DATA_TYPES } from './ActionConsumersDataModel.ts';
@@ -346,14 +348,12 @@ const x = new fields.EmbeddedDataField(A5EActionData);
 
 class ActionField<
 	const Element extends fields.DataField.Any = typeof x,
-	const Options extends
-		fields.TypedObjectField.Options<AnyObject> = fields.TypedObjectField.DefaultOptions,
+	const Options extends fields.TypedObjectField.Options<AnyObject> =
+		fields.TypedObjectField.DefaultOptions,
 	const AssignmentType = fields.TypedObjectField.AssignmentType<Element, Options>,
 	const InitializedType = fields.TypedObjectField.InitializedType<Element, Options>,
-	const PersistedType extends
-		| AnyObject
-		| null
-		| undefined = fields.TypedObjectField.InitializedType<Element, Options>,
+	const PersistedType extends AnyObject | null | undefined =
+		fields.TypedObjectField.InitializedType<Element, Options>,
 > extends fields.TypedObjectField<Options, AssignmentType, InitializedType, PersistedType> {
 	constructor(options = {} as Options, context = {} as fields.DataField.ConstructionContext) {
 		const field = new fields.EmbeddedDataField(A5EActionData);

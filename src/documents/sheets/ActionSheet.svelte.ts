@@ -1,6 +1,5 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 import type { Action } from '#types/action.js';
-
 import ActionSheetComponent from '#view/sheets/ActionSheet.svelte';
 
 export class ActionSheet extends SvelteApplicationMixin(foundry.applications.api.ApplicationV2) {

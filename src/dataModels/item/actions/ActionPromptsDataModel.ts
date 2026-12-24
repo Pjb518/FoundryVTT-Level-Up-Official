@@ -1,4 +1,3 @@
-
 import fields = foundry.data.fields;
 import DataModel = foundry.abstract.DataModel;
 

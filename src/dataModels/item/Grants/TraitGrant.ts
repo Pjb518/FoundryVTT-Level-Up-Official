@@ -2,6 +2,7 @@ import { conditionResistanceRollModification } from '#data/common.ts';
 import prepareTraitGrantConfigObject from '#utils/prepareTraitGrantConfigObject.ts';
 import TraitGrantConfig from '#view/components/grants/TraitGrantConfig.svelte';
 import TraitGrantSelectionDialog from '#view/components/grants/TraitGrantSelectionDialog.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { traitGrantSchema } from './common.ts';
 

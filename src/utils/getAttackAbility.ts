@@ -1,5 +1,4 @@
 import type { AttackRollData } from '../dataModels/item/actions/ActionRollsDataModel.ts';
-
 import getSpellBookAbility from './getSpellBookAbility.ts';
 
 /**

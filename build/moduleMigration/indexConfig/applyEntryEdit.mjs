@@ -12,7 +12,8 @@ export function applyEntryEdit(editedFiles, edit) {
 
 	const objectLiteral = findObjectLiteral(text, openIndex, edit.objectPath);
 	if (!objectLiteral) return { status: 'failed', reason: 'parent object not found' };
-	if (objectLiteral.entries.some((entry) => entry.key === edit.key)) return { status: 'alreadyPresent' };
+	if (objectLiteral.entries.some((entry) => entry.key === edit.key))
+		return { status: 'alreadyPresent' };
 
 	let { translationKey } = edit;
 	if (!translationKey && edit.translationLabel !== undefined && edit.translationLabel !== null) {

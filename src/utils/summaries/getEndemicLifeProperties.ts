@@ -1,4 +1,3 @@
-
 export default function getEndemicLifeProperties(item: Item.OfType<'object'>) {
 	const { actorSizes, biomes, creatureTypes, endemicProperties, endemicTypes, regions } =
 		CONFIG.A5E;

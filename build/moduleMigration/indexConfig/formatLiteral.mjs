@@ -6,7 +6,8 @@ export function formatLiteral(value) {
 		return value.configReference.at(-1);
 	}
 
-	if (typeof value === 'string') return `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
+	if (typeof value === 'string')
+		return `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
 	if (Array.isArray(value)) return `[${value.map(formatLiteral).join(', ')}]`;
 	if (!isPlainObject(value)) return String(value);
 

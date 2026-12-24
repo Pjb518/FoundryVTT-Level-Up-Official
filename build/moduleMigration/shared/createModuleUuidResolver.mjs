@@ -6,7 +6,9 @@ export function createModuleUuidResolver(moduleDocuments, moduleId) {
 		]),
 	);
 	const escapedModuleId = moduleId.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
-	const uuidPattern = new RegExp(`^Compendium\\.${escapedModuleId}\\.([\\w-]+)\\.(?:\\w+\\.)?([A-Za-z0-9]{16})$`);
+	const uuidPattern = new RegExp(
+		`^Compendium\\.${escapedModuleId}\\.([\\w-]+)\\.(?:\\w+\\.)?([A-Za-z0-9]{16})$`,
+	);
 
 	return (uuid) => {
 		const match = String(uuid).match(uuidPattern);

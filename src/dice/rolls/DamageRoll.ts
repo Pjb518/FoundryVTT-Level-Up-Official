@@ -1,4 +1,5 @@
 import type { AnyObject, EmptyObject, InexactPartial } from 'fvtt-types/utils';
+
 import type { BaseDie } from '../terms/BaseDie.ts';
 import { BaseRoll } from './BaseRoll.ts';
 

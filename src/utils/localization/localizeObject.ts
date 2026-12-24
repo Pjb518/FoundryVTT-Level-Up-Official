@@ -1,8 +1,7 @@
-
 export default function localizeObject(obj: { [key: string]: any }): void {
-  Object.entries(obj).forEach(([key, value]) => {
-    if (typeof value === "string") {
-      obj[key] = _loc(value);
-    }
-  });
+	Object.entries(obj).forEach(([key, value]) => {
+		if (typeof value === 'string') {
+			obj[key] = _loc(value);
+		}
+	});
 }

@@ -1,5 +1,6 @@
 import SpellGrantConfig from '#view/components/grants/SpellGrantConfig.svelte';
 import SpellGrantSelectionDialog from '#view/components/grants/SpellGrantSelectionDialog.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { documentGrantSchema, filterSchema } from './common.ts';
 

@@ -5,7 +5,8 @@ import { readClassSlug } from '#moduleMigration/shared/readClassSlug.mjs';
 
 export function findClassFeatureFolder(moduleDocument, placementContext) {
 	const { document } = moduleDocument;
-	const isSameName = (first, second) => first?.trim().toLowerCase() === second?.trim().toLowerCase();
+	const isSameName = (first, second) =>
+		first?.trim().toLowerCase() === second?.trim().toLowerCase();
 
 	const placeUnderArchetype = (archetype) => {
 		const classSlug = archetype.document.system?.class;
@@ -32,7 +33,9 @@ export function findClassFeatureFolder(moduleDocument, placementContext) {
 	}
 
 	for (const folderName of listModuleFolderNames(document.folder, placementContext.moduleFolders)) {
-		const archetype = placementContext.moduleArchetypes.find((entry) => isSameName(entry.document.name, folderName));
+		const archetype = placementContext.moduleArchetypes.find((entry) =>
+			isSameName(entry.document.name, folderName),
+		);
 		if (archetype) return placeUnderArchetype(archetype);
 
 		for (const [classSlug, moduleClass] of placementContext.moduleClassesBySlug) {

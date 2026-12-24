@@ -71,18 +71,16 @@ class RecordField<
 	const AssignmentElementType = RecordField.AssignmentElementType<IValueField>,
 	const InitializedElementType = RecordField.InitializedElementType<IValueField>,
 	const PersistedElementType = RecordField.PersistedElementType<IValueField>,
-	const Options extends
-		RecordField.Options<AssignmentElementType> = RecordField.DefaultOptions<AssignmentElementType>,
+	const Options extends RecordField.Options<AssignmentElementType> =
+		RecordField.DefaultOptions<AssignmentElementType>,
 	const AssignmentType = RecordField.AssignmentType<AssignmentElementType, Options>,
 	const InitializedType = RecordField.InitializedType<
 		AssignmentElementType,
 		InitializedElementType,
 		Options
 	>,
-	const PersistedType extends
-		| Record<string, PersistedElementType>
-		| null
-		| undefined = RecordField.PersistedType<AssignmentElementType, PersistedElementType, Options>,
+	const PersistedType extends Record<string, PersistedElementType> | null | undefined =
+		RecordField.PersistedType<AssignmentElementType, PersistedElementType, Options>,
 > extends foundry.data.fields.ObjectField<Options, AssignmentType, InitializedType, PersistedType> {
 	keyField: IKeyField;
 

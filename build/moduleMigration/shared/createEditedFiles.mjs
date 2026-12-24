@@ -19,7 +19,9 @@ export function createEditedFiles() {
 	};
 
 	const listChangedFiles = () =>
-		[...currentTexts.keys()].filter((filePath) => currentTexts.get(filePath) !== originalTexts.get(filePath));
+		[...currentTexts.keys()].filter(
+			(filePath) => currentTexts.get(filePath) !== originalTexts.get(filePath),
+		);
 
 	const saveChangedFiles = () => {
 		for (const filePath of listChangedFiles()) {

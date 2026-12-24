@@ -7,7 +7,10 @@ export function prepareDocumentForPack(placement, productKey) {
 		if (sourceDocument?.system) sourceDocument.system.source = productKey;
 	};
 
-	if (placement.moduleDocument.documentType === 'Item' || placement.moduleDocument.documentType === 'Actor') {
+	if (
+		placement.moduleDocument.documentType === 'Item' ||
+		placement.moduleDocument.documentType === 'Actor'
+	) {
 		applySource(document);
 	}
 	if (placement.moduleDocument.documentType === 'Actor') {

@@ -1,4 +1,5 @@
 import ResourceGrantConfig from '#view/components/grants/ResourceGrantConfig.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { resourceGrantSchema } from './common.ts';
 

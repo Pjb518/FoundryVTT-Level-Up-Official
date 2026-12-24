@@ -97,19 +97,19 @@ export const healingBonusContextGrant = () => ({
 // -------------------------------------
 
 const hitDiceBonusSchema = () => ({
-  perDie: new fields.BooleanField({ required: true, initial: false }),
-  hitDiceTypes: new fields.ArrayField(new fields.StringField({ required: true, initial: '' }), {
-    initial: [],
-  }),
+	perDie: new fields.BooleanField({ required: true, initial: false }),
+	hitDiceTypes: new fields.ArrayField(new fields.StringField({ required: true, initial: '' }), {
+		initial: [],
+	}),
 });
 
 export const hitDiceBonusContext = () => ({
-  ...hitDiceBonusSchema(),
+	...hitDiceBonusSchema(),
 });
 
 export const hitDiceBonusContextGrant = () => ({
-  ...hitDiceBonusSchema(),
-  ...grantContextCommon(),
+	...hitDiceBonusSchema(),
+	...grantContextCommon(),
 });
 
 // -------------------------------------

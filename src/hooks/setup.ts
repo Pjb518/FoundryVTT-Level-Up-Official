@@ -1,4 +1,5 @@
 import { indexCompendiaFields } from '#utils/db/indexCompendiaFields.ts';
+
 import registerCustomCanvasLayers from '../config/registerCustomCanvasLayers.ts';
 import registerExtraContentConfig from '../config/registerExtraContentConfig.ts';
 import registerHomebrewContentConfig from '../config/registerHomebrewContentConfig.ts';

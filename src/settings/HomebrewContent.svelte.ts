@@ -1,5 +1,4 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
-
 import HomebrewContentComponent from '#view/settings/HomebrewContent.svelte';
 
 export class HomebrewContent extends SvelteApplicationMixin(

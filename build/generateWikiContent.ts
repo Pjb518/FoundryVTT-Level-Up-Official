@@ -10,7 +10,6 @@ import {
 	products,
 	publishers,
 } from '../src/config/premiumContent/data.ts';
-
 import {
 	compareText,
 	groupByKey,

@@ -1,5 +1,6 @@
 import ExpertiseDiceGrantConfig from '#view/components/grants/ExpertiseDiceGrantConfig.svelte';
 import ExpertiseDiceSelectionDialog from '#view/components/grants/ExpertiseDiceSelectionDialog.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 
 import fields = foundry.data.fields;

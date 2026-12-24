@@ -1,5 +1,4 @@
 import './scss/main.scss';
-
 import canvasInit from './hooks/canvasInit.ts';
 import canvasReady from './hooks/canvasReady.ts';
 import createActor from './hooks/createActor.ts';

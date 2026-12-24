@@ -1,7 +1,7 @@
-import { unmount } from "svelte";
+import { unmount } from 'svelte';
 
 export default function preDeleteChatMessage(message) {
-  if (message?._svelteComponent) {
-    unmount(message._svelteComponent);
-  }
+	if (message?._svelteComponent) {
+		unmount(message._svelteComponent);
+	}
 }

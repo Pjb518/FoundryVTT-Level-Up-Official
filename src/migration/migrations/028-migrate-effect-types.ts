@@ -1,4 +1,5 @@
 import type { Condition, ConditionManager } from '#managers/ConditionManager.ts';
+
 import parseStatusValue from '../../utils/parseStatusValue.ts';
 import { MigrationBase } from '../MigrationBase.ts';
 

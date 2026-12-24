@@ -1,5 +1,6 @@
 import InitiativeRollDialog from '#view/dialogs/actor/InitiativeRollDialog.svelte';
 import GenericRollDialog from '#view/dialogs/initializers/GenericRollDialog.svelte.ts';
+
 import getDefaultInitiativeFormula from './getDefaultInitiativeFormula.ts';
 
 /**

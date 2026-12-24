@@ -1,4 +1,3 @@
-
 export function getCheckTitle(messageData) {
 	const { abilities, skills } = CONFIG.A5E;
 	const { abilityKey, saveType, skillKey } = messageData;

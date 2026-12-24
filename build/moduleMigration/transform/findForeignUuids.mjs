@@ -16,5 +16,8 @@ export function findForeignUuids(document, moduleId) {
 		return text;
 	});
 
-	return { unresolvedModuleUuids: [...unresolvedModuleUuids], otherModuleUuids: [...otherModuleUuids] };
+	return {
+		unresolvedModuleUuids: [...unresolvedModuleUuids],
+		otherModuleUuids: [...otherModuleUuids],
+	};
 }

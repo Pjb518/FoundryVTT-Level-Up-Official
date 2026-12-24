@@ -26,20 +26,28 @@ globalThis.foundry = {
 
 const mainConfigText = fs.readFileSync(projectPaths.mainConfig, { encoding: 'utf-8' });
 const readConfigKeys = (constName: string) => {
-	const objectLiteral = findObjectLiteral(mainConfigText, findConstObjectOpenIndex(mainConfigText, constName), []);
+	const objectLiteral = findObjectLiteral(
+		mainConfigText,
+		findConstObjectOpenIndex(mainConfigText, constName),
+		[],
+	);
 	return Object.fromEntries(objectLiteral.entries.map(({ key }: { key: string }) => [key, key]));
 };
 
+// oxfmt-ignore
 // @ts-expect-error
 globalThis.CONFIG = { A5E: { abilities: readConfigKeys('abilities'), skills: readConfigKeys('skills') } };
 
 const [documentsPath] = process.argv.slice(2);
-const documents: Record<string, any>[] = JSON.parse(fs.readFileSync(documentsPath, { encoding: 'utf-8' }));
+const documents: Record<string, any>[] = JSON.parse(
+	fs.readFileSync(documentsPath, { encoding: 'utf-8' }),
+);
 const migratedDocuments: Record<string, any>[] = [];
 const FIRST_MIGRATION_AFTER_V1 = 0.02;
 
 for (const document of documents) {
-	const recordedVersion = Number(document.system?.migrationData?.version) || FIRST_MIGRATION_AFTER_V1;
+	const recordedVersion =
+		Number(document.system?.migrationData?.version) || FIRST_MIGRATION_AFTER_V1;
 	const runner = new MigrationRunnerCompendium(MigrationList.constructFromVersion(recordedVersion));
 	migratedDocuments.push(await runner.getUpdatedSource(document));
 }

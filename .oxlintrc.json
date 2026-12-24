@@ -1,10 +1,6 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"plugins": [
-		"typescript",
-		"unicorn",
-		"oxc"
-	],
+	"plugins": ["typescript", "unicorn", "oxc"],
 	"categories": {
 		"correctness": "off"
 	},
@@ -56,11 +52,7 @@
 		"no-control-regex": "error",
 		"no-useless-escape": "error",
 		"no-eval": "error",
-		"no-restricted-globals": [
-			"error",
-			"isNaN",
-			"isFinite"
-		],
+		"no-restricted-globals": ["error", "isNaN", "isFinite"],
 		"use-isnan": "error",
 		"valid-typeof": "error",
 		"require-yield": "error",
@@ -99,11 +91,7 @@
 					{
 						"from": "package",
 						"package": "fvtt-types",
-						"name": [
-							"render",
-							"close",
-							"maximize"
-						]
+						"name": ["render", "close", "maximize"]
 					}
 				]
 			}
@@ -112,9 +100,7 @@
 	},
 	"overrides": [
 		{
-			"files": [
-				"**/*.svelte"
-			],
+			"files": ["**/*.svelte"],
 			"rules": {
 				"prefer-const": "off",
 				"no-sequences": "off",
@@ -122,16 +108,11 @@
 			}
 		},
 		{
-			"files": [
-				"**/*.svelte.ts",
-				"**/*.svelte.js"
-			],
+			"files": ["**/*.svelte.ts", "**/*.svelte.js"],
 			"rules": {
 				"prefer-const": "off"
 			}
 		}
 	],
-	"ignorePatterns": [
-		"src/a5e.js"
-	]
+	"ignorePatterns": ["src/a5e.js"]
 }

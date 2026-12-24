@@ -12,7 +12,11 @@ export function findValueEnd(text, valueStart) {
 	while (position < text.length) {
 		const character = text[position];
 
-		if (/\s/.test(character) || text.startsWith('//', position) || text.startsWith('/*', position)) {
+		if (
+			/\s/.test(character) ||
+			text.startsWith('//', position) ||
+			text.startsWith('/*', position)
+		) {
 			position = skipIgnoredText(text, position);
 			continue;
 		}

@@ -3,18 +3,27 @@
 // PW_USER picks the Foundry user and PW_PORT the port, for running several sessions
 // Posted code is the body of an async function with `page` and `logs` in scope
 import http from 'node:http';
+
 import { chromium } from 'playwright';
+
 import { launchOptions } from './gpu.mjs';
 
 const browser = await chromium.launch(launchOptions);
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
 const logs = [];
 page.on('pageerror', (e) => logs.push(`pageerror ${e.message}`));
-page.on('console', (m) => ['error', 'warning'].includes(m.type()) && logs.push(`${m.type()} ${m.text()}`));
+page.on(
+	'console',
+	(m) => ['error', 'warning'].includes(m.type()) && logs.push(`${m.type()} ${m.text()}`),
+);
 
 async function login() {
 	await page.goto('http://localhost:30001/join');
-	await page.selectOption('select[name=userId]', { label: process.env.PW_USER ?? 'Gamemaster' }, { timeout: 30000 });
+	await page.selectOption(
+		'select[name=userId]',
+		{ label: process.env.PW_USER ?? 'Gamemaster' },
+		{ timeout: 30000 },
+	);
 	await page.click('button[name=join]');
 	await page.waitForFunction(() => window.game?.ready, null, { timeout: 150000 });
 }

@@ -1,5 +1,6 @@
 import FeatureGrantConfig from '#view/components/grants/FeatureGrantConfig.svelte';
 import FeatureGrantSelectionDialog from '#view/components/grants/FeatureGrantSelectionDialog.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { documentGrantSchema, filterSchema } from './common.ts';
 

@@ -13,9 +13,13 @@ export function applySystemMigrations(moduleDocuments, extractedPath) {
 	const documentsPath = path.join(extractedPath, 'documents-for-migration.json');
 	fs.writeFileSync(documentsPath, JSON.stringify(moduleDocuments.map(({ document }) => document)));
 
-	const runnerPath = path.join(projectPaths.root, 'build/moduleMigration/readZip/runSystemMigrations.ts');
+	const runnerPath = path.join(
+		projectPaths.root,
+		'build/moduleMigration/readZip/runSystemMigrations.ts',
+	);
 	const isSuccessful = runProjectCommand('npx', ['tsx', `"${runnerPath}"`, `"${documentsPath}"`]);
-	if (!isSuccessful) throw new MigrationError('The system migrations failed on the module documents.');
+	if (!isSuccessful)
+		throw new MigrationError('The system migrations failed on the module documents.');
 
 	const migratedDocuments = JSON.parse(fs.readFileSync(documentsPath, { encoding: 'utf-8' }));
 	moduleDocuments.forEach((moduleDocument, index) => {

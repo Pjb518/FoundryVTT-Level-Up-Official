@@ -1,11 +1,11 @@
-import doubleAllDamage from './doubleRolledDamage';
+import simplifyDiceTerms from '../simplifyDiceTerms';
 import doubleDiceDamage from './doubleDiceDamage';
 import doubleDiceQuantity from './doubleDiceQuantity';
 import doubleDiceQuantityAndMods from './doubleDiceQuantityAndMods';
+import doubleAllDamage from './doubleRolledDamage';
 import getBonusCritDamage from './getBonusCritDamage';
 import maxDamage from './maxDamage';
 import maxDamagePlusRoll from './maxDamagePlusRoll';
-import simplifyDiceTerms from '../simplifyDiceTerms';
 
 const CRIT_CALCULATION_FUNCTION_MAP = {
 	doubleAllDamage,

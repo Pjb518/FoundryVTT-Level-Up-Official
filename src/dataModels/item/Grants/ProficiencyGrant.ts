@@ -1,6 +1,7 @@
 import prepareProficiencyConfigObject from '#utils/prepareProficiencyConfigObject.ts';
 import ProficiencyGrantConfig from '#view/components/grants/ProficiencyGrantConfig.svelte';
 import ProficiencyGrantSelection from '#view/components/grants/ProficiencyGrantSelection.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { proficiencyGrantSchema } from './common.ts';
 

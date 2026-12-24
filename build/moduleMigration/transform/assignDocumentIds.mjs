@@ -15,7 +15,12 @@ export function assignDocumentIds(placements, systemIndex) {
 		const moduleId = placement.moduleDocument.document._id;
 		let documentId = moduleId;
 		while (!documentId || takenIds.has(documentId)) documentId = IdBuilder.randomId();
-		if (documentId !== moduleId) reassignedIds.push({ name: placement.moduleDocument.document.name, from: moduleId, to: documentId });
+		if (documentId !== moduleId)
+			reassignedIds.push({
+				name: placement.moduleDocument.document.name,
+				from: moduleId,
+				to: documentId,
+			});
 
 		takenIds.add(documentId);
 		placement.documentId = documentId;

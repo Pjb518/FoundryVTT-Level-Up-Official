@@ -1,4 +1,5 @@
 import CurrencyGrantConfig from '#view/components/grants/CurrencyGrantConfig.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { baseSchema } from './common.ts';
 

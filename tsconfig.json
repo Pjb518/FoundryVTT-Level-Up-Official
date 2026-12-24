@@ -1,38 +1,25 @@
 {
-  "$schema": "https://json.schemastore.org/tsconfig",
-  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
-  "include": [
-    "src/**/*",
-    "types/**/*",
-    "lib/**/*",
-    "build/**/*"
-  ],
-  "compilerOptions": {
-    "module": "Node16",
-    "moduleResolution": "Node16",
-    "moduleDetection": "force",
-    "isolatedModules": true,
-    "lib": [
-      "DOM",
-      "DOM.Iterable",
-      "ES2025"
-    ],
-    "target": "ES2025",
-    "types": [
-      "fvtt-types",
-      "svelte",
-      "vite/client"
-    ],
-    "verbatimModuleSyntax": true,
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "incremental": true,
-    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "noImplicitAny": false,
-    "noImplicitOverride": true,
-  },
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
+	"include": ["src/**/*", "types/**/*", "lib/**/*", "build/**/*"],
+	"compilerOptions": {
+		"module": "Node16",
+		"moduleResolution": "Node16",
+		"moduleDetection": "force",
+		"isolatedModules": true,
+		"lib": ["DOM", "DOM.Iterable", "ES2025"],
+		"target": "ES2025",
+		"types": ["fvtt-types", "svelte", "vite/client"],
+		"verbatimModuleSyntax": true,
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+		"incremental": true,
+		"tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo",
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"noImplicitAny": false,
+		"noImplicitOverride": true
+	}
 }

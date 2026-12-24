@@ -1,6 +1,5 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 import getDocumentSourceTooltip from '#utils/getDocumentSourceTooltip.ts';
-
 import ItemSheetComponent from '#view/sheets/ItemSheet.svelte';
 import ItemSheetComponentOld from '#view/sheets/ItemSheetOld.svelte';
 import LimitedSheetComponent from '#view/sheets/LimitedSheet.svelte';

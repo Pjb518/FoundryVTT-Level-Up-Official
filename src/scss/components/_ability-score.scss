@@ -1,16 +1,16 @@
 .a5e-ability-score {
   display: grid;
   grid-template-areas:
-    'header'
-    'body';
+    "header"
+    "body";
   overflow: hidden;
   background: var(--a5e-color-surface);
 
   &__body {
     display: grid;
     grid-template-areas:
-      'value value'
-      'check save';
+      "value value"
+      "check save";
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     border: var(--a5e-border-width-thin) solid var(--a5e-color-border-subtle);
@@ -27,9 +27,7 @@
     padding: var(--a5e-spacing-xs);
 
     &:hover {
-      color: var(
-        --a5e-ability-score-config-button-hover-color
-      ) !important;
+      color: var(--a5e-ability-score-config-button-hover-color) !important;
     }
   }
 
@@ -65,8 +63,7 @@
     grid-area: value;
     height: fit-content;
     width: 100%;
-    padding: var(--a5e-spacing-xs) var(--a5e-spacing-xs)
-      var(--a5e-spacing-2xs);
+    padding: var(--a5e-spacing-xs) var(--a5e-spacing-xs) var(--a5e-spacing-2xs);
     font-size: var(--a5e-text-lg);
     line-height: var(--a5e-line-height-none);
     text-align: center;
@@ -88,8 +85,7 @@
     justify-content: center;
     height: 1.75rem;
     margin: var(--a5e-spacing-none);
-    padding: var(--a5e-spacing-none) var(--a5e-spacing-none)
-      var(--a5e-spacing-xs);
+    padding: var(--a5e-spacing-none) var(--a5e-spacing-none) var(--a5e-spacing-xs);
     background: transparent;
     border: var(--a5e-border-width-none);
     border-radius: var(--a5e-radius-none);
@@ -119,7 +115,7 @@
       grid-area: check;
 
       &::after {
-        content: '\f111';
+        content: "\f111";
       }
     }
 
@@ -131,7 +127,7 @@
       grid-area: save;
 
       &::after {
-        content: '\f132';
+        content: "\f132";
       }
     }
 
