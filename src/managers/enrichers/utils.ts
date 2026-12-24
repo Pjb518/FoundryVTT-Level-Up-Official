@@ -47,11 +47,7 @@ async function createRollEnricher(
 	const { dc: written, ...rest } = args;
 	const dc = written ? await computeDC(written, getOwner(options)) : null;
 
-	const span = createRollElement(label, {
-		...rest,
-		dc: dc === null ? undefined : String(dc),
-		documentUuid: (options?.relativeTo as any)?.uuid,
-	});
+	const span = createRollElement(label, { ...rest, dc: dc === null ? undefined : String(dc) });
 
 	// Names a DC that has no owner to give it a number
 	if (dc === null && Object.hasOwn(DC_NAMES, written ?? '')) {
@@ -83,6 +79,7 @@ function activateEnricher(
 	);
 
 	definition.onShow?.(link);
+	addShareButton(element, link, signal);
 }
 
 /**
@@ -108,12 +105,15 @@ function getOwner(options?: TextEditor.EnrichmentOptions): Owner {
 }
 
 /**
- * Stores on a link whose text it is in, for when it is clicked later.
+ * Stores on a link where its text is from, for when it is shown or clicked later.
  */
 function setEnricherOwner(link: HTMLElement, options?: TextEditor.EnrichmentOptions) {
 	const { item, actor } = getOwner(options);
 	const uuid = (item ?? actor)?.uuid;
 	if (uuid) link.dataset.ownerUuid = uuid;
+
+	const documentUuid = (options?.relativeTo as any)?.uuid;
+	if (documentUuid) link.dataset.documentUuid = documentUuid;
 }
 
 /**
@@ -232,6 +232,69 @@ const DC_NAMES: Record<string, string> = {
 	maneuver: 'A5E.maneuvers.dc',
 	spell: 'A5E.spells.dc',
 };
+
+/**
+ * Adds a button that posts a link to chat, for viewers who may share it.
+ */
+function addShareButton(element: HTMLElement, link: HTMLElement, signal: AbortSignal) {
+	element.querySelector('.a5e-enricher__share')?.remove();
+	if (!canShare(link)) return;
+
+	const button = element.ownerDocument.createElement('a');
+	button.classList.add('a5e-enricher__share');
+	button.dataset.tooltip = _loc('A5E.enrichers.share');
+	button.setAttribute('aria-label', _loc('A5E.enrichers.share'));
+	button.innerHTML = '<i class="fa-solid fa-comment"></i>';
+	button.addEventListener(
+		'click',
+		(event) => {
+			event.preventDefault();
+			// Keeps the link itself from being clicked
+			event.stopPropagation();
+			shareEnricher(element, link);
+		},
+		{ signal },
+	);
+
+	element.append(button);
+}
+
+/**
+ * Lets the Narrator and the document's owners share links that are not in chat already.
+ */
+function canShare(link: HTMLElement) {
+	if (link.closest('[data-message-id]')) return false;
+	if (game.user?.isGM) return true;
+
+	return Boolean(findSourceDocument(link)?.isOwner);
+}
+
+async function shareEnricher(element: HTMLElement, link: HTMLElement) {
+	const { item, actor } = await getEnricherOwner(link);
+
+	await postEnricherMessage(actor, {
+		content: `<p>${getSharedHTML(element, link, item ?? actor)}</p>`,
+	});
+}
+
+/**
+ * Copies a shown link without what was added for the current viewer.
+ */
+function getSharedHTML(element: HTMLElement, link: HTMLElement, owner: any) {
+	const wrapper = element.cloneNode(false) as HTMLElement;
+	const copy = link.cloneNode(true) as HTMLElement;
+
+	// Keeps the name of a DC that has no number, as it is not per viewer
+	if (copy.dataset.dc) copy.querySelector('.a5e-enricher__dc')?.remove();
+
+	// Stores what was found through the sheet, which chat doesn't have
+	const documentUuid = findSourceDocument(link)?.uuid;
+	if (owner) copy.dataset.ownerUuid ??= owner.uuid;
+	if (documentUuid) copy.dataset.documentUuid ??= documentUuid;
+
+	wrapper.append(copy);
+	return wrapper.outerHTML;
+}
 
 /**
  * Finds the owner of the sheet holding an element, which chat cards and journals don't have.
