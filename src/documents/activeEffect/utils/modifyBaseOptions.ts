@@ -233,12 +233,13 @@ export default function modifyBaseOptions(options: Record<string, any>) {
 		'CONDITION_RESISTANCE',
 	];
 
-	options['flags.a5e.carryCapacityAbility'] = [
-		'',
+	options['system.attributes.carryingCapacity.ability'] = [
+		'str',
 		MODES.OVERRIDE_ONLY,
 		Object.entries(CONFIG.A5E.abilities),
 		'RADIO',
 	];
+	options['system.attributes.carryingCapacity.override'] = [0, MODES.OVERRIDE_ONLY];
 
 	// Removes these when data model is fixes
 	delete options['system.attributes.initiative.bonus'];
@@ -259,6 +260,7 @@ export default function modifyBaseOptions(options: Record<string, any>) {
 	delete options['system.attributes.initiative.bonus'];
 	delete options['system.attributes.ac.baseFormula'];
 	delete options['system.attributes.ac.value'];
+	delete options['system.attributes.carryingCapacity.value'];
 	delete options['system.attributes.keyKnowledge'];
 	delete options['system.attributes.projectName'];
 	delete options['system.attributes.projectTime'];

@@ -93,6 +93,10 @@ A modifier that applies to a particular kind of roll or value, and can often be 
 A physical thing an **Actor** can carry, such as a weapon, armor or consumable.
 _Avoid_: Item, gear
 
+**Carrying Capacity**:
+The weight of **Objects** an **Actor** can carry before becoming encumbered.
+_Avoid_: Carry weight, encumbrance limit
+
 **Supply**:
 The food and water a creature consumes when it rests.
 _Avoid_: Rations

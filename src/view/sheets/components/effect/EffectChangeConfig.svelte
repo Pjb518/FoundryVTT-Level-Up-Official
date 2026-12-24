@@ -43,10 +43,11 @@
   <Select
     {clearable}
     {items}
+    itemId="key"
     value={effectKeyLocalizations[key]}
     {groupBy}
-    on:change={({ detail }) => onchangeKey?.(detail.key)}
-    on:clear={() => onchangeKey?.("")}
+    onchange={(item) => onchangeKey?.(item.key)}
+    onclear={() => onchangeKey?.("")}
     --border="1px solid var(--a5e-border-color)"
     --border-focused="1px solid var(--a5e-border-color)"
     --border-hover="1px solid var(--a5e-border-color)"

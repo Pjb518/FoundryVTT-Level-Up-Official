@@ -459,6 +459,33 @@
 			"weight": "Weight"
 		}
 	},
+	"A5E.carryingCapacity": {
+		"title": "Carrying Capacity",
+		"ability": "Ability",
+		"scoreBonus": "Ability Score Bonus",
+		"sizeSteps": "Size Steps",
+		"multiplier": "Multiplier",
+		"bonus": "Flat Bonus (lbs)",
+		"bulkyBonus": "Bulky Limit Bonus",
+		"override": "Override (lbs)",
+		"grantLabels": {
+			"ability": "Carrying Capacity Ability",
+			"scoreBonus": "Carrying Capacity Ability Score Bonus",
+			"sizeSteps": "Carrying Capacity Size Steps",
+			"multiplier": "Carrying Capacity Multiplier",
+			"bonus": "Carrying Capacity Flat Bonus (lbs)",
+			"bulkyBonus": "Carrying Capacity Bulky Limit Bonus"
+		},
+		"hints": {
+			"ability": "The ability score that determines carrying capacity.",
+			"scoreBonus": "Added to the ability score for carrying only.",
+			"sizeSteps": "Sizes larger or smaller to count as for carrying only.",
+			"multiplier": "Multiplies the calculated capacity.",
+			"bonus": "Added after multiplying.",
+			"bulkyBonus": "Added to the number of bulky items that can be carried.",
+			"override": "Replaces the total. Leave empty to calculate it."
+		}
+	},
 	"A5E.characterClasses": {
 		"adept": "Adept",
 		"artificer": "Artificer",
@@ -1105,6 +1132,7 @@
 			"attackRollModes": "Attack Roll Modes",
 			"attunement": "Attunement",
 			"bonuses": "Bonuses",
+			"carryingCapacity": "Carrying Capacity",
 			"conditions": "Conditions",
 			"currency": "Currency",
 			"creatureTraits": "Creature Traits",
@@ -1227,6 +1255,15 @@
 				"skill": "Skill Bonus",
 				"spellDC": "Spell DC Bonus"
 			},
+			"carryingCapacity": {
+				"ability": "Carrying Capacity Ability",
+				"scoreBonus": "Carrying Capacity Ability Score Bonus",
+				"sizeSteps": "Carrying Capacity Size Steps",
+				"multiplier": "Carrying Capacity Multiplier",
+				"bonus": "Carrying Capacity Flat Bonus",
+				"bulkyBonus": "Carrying Capacity Bulky Limit Bonus",
+				"override": "Carrying Capacity Override"
+			},
 			"casterLevel": "Caster Level",
 			"currency": {
 				"cp": "Copper Pieces",
@@ -1244,7 +1281,6 @@
 				"isSwarm": "Swarm"
 			},
 			"flags": {
-				"carryCapacityAbility": "Carry Capacity Ability",
 				"conditionImmunities.all": "All Condition Immunities ",
 				"conditionResistances": "Condition Resistances",
 				"criticalHitThresholdSpell": "Spell Crit Hit Threshold",
@@ -2551,7 +2587,6 @@
 			"automateVisionRules": "Automatically apply vision rules to tokens when they are placed on the canvas.",
 			"visionRulesApplyToCharactersOnly": "Automatic application of vision rules will only be applied to characters.",
 			"blindDeathSaves": "When enabled, death saving rolls in chat cards and results on the actor will be hidden from players.",
-			"carryCapacityAbility": "Select which ability score determines the carrying capacity for this actor.",
 			"cascadingDamageAndHealingDelay": "When multiple damage and healing rolls are being applied in bulk, this value will set the delay between the start of one cascading value being displayed and the next. The value indicates a number of milliseconds.",
 			"collapseActionList": "When enabled, the action list will be hidden on locked sheets to reduce clutter. If an item has actions with uses, the actions will remain visible for that item.",
 			"conditionFlowDirection": "Setting this option to 'Row' causes the conditions to flow alphabetically left to right, row by row. Setting this option 'Column' causes the conditions to flow alphabetically top to bottom, column by column.",
@@ -2661,7 +2696,6 @@
 		"visionRulesApplyToCharactersOnly": "Apply Vision Automation to Characters Only",
 		"automateConditions": "Automate Condition Effects",
 		"blindDeathSaves": "Enable Blind Death Saves",
-		"carryCapacityAbility": "Carry Capacity Ability",
 		"cascadingDamageAndHealingDelay": "Cascading Damage and Healing Delay",
 		"collapseActionList": "Hide action list in locked mode",
 		"conditionFlowDirection": "Condition Interface Flow Direction",
@@ -2680,7 +2714,6 @@
 		"diagonalRuleEuclidean": "Euclidean (7/7/7)",
 		"diagonalRuleAlternating": "Alternating (5/10/5)",
 		"disabledCompendiaSources": "Hidden Compendium Sources",
-		"doubleCarryingCapacity": "Double carrying capacity",
 		"enableCascadingDamageAndHealing": "Enable Cascading Damage And Healing",
 		"enableDamageRollColors": "Enable Damage Roll Colors",
 		"droppedObjectEquippedState": "Default Equipped State for Dropped Objects",

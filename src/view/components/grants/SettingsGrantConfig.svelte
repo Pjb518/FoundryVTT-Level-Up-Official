@@ -34,6 +34,11 @@
     updateDocumentDataFromField(item, key, value);
   }
 
+  /** Removes the setting when emptied so that it contributes nothing */
+  function onUpdateSetting(id: string, value: any) {
+    onUpdateValue(`config.settings.${id}`, value === "" ? _del : value);
+  }
+
   let { document, grantId, grantType }: Props = $props();
   const { settingsGrantConfig } = CONFIG.A5E;
 
@@ -63,42 +68,49 @@
         name="name"
         value={grant.name ?? ""}
         placeholder="Bonus Name"
-        onchange={({ currentTarget }) =>
-          onUpdateValue("name", currentTarget.value)}
+        onchange={({ currentTarget }) => onUpdateValue("name", currentTarget.value)}
       />
     </div>
   </header>
 
-  <Section
-    heading="Settings Bonus Configuration"
-    --a5e-section-body-gap="0.75rem"
-  >
-    {#each Object.entries(settingsGrantConfig) as [id, conf]}
+  <Section heading="Settings Bonus Configuration" --a5e-section-body-gap="0.75rem">
+    {#each Object.entries(settingsGrantConfig) as [id, conf] (id)}
       <FieldWrapper heading={conf.type === "boolean" ? "" : conf.label}>
         {#if conf.type === "radio"}
           <RadioGroup
             options={Object.entries(conf.config ?? {})}
-            selected={(grant.config.settings[id] || conf.default) as string}
-            onUpdateSelection={(value) =>
-              onUpdateValue(`config.settings.${id}`, value)}
+            selected={(grant.config.settings[id] ?? conf.default ?? "") as string}
+            onUpdateSelection={(value) => onUpdateSetting(id, value)}
           />
         {:else if conf.type === "boolean"}
           <Checkbox
             label={conf.label}
-            checked={(grant.config.settings[id] || conf.default) as boolean}
-            onUpdateSelection={(value) =>
-              onUpdateValue(`config.settings.${id}`, value)}
+            checked={(grant.config.settings[id] ?? conf.default) as boolean}
+            onUpdateSelection={(value) => onUpdateSetting(id, value)}
           />
         {:else if conf.type === "number"}
           <input
             class="a5e-input a5e-input--small a5e-input--slim"
             type="number"
-            value={(grant.config.settings[id] || conf.default) as number}
-            onchange={({ currentTarget }) =>
-              onUpdateValue(
-                `config.settings.${id}`,
-                Number.parseInt(currentTarget.value, 10),
+            step={conf.step ?? "1"}
+            value={(grant.config.settings[id] ?? conf.default ?? "") as number}
+            onchange={({ currentTarget: { value } }) =>
+              onUpdateSetting(
+                id,
+                value === ""
+                  ? value
+                  : conf.step === "any"
+                    ? Number(value)
+                    : Number.parseInt(value, 10),
               )}
+          />
+        {:else if conf.type === "formula"}
+          <input
+            class="a5e-input a5e-input--slim"
+            type="text"
+            value={(grant.config.settings[id] ?? "") as string}
+            onchange={({ currentTarget }) =>
+              onUpdateSetting(id, currentTarget.value.trim())}
           />
         {/if}
       </FieldWrapper>

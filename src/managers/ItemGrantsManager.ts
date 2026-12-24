@@ -91,6 +91,10 @@ export class ItemGrantsManager extends Map<string, Grant> {
 	override async delete(id: string): Promise<void> {
 		super.delete(id);
 
+		// Keep the manager since the item update rebuilds it without this grant
+		const actor = this.#item.parent;
+		const actorGrants = actor?.documentName === 'Actor' ? actor.grants : null;
+
 		await this.#item.update({
 			// @ts-expect-error
 			'system.grants': {
@@ -98,10 +102,7 @@ export class ItemGrantsManager extends Map<string, Grant> {
 			},
 		});
 
-		const actor = this.#item.parent;
-		if (actor?.documentName !== 'Actor') return;
-
-		actor.grants.removeGrant(id);
+		await actorGrants?.removeGrant(id);
 	}
 
 	/** ************************************************

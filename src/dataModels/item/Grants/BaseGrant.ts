@@ -125,13 +125,14 @@ class BaseGrant<
 		const item = this.item;
 		if (!item) return;
 
+		// Keep the manager since the item update rebuilds it without this grant
+		const actorGrants = item.parent?.documentName === 'Actor' ? item.parent.grants : null;
+
 		await item.update({
 			[`system.grants.${this.id}`]: _del,
 		});
 
-		const document = item.parent;
-		if (document?.documentName !== 'Actor') return;
-		document.grants.removeGrant(this.id);
+		await actorGrants?.removeGrant(this.id);
 	}
 }
 

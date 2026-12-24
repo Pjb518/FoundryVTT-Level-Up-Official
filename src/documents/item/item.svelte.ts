@@ -1744,7 +1744,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			const actor = this.parent;
 			options.keepId = true;
 			// @ts-expect-error
-			if (!options.noGrant) actor.grants.createInitialGrants(this, true);
+			if (!options.noGrant) return actor.grants.createInitialGrants(this, true);
 		}
 	}
 
@@ -1787,7 +1787,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			// Keep id of the original document
 			options.keepId = true;
 			// @ts-expect-error
-			if (!options.noGrant) await actor.grants.createInitialGrants(this, true);
+			if (!options.noGrant) return actor.grants.createInitialGrants(this, true);
 		}
 	}
 
@@ -1890,11 +1890,9 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			data.system.quantity = 1;
 		}
 
-		// Containers
-		if (
-			foundry.utils.getProperty(data, 'system.objectType') &&
-			this.system.objectType === 'container'
-		) {
+		// Release contents when an item stops being a container
+		const objectType = foundry.utils.getProperty(data, 'system.objectType');
+		if (objectType && objectType !== 'container' && this.system.objectType === 'container') {
 			const updates: Record<string, any> = {};
 			const children = Object.entries(this.system.items ?? {});
 
@@ -1909,7 +1907,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 				await child.update({ 'system.containerId': '' });
 			}
 
-			if (Object.keys(updates.length)) {
+			if (Object.keys(updates).length) {
 				foundry.utils.mergeObject(data, updates);
 			}
 		}

@@ -8,16 +8,17 @@
   function getBulkyTooltip() {
     let bulkyLimit: number;
 
-    const supply = actorStore.supply;
+    const base = supply ? 1 : 2;
 
-    if (supply) bulkyLimit = Math.max(1 + actorStore.abilities[carryAbility].mod, 1);
-    else bulkyLimit = Math.max(2 + actorStore.abilities[carryAbility].mod, 2);
+    bulkyLimit =
+      Math.max(base + actorStore.abilities[carryAbility].mod, base) +
+      (carryingCapacity?.bulkyBonus ?? 0);
 
     return `Bulky Limit: ${bulkyLimit}`;
   }
 
   function getCurrency() {
-    let allCurrency: Record<string, number> = actorStore.currency;
+    const allCurrency = actorStore.currency;
     if (useCredits) {
       return { cr: allCurrency.cr ?? 0 };
     }
@@ -34,7 +35,6 @@
   }
 
   function getSupplyTooltip() {
-    const { supply } = actorStore;
     const freeSupplyLimit = actorStore.abilities[carryAbility].value ?? 0;
 
     const excessSupply = Math.abs(Math.min(freeSupplyLimit - supply, 0));
@@ -48,16 +48,18 @@
 
   let actor: Creature = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
-  let actorStore = $derived(actor.reactive.system);
-  let flags = $derived(actor.flags?.a5e ?? {});
-
-  // Carry Capacity Ability
-  let carryAbility = actor.getFlag("a5e", "carryCapacityAbility") ?? "str";
 
   const showVRCImplants =
     (game.settings.get("a5e", "showVRCImplants") as boolean) ?? false;
 
   const useCredits = (game.settings.get("a5e", "useCredits") as boolean) ?? false;
+
+  let actorStore = $derived(actor.reactive.system);
+  let flags = $derived(actor.flags?.a5e ?? {});
+
+  // Carry Capacity Ability
+  let carryingCapacity = $derived(actor.reactive.carryingCapacity);
+  let carryAbility = $derived(carryingCapacity?.ability ?? "str");
 
   let bulkyItems = $derived(
     actor.reactive.items.reduce((bulkyCount: number, item: Item) => {
@@ -82,17 +84,20 @@
   let supplyItems = $derived(
     actor.reactive.items.reduce((supplyCount: number, item: Item) => {
       if (item.system.supply && item.system.equippedState)
-        supplyCount += item.reactive.system.quantity || 1;
+        supplyCount +=
+          (item as Item.OfType<"object">).reactive.system.quantity || 1;
 
       return supplyCount;
     }, 0),
   );
 
-  let attunement = $derived(actorStore.attributes.attunement);
+  let attunement = $derived(
+    "attunement" in actorStore.attributes ? actorStore.attributes.attunement : undefined,
+  );
   let bulkyTooltip = $derived(getBulkyTooltip());
-  let supply = $derived(actorStore.supply);
+  let supply = $derived("supply" in actorStore ? actorStore.supply : 0);
   let supplyTooltip = $derived(getSupplyTooltip());
-  let totalSupply = $derived(actorStore.supply + supplyItems);
+  let totalSupply = $derived(supply + supplyItems);
   let implantMax = $derived(actorStore.attributes.prof);
   let currency: Record<string, number> = $derived(getCurrency());
 </script>
@@ -112,7 +117,7 @@
       --a5e-field-wrapper-header-width="100%"
     >
       <span class="a5e-footer-group__value a5e-footer-group__value--attunement">
-        {attunement.current}
+        {attunement?.current}
       </span>
 
       /
@@ -122,7 +127,7 @@
         class:disable-pointer-events={!actor.isOwner}
         type="number"
         name="system.attributes.attunement.max"
-        value={attunement.max}
+        value={attunement?.max}
         placeholder="0"
         min="0"
         max="9"

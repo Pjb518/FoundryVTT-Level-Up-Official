@@ -7,6 +7,7 @@ import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import HitDiceManager from '#managers/HitDiceManager.ts';
+import { calculateCarryCapacity } from '#utils/calculateCarryCapacity.ts';
 import { RestManager } from '#managers/RestManager.ts';
 import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
 import { RollPreparationManager } from '#managers/RollPreparationManager.ts';
@@ -119,6 +120,9 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	declare HitDiceManager: HitDiceManager;
 
 	declare inventory: ActorInventory;
+
+	/** Holds the winning ability and bulky bonus of creatures */
+	declare carryingCapacity?: { ability: string; bulkyBonus: number };
 
 	declare grants: ActorGrantsManager;
 
@@ -1007,12 +1011,20 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		this.prepareSkills();
 		this.prepareMovement();
 		this.prepareSenses();
+		this.prepareCarryingCapacity();
 
 		foundry.utils.setProperty(this, 'system.attributes.ac.changes', this.prepareArmorChanges());
 
 		// Call Sub Methods
 		if (this.type === 'character') this.prepareCharDerivedData();
 		if (this.type === 'npc') this.prepareNPCDerivedData();
+	}
+
+	prepareCarryingCapacity(this: Creature) {
+		const { value, ability, bulkyBonus } = calculateCarryCapacity(this);
+
+		this.system.attributes.carryingCapacity.value = value;
+		this.carryingCapacity = { ability, bulkyBonus };
 	}
 
 	prepareCharDerivedData(this: Actor.OfType<'character'>) {

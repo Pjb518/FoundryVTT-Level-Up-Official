@@ -136,13 +136,11 @@ declare module 'fvtt-types/configuration' {
 				automateSpellResources?: boolean;
 				automatePrototypeTokenSize?: boolean;
 				automaticallyExecuteAvailableMacros?: boolean;
-				carryCapacityAbility?: string;
 				criticalHitThresholdSpell?: number;
 				criticalHitThresholdWeapon?: number;
 				deathSaveThreshold?: number;
 				destinyFulfilled?: boolean;
 				disableRandomizedHP?: boolean;
-				doubleCarryCapacity?: boolean;
 				filters?: {
 					features?: FilterSelection;
 					maneuvers?: FilterSelection;

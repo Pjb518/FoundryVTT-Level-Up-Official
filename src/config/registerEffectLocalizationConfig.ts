@@ -5,7 +5,6 @@
 export default function registerEffectLocalizationConfig() {
 	const effectsKeyLocalizations = {
 		'flags.a5e.deathSaveThreshold': 'A5E.effects.keys.flags.deathSaveThreshold',
-		'flags.a5e.carryCapacityAbility': 'A5E.effects.keys.flags.carryCapacityAbility',
 		'flags.a5e.criticalHitThresholdSpell': 'A5E.effects.keys.flags.criticalHitThresholdSpell',
 		'flags.a5e.criticalHitThresholdWeapon': 'A5E.effects.keys.flags.criticalHitThresholdWeapon',
 		'flags.a5e.effects.bonuses.abilities': 'A5E.effects.keys.bonuses.ability',
@@ -138,6 +137,13 @@ export default function registerEffectLocalizationConfig() {
 		'system.attributes.ac.value': 'A5E.effects.keys.armorClass.value',
 		'system.attributes.attunement.current': 'A5E.effects.keys.attunementCurrent',
 		'system.attributes.attunement.max': 'A5E.effects.keys.attunementMax',
+		'system.attributes.carryingCapacity.ability': 'A5E.effects.keys.carryingCapacity.ability',
+		'system.attributes.carryingCapacity.bonus': 'A5E.effects.keys.carryingCapacity.bonus',
+		'system.attributes.carryingCapacity.bulkyBonus': 'A5E.effects.keys.carryingCapacity.bulkyBonus',
+		'system.attributes.carryingCapacity.multiplier': 'A5E.effects.keys.carryingCapacity.multiplier',
+		'system.attributes.carryingCapacity.override': 'A5E.effects.keys.carryingCapacity.override',
+		'system.attributes.carryingCapacity.scoreBonus': 'A5E.effects.keys.carryingCapacity.scoreBonus',
+		'system.attributes.carryingCapacity.sizeSteps': 'A5E.effects.keys.carryingCapacity.sizeSteps',
 		'system.attributes.casterLevel': 'A5E.effects.keys.casterLevel',
 		'system.attributes.corruption': 'A5E.effects.keys.corruption',
 		'system.attributes.death.failure': 'A5E.effects.keys.deathSaveFailures',

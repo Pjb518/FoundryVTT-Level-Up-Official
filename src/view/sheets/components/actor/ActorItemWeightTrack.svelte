@@ -1,12 +1,16 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import { calculateCarryCapacity } from "#utils/calculateCarryCapacity.ts";
   import { calculateInventoryWeight } from "#utils/calculateInventoryWeight.ts";
+  import { getVehicleCapacity } from "#utils/getVehicleCapacity.ts";
 
   let actor: any = getContext("actor");
 
   let inventoryWeight = $derived(calculateInventoryWeight(actor.reactive));
-  let carryCapacity = $derived(calculateCarryCapacity(actor.reactive));
+  let carryCapacity = $derived(
+    actor.type === "vehicle"
+      ? getVehicleCapacity(actor.reactive).carry
+      : actor.reactive.system.attributes.carryingCapacity?.value,
+  );
   let encumbrancePercentage = $derived(
     Math.min((inventoryWeight / carryCapacity) * 100, 100),
   );
@@ -38,7 +42,7 @@
 
       {#if encumbrancePercentage === 100}
         <span>
-          {_loc("A5E.conditions.encumbered")}
+          {_loc("A5E.conditions.encumbered.name")}
         </span>
       {/if}
     </div>

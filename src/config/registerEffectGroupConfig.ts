@@ -103,6 +103,18 @@ export default function registerEffectGroupConfig() {
 				'system.bonuses.spellDC',
 			],
 		},
+		carryingCapacity: {
+			label: 'A5E.effects.groups.carryingCapacity',
+			items: [
+				'system.attributes.carryingCapacity.ability',
+				'system.attributes.carryingCapacity.scoreBonus',
+				'system.attributes.carryingCapacity.sizeSteps',
+				'system.attributes.carryingCapacity.multiplier',
+				'system.attributes.carryingCapacity.bonus',
+				'system.attributes.carryingCapacity.bulkyBonus',
+				'system.attributes.carryingCapacity.override',
+			],
+		},
 		conditions: {
 			label: 'A5E.effects.groups.conditions',
 			items: [
