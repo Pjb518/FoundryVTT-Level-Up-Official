@@ -56,9 +56,17 @@ const migrationRunner = new MigrationRunnerCompendium(migrationList);
 
 console.log(`[INFO] - Migrating to version ${CURRENT_VERSION}...`);
 
+const failures: { filePath: string; error: unknown }[] = [];
+
 for (const dirPath of dirPaths) {
 	console.log(`[INFO] - Running Migration for ${dirPath.split('\\').at(-1)}...`);
-	await migrationRunner.runMigration(dirPath);
+	failures.push(...(await migrationRunner.runMigration(dirPath)));
 }
 
-console.log(`[INFO] - Successfully Migrated to version ${CURRENT_VERSION}.`);
+if (failures.length > 0) {
+	console.error(`[ERROR] - ${failures.length} file(s) failed to migrate:`);
+	for (const { filePath } of failures) console.error(`  - ${filePath}`);
+	process.exitCode = 1;
+} else {
+	console.log(`[INFO] - Successfully Migrated to version ${CURRENT_VERSION}.`);
+}
