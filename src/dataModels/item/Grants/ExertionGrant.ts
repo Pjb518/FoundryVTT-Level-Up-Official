@@ -1,4 +1,5 @@
 import ExertionGrantConfig from '#view/components/grants/ExertionGrantConfig.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { exertionGrantSchema } from './common.ts';
 

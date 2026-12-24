@@ -1,10 +1,10 @@
-
 import fields = foundry.data.fields;
 import DataModel = foundry.abstract.DataModel;
 
 import getAttackAbility from '#utils/getAttackAbility.ts';
 import { getNearestDocument } from '#utils/getNearestDocument.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
+
 import { scalingFieldRoll } from '../../fields/ScalingField.ts';
 
 // ======================================================

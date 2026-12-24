@@ -2,7 +2,10 @@ import { forEachString } from '#moduleMigration/shared/forEachString.mjs';
 
 export function rewriteModuleUuids(document, uuidMap, moduleId) {
 	const escapedModuleId = moduleId.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
-	const legacyLinkPattern = new RegExp(`@Compendium\\[${escapedModuleId}\\.([\\w-]+)\\.([A-Za-z0-9]{16})\\]`, 'g');
+	const legacyLinkPattern = new RegExp(
+		`@Compendium\\[${escapedModuleId}\\.([\\w-]+)\\.([A-Za-z0-9]{16})\\]`,
+		'g',
+	);
 	const uuidPattern = new RegExp(
 		`Compendium\\.${escapedModuleId}\\.([\\w-]+)\\.(?:(?:Item|Actor|JournalEntry|RollTable|Adventure|Scene|Macro|Cards|Playlist)\\.)?([A-Za-z0-9]{16})`,
 		'g',

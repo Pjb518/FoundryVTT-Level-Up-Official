@@ -7,6 +7,6 @@
  * @returns A new string with all instance of '-' replaced with a true minus sign.
  */
 export function replaceHyphenWithMinusSign(number: string | number) {
-  const stringForm = number?.toString() ?? "";
-  return stringForm.replaceAll("-", "\u2212");
+	const stringForm = number?.toString() ?? '';
+	return stringForm.replaceAll('-', '\u2212');
 }

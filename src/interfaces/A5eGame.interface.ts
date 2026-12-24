@@ -1,20 +1,18 @@
 // Actor Sheets
 import type ActorSheet from '../apps/ActorSheet';
 import type ItemSheet from '../apps/ItemSheet';
-import type EffectOption from '../documents/activeEffect/EffectOption.ts';
-
+import type D20Roll from '../dice/d20Roll';
 // CompendiumSheets
 // import type DND5ESpellCompendiumSheet from "../apps/DND5ESpellCompendiumSheet";
 // import type ItemCompendiumSheet from "../apps/ItemCompendiumSheet";
 // import type ManeuverCompendiumSheet from "../apps/ManeuverCompendiumSheet";
 // import type MonsterCompendiumSheet from "../apps/MonsterCompendiumSheet";
 // import type SpellCompendiumSheet from "../apps/SpellCompendiumSheet";
-
+import type EffectOption from '../documents/activeEffect/EffectOption.ts';
 // Macros
 import type activateActionMacro from '../macros/activateActionMacro';
 import type activateItemMacro from '../macros/activateItemMacro';
 import type createMacro from '../macros/createMacro';
-
 // Managers
 import type { ActionsManager } from '../managers/ActionsManager.ts';
 import type ContainerManager from '../managers/ContainerManager.ts';
@@ -25,12 +23,9 @@ import type { ModifierManager } from '../managers/ModifierManager.ts';
 import type { ResourceConsumptionManager } from '../managers/ResourceConsumptionManager.ts';
 import type RestManager from '../managers/RestManager.ts';
 import type { RollPreparationManager } from '../managers/RollPreparationManager.ts';
-import type TemplatePreparationManager from '../managers/TemplatePreparationManager';
-
 // Stores
 // import type { gameSettings } from '../settings/SettingsStore';
-
-import type D20Roll from '../dice/d20Roll';
+import type TemplatePreparationManager from '../managers/TemplatePreparationManager';
 
 export default interface A5eGame {
 	applications: {

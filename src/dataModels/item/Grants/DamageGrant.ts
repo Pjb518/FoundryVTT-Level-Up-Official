@@ -1,4 +1,5 @@
 import NumericalGrantConfig from '#view/components/grants/NumericalGrantConfig.svelte';
+
 import { damageBonusContextGrant } from '../../actor/Contexts.ts';
 import { BaseGrant } from './BaseGrant.ts';
 import { bonusGrantSchema } from './common.ts';

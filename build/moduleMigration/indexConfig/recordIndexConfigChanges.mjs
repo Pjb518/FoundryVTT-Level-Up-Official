@@ -20,8 +20,12 @@ export async function recordIndexConfigChanges(modulePath, manifest) {
 	for (const scriptPath of scriptPaths) {
 		const source = fs.readFileSync(scriptPath, { encoding: 'utf-8' });
 		scriptSources.push({ scriptPath, source });
-		console.log(`\n--- Running ${path.basename(scriptPath)} outside Foundry to record its CONFIG.A5E changes ---`);
-		console.log(source.length > 4000 ? `${source.slice(0, 4000)}\n… (${source.length} characters)` : source);
+		console.log(
+			`\n--- Running ${path.basename(scriptPath)} outside Foundry to record its CONFIG.A5E changes ---`,
+		);
+		console.log(
+			source.length > 4000 ? `${source.slice(0, 4000)}\n… (${source.length} characters)` : source,
+		);
 
 		const hookCallbacks = new Map(HOOK_ORDER.map((hookName) => [hookName, []]));
 		const registerHook = (hookName, callback) => hookCallbacks.get(hookName)?.push(callback);

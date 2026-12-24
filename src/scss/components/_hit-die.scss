@@ -1,4 +1,4 @@
-@use 'sass:color';
+@use "sass:color";
 
 $die-sizes: 4, 6, 8, 10, 12, 20;
 
@@ -42,7 +42,7 @@ $die-sizes: 4, 6, 8, 10, 12, 20;
 
   @each $size in $die-sizes {
     &--d#{$size}::before {
-      background-image: url('/icons/svg/d#{$size}-grey.svg');
+      background-image: url("/icons/svg/d#{$size}-grey.svg");
     }
 
     &::before {
@@ -53,7 +53,7 @@ $die-sizes: 4, 6, 8, 10, 12, 20;
       background-position: center;
       background-repeat: no-repeat;
       background-size: 2rem 2rem;
-      content: '';
+      content: "";
       opacity: 0.5;
     }
   }

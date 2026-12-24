@@ -1,5 +1,6 @@
 import ItemGrantConfig from '#view/components/grants/ItemGrantConfig.svelte';
 import ItemGrantSelectionDialog from '#view/components/grants/ItemGrantSelectionDialog.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { documentGrantSchema, filterSchema } from './common.ts';
 

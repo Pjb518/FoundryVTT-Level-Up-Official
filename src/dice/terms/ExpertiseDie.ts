@@ -1,4 +1,5 @@
 import type { InexactPartial } from 'fvtt-types/utils';
+
 import { A5E } from '../../config.ts';
 import { BaseDie } from './BaseDie.ts';
 

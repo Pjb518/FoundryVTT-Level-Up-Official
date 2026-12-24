@@ -1,6 +1,6 @@
 import type { A5EActionData } from '../../dataModels/item/actions/ActionDataModel.ts';
 
-export function getDamageRollLabel(roll: { getFormula(): string; damageType: string; }) {
+export function getDamageRollLabel(roll: { getFormula(): string; damageType: string }) {
 	return `${roll.getFormula()}[${CONFIG.A5E.damageTypes[roll.damageType]}]`;
 }
 

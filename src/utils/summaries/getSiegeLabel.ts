@@ -1,4 +1,3 @@
-
 export default function getSiegeLabel(item: Item.OfType<'object'>) {
 	const { siege, weaponProperties } = item.system;
 	if (!siege || !weaponProperties?.includes('siege')) return '';

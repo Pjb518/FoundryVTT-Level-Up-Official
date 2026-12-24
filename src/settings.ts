@@ -1,5 +1,5 @@
-import { SystemSettings } from './settings/SystemSettings.svelte.ts';
 import { settings } from './settings/settings.ts';
+import { SystemSettings } from './settings/SystemSettings.svelte.ts';
 import { ThemeSettings } from './settings/ThemeSettings.svelte.ts';
 
 function parseAndRegisterSettings() {

@@ -1,4 +1,5 @@
 import { unmount } from 'svelte';
+
 import { getStaticId } from '#utils/getStaticId.ts';
 
 /**

@@ -1,4 +1,5 @@
 import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
+
 import { conditionResistanceRollModification, d20RollModification } from '../common.ts';
 import { MappingField } from '../fields/MappingField.ts';
 import { RecordField } from '../fields/RecordField.ts';

@@ -54,9 +54,8 @@ const browser: EnricherDefinition<Record<string, string>> = {
 			}
 		}
 
-		const { CompendiumBrowser } = await import(
-			'../../view/dialogs/initializers/CompendiumBrowser.svelte.ts'
-		);
+		const { CompendiumBrowser } =
+			await import('../../view/dialogs/initializers/CompendiumBrowser.svelte.ts');
 		CompendiumBrowser.openWithFilters(tab as CompendiumBrowserTab, filters);
 	},
 };

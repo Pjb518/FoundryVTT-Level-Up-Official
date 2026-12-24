@@ -6,17 +6,24 @@ import { MigrationError } from '#moduleMigration/shared/MigrationError.mjs';
 
 export async function resolveDuplicates(placements, systemIndex, presetDecisions) {
 	const duplicates = findDuplicateDocuments(placements, systemIndex);
-	const undecided = duplicates.filter(({ placement }) => !presetDecisions[placement.moduleDocument.moduleUuid]);
+	const undecided = duplicates.filter(
+		({ placement }) => !presetDecisions[placement.moduleDocument.moduleUuid],
+	);
 	const canPrompt = Boolean(process.stdin.isTTY);
 
 	if (undecided.length && !canPrompt) {
 		throw new MigrationError(
 			'Duplicates need a decision, but this terminal cannot prompt. Add them to duplicateDecisions in migration.json.',
-			undecided.map(({ placement }) => `${placement.moduleDocument.moduleUuid}  (${placement.moduleDocument.document.name})`),
+			undecided.map(
+				({ placement }) =>
+					`${placement.moduleDocument.moduleUuid}  (${placement.moduleDocument.document.name})`,
+			),
 		);
 	}
 
-	const questionReader = undecided.length ? createInterface({ input: process.stdin, output: process.stdout }) : null;
+	const questionReader = undecided.length
+		? createInterface({ input: process.stdin, output: process.stdout })
+		: null;
 	const decisions = [];
 
 	try {

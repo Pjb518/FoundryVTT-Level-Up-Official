@@ -1,5 +1,4 @@
 import type { ItemA5e } from '../../../documents/item/item.svelte.ts';
-
 import prepareAbilityCheckPrompts from './prepareAbilityCheckPrompts.ts';
 import prepareGenericRollPrompts from './prepareGenericRollPrompts.ts';
 import prepareSavingThrowPrompts from './prepareSavingThrowPrompts.ts';

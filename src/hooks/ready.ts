@@ -1,8 +1,10 @@
 import { mount } from 'svelte';
+
 import { SocketManager } from '#managers/SocketManager.ts';
 import { collectSynergies } from '#utils/db/indexCompendiaFields.ts';
 import { ModuleIncompatibilityDialog } from '#view/dialogs/initializers/ModuleIncompatibilityDialog.svelte.ts';
 import KeyPressHandler from '#view/globals/KeyPressHandler.svelte';
+
 import { handleMigration } from '../migration/handlers/handleMigration.ts';
 import { ThemeSettings } from '../settings/ThemeSettings.svelte.ts';
 import hotbarDrop from './hotBarDrop.ts';

@@ -1,27 +1,26 @@
-
-import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
+import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 
 function getItemName(itemType, subType) {
-  if (itemType === "feature") {
-    return _loc(CONFIG.A5E.featureTypes[subType]);
-  }
+	if (itemType === 'feature') {
+		return _loc(CONFIG.A5E.featureTypes[subType]);
+	}
 
-  if (itemType === "object") {
-    return _loc(CONFIG.A5E.objectTypes[subType]);
-  }
+	if (itemType === 'object') {
+		return _loc(CONFIG.A5E.objectTypes[subType]);
+	}
 
-  if (itemType === "spell") {
-    const spellLevel = Number.parseInt(subType, 10);
-    return _loc(spellLevel === 0 ? CONFIG.A5E.spellLevels[0] : "A5E.Spell");
-  }
+	if (itemType === 'spell') {
+		const spellLevel = Number.parseInt(subType, 10);
+		return _loc(spellLevel === 0 ? CONFIG.A5E.spellLevels[0] : 'A5E.Spell');
+	}
 
-  return _loc(CONFIG.A5E.itemTypes[itemType]);
+	return _loc(CONFIG.A5E.itemTypes[itemType]);
 }
 
 function createFeature(type) {
-  return {
-    featureType: type,
-  };
+	return {
+		featureType: type,
+	};
 }
 
 function createInteraction(type) {
@@ -31,72 +30,71 @@ function createInteraction(type) {
 }
 
 function createManuever(type) {
-  return {
-    degree: Number(type),
-  };
+	return {
+		degree: Number(type),
+	};
 }
 
 function createHacking() {
-  return {};
+	return {};
 }
 
 function createObject(type) {
-  return {
-    objectType: type,
-  };
+	return {
+		objectType: type,
+	};
 }
 
 function createSpell(type, options = {}) {
-  const { actor } = options;
+	const { actor } = options;
 
-  const spellBookId =
-    actorSheetTempSettings[actor?.uuid]?.currentSpellBook ||
-    actor?.spellBooks?.default?._id;
+	const spellBookId =
+		actorSheetTempSettings[actor?.uuid]?.currentSpellBook || actor?.spellBooks?.default?._id;
 
-  const system = {
-    level: Number(type),
-    spellBook: spellBookId,
-  };
+	const system = {
+		level: Number(type),
+		spellBook: spellBookId,
+	};
 
-  if (system.level === 0) return system;
+	if (system.level === 0) return system;
 
-  // Add Spell Consumer
-  const actions = {
-    [foundry.utils.randomID()]: {
-      name: "Cast Spell",
-      consumers: {
-        [foundry.utils.randomID()]: {
-          mode: "variable",
-          spellLevel: Number(type),
-          points: CONFIG.A5E.spellLevelCost[Number(type)],
-          type: "spell",
-        },
-      },
-    },
-  };
+	// Add Spell Consumer
+	const actions = {
+		[foundry.utils.randomID()]: {
+			name: 'Cast Spell',
+			consumers: {
+				[foundry.utils.randomID()]: {
+					mode: 'variable',
+					spellLevel: Number(type),
+					points: CONFIG.A5E.spellLevelCost[Number(type)],
+					type: 'spell',
+				},
+			},
+		},
+	};
 
-  system.actions = actions;
-  return system;
+	system.actions = actions;
+	return system;
 }
 
 const itemMappings = {
-  feature: createFeature,
-  hacking: createHacking,
-  interaction: createInteraction,
-  maneuver: createManuever,
-  object: createObject,
-  spell: createSpell,
+	feature: createFeature,
+	hacking: createHacking,
+	interaction: createInteraction,
+	maneuver: createManuever,
+	object: createObject,
+	spell: createSpell,
 };
 
 export default async function createItem(actor, itemType, subType) {
-  const updateData = {
-    name: _loc("A5E.items.new", {
-      type: _loc(getItemName(itemType, subType)),
-    }),
-    type: itemType,
-    system: itemMappings[itemType](subType, { actor }),
-  };
+	const updateData = {
+		name: _loc('A5E.items.new', {
+			type: _loc(getItemName(itemType, subType)),
+		}),
+		type: itemType,
+		system: itemMappings[itemType](subType, { actor }),
+	};
 
-  const documents = await actor.createEmbeddedDocuments("Item", [updateData]);
-  documents.forEach((d) => d?.sheet?.render(true));
+	const documents = await actor.createEmbeddedDocuments('Item', [updateData]);
+	documents.forEach((d) => d?.sheet?.render(true));
 }

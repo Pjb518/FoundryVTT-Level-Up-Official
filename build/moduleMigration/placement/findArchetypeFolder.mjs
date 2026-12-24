@@ -10,7 +10,8 @@ export function findArchetypeFolder(classFolder, archetypeName) {
 		path.join(projectPaths.packs, 'classFeatures', classFolder, 'archetypes'),
 	);
 	return (
-		existingFolders.find((folderName) => folderName.toLowerCase() === archetypeFolder.toLowerCase()) ??
-		archetypeFolder
+		existingFolders.find(
+			(folderName) => folderName.toLowerCase() === archetypeFolder.toLowerCase(),
+		) ?? archetypeFolder
 	);
 }

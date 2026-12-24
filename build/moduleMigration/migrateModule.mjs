@@ -1,5 +1,5 @@
-import { resolveDuplicates } from '#moduleMigration/duplicates/resolveDuplicates.mjs';
 import { indexSystemDocuments } from '#moduleMigration/duplicates/indexSystemDocuments.mjs';
+import { resolveDuplicates } from '#moduleMigration/duplicates/resolveDuplicates.mjs';
 import { planConfigChanges } from '#moduleMigration/indexConfig/planConfigChanges.mjs';
 import { createPlacementContext } from '#moduleMigration/placement/createPlacementContext.mjs';
 import { createPlacementPlan } from '#moduleMigration/placement/createPlacementPlan.mjs';
@@ -32,31 +32,60 @@ async function migrateModule() {
 	const extractedPath = await extractModuleZip(zipPath);
 	const { modulePath, manifest } = findModuleManifest(extractedPath);
 	const template = readMigrationTemplate(extractedPath, modulePath);
-	const migrationSettings = validateMigrationTemplate(template, manifest, await loadPremiumContentData());
-	const { moduleDocuments, moduleFolders, skippedPacks } = await readModulePacks(modulePath, manifest);
+	const migrationSettings = validateMigrationTemplate(
+		template,
+		manifest,
+		await loadPremiumContentData(),
+	);
+	const { moduleDocuments, moduleFolders, skippedPacks } = await readModulePacks(
+		modulePath,
+		manifest,
+	);
 	console.log(`[INFO] - Read ${moduleDocuments.length} documents from ${manifest.id}.`);
 	const { preVersionOneDocuments } = applySystemMigrations(moduleDocuments, extractedPath);
 
 	// Plan every change before writing anything
 	const editedFiles = createEditedFiles();
-	const configChanges = await planConfigChanges(modulePath, manifest, moduleDocuments, migrationSettings, editedFiles);
+	const configChanges = await planConfigChanges(
+		modulePath,
+		manifest,
+		moduleDocuments,
+		migrationSettings,
+		editedFiles,
+	);
 
-	const placementContext = createPlacementContext(moduleDocuments, moduleFolders, manifest, migrationSettings);
+	const placementContext = createPlacementContext(
+		moduleDocuments,
+		moduleFolders,
+		manifest,
+		migrationSettings,
+	);
 	const { placements, unplacedDocuments } = createPlacementPlan(moduleDocuments, placementContext);
 	if (unplacedDocuments.length) {
 		throw new MigrationError(
 			'Some documents have no place in the system packs. Add them to placementOverrides in migration.json.',
-			unplacedDocuments.map(({ moduleUuid, name, reason }) => `${moduleUuid}  (${name}): ${reason}`),
+			unplacedDocuments.map(
+				({ moduleUuid, name, reason }) => `${moduleUuid}  (${name}): ${reason}`,
+			),
 		);
 	}
 
 	const systemIndex = indexSystemDocuments();
-	const duplicateDecisions = await resolveDuplicates(placements, systemIndex, migrationSettings.duplicateDecisions);
-	const documentChanges = transformDocuments(placements, systemIndex, placementContext.systemPacks, {
-		manifest,
-		modulePath,
-		migrationSettings,
-	});
+	const duplicateDecisions = await resolveDuplicates(
+		placements,
+		systemIndex,
+		migrationSettings.duplicateDecisions,
+	);
+	const documentChanges = transformDocuments(
+		placements,
+		systemIndex,
+		placementContext.systemPacks,
+		{
+			manifest,
+			modulePath,
+			migrationSettings,
+		},
+	);
 
 	if (documentChanges.unresolvedModuleUuids.length) {
 		throw new MigrationError(

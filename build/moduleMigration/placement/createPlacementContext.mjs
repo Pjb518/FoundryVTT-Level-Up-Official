@@ -7,9 +7,16 @@ import { createModuleUuidResolver } from '#moduleMigration/shared/createModuleUu
 import { projectPaths } from '#moduleMigration/shared/projectPaths.mjs';
 import { readClassSlug } from '#moduleMigration/shared/readClassSlug.mjs';
 
-export function createPlacementContext(moduleDocuments, moduleFolders, manifest, migrationSettings) {
+export function createPlacementContext(
+	moduleDocuments,
+	moduleFolders,
+	manifest,
+	migrationSettings,
+) {
 	const itemsOfType = (type) =>
-		moduleDocuments.filter(({ documentType, document }) => documentType === 'Item' && document.type === type);
+		moduleDocuments.filter(
+			({ documentType, document }) => documentType === 'Item' && document.type === type,
+		);
 
 	const existingClassFolders = new Set([
 		...listSubfolders(path.join(projectPaths.packs, 'classFeatures')),
@@ -22,7 +29,9 @@ export function createPlacementContext(moduleDocuments, moduleFolders, manifest,
 		systemPacks: readSystemPacks(),
 		featureOwnersByUuid: findFeatureOwners(moduleDocuments, resolveModuleUuid),
 		moduleFolders,
-		moduleClassesBySlug: new Map(itemsOfType('class').map((entry) => [readClassSlug(entry.document), entry])),
+		moduleClassesBySlug: new Map(
+			itemsOfType('class').map((entry) => [readClassSlug(entry.document), entry]),
+		),
 		moduleArchetypes: itemsOfType('archetype'),
 		existingClassFolders: [...existingClassFolders],
 		resolveModuleUuid,

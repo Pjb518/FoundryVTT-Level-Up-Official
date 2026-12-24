@@ -4,6 +4,7 @@ import prepareProficiencyConfigObject from '#utils/prepareProficiencyConfigObjec
 import prepareTraitGrantConfigObject from '#utils/prepareTraitGrantConfigObject.ts';
 import GrantApplicationDialog from '#view/components/grants/GrantApplicationDialog.svelte';
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
+
 import type {
 	AppliedGrantTypes,
 	Grant,

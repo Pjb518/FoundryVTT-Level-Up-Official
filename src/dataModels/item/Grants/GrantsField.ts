@@ -1,4 +1,5 @@
 import type { AnyObject } from 'fvtt-types/utils';
+
 import { ITEM_GRANT_TYPES } from './index.ts';
 
 import fields = foundry.data.fields;
@@ -9,13 +10,13 @@ import type { appliedGrantsData } from './common.ts';
 //                   Grant Typed Element
 // ======================================================
 class GrantElement<
-		const Types extends fields.TypedSchemaField.Types,
-		const Options extends
-			fields.TypedSchemaField.Options<Types> = fields.TypedSchemaField.DefaultOptions,
-		const AssignmentType = fields.TypedSchemaField.AssignmentType<Types, Options>,
-		const InitializedType = fields.TypedSchemaField.InitializedType<Types, Options>,
-		const PersistedType = fields.TypedSchemaField.PersistedType<Types, Options>,
-	>
+	const Types extends fields.TypedSchemaField.Types,
+	const Options extends fields.TypedSchemaField.Options<Types> =
+		fields.TypedSchemaField.DefaultOptions,
+	const AssignmentType = fields.TypedSchemaField.AssignmentType<Types, Options>,
+	const InitializedType = fields.TypedSchemaField.InitializedType<Types, Options>,
+	const PersistedType = fields.TypedSchemaField.PersistedType<Types, Options>,
+>
 	extends fields.TypedSchemaField<Options, AssignmentType, InitializedType, PersistedType>
 	implements fields.DataField.Internal.NestedFieldImplementation
 {
@@ -83,14 +84,12 @@ class GrantsField<
 	const Element extends fields.DataField.Any = InstanceType<
 		typeof fields.TypedSchemaField<typeof ITEM_GRANT_TYPES>
 	>,
-	const Options extends
-		fields.TypedObjectField.Options<AnyObject> = fields.TypedObjectField.DefaultOptions,
+	const Options extends fields.TypedObjectField.Options<AnyObject> =
+		fields.TypedObjectField.DefaultOptions,
 	const AssignmentType = fields.TypedObjectField.AssignmentType<Element, Options>,
 	const InitializedType = fields.TypedObjectField.InitializedType<Element, Options>,
-	const PersistedType extends
-		| AnyObject
-		| null
-		| undefined = fields.TypedObjectField.InitializedType<Element, Options>,
+	const PersistedType extends AnyObject | null | undefined =
+		fields.TypedObjectField.InitializedType<Element, Options>,
 > extends fields.TypedObjectField<
 	Element,
 	Options,

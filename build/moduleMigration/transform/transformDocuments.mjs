@@ -17,7 +17,10 @@ export function transformDocuments(placements, systemIndex, systemPacks, migrati
 
 	const preparedDocuments = placements
 		.filter((placement) => !placement.isSkipped)
-		.map((placement) => ({ placement, document: prepareDocumentForPack(placement, migrationSettings.productKey) }));
+		.map((placement) => ({
+			placement,
+			document: prepareDocumentForPack(placement, migrationSettings.productKey),
+		}));
 
 	let rewrittenUuidCount = 0;
 	for (const { document } of preparedDocuments) {
@@ -38,7 +41,8 @@ export function transformDocuments(placements, systemIndex, systemPacks, migrati
 	for (const { placement, document } of preparedDocuments) {
 		const foreignUuids = findForeignUuids(document, manifest.id);
 		const file = `packs/${placement.targetRelativePath}`;
-		for (const uuid of foreignUuids.unresolvedModuleUuids) unresolvedModuleUuids.push({ file, uuid });
+		for (const uuid of foreignUuids.unresolvedModuleUuids)
+			unresolvedModuleUuids.push({ file, uuid });
 		for (const uuid of foreignUuids.otherModuleUuids) otherModuleUuids.push({ file, uuid });
 	}
 

@@ -1,5 +1,6 @@
 import SkillSpecialtyConfig from '#view/components/grants/SkillSpecialtyConfig.svelte';
 import SkillSpecialtyGrantSelectionDialog from '#view/components/grants/SkillSpecialtyGrantSelectionDialog.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { skillSpecialtyGrantSchema } from './common.ts';
 

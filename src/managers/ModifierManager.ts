@@ -1,4 +1,3 @@
-
 class ModifierManager {
 	actor: Creature;
 

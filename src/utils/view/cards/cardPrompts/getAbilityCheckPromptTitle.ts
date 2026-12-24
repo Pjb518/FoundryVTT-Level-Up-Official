@@ -1,8 +1,7 @@
-
 export function getAbilityCheckPromptTitle(prompt) {
-  const { abilities } = CONFIG.A5E;
+	const { abilities } = CONFIG.A5E;
 
-  return _loc("A5E.abilities.headings.checkSpecific", {
-    ability: abilities[prompt.ability],
-  });
+	return _loc('A5E.abilities.headings.checkSpecific', {
+		ability: abilities[prompt.ability],
+	});
 }

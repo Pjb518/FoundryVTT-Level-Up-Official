@@ -11,6 +11,7 @@ import type {
 	SensesBonus,
 	SkillBonus,
 } from 'types/bonuses.d.ts';
+
 import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel.ts';
 import arraysAreEqual from '../utils/arraysAreEqual.ts';
 

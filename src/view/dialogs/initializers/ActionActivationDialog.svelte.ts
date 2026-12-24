@@ -1,5 +1,4 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
-
 import ActionActivationDialogComponent from '#view/dialogs/action/ActionActivationDialog.svelte';
 
 /**

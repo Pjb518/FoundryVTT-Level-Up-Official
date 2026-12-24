@@ -1,5 +1,6 @@
 import NumericalGrantConfig from '#view/components/grants/NumericalGrantConfig.svelte';
 import NumericalGrantSelectionDialog from '#view/components/grants/NumericalGrantSelectionDialog.svelte';
+
 import { attackBonusContextGrant } from '../../actor/Contexts.ts';
 import { BaseGrant } from './BaseGrant.ts';
 import { bonusGrantSchema } from './common.ts';

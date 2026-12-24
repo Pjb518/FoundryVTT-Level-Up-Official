@@ -1,17 +1,18 @@
 // *****************************************************************************************
 
 import { createSubscriber } from 'svelte/reactivity';
+
 import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
 import type { RollModeData } from '#data/fields/RollModeField.ts';
 import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import HitDiceManager from '#managers/HitDiceManager.ts';
-import { calculateCarryCapacity } from '#utils/calculateCarryCapacity.ts';
 import { RestManager } from '#managers/RestManager.ts';
 import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
 import { RollPreparationManager } from '#managers/RollPreparationManager.ts';
 import SpellBookManager from '#managers/SpellBookManager.ts';
+import { calculateCarryCapacity } from '#utils/calculateCarryCapacity.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
 import AbilityBonusConfigDialog from '#view/components/bonuses/AbilityBonusConfigDialog.svelte';
 import AttackBonusConfigDialog from '#view/components/bonuses/AttackBonusConfigDialog.svelte';
@@ -39,6 +40,7 @@ import SkillCheckRollDialog from '#view/dialogs/actor/SkillCheckRollDialog.svelt
 import SkillConfigDialog from '#view/dialogs/actor/SkillConfigDialog.svelte';
 import VehicleCollisionConfigDialog from '#view/dialogs/actor/VehicleCollisionConfigDialog.svelte';
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
+
 import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import type { D20Roll } from '../../dice/rolls/D20Roll.ts';
 import { handleDocumentImportMigration } from '../../migration/handlers/handleDocumentMigration.ts';

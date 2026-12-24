@@ -1,4 +1,3 @@
-
 export default function getArmorMods(item: Item.OfType<'object'>) {
 	const { armorMods } = CONFIG.A5E;
 

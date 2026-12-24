@@ -1,4 +1,5 @@
 import TokenPreviewManger from '#managers/TokenPreviewManager.ts';
+
 import sizeScales from './utils/sizeScales.ts';
 
 import BaseGrid = foundry.grid.BaseGrid;
@@ -449,7 +450,8 @@ declare namespace TokenA5E {
 	}
 
 	type TokenOrPoint =
-		TokenA5E | (Canvas.Point & { actor?: never; document?: never; mechanicalBounds?: never });
+		| TokenA5E
+		| (Canvas.Point & { actor?: never; document?: never; mechanicalBounds?: never });
 }
 
 export { TokenA5E };

@@ -1,4 +1,3 @@
-
 import { prepareXP } from '#utils/view/helpers/prepareXP.ts';
 
 export function getDetailsLabel(doc) {
@@ -41,9 +40,7 @@ function getFeatureDetailsLabel(feature: Item): string {
 		if (feature.system.followerType) {
 			featureProperties.push(_loc(CONFIG.A5E.followerTypes[feature.system.followerType]));
 		}
-		featureProperties.push(
-			_loc(CONFIG.A5E.followerExperienceTypes[feature.system.experienceType]),
-		);
+		featureProperties.push(_loc(CONFIG.A5E.followerExperienceTypes[feature.system.experienceType]));
 	}
 
 	if (feature.system.featureType === 'knack') {

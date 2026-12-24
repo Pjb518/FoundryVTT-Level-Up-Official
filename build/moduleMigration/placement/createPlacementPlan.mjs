@@ -27,7 +27,9 @@ export function createPlacementPlan(moduleDocuments, placementContext) {
 		if (packFolder === 'classFeatures') {
 			const classFeatureFolder = findClassFeatureFolder(moduleDocument, placementContext);
 			if (!classFeatureFolder) {
-				return { reason: 'no class or archetype grants this feature, and no module folder names one' };
+				return {
+					reason: 'no class or archetype grants this feature, and no module folder names one',
+				};
 			}
 			return { packFolder, ...classFeatureFolder };
 		}
@@ -38,12 +40,23 @@ export function createPlacementPlan(moduleDocuments, placementContext) {
 	for (const moduleDocument of moduleDocuments) {
 		const location = findLocation(moduleDocument);
 		if (location.reason) {
-			unplacedDocuments.push({ moduleUuid: moduleDocument.moduleUuid, name: moduleDocument.document.name, reason: location.reason });
+			unplacedDocuments.push({
+				moduleUuid: moduleDocument.moduleUuid,
+				name: moduleDocument.document.name,
+				reason: location.reason,
+			});
 			continue;
 		}
 
-		if (!placementContext.systemPacks.has(location.packFolder) || location.packFolder.startsWith('dnd5e-')) {
-			unplacedDocuments.push({ moduleUuid: moduleDocument.moduleUuid, name: moduleDocument.document.name, reason: `"${location.packFolder}" is not a usable system pack` });
+		if (
+			!placementContext.systemPacks.has(location.packFolder) ||
+			location.packFolder.startsWith('dnd5e-')
+		) {
+			unplacedDocuments.push({
+				moduleUuid: moduleDocument.moduleUuid,
+				name: moduleDocument.document.name,
+				reason: `"${location.packFolder}" is not a usable system pack`,
+			});
 			continue;
 		}
 

@@ -1,5 +1,5 @@
-import { isPlainObject } from '#moduleMigration/shared/isPlainObject.mjs';
 import { snapshotRecordedValue } from '#moduleMigration/indexConfig/snapshotRecordedValue.mjs';
+import { isPlainObject } from '#moduleMigration/shared/isPlainObject.mjs';
 
 export function createRecordingProxy(keyPath, recording) {
 	const target = {};

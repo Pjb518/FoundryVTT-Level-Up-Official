@@ -23,7 +23,10 @@ export function applyConfigPathOverrides(assignments, configPathOverrides) {
 		}
 
 		const remainingPath = joinedPath.slice(overridePath.length).split('.').filter(Boolean);
-		keptAssignments.push({ ...assignment, path: [...replacementPath.split('.'), ...remainingPath] });
+		keptAssignments.push({
+			...assignment,
+			path: [...replacementPath.split('.'), ...remainingPath],
+		});
 	}
 
 	return { assignments: keptAssignments, skippedPaths };

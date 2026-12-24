@@ -21,5 +21,7 @@ export async function openLevelDatabase(packPath) {
 		}
 	}
 
-	throw new MigrationError(`Could not open the pack at ${packPath}.`, [lastError?.cause?.message ?? lastError?.message]);
+	throw new MigrationError(`Could not open the pack at ${packPath}.`, [
+		lastError?.cause?.message ?? lastError?.message,
+	]);
 }

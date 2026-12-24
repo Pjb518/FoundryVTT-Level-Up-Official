@@ -22,6 +22,7 @@ export function findTargetPack({ documentType, document }, systemPacks) {
 		packFolder = PACK_BY_ITEM_KIND.get(itemKind) ?? null;
 	}
 
-	const isUsablePack = packFolder && !packFolder.startsWith('dnd5e-') && systemPacks.has(packFolder);
+	const isUsablePack =
+		packFolder && !packFolder.startsWith('dnd5e-') && systemPacks.has(packFolder);
 	return isUsablePack ? packFolder : null;
 }

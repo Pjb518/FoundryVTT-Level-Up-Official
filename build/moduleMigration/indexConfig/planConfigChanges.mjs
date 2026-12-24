@@ -4,14 +4,23 @@ import { createClassConfigEdits } from '#moduleMigration/indexConfig/createClass
 import { createConfigEdits } from '#moduleMigration/indexConfig/createConfigEdits.mjs';
 import { recordIndexConfigChanges } from '#moduleMigration/indexConfig/recordIndexConfigChanges.mjs';
 
-export async function planConfigChanges(modulePath, manifest, moduleDocuments, migrationSettings, editedFiles) {
+export async function planConfigChanges(
+	modulePath,
+	manifest,
+	moduleDocuments,
+	migrationSettings,
+	editedFiles,
+) {
 	const recorded = await recordIndexConfigChanges(modulePath, manifest);
 	const { assignments, skippedPaths } = applyConfigPathOverrides(
 		recorded.assignments,
 		migrationSettings.configPathOverrides,
 	);
 	const { edits, manualChanges } = createConfigEdits(assignments);
-	const results = applyConfigEdits(editedFiles, [...edits, ...createClassConfigEdits(moduleDocuments)]);
+	const results = applyConfigEdits(editedFiles, [
+		...edits,
+		...createClassConfigEdits(moduleDocuments),
+	]);
 
 	return {
 		scriptFailures: recorded.failures,

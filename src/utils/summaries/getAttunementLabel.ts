@@ -1,4 +1,3 @@
-
 export default function getAttunementLabel(item: Item.OfType<'object'>) {
 	const { requiresAttunement, attuned, attunementHint } = item.system;
 

@@ -7,7 +7,8 @@ import { toPosixPath } from '#moduleMigration/shared/toPosixPath.mjs';
 
 export function applyConfigEdits(editedFiles, edits) {
 	return edits.map((edit) => {
-		const result = edit.kind === 'table' ? applyTableEdit(editedFiles, edit) : applyEntryEdit(editedFiles, edit);
+		const result =
+			edit.kind === 'table' ? applyTableEdit(editedFiles, edit) : applyEntryEdit(editedFiles, edit);
 		const target = [edit.constName, ...(edit.objectPath ?? []), edit.key].filter(Boolean).join('.');
 		return {
 			file: toPosixPath(path.relative(projectPaths.root, edit.file)),

@@ -1,5 +1,5 @@
-import ActorSheet from "../src/apps/ActorSheet";
+import ActorSheet from '../src/apps/ActorSheet';
 
 type ActorSheetApplicationProps = {
-  sheet: ActorSheet;
+	sheet: ActorSheet;
 };

@@ -1,4 +1,4 @@
-@use '../base/functions';
+@use "../base/functions";
 
 .a5e-party-viewer {
   &__actor-image {
@@ -65,12 +65,12 @@
     }
 
     &__check::before {
-      content: '\f111';
+      content: "\f111";
     }
 
     &__save {
       &::before {
-        content: '\f132';
+        content: "\f132";
       }
 
       &--proficient {
@@ -204,12 +204,12 @@
       line-height: 1;
 
       &::before {
-        content: '\e2ca';
+        content: "\e2ca";
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        font-family: 'Font Awesome 6 Pro';
+        font-family: "Font Awesome 6 Pro";
         font-size: var(--a5e-text-size-md);
         color: rgba(255, 255, 255, 0.22);
       }
@@ -290,7 +290,9 @@
     }
 
     &__value {
-      @each $skill in acr, ani, arc, ath, cul, dec, eng, his, ins, inv, itm, med, nat, per, prc, prf, rel, sci, slt, ste, sur {
+      @each $skill in acr, ani, arc, ath, cul, dec, eng, his, ins, inv, itm, med, nat, per, prc,
+        prf, rel, sci, slt, ste, sur
+      {
         &--#{$skill} {
           grid-area: $skill;
         }
@@ -315,10 +317,10 @@
       border: solid transparent;
       border-width: 0 0 1px;
       border-image: linear-gradient(
-        90deg,
-        var(--item-border-color-start, transparent) 0%,
-        var(--item-border-color-end, #d5cac1) 55%
-      )
+          90deg,
+          var(--item-border-color-start, transparent) 0%,
+          var(--item-border-color-end, #d5cac1) 55%
+        )
         1 repeat;
       border-radius: 0;
 

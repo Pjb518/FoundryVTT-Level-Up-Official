@@ -1,4 +1,5 @@
 import SettingsGrantConfig from '#view/components/grants/SettingsGrantConfig.svelte';
+
 import { BaseGrant } from './BaseGrant.ts';
 import { settingsGrantSchema } from './common.ts';
 

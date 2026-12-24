@@ -1,4 +1,5 @@
 import * as R from 'remeda';
+
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 import {
 	type ActorSheetTempSetting,

@@ -1,5 +1,6 @@
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
 import SystemSettingsComponent from '#view/settings/SystemSettings.svelte';
+
 import { settings } from './settings.ts';
 
 export class SystemSettings extends SvelteApplicationMixin(foundry.applications.api.ApplicationV2) {

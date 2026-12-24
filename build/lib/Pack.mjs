@@ -2,9 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { globSync } from 'glob';
+
+import systemJSON from '../../public/system.json' with { type: 'json' };
 import LevelDatabase from './LevelDB.mjs';
 import parseJSONFiles from './parseJSONFiles.mjs';
-import systemJSON from '../../public/system.json' with { type: 'json' };
 
 export default class Pack {
 	static #PACK_DEST = path.resolve(process.cwd(), 'public/packs');
