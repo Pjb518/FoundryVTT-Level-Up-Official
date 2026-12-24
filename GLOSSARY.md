@@ -87,6 +87,10 @@ An extra die added to a roll, which grows in size when more than one source appl
 **Bonus**:
 A modifier that applies to a particular kind of roll or value, and can often be switched off at roll time.
 
+**Enricher**:
+A clickable element in a description that does something in play, such as rolling a save or applying a **Condition**.
+_Avoid_: Button
+
 ## Objects and resting
 
 **Object**:
