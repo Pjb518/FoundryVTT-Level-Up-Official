@@ -1,4 +1,5 @@
 import type { EnricherDefinition } from '../A5eEnricherManager.ts';
+import type { Condition } from '../ConditionManager.ts';
 import { parseArguments } from './syntax.ts';
 import { createEnricherElement, getRollers } from './utils.ts';
 
@@ -17,12 +18,12 @@ const condition: EnricherDefinition<Record<string, string>> = {
 
 	async render(args) {
 		const span = createEnricherElement('effect', args);
-		const effect = CONFIG.statusEffects.find((s) => s.id === args.id);
-		const label = args.label || game.a5e.ConditionManager.conditions.get(args.id)?.name;
+		const condition = game.a5e.ConditionManager.conditions.get(args.id)!;
+		const label = args.label || condition.name;
 
-		span.innerHTML = `<img src="${effect?.img}"></i>${label}`;
-		// TODO: Make this pretty
-		span.dataset.tooltip = effect?.description as unknown as string;
+		span.innerHTML = `<img src="${condition.img}"></i>${label}`;
+		span.dataset.tooltip = getTooltip(condition);
+		span.dataset.tooltipClass = 'a5e-tooltip a5e-tooltip--dark a5e-tooltip--effect-summary';
 
 		return span;
 	},
@@ -34,6 +35,16 @@ const condition: EnricherDefinition<Record<string, string>> = {
 		for (const actor of getRollers()) actor.toggleStatusEffect(id);
 	},
 };
+
+// ----------------------------------------------
+// Helpers
+// ----------------------------------------------
+
+function getTooltip({ name, description }: Condition) {
+	const heading = `<h3 class="a5e-tooltip__heading">${foundry.utils.escapeHTML(name)}</h3>`;
+
+	return description ? `${heading}${_loc(description as string)}` : heading;
+}
 
 // ----------------------------------------------
 // Exports
