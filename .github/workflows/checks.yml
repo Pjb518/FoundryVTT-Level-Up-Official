@@ -27,7 +27,7 @@ jobs:
             ${{ runner.OS }}-node-
             ${{ runner.OS }}-
       - run: npm ci
-      - name: compile typescript
+      - name: type check TypeScript and Svelte
         run: npm run type-check:new
 
   lint:

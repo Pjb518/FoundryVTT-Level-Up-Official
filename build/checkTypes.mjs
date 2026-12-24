@@ -1,28 +1,44 @@
 /**
- * Fail only on type errors missing from the baseline.
- * Pass --update to rewrite the baseline.
+ * Fail only on type errors missing from the baselines.
+ * Checks .ts with tsc and .svelte with svelte-check (content mapper, TypeScript 7.1+).
+ * Pass --update to rewrite the baselines.
  */
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const BASELINE = new URL('./typeErrorBaseline.txt', import.meta.url);
+const CHECKS = [
+	{
+		name: 'TypeScript',
+		baseline: new URL('./typeErrorBaseline.txt', import.meta.url),
+		run: runTypeCheck,
+	},
+	{
+		name: 'Svelte',
+		baseline: new URL('./svelteErrorBaseline.txt', import.meta.url),
+		run: runSvelteCheck,
+	},
+];
 
-const current = runTypeCheck();
+const update = process.argv.includes('--update');
 
-if (process.argv.includes('--update')) {
-	const keys = current.map(({ key }) => key).sort();
-	writeFileSync(BASELINE, `${keys.join('\n')}\n`);
-	console.log(`Baseline written with ${keys.length} errors`);
-} else {
-	compareToBaseline(current);
+for (const check of CHECKS) {
+	const current = check.run();
+
+	if (update) {
+		const keys = current.map(({ key }) => key).sort();
+		writeFileSync(check.baseline, `${keys.join('\n')}\n`);
+		console.log(`${check.name} baseline written with ${keys.length} errors`);
+	} else {
+		compareToBaseline(check, current);
+	}
 }
 
 // -------------------------
 // Helpers
 // -------------------------
 
-function compareToBaseline(errors) {
-	const remaining = countKeys(readFileSync(BASELINE, 'utf8').split('\n').filter(Boolean));
+function compareToBaseline({ name, baseline }, errors) {
+	const remaining = countKeys(readFileSync(baseline, 'utf8').split('\n').filter(Boolean));
 	const exceeded = new Set();
 
 	for (const { key } of errors) {
@@ -31,15 +47,16 @@ function compareToBaseline(errors) {
 	}
 
 	const fixed = [...remaining.values()].reduce((total, count) => total + count, 0);
-	if (fixed) console.log(`${fixed} baseline errors are gone, run npm run type-check:update`);
+	if (fixed)
+		console.log(`${fixed} ${name} baseline errors are gone, run npm run type-check:update`);
 
 	if (!exceeded.size) {
-		console.log('No new type errors');
+		console.log(`No new ${name} type errors`);
 		return;
 	}
 
 	// Identical errors can't be told apart, so list every occurrence
-	console.error('New type errors (identical older ones are listed too):');
+	console.error(`New ${name} type errors (identical older ones are listed too):`);
 	for (const { key, line } of errors) if (exceeded.has(key)) console.error(line);
 	process.exitCode = 1;
 }
@@ -53,17 +70,44 @@ function countKeys(keys) {
 function runTypeCheck() {
 	const { status, stdout, error } = spawnSync(
 		'npx',
-		['tsc', '--noEmit', '--pretty', 'false', '--incremental', 'false'],
+		['tsc', '--noEmit', '--pretty', 'false', '--incremental', 'false', '--runExternalCode'],
 		{ encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, shell: process.platform === 'win32' },
 	);
 
+	// tsc also checks .svelte through the content mapper, svelte-check owns those
 	const errors = (stdout ?? '')
 		.split(/\r?\n/)
-		.filter((line) => /(^|: )error TS\d+:/.test(line))
+		.filter((line) => /(^|: )error TS\d+:/.test(line) && !/\.svelte\(\d+,\d+\)/.test(line))
 		.map((line) => ({ line, key: toKey(line) }));
 
 	if (error || (status !== 0 && !errors.length)) {
 		throw new Error(`Type check did not run: ${error?.message ?? stdout}`);
+	}
+
+	return errors;
+}
+
+/** Keeps only .svelte errors: svelte-check also reports .ts files, which tsc already covers */
+function runSvelteCheck() {
+	const { stdout, error } = spawnSync(
+		'npx',
+		['svelte-check', '--tsconfig', './tsconfig.json', '--output', 'machine'],
+		{ encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, shell: process.platform === 'win32' },
+	);
+
+	// svelte-check exits non-zero whenever it finds errors, so only a missing COMPLETED line means it did not run
+	const output = stdout ?? '';
+	if (error || !/ COMPLETED /.test(output)) {
+		throw new Error(`Svelte check did not run: ${error?.message ?? output}`);
+	}
+
+	const errors = [];
+	for (const line of output.split(/\r?\n/)) {
+		const match = /^\d+ ERROR "([^"]+\.svelte)" (\d+):(\d+) (.*)$/.exec(line);
+		if (match) {
+			const [, file, row, col, message] = match;
+			errors.push({ line: `${file}(${row},${col}): ${message}`, key: `${file}: ${message}` });
+		}
 	}
 
 	return errors;
