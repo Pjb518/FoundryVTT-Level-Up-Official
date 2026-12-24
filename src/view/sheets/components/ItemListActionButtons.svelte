@@ -174,7 +174,7 @@
     align-items: center;
     width: 1.375rem;
     height: 1.375rem;
-    margin-inline: 0.5rem 0.5rem;
+    margin-inline: 0.5rem;
     border-radius: 50%;
     color: #999;
     grid-area: menu;

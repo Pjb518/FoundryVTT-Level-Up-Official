@@ -122,7 +122,7 @@
 
     .a5e-actor-portrait-wrapper {
         position: relative;
-        padding: 0 0.5rem 0.125rem 0rem;
+        padding: 0 0.5rem 0.125rem 0;
         margin-block-end: 0.5rem;
     }
 
@@ -178,19 +178,11 @@
         &:after {
             content: "";
             position: absolute;
-            top: 0;
-            right: 0;
             width: 9rem;
             height: 9rem;
             transform: rotate(90deg);
             border-radius: 50%;
             inset: 0;
-
-            -webkit-mask: radial-gradient(
-                farthest-side,
-                #0000 calc(99% - var(--bar-thickness)),
-                #000 calc(100% - var(--bar-thickness))
-            );
 
             mask: radial-gradient(
                 farthest-side,

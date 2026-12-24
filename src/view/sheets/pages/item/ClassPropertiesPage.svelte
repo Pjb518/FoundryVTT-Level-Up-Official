@@ -309,7 +309,7 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
-    gap: 0rem;
+    gap: 0;
     margin-bottom: -0.375rem;
     font-family: var(--a5e-secondary-font);
 

@@ -102,5 +102,3 @@
     {/each}
   </div>
 </section>
-
-<style lang="scss"></style>

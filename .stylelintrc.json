@@ -1,8 +1,32 @@
 {
-	"extends": ["stylelint-config-sass-guidelines"],
+	"extends": ["stylelint-config-standard-scss"],
 	"rules": {
-		"color-named": null,
-		"max-nesting-depth": 4,
-		"selector-no-qualifying-type": null
-	}
+		"alpha-value-notation": null,
+		"color-function-alias-notation": null,
+		"color-function-notation": null,
+		"custom-property-empty-line-before": null,
+		"custom-property-pattern": null,
+		"declaration-block-no-redundant-longhand-properties": null,
+		"declaration-empty-line-before": null,
+		"font-family-name-quotes": null,
+		"hue-degree-notation": null,
+		"keyframes-name-pattern": null,
+		"lightness-notation": null,
+		"number-max-precision": null,
+		"selector-class-pattern": null,
+		"selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["global"] }],
+		"selector-pseudo-element-colon-notation": null,
+		"value-keyword-case": null,
+		"comment-empty-line-before": null,
+		"at-rule-empty-line-before": null,
+		"rule-empty-line-before": null,
+		"scss/dollar-variable-empty-line-before": null,
+		"scss/double-slash-comment-empty-line-before": null
+	},
+	"overrides": [
+		{
+			"files": ["**/*.svelte"],
+			"customSyntax": "postcss-html"
+		}
+	]
 }

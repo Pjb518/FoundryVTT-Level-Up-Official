@@ -306,9 +306,6 @@
     font-size: var(--a5e-text-lg);
     transition: var(--a5e-transition-standard);
 
-    &--active-toggle {
-    }
-
     &:hover {
       color: var(--a5e-color-primary);
     }
@@ -365,7 +362,7 @@
     align-items: center;
     width: 1.5rem;
     height: var(--a5e-control-height-xs);
-    margin-inline: 0.5rem 0.5rem;
+    margin-inline: 0.5rem;
     border-radius: 50%;
     color: var(--a5e-track-color);
     grid-area: menu;

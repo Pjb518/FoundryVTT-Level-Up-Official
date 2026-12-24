@@ -48,7 +48,6 @@
   --a5e-color-danger-subtle: var(--a5e-color-danger-950);
   --a5e-color-danger-fg: var(--a5e-color-danger-300);
 
-  --a5e-color-warning: var(--a5e-color-warning-500);
   --a5e-color-warning-subtle: var(--a5e-color-warning-950);
   --a5e-color-warning-fg: var(--a5e-color-warning-300);
 
@@ -276,9 +275,13 @@
 
   /** Secondary Navigation **/
   --a5e-secondary-nav-background: rgba(255 255 255 / 0.1);
+  // Keeps the rgba fallback for browsers without relative colours
+  // stylelint-disable-next-line declaration-block-no-duplicate-custom-properties
   --a5e-secondary-nav-background: hsla(from var(--a5e-color-primary) h s l / 0.3);
   --a5e-secondary-nav-color: white;
   --a5e-secondary-nav-separator: rgba(120 100 82 / 0.5);
+  // Keeps the rgba fallback for browsers without relative colours
+  // stylelint-disable-next-line declaration-block-no-duplicate-custom-properties
   --a5e-secondary-nav-separator: hsla(from var(--a5e-color-primary) h s l / 1);
 
   /** Section **/
@@ -399,8 +402,6 @@
   /** Highlight **/
   --a5e-item-list-item-background-start-highlight: transparent;
   --a5e-item-list-item-background-end-highlight: hsla(145, 100%, 42%, 0.302);
-  --a5e-item-list-item-border-color-start-highlight: hsla(145, 100%, 42%, 0);
-  --a5e-item-list-item-border-color-end-highlight: hsla(145, 100%, 25%, 0.302);
   --a5e-item-list-item-icon-color-highlight: hsla(145, 100%, 45%, 0.502);
   --a5e-item-list-item-icon-color-fav-highlight: hsla(145, 100%, 25%, 0.502);
   --a5e-item-list-item-icon-color-active-highlight: hsla(145, 100%, 85%, 0.75);
