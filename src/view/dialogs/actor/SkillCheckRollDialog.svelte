@@ -75,7 +75,7 @@
   );
 
   let skill = $state(actor.system.skills[skillKey]);
-  let { minRoll } = options.minRoll ?? skill;
+  let minRoll = $derived(options.minRoll ?? skill.minRoll);
   let initialRollMode = options.rollMode ?? CONFIG.A5E.ROLL_MODE.NORMAL;
   let situationalMods = $state(options.situationalMods ?? "");
 
