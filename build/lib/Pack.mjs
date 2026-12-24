@@ -11,7 +11,11 @@ export default class Pack {
 
 	static #packsMetadata = systemJSON.packs;
 
-	constructor(dirName, data) {
+	/**
+	 * @param {string} dirName
+	 * @param {Map<string, { text: string, json: any }>} files parsed files keyed by path
+	 */
+	constructor(dirName, files) {
 		const metadata = Pack.#packsMetadata.find(
 			(p) => path.basename(p.path).split('.')[0] === path.basename(dirName),
 		);
@@ -30,16 +34,19 @@ export default class Pack {
 		/** @type {string} */
 		this.dirName = path.basename(dirName);
 		/** @type {Map<string, any>} */
-		this.data = data;
+		this.data = new Map([...files].map(([file, { json }]) => [file, json]));
+		/** @type {Map<string, string>} */
+		this.texts = new Map([...files].map(([file, { text }]) => [file, text]));
 	}
 
+	// Writes a file only when its cleaned content differs from the text read from disk
 	cleanAndValidate() {
-		[...this.data.entries()].map(([file, source]) => {
+		for (const [file, source] of this.data) {
 			this.#cleanDocument(source);
-			fs.writeFileSync(file, `${JSON.stringify(source, null, '\t')}\n`, { encoding: 'utf-8' });
 
-			return source;
-		});
+			const text = `${JSON.stringify(source, null, '\t')}\n`;
+			if (text !== this.texts.get(file)) fs.writeFileSync(file, text, { encoding: 'utf-8' });
+		}
 	}
 
 	#cleanDocument(source) {
@@ -101,10 +108,17 @@ export default class Pack {
 
 	saveAsJSON() {}
 
-	static loadJSONFiles(dirPath) {
-		const parsed = parseJSONFiles(globSync(`${dirPath}/**/*.json`));
-		const files = new Map([...parsed].filter(([, jsonData]) => jsonData));
+	// Parses all packs in one pass, so a broken file fails before any id is written
+	static loadJSONFiles(dirPaths) {
+		const globbed = dirPaths.map((dirPath) => [dirPath, globSync(`${dirPath}/**/*.json`)]);
+		const parsed = parseJSONFiles(globbed.flatMap(([, files]) => files));
 
-		return new Pack(dirPath, files);
+		return globbed.map(([dirPath, files]) => {
+			const packFiles = files
+				.map((file) => [file, parsed.get(file)])
+				.filter(([, { json }]) => json);
+
+			return new Pack(dirPath, new Map(packFiles));
+		});
 	}
 }

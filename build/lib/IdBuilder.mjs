@@ -5,9 +5,7 @@ import path from 'path';
 import fs from 'fs';
 
 import { fileURLToPath } from 'url';
-import { globSync } from 'glob';
 import { getProperty, setProperty } from '../helpers.mjs';
-import parseJSONFiles from './parseJSONFiles.mjs';
 
 export default class IdBuilder {
   constructor() {
@@ -27,33 +25,22 @@ export default class IdBuilder {
     return `Generated ${this.generatedIds} ids and fixed ${this.mappedIds} ids.`;
   }
 
-  loadIds() {
+  /**
+   * Sets the saved or a new _id on each document without one, and records every id.
+   * The ids are written to the sources by Pack when it cleans them.
+   * @param {Array<{ data: Map<string, any> }>} packs parsed packs
+   */
+  assignIds(packs) {
     const dirName = fileURLToPath(new URL('.', import.meta.url));
     const dataPath = path.resolve(dirName, '../../packs');
-    const dirPaths = fs.readdirSync(dataPath).map((p) => path.resolve(dirName, dataPath, p));
 
     const savedIdsPath = path.resolve(dirName, '../../packs/ids.json');
     const savedIdData = JSON.parse(
       fs.readFileSync(savedIdsPath, { encoding: 'utf-8' }).toString()
     );
 
-    // Parses every file before any id is written, so a broken file leaves the sources untouched
-    const parsedFiles = parseJSONFiles(
-      dirPaths
-        .filter((folder) => !folder.endsWith('json'))
-        .flatMap((folder) => globSync(`${folder}//**/*.json`))
-    );
-
-    dirPaths.forEach((folder) => {
-      if (folder.endsWith('json')) return;
-
-      const fileNames = globSync(`${folder}//**/*.json`);
-
-      for (const file of fileNames) {
-        const jsonData = parsedFiles.get(file);
-
-        if (!jsonData) continue;
-
+    for (const pack of packs) {
+      for (const [file, jsonData] of pack.data) {
         const originalId = jsonData._id;
 
         const docType = IdBuilder.documentType(jsonData);
@@ -79,14 +66,7 @@ export default class IdBuilder {
             setProperty(savedIdData, idPath, id);
           }
 
-          // Update file
           jsonData._id = id;
-          fs.writeFileSync(
-            file,
-            JSON.stringify(jsonData, null, '\t'),
-            { encoding: 'utf-8' }
-          );
-
           this.ids[docType].add(id);
         } else {
           this.ids[docType].add(originalId);
@@ -97,7 +77,7 @@ export default class IdBuilder {
         // setProperty(savedIdData, idPath, jsonData._id);
         // this.generatedIds += 1;
       }
-    });
+    }
 
     // Update ids.json
     if (this.generatedIds) {
