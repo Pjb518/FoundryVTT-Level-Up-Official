@@ -2,6 +2,7 @@ import type { ExpertiseDieData } from '../dataModels/fields/ExpertiseDieField.ts
 import type { RollModeData } from '../dataModels/fields/RollModeField.ts';
 
 type ResolveOptions = {
+	expertiseDice?: number | undefined;
 	targetSrc?: any;
 	others?: { src: any; type: string }[];
 };
@@ -13,7 +14,7 @@ class RollOverrideManager {
 		const baseDie = src.expertiseDice || 0;
 		const srcData = src.expertiseDieSources as ExpertiseDieData | undefined;
 
-		const values: number[] = [baseDie];
+		const values: number[] = [baseDie, options.expertiseDice ?? 0];
 		const sources = {
 			values: [...(srcData?.sources ?? [])],
 			overrides: [srcData?.override || ''],

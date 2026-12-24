@@ -25,7 +25,6 @@
       others.push({
         type: "speciality",
         src: {
-          expertiseDice: options.expertiseDice || 0,
           expertiseDieSources: {
             override: null,
             sources: [options.speciality],
@@ -35,6 +34,7 @@
     }
 
     const edData = RollOverrideManager.resolveExpertiseDie(skill, {
+      expertiseDice: options.expertiseDice,
       others,
     });
 

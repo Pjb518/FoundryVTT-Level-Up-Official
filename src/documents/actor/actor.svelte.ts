@@ -2756,7 +2756,9 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const defaultRollMode = options?.rollMode ?? CONFIG.A5E.ROLL_MODE.NORMAL;
 
 		const ability = this.system.abilities[abilityKey].check;
-		const expertiseDie = RollOverrideManager.resolveExpertiseDie(ability).value;
+		const expertiseDie = RollOverrideManager.resolveExpertiseDie(ability, {
+			expertiseDice: options.expertiseDice,
+		}).value;
 
 		const rollMode = RollOverrideManager.resolveRollMode(ability, defaultRollMode).value;
 
@@ -2915,7 +2917,9 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const src = abilityKey ? this.system.abilities[abilityKey].save : this.system.rolls.death;
 
 		const rollMode = RollOverrideManager.resolveRollMode(src, defaultRollMode).value;
-		const expertiseDie = RollOverrideManager.resolveExpertiseDie(src).value;
+		const expertiseDie = RollOverrideManager.resolveExpertiseDie(src, {
+			expertiseDice: options.expertiseDice,
+		}).value;
 
 		const rollFormula = getRollFormula(this, {
 			ability: abilityKey,
@@ -3051,21 +3055,22 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const abilityKey = options?.abilityKey ?? skill.ability;
 		const ability = this.system.abilities[abilityKey]?.check;
 		const defaultRollMode = options?.rollMode ?? CONFIG.A5E.ROLL_MODE.NORMAL;
-		const defaultExpertiseDie = options?.expertiseDice ?? 0;
 
 		const others = [] as any[];
 		if (ability) others.push({ type: 'ability', src: ability });
-		if (defaultExpertiseDie && options.speciality) {
+		if (options.expertiseDice && options.speciality) {
 			others.push({
 				type: 'speciality',
 				src: {
-					expertiseDice: defaultExpertiseDie || 0,
 					expertiseDieSources: { override: null, sources: [options.speciality] },
 				},
 			});
 		}
 
-		const expertiseDie = RollOverrideManager.resolveExpertiseDie(skill, { others }).value;
+		const expertiseDie = RollOverrideManager.resolveExpertiseDie(skill, {
+			expertiseDice: options.expertiseDice,
+			others,
+		}).value;
 
 		const rollMode = RollOverrideManager.resolveRollMode(skill, defaultRollMode, {
 			others: [{ type: 'ability', src: ability }],

@@ -19,7 +19,9 @@
   function getInitialExpertiseDieSelection() {
     if (hideExpertiseDice) return { expertiseDie: 0, expertiseDieSource: "" };
 
-    const edData = RollOverrideManager.resolveExpertiseDie(saveSrc);
+    const edData = RollOverrideManager.resolveExpertiseDie(saveSrc, {
+      expertiseDice: options.expertiseDice,
+    });
     return {
       expertiseDie: edData.value,
       expertiseDieSource: edData.source,
