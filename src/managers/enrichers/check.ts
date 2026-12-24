@@ -14,7 +14,7 @@ import {
 	SKILL_NAMES,
 	unescapeValue,
 } from './syntax.ts';
-import { createRollEnricher, getRollers, getRollOptions } from './utils.ts';
+import { createRollEnricher, getRollers, getRollOptions, showDC } from './utils.ts';
 
 const check: EnricherDefinition<Record<string, string>> = {
 	name: 'check',
@@ -29,6 +29,8 @@ const check: EnricherDefinition<Record<string, string>> = {
 
 		return createRollEnricher(args, options, args.label || `${name} Check`);
 	},
+
+	onShow: showDC,
 
 	click(link, event) {
 		const { ability, skill } = link.dataset;

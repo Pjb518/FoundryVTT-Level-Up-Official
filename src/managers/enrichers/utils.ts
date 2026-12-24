@@ -25,24 +25,29 @@ function createInvalidEnricher(hint: string) {
 }
 
 /**
- * Creates a link that rolls, showing its DC to those allowed to see it.
+ * Creates a link that rolls.
+ *
+ * Its DC is computed here, but only shown per viewer by `showDC`.
  */
 async function createRollEnricher(
 	args: Record<string, string>,
 	options: TextEditor.EnrichmentOptions | undefined,
 	label: string,
 ) {
-	// Leaves out DCs that are not formulas, such as `spell`
-	const { dc: formula, ...rest } = args;
-	const hasFormula = !!formula && Roll.validate(formula);
-	const span = createEnricherElement('roll', hasFormula ? args : rest);
+	const { dc: written, ...rest } = args;
+	const dc = written ? await computeDC(written, getOwner(options)) : null;
 
-	let dc: number | undefined;
-	if (hasFormula) dc = (await new Roll(formula, options?.rollData as any).evaluate()).total;
+	const span = createEnricherElement('roll', {
+		...rest,
+		dc: dc === null ? undefined : String(dc),
+		documentUuid: (options?.relativeTo as any)?.uuid,
+	});
+	span.innerHTML = `<i class="icon fa-solid fa-dice-d20"></i>${foundry.utils.escapeHTML(label)}`;
 
-	const showDC = (game.user?.isGM || options?.secrets) && dc;
-	const dcTag = showDC ? `<span class="a5e-enricher__dc">DC ${dc}</span>` : '';
-	span.innerHTML = `<i class="icon fa-solid fa-dice-d20"></i>${dcTag}${foundry.utils.escapeHTML(label)}`;
+	// Names a DC that has no owner to give it a number
+	if (dc === null && Object.hasOwn(DC_NAMES, written ?? '')) {
+		span.querySelector('i')?.after(createDCTag(_loc(DC_NAMES[written])));
+	}
 
 	return span;
 }
@@ -58,6 +63,7 @@ function activateEnricher(
 	const link = element.firstElementChild as HTMLElement | null;
 	if (!link || link.classList.contains('a5e-enricher--invalid')) return;
 
+	// Listens first, so that a failure below leaves the link clickable
 	element.addEventListener(
 		'click',
 		(event) => {
@@ -66,6 +72,8 @@ function activateEnricher(
 		},
 		{ signal },
 	);
+
+	definition.onShow?.(link);
 }
 
 /**
@@ -157,10 +165,24 @@ function getRollOptions(
 		else rollOptions[name] = value;
 	}
 
+	// Keeps the dialog from revealing what the link hides
+	if (link.dataset.dc && !canSeeDC(link)) rollOptions.hideDC = true;
+
 	if (keys.Shift || keys.Control) rollOptions.rollMode = fromKeys.rollMode;
 	if (keys.Alt) rollOptions.skipRollDialog = fromKeys.skipRollDialog;
 
 	return rollOptions;
+}
+
+/**
+ * Adds the DC to a shown link, as stored HTML must not hold the view of whoever rendered it.
+ */
+function showDC(link: HTMLElement) {
+	const { dc } = link.dataset;
+	if (!dc) return;
+
+	link.querySelector('.a5e-enricher__dc')?.remove();
+	if (canSeeDC(link)) link.querySelector('i')?.after(createDCTag(`DC ${dc}`));
 }
 
 /**
@@ -184,16 +206,36 @@ function getKnownValues(): KnownValues {
 // Helpers
 // ----------------------------------------------
 
+const DC_NAMES: Record<string, string> = {
+	maneuver: 'A5E.maneuvers.dc',
+	spell: 'A5E.spells.dc',
+};
+
 /**
  * Finds the owner of the sheet holding an element, which chat cards and journals don't have.
  */
 function getSheetOwner(element: HTMLElement): Owner {
+	return getDocumentOwner(getSheetDocument(element));
+}
+
+/**
+ * Finds the document holding the text of a link without loading anything.
+ */
+function findSourceDocument(link: HTMLElement): any {
+	const uuid = link.dataset.documentUuid ?? link.dataset.ownerUuid;
+	// Returns null for items on compendium actors, which the sheet still holds
+	const found = uuid ? fromUuidSync(uuid as any, { strict: false }) : null;
+
+	return found ?? getSheetDocument(link);
+}
+
+function getSheetDocument(element: HTMLElement): any {
 	const id = element.closest('.application')?.id;
 	const app: any = id ? foundry.applications.instances.get(id) : null;
 	const isDocumentSheet = app instanceof foundry.applications.api.DocumentSheetV2;
 
 	// Reads the item of the action sheet, which is not a document sheet
-	return getDocumentOwner(isDocumentSheet ? app.document : app?.item);
+	return isDocumentSheet ? app.document : app?.item;
 }
 
 function getDocumentOwner(document: any): Owner {
@@ -214,6 +256,50 @@ const UNIVERSAL_OPTIONS: OptionMap = {
 	skiprolldialog: { name: 'skipRollDialog', type: 'boolean' },
 	visibilitymode: { name: 'visibilityMode', type: 'string' },
 };
+
+/**
+ * Computes the DC of a link from its owner, or null when there is nothing to compute it from.
+ */
+async function computeDC(dc: string, { actor, item }: Owner): Promise<number | null> {
+	// Keeps Roll from replacing the missing values of a formula with zeros
+	if (!actor && dc.includes('@')) return null;
+
+	const data: any = actor?.getRollData(item as any);
+	let formula = dc;
+
+	if (dc === 'spell') formula = actor ? String(data.spellDC ?? '') : '';
+	else if (dc === 'maneuver') formula = actor ? String(data.maneuverDC ?? '') : '';
+
+	if (!formula || !Roll.validate(formula)) return null;
+
+	// Treats 0 as no DC
+	return (await new Roll(formula, data).evaluate()).total || null;
+}
+
+/**
+ * Decides whether the current viewer may see the DC of a link.
+ */
+function canSeeDC(link: HTMLElement): boolean {
+	const { showdc } = link.dataset;
+	if (game.user?.isGM || showdc === 'all') return true;
+	if (showdc === 'gm') return false;
+
+	const source = findSourceDocument(link);
+	if (source) return Boolean(source.isOwner);
+
+	// Falls back to the chat message, such as for links typed into chat
+	const messageId = link.closest<HTMLElement>('[data-message-id]')?.dataset.messageId;
+
+	return Boolean(messageId && game.messages?.get(messageId)?.isOwner);
+}
+
+function createDCTag(text: string) {
+	const tag = document.createElement('span');
+	tag.classList.add('a5e-enricher__dc');
+	tag.textContent = text;
+
+	return tag;
+}
 
 // ----------------------------------------------
 // Types
@@ -237,4 +323,5 @@ export {
 	getRollOptions,
 	postEnricherMessage,
 	setEnricherOwner,
+	showDC,
 };

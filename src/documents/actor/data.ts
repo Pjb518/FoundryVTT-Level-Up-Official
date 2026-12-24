@@ -30,6 +30,7 @@ export interface InitiativeRollOptions extends ActorRollOptions {
 
 export interface SavingThrowRollOptions extends ActorRollOptions {
 	saveType?: 'concentration' | 'death' | undefined;
+	hideDC?: boolean | undefined;
 }
 
 export interface SkillCheckRollOptions extends ActorRollOptions {

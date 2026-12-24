@@ -86,6 +86,8 @@ interface EnricherDefinition<Args = any> {
 	parse(link: EnricherText, known: KnownValues): ParseResult<Args>;
 	/** Returns null to leave the written text in place. */
 	render(args: Args, options?: TextEditor.EnrichmentOptions): Promise<HTMLElement | string | null>;
+	/** Runs for each viewer when the link is shown, and only for enrichers that click. */
+	onShow?(link: HTMLElement): void;
 	click?(link: HTMLElement, event: MouseEvent): void;
 }
 

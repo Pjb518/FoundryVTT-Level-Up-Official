@@ -127,7 +127,10 @@ function readRollArguments({ options, flags }: Parameters): ParseResult<Record<s
 	}
 	for (const flag of flags) args[flag] = 'true';
 
-	if (/^(spell|maneuver)$/i.test(args.dc)) args.dc = args.dc.toLowerCase();
+	if (args.dc) {
+		if (/^(spell|maneuver)$/i.test(args.dc)) args.dc = args.dc.toLowerCase();
+		else if (!isFormula(args.dc)) return { error: `Invalid DC: ${args.dc}.` };
+	}
 
 	if (args.showdc) {
 		args.showdc = args.showdc.toLowerCase();
@@ -212,6 +215,37 @@ function formatBrowserParameters({
 function escapeValue(value: string): string {
 	return value.replace(/[\\|[\],!]/g, '\\$&');
 }
+
+/**
+ * Checks the shape of a formula without Foundry, so that pack validation can too.
+ */
+function isFormula(formula: string): boolean {
+	const tokens = formula.match(/@?[\w.<>=!]+|\S/g) ?? [];
+	let depth = 0;
+	let needsOperand = true;
+
+	for (const [index, token] of tokens.entries()) {
+		if (needsOperand) {
+			if (token === '(') depth += 1;
+			// Skips the name of a function such as `floor(`
+			else if (/^[a-z]+$/i.test(token) && tokens[index + 1] === '(') continue;
+			else if (OPERAND.test(token)) needsOperand = false;
+			else if (token !== '+' && token !== '-') return false;
+		} else if (token === ')') {
+			depth -= 1;
+			if (depth < 0) return false;
+		} else if (/^[+\-*/%]$/.test(token) || (token === ',' && depth > 0)) {
+			needsOperand = true;
+		}
+		// Allows dice after parentheses, as in `(@prof)d6`
+		else if (!(tokens[index - 1] === ')' && /^d\d/.test(token))) return false;
+	}
+
+	return depth === 0 && !needsOperand;
+}
+
+// Matches a roll data path, a number, or dice with their modifiers
+const OPERAND = /^(@[\w.]+|\d+(\.\d+)?|\d*d(\d+|[fc])([a-z<>=!][\w<>=!]*)?)$/i;
 
 /**
  * Reads `key=value` arguments, preferring the quote that precedes the next key or the end.

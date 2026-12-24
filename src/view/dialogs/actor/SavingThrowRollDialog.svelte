@@ -34,21 +34,23 @@
   }
 
   function getSubmitButtonText(saveType: string, abilityKey: string) {
+    const dc = options.hideDC ? undefined : options.dc;
+
     if (saveType === "death") return "Roll Death Saving Throw";
 
     if (abilityKey === "con" && saveType === "concentration") {
-      if (options.dc) {
+      if (dc) {
         return _loc("A5E.rollLabels.rollConcentrationCheckWithDC", {
-          dc: options.dc,
+          dc,
         });
       }
       return _loc("A5E.rollLabels.rollConcentrationCheck");
     }
 
-    if (options.dc)
+    if (dc)
       return _loc("A5E.rollLabels.prompts.savingThrowWithDC", {
         ability: localizeSave,
-        dc: options.dc,
+        dc,
       });
 
     return _loc("A5E.rollLabels.prompts.savingThrow", {

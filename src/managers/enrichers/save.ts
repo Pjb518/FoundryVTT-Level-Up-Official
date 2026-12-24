@@ -12,7 +12,7 @@ import {
 	readRollArguments,
 	resolveName,
 } from './syntax.ts';
-import { createRollEnricher, getRollers, getRollOptions } from './utils.ts';
+import { createRollEnricher, getRollers, getRollOptions, showDC } from './utils.ts';
 
 const save: EnricherDefinition<Record<string, string>> = {
 	name: 'save',
@@ -27,6 +27,8 @@ const save: EnricherDefinition<Record<string, string>> = {
 
 		return createRollEnricher(args, options, args.label || `${name} Saving Throw`);
 	},
+
+	onShow: showDC,
 
 	click(link, event) {
 		const { type, ability } = link.dataset;
