@@ -170,6 +170,3 @@
     </div>
   </Section>
 </div>
-
-<style lang="scss">
-</style>

@@ -172,6 +172,3 @@
   <NumericalGrantContexts />
   <GrantConfig />
 </form>
-
-<style lang="scss">
-</style>

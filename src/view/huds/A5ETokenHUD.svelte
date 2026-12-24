@@ -260,7 +260,6 @@
     &.corruption-counter {
       h3::before {
         content: var(--corruption);
-        font-family: --a5e-font-sans-serif;
         font-size: var(--a5e-text-md);
         background-color: var(--corruption-col);
       }
@@ -269,7 +268,6 @@
     &.fatigue-counter {
       h3::before {
         content: var(--fatigue);
-        font-family: --a5e-font-sans-serif;
         font-size: var(--a5e-text-md);
         background-color: var(--fatigue-col);
       }
@@ -278,7 +276,6 @@
     &.inebriated-counter {
       h3::before {
         content: var(--inebriated);
-        font-family: --a5e-font-sans-serif;
         font-size: var(--a5e-text-md);
         background-color: var(--inebriated-col);
       }
@@ -287,7 +284,6 @@
     &.strife-counter {
       h3::before {
         content: var(--strife);
-        font-family: --a5e-font-sans-serif;
         font-size: var(--a5e-text-md);
         background-color: var(--strife-col);
       }

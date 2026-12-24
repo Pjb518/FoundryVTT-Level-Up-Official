@@ -222,6 +222,3 @@
     {/if}
   </FieldWrapper>
 {/if}
-
-<style lang="scss">
-</style>

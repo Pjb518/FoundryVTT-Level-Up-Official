@@ -248,7 +248,7 @@
       align-items: center;
 
       &-label {
-        padding-inline: 0.5rem 0rem;
+        padding-inline: 0.5rem 0;
         font-family: var(--a5e-secondary-font);
         font-size: var(--a5e-text-sm);
       }

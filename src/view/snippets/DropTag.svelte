@@ -123,7 +123,7 @@
     width: 3rem;
     height: 1.25rem;
     padding-inline: var(--a5e-spacing-xs);
-    padding-block: 0rem;
+    padding-block: 0;
     font-size: var(--a5e-text-xs);
     text-align: center;
   }

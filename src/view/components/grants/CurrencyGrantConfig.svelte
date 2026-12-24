@@ -98,5 +98,3 @@
 
   <GrantConfig />
 </form>
-
-<style lang="scss"></style>

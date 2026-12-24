@@ -215,7 +215,7 @@
     align-items: center;
     width: 1.5rem;
     height: var(--a5e-control-height-xs);
-    margin-inline: 0.5rem 0.5rem;
+    margin-inline: 0.5rem;
     border-radius: 50%;
     color: var(--a5e-track-color);
     grid-area: menu;

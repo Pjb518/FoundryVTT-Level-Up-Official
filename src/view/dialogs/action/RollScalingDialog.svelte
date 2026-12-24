@@ -186,6 +186,3 @@
     </Section>
   {/if}
 </form>
-
-<style lang="scss">
-</style>

@@ -221,5 +221,3 @@
     </div>
   </section>
 </div>
-
-<style lang="scss"></style>

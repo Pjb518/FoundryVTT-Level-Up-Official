@@ -295,7 +295,7 @@
       &--add {
         min-width: 2rem;
         font-size: var(--a5e-text-sm);
-        font-family: "Font Awesome Pro 6";
+        font-family: "Font Awesome Pro 6", sans-serif;
       }
     }
   }

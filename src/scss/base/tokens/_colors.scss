@@ -98,7 +98,9 @@
   /* ----------------------------------
       Semantic Color Tokens
   ------------------------------------ */
-  /* This is fallback*/
+  /* This is fallback */
   --a5e-color-primary-text: white;
+  // Keeps the white fallback for browsers without color-contrast
+  // stylelint-disable-next-line declaration-block-no-duplicate-custom-properties
   --a5e-color-primary-text: color-contrast(var(--a5e-color-primary) vs white, black);
 }
