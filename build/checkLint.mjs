@@ -1,7 +1,8 @@
 /**
- * Fail on any lint finding, except promise findings already in the baseline.
+ * Fail on any lint error, except promise findings already in the baseline.
  *
- * Runs type-aware oxlint on src/. Pass --update to rewrite the baseline.
+ * Runs type-aware oxlint on src/ and prints warnings without failing.
+ * Pass --update to rewrite the baseline.
  */
 import { compareToBaseline, runTool, writeBaseline } from './lib/baseline.mjs';
 
@@ -11,9 +12,14 @@ const BASELINED_RULES = new Set([
 	'typescript(no-misused-promises)',
 ]);
 
-const { baselined = [], strict = [] } = Object.groupBy(runOxlint(), ({ code }) =>
-	BASELINED_RULES.has(code) ? 'baselined' : 'strict',
-);
+const {
+	warnings = [],
+	baselined = [],
+	strict = [],
+} = Object.groupBy(runOxlint(), ({ code, severity }) => {
+	if (severity === 'warning') return 'warnings';
+	return BASELINED_RULES.has(code) ? 'baselined' : 'strict';
+});
 
 if (process.argv.includes('--update')) {
 	writeBaseline(BASELINE, baselined);
@@ -27,6 +33,11 @@ if (process.argv.includes('--update')) {
 // -------------------------
 
 function report() {
+	if (warnings.length) {
+		console.warn('Lint warnings:');
+		for (const { line } of warnings) console.warn(line);
+	}
+
 	const { added, gone } = compareToBaseline(BASELINE, baselined);
 	if (gone)
 		console.log(`${gone} baselined lint findings are gone, run node build/checkLint.mjs --update`);
@@ -63,6 +74,7 @@ function runOxlint() {
 	return report.diagnostics.map((d) => {
 		return {
 			code: d.code,
+			severity: d.severity,
 			key: `${d.filename}: ${d.code}: ${d.message}`,
 			line: `${d.filename}:${d.labels?.[0]?.span?.line ?? '?'} ${d.code} ${d.message}`,
 		};

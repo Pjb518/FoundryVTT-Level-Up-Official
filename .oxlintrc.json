@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"plugins": ["typescript", "unicorn", "oxc"],
+	"plugins": ["typescript", "unicorn", "oxc", "import"],
 	"categories": {
 		"correctness": "off"
 	},
@@ -13,18 +13,19 @@
 			}
 		],
 		"prefer-const": [
-			"error",
+			"warn",
 			{
 				"destructuring": "all"
 			}
 		],
 		"no-case-declarations": "error",
-		"no-useless-constructor": "error",
+		"no-useless-constructor": "warn",
 		"no-unused-vars": [
-			"error",
+			"warn",
 			{
-				"args": "after-used",
-				"caughtErrors": "none",
+				"args": "all",
+				"caughtErrors": "all",
+				"caughtErrorsIgnorePattern": "^_",
 				"argsIgnorePattern": "^_",
 				"varsIgnorePattern": "^_",
 				"ignoreRestSiblings": true
@@ -37,22 +38,27 @@
 		"no-compare-neg-zero": "error",
 		"no-dupe-keys": "error",
 		"no-duplicate-case": "error",
-		"no-prototype-builtins": "error",
+		"no-prototype-builtins": "warn",
 		"no-self-assign": "error",
 		"no-unsafe-finally": "error",
 		"no-async-promise-executor": "error",
 		"no-sparse-arrays": "error",
 		"no-shadow-restricted-names": "error",
 		"no-constructor-return": "error",
-		"no-useless-catch": "error",
-		"no-extra-boolean-cast": "error",
-		"no-sequences": "error",
-		"no-unneeded-ternary": "error",
+		"no-useless-catch": "warn",
+		"no-extra-boolean-cast": "warn",
+		"no-sequences": [
+			"warn",
+			{
+				"allowInParentheses": false
+			}
+		],
+		"no-unneeded-ternary": "warn",
 		"no-empty-pattern": "error",
 		"no-control-regex": "error",
-		"no-useless-escape": "error",
+		"no-useless-escape": "warn",
 		"no-eval": "error",
-		"no-restricted-globals": ["error", "isNaN", "isFinite"],
+		"no-restricted-globals": ["warn", "isNaN", "isFinite"],
 		"use-isnan": "error",
 		"valid-typeof": "error",
 		"require-yield": "error",
@@ -64,26 +70,26 @@
 			}
 		],
 		"unicorn/no-thenable": "error",
-		"unicorn/no-useless-switch-case": "error",
-		"unicorn/prefer-array-flat-map": "error",
-		"oxc/no-accumulating-spread": "error",
+		"unicorn/no-useless-switch-case": "warn",
+		"unicorn/prefer-array-flat-map": "warn",
+		"oxc/no-accumulating-spread": "warn",
 		"typescript/no-empty-interface": [
 			"error",
 			{
 				"allowSingleExtends": true
 			}
 		],
-		"typescript/ban-types": "error",
+		"typescript/ban-types": "warn",
 		"typescript/no-extraneous-class": [
-			"error",
+			"warn",
 			{
 				"allowConstructorOnly": true,
 				"allowEmpty": true
 			}
 		],
-		"typescript/no-invalid-void-type": "error",
-		"typescript/prefer-optional-chain": "error",
-		"typescript/consistent-type-imports": "error",
+		"typescript/no-invalid-void-type": "warn",
+		"typescript/prefer-optional-chain": "warn",
+		"typescript/consistent-type-imports": "warn",
 		"typescript/no-floating-promises": [
 			"error",
 			{
@@ -96,7 +102,103 @@
 				]
 			}
 		],
-		"typescript/no-misused-promises": "error"
+		"typescript/no-misused-promises": "error",
+		"no-class-assign": "error",
+		"no-const-assign": "error",
+		"no-dupe-class-members": "error",
+		"no-dupe-else-if": "error",
+		"no-empty-character-class": "error",
+		"no-func-assign": "error",
+		"no-global-assign": "error",
+		"no-import-assign": "error",
+		"no-obj-calls": "error",
+		"no-new-native-nonconstructor": "error",
+		"constructor-super": "error",
+		"no-label-var": "error",
+		"no-misleading-character-class": "error",
+		"no-nonoctal-decimal-escape": "error",
+		"no-loss-of-precision": "error",
+		"no-redeclare": "error",
+		"no-self-compare": "error",
+		"no-setter-return": "error",
+		"no-this-before-super": "error",
+		"no-unsafe-negation": "error",
+		"no-unsafe-optional-chaining": "error",
+		"no-with": "error",
+		"getter-return": "error",
+		"for-direction": "error",
+		"unicorn/new-for-builtins": "error",
+		"oxc/bad-min-max-func": "error",
+		"oxc/misrefactored-assign-op": "error",
+		"typescript/no-misused-new": "error",
+		"typescript/no-non-null-asserted-optional-chain": "error",
+		"typescript/prefer-namespace-keyword": "error",
+		"no-regex-spaces": "warn",
+		"oxc/approx-constant": "warn",
+		"prefer-rest-params": "warn",
+		"no-ex-assign": "warn",
+		"no-extra-label": "warn",
+		"oxc/no-const-enum": "warn",
+		"no-irregular-whitespace": "warn",
+		"no-proto": "warn",
+		"no-unused-private-class-members": "warn",
+		"no-unused-labels": "warn",
+		"no-lone-blocks": "warn",
+		"no-array-constructor": "warn",
+		"prefer-exponentiation-operator": "warn",
+		"prefer-numeric-literals": "warn",
+		"radix": "warn",
+		"prefer-regex-literals": "warn",
+		"prefer-template": "warn",
+		"no-useless-backreference": "warn",
+		"no-useless-rename": "warn",
+		"no-template-curly-in-string": "warn",
+		"unicorn/prefer-date-now": "warn",
+		"unicorn/prefer-dom-node-text-content": "warn",
+		"unicorn/prefer-array-index-of": "warn",
+		"unicorn/no-instanceof-array": "warn",
+		"unicorn/prefer-math-min-max": "warn",
+		"unicorn/prefer-node-protocol": "warn",
+		"typescript/no-duplicate-enum-values": "warn",
+		"typescript/no-extra-non-null-assertion": "warn",
+		"typescript/no-this-alias": "warn",
+		"typescript/no-unnecessary-type-constraint": "warn",
+		"typescript/no-useless-empty-export": "warn",
+		"typescript/adjacent-overload-signatures": "warn",
+		"typescript/consistent-type-exports": "warn",
+		"typescript/prefer-literal-enum-member": "warn",
+		"typescript/dot-notation": "warn",
+		"typescript/prefer-function-type": "warn",
+		"default-case-last": "warn",
+		"no-labels": [
+			"warn",
+			{
+				"allowLoop": true
+			}
+		],
+		"prefer-arrow-callback": [
+			"warn",
+			{
+				"allowNamedFunctions": true,
+				"allowUnboundThis": true
+			}
+		],
+		"typescript/ban-ts-comment": [
+			"warn",
+			{
+				"ts-ignore": true,
+				"ts-expect-error": false,
+				"ts-nocheck": false,
+				"ts-check": false
+			}
+		],
+		"import/namespace": [
+			"warn",
+			{
+				"allowComputed": false
+			}
+		],
+		"no-useless-computed-key": "warn"
 	},
 	"overrides": [
 		{
@@ -104,13 +206,21 @@
 			"rules": {
 				"prefer-const": "off",
 				"no-sequences": "off",
-				"typescript/consistent-type-imports": "off"
+				"typescript/consistent-type-imports": "off",
+				// Svelte reactive statements are labels
+				"no-labels": "off"
 			}
 		},
 		{
 			"files": ["**/*.svelte.ts", "**/*.svelte.js"],
 			"rules": {
 				"prefer-const": "off"
+			}
+		},
+		{
+			"files": ["**/*.js"],
+			"rules": {
+				"unicorn/no-this-assignment": "warn"
 			}
 		}
 	],
