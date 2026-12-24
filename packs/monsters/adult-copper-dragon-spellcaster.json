@@ -306,7 +306,7 @@
 							"scaling": {}
 						},
 						"img": "icons/magic/acid/projectile-smoke-glowing.webp",
-						"description": "<p>The dragon exhales acid in a 60-foot-long, 5-foot-wide line. Each creature in the area makes a DC 19 Dexterity saving throw, taking 63 (14d8) acid damage on a failed save or half damage on a success. A creature that fails the save is blinded until the end of its next turn.</p>",
+						"description": "<p>The dragon exhales acid in a 60-foot-long, 5-foot-wide line. Each creature in the area makes a @Save[dex|dc:19]{Dexterity saving throw}, taking 63 (14d8) acid damage on a failed save or half damage on a success. A creature that fails the save is blinded until the end of its next turn.</p>",
 						"id": "",
 						"default": false,
 						"descriptionOutputs": [
@@ -365,7 +365,7 @@
 							"scaling": {}
 						},
 						"img": "icons/svg/item-bag.svg",
-						"description": "<p>The dragon exhales toxic gas in a 60-foot cone. Each creature in the area makes a DC 19 Constitution saving throw, becoming slowed for 1 minute on a failure. A creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>",
+						"description": "<p>The dragon exhales toxic gas in a 60-foot cone. Each creature in the area makes a @Save[con|dc:19]{Constitution saving throw}, becoming slowed for 1 minute on a failure. A creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>",
 						"id": "",
 						"default": false,
 						"descriptionOutputs": [
@@ -376,7 +376,7 @@
 						"macro": ""
 					}
 				},
-				"description": "<p>The dragon uses one of the following breath weapons:</p><p><strong>Acid Breath.</strong> The dragon exhales acid in a 60-foot-long, 5-foot-wide line. Each creature in the area makes a DC 19 Dexterity saving throw, taking 63 (14d8) acid damage on a failed save or half damage on a success. A creature that fails the save is blinded until the end of its next turn.</p><p><strong>Slowing Breath.</strong> The dragon exhales toxic gas in a 60-foot cone. Each creature in the area makes a DC 19 Constitution saving throw, becoming slowed for 1 minute on a failure. A creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>",
+				"description": "<p>The dragon uses one of the following breath weapons:</p><p><strong>Acid Breath.</strong> The dragon exhales acid in a 60-foot-long, 5-foot-wide line. Each creature in the area makes a @Save[dex|dc:19]{Dexterity saving throw}, taking 63 (14d8) acid damage on a failed save or half damage on a success. A creature that fails the save is blinded until the end of its next turn.</p><p><strong>Slowing Breath.</strong> The dragon exhales toxic gas in a 60-foot cone. Each creature in the area makes a @Save[con|dc:19]{Constitution saving throw}, becoming slowed for 1 minute on a failure. A creature repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>",
 				"favorite": true,
 				"secretDescription": "",
 				"source": "",
@@ -1187,7 +1187,7 @@
 						}
 					}
 				},
-				"description": "<p>The dragon targets a creature within 60 feet, forcing it to make a DC 19 Dexterity saving throw. The creature takes 16 (3d10) acid damage on a failure or half damage on a success. A creature that fails the save also takes 5 (1d10) ongoing acid damage. A creature can use an action to end the ongoing damage.</p>",
+				"description": "<p>The dragon targets a creature within 60 feet, forcing it to make a @Save[dex|dc:19]{Dexterity saving throw}. The creature takes 16 (3d10) acid damage on a failure or half damage on a success. A creature that fails the save also takes 5 (1d10) ongoing acid damage. A creature can use an action to end the ongoing damage.</p>",
 				"favorite": true,
 				"secretDescription": "",
 				"source": "",
@@ -1317,7 +1317,7 @@
 						}
 					}
 				},
-				"description": "<p>Each creature of the dragon’s choice within 120 feet that can hear it makes a DC 17 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.</p>",
+				"description": "<p>Each creature of the dragon’s choice within 120 feet that can hear it makes a @Save[cha|dc:17]{Charisma saving throw}. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.</p>",
 				"favorite": true,
 				"secretDescription": "",
 				"source": "",
@@ -1447,7 +1447,7 @@
 						}
 					}
 				},
-				"description": "<p>The dragon beats its wings. Each creature within 15 feet makes a DC 19 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.</p>",
+				"description": "<p>The dragon beats its wings. Each creature within 15 feet makes a @Save[dex|dc:19]{Dexterity saving throw}. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.</p>",
 				"favorite": true,
 				"secretDescription": "",
 				"source": "",
@@ -1517,7 +1517,7 @@
 					"requiresUnarmored": false
 				},
 				"actions": {},
-				"description": "<p>The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.</p><p><strong><em>Roar.</em></strong> Each creature of the dragon’s choice within 120 feet that can hear it makes a DC 17 Charisma saving throw. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.</p><p><strong><em>Wing Attack.</em> </strong>The dragon beats its wings. Each creature within 15 feet makes a DC 19 Dexterity saving throw. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.</p><p><strong><em>Trickster’s Gambit (Costs 2 Actions).</em> </strong>The dragon magically teleports to an unoccupied space it can see within 30 feet and creates two illusory duplicates in different unoccupied spaces within 30 feet. These duplicates have an AC of 11, and a creature that hits one with an attack can make a DC 16 Intelligence (Investigation) check, identifying it as a fake on a success. The duplicates disappear at the end of the dragon’s next turn but otherwise mimic the dragon’s actions perfectly, even moving according to the dragon’s will.</p>",
+				"description": "<p>The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. It regains spent legendary actions at the start of its turn.</p><p><strong><em>Roar.</em></strong> Each creature of the dragon’s choice within 120 feet that can hear it makes a @Save[cha|dc:17]{Charisma saving throw}. On a failure, it is frightened for 1 minute. A creature repeats the saving throw at the end of its turns, ending the effect on itself on a success. When it succeeds on a saving throw or the effect ends for it, it is immune to Roar for 24 hours.</p><p><strong><em>Wing Attack.</em> </strong>The dragon beats its wings. Each creature within 15 feet makes a @Save[dex|dc:19]{Dexterity saving throw}. On a failure, it is pushed 10 feet away and knocked prone. The dragon can then fly up to half its fly speed.</p><p><strong><em>Trickster’s Gambit (Costs 2 Actions).</em> </strong>The dragon magically teleports to an unoccupied space it can see within 30 feet and creates two illusory duplicates in different unoccupied spaces within 30 feet. These duplicates have an AC of 11, and a creature that hits one with an attack can make a DC 16 Intelligence (Investigation) check, identifying it as a fake on a success. The duplicates disappear at the end of the dragon’s next turn but otherwise mimic the dragon’s actions perfectly, even moving according to the dragon’s will.</p>",
 				"favorite": false,
 				"secretDescription": "",
 				"source": "",
