@@ -2956,7 +2956,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		let title: string;
 
 		if (rollOptions.saveType === 'death') {
-			title = _loc('A5E.DeathSavingThrowPromptTitle', { name: this.name });
+			title = _loc('A5E.deathSavingThrow.promptTitle', { name: this.name });
 		} else {
 			title = _loc('A5E.rollLabels.prompts.savingThrowPromptTitle', {
 				name: this.name,
