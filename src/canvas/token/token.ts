@@ -130,7 +130,7 @@ class TokenA5E extends foundry.canvas.placeables.Token {
 	// Distance and Mechanical Methods
 	/** ================================================================= */
 
-	/** Publicly expose `Token#_canControl` for use in `TokenLayerPF2e`. */
+	/** Publicly expose `Token#_canControl` for use in `TokenLayer`. */
 	canControl(user: User, event: PIXI.FederatedPointerEvent): boolean {
 		// @ts-expect-error
 		return this._canControl(user, event);
