@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import { MigrationRunnerBase } from './base.ts';
 
+interface MigrationFailure {
+	filePath: string;
+	error: unknown;
+}
+
 class MigrationRunnerCompendium extends MigrationRunnerBase {
 	#isActor(doc: Record<string, any>): boolean {
 		return 'system' in doc && doc.system && 'items' in doc && Array.isArray(doc.items);
@@ -31,6 +36,7 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 	#getFiles(dirPath: string) {
 		const filenames = fs.globSync(`${dirPath}/**/*.json`);
 		const files = new Map<string, Record<string, any>>();
+		const failures: MigrationFailure[] = [];
 
 		for (const file of filenames) {
 			let data: Record<string, any>;
@@ -39,13 +45,14 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 			} catch (err) {
 				console.error(err);
 				console.warn(`[ERROR] - ${file} failed to parse.`);
+				failures.push({ filePath: file, error: err });
 				continue;
 			}
 
 			files.set(file, data);
 		}
 
-		return files;
+		return { files, failures };
 	}
 
 	#toFixedJSON(source: Record<string, any>): string {
@@ -121,17 +128,19 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 		return source;
 	}
 
-	async runMigration(dirPath: string) {
-		const files = this.#getFiles(dirPath);
+	// Returns every file that failed, so the caller can report and fail the run
+	async runMigration(dirPath: string): Promise<MigrationFailure[]> {
+		const { files, failures } = this.#getFiles(dirPath);
 
 		for (const [filePath, source] of files.entries()) {
 			let updated: Record<string, any>;
 			try {
 				updated = await this.getUpdatedSource(source);
-			} catch (err) {
-				console.error(err);
+			} catch (error) {
+				console.error(error);
 				console.warn(`[ERROR] - ${filePath} failed to migrate.`);
-				return;
+				failures.push({ filePath, error });
+				continue;
 			}
 
 			// Write to file
@@ -142,6 +151,8 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 				});
 			}
 		}
+
+		return failures;
 	}
 }
 
