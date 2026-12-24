@@ -7,6 +7,7 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { globSync } from 'glob';
 import { getProperty, setProperty } from '../helpers.mjs';
+import parseJSONFiles from './parseJSONFiles.mjs';
 
 export default class IdBuilder {
   constructor() {
@@ -36,21 +37,20 @@ export default class IdBuilder {
       fs.readFileSync(savedIdsPath, { encoding: 'utf-8' }).toString()
     );
 
+    // Parses every file before any id is written, so a broken file leaves the sources untouched
+    const parsedFiles = parseJSONFiles(
+      dirPaths
+        .filter((folder) => !folder.endsWith('json'))
+        .flatMap((folder) => globSync(`${folder}//**/*.json`))
+    );
+
     dirPaths.forEach((folder) => {
       if (folder.endsWith('json')) return;
 
       const fileNames = globSync(`${folder}//**/*.json`);
 
       for (const file of fileNames) {
-        let jsonData;
-
-        try {
-          jsonData = JSON.parse(fs.readFileSync(file, { encoding: 'utf-8' }).toString());
-        } catch (err) {
-          console.error(err);
-          console.warn(`[ERROR] - ${file} failed to parse.`);
-          continue;
-        }
+        const jsonData = parsedFiles.get(file);
 
         if (!jsonData) continue;
 

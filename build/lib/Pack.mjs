@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { globSync } from 'glob';
 import LevelDatabase from './LevelDB.mjs';
+import parseJSONFiles from './parseJSONFiles.mjs';
 import systemJSON from '../../public/system.json' with { type: 'json' };
 
 export default class Pack {
@@ -101,24 +102,8 @@ export default class Pack {
 	saveAsJSON() {}
 
 	static loadJSONFiles(dirPath) {
-		const filenames = globSync(`${dirPath}/**/*.json`);
-		const files = new Map();
-
-		for (const file of filenames) {
-			let jsonData;
-
-			try {
-				jsonData = JSON.parse(fs.readFileSync(file, { encoding: 'utf-8' }).toString());
-			} catch (err) {
-				console.error(err);
-				console.warn(`[ERROR] - ${file} failed to parse.`);
-				continue;
-			}
-
-			if (!jsonData) continue;
-
-			files.set(file, jsonData);
-		}
+		const parsed = parseJSONFiles(globSync(`${dirPath}/**/*.json`));
+		const files = new Map([...parsed].filter(([, jsonData]) => jsonData));
 
 		return new Pack(dirPath, files);
 	}
