@@ -1,13 +1,16 @@
 <!--
   @component
-  An actor's picture with only the name on it.
+  An actor's picture with only the name on it, if anything.
 -->
 <script lang="ts">
   import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
 
+  import ActorName from "./ActorName.svelte";
+
   type Props = {
     actor: any;
     isLocked: boolean;
+    showName?: boolean;
   };
 
   function showPicture() {
@@ -18,21 +21,12 @@
     }).render({ force: true });
   }
 
-  function updateName(input: HTMLInputElement) {
-    const value = input.value.trim();
-
-    // Foundry rejects an empty name.
-    if (!value) input.value = actor.name;
-    else actor.update({ name: value });
-  }
-
-  let { actor, isLocked }: Props = $props();
+  let { actor, isLocked, showName = true }: Props = $props();
 
   let name = $derived(actor.reactive.name);
-  let isLong = $derived(name.length > 16);
 </script>
 
-<div class="a5e-portrait">
+<div class="a5e-portrait" class:a5e-portrait--unnamed={!showName}>
   <img class="a5e-portrait__image" src={actor.reactive.img} alt={name} />
 
   <div class="a5e-portrait__buttons">
@@ -59,21 +53,10 @@
     </button>
   </div>
 
-  {#if isLocked}
-    <h2 class="a5e-portrait__name" class:a5e-portrait__name--long={isLong} title={name}>
-      {name}
-    </h2>
-  {:else}
-    <input
-      type="text"
-      class="a5e-portrait__name a5e-portrait__name--input"
-      class:a5e-portrait__name--long={isLong}
-      aria-label={_loc("A5E.sidebar.name")}
-      value={name}
-      spellcheck="false"
-      autocomplete="off"
-      onchange={({ currentTarget }) => updateName(currentTarget)}
-    />
+  {#if showName}
+    <div class="a5e-portrait__name">
+      <ActorName {actor} {isLocked} />
+    </div>
   {/if}
 </div>
 
@@ -149,40 +132,13 @@
 
   .a5e-portrait__name {
     position: absolute;
+    inset-inline: 0.5rem;
     bottom: 0.3rem;
-    left: 0.5rem;
     z-index: 1;
-    display: -webkit-box;
-    width: calc(100% - 1rem);
-    margin: 0;
-    overflow: hidden;
-    border: 0;
-    color: var(--a5e-color-frame-ink-strong);
-    font-family: var(--a5e-font-family-display);
-    font-size: 2rem;
-    line-height: 1;
-    overflow-wrap: anywhere;
-    text-shadow: 0 1px 3px var(--a5e-color-frame-badge);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
   }
 
-  .a5e-portrait__name--long {
-    font-size: 1.4rem;
-  }
-
-  input.a5e-portrait__name--input {
-    display: block;
-    height: 2.2rem;
-    padding: 0;
-    border-bottom: 1px solid var(--a5e-color-frame-brass);
-    border-radius: 0;
-    background: transparent;
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-frame-focus);
-      outline-offset: 1px;
-    }
+  /* Without the name there is nothing to fade the picture for. */
+  .a5e-portrait--unnamed::after {
+    display: none;
   }
 </style>

@@ -259,6 +259,7 @@ declare module 'fvtt-types/configuration' {
 		/** Keeps what a player folded on the sheets, by row. */
 		'a5e.openRows': Record<string, boolean>;
 		'a5e.showRowButtons': boolean;
+		'a5e.switchViewsAutomatically': boolean;
 		'a5e.hideExpertiseDice': boolean;
 		'a5e.hideNonFriendlyNpcDescriptions': boolean;
 		'a5e.hideRandomizedHPRolls': boolean;

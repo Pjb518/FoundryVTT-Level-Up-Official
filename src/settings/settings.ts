@@ -27,6 +27,18 @@ export const settings = [
 	},
 	{
 		namespace,
+		key: 'switchViewsAutomatically',
+		options: {
+			name: 'A5E.settings.switchViewsAutomatically',
+			hint: 'A5E.settings.hints.switchViewsAutomatically',
+			scope: scope.user,
+			config: true,
+			default: true,
+			type: Boolean,
+		},
+	},
+	{
+		namespace,
 		key: 'openRows',
 		options: {
 			scope: scope.user,

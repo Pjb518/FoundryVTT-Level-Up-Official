@@ -1,6 +1,7 @@
 <!--
   @component
   Shows an actor's ability scores as cards, each with its check and saving throw.
+  Compact cards take one line, except in edit mode which needs the full ones.
 -->
 <script lang="ts">
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
@@ -10,6 +11,7 @@
   type Props = {
     actor: any;
     isLocked: boolean;
+    compact?: boolean;
   };
 
   function getTooltip(label: string, cause: string | null) {
@@ -28,13 +30,14 @@
     actor.update({ [`system.abilities.${abilityKey}.save.proficient`]: !proficient });
   }
 
-  let { actor, isLocked }: Props = $props();
+  let { actor, isLocked, compact = false }: Props = $props();
 
   let abilities = $derived(getAbilityRows(actor.reactive));
 </script>
 
 <ul
   class="a5e-abilities"
+  class:a5e-abilities--compact={compact && isLocked}
   class:a5e-abilities--advantage={pressedKeys.Shift}
   class:a5e-abilities--disadvantage={pressedKeys.Control}
 >
@@ -92,6 +95,7 @@
           type="button"
           class="a5e-abilities__save a5e-abilities__roll"
           class:a5e-abilities__save--proficient={ability.saveProficient}
+          aria-label={`${ability.name}: ${_loc("A5E.rollLabels.savingThrow")} ${ability.save}`}
           data-tooltip={getTooltip("A5E.rollLabels.savingThrow", ability.saveCause)}
           data-tooltip-direction="DOWN"
           disabled={!actor.isOwner}
@@ -263,6 +267,38 @@
   .a5e-abilities button:disabled {
     cursor: default;
     opacity: 1;
+  }
+
+  .a5e-abilities--compact {
+    width: 100%;
+
+    & .a5e-abilities__card {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+    }
+
+    & .a5e-abilities__check {
+      flex-direction: row;
+      gap: 0.35rem;
+      justify-content: center;
+      height: 1.75rem;
+      padding: 0;
+    }
+
+    & .a5e-abilities__modifier {
+      font-size: 1.15rem;
+    }
+
+    & .a5e-abilities__score,
+    & .a5e-abilities__save span {
+      display: none;
+    }
+
+    & .a5e-abilities__save {
+      height: 1.75rem;
+      border-top: 0;
+      border-left: 1px solid var(--a5e-color-line);
+    }
   }
 
   .a5e-abilities--advantage button.a5e-abilities__roll:enabled:hover {

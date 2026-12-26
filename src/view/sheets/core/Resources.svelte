@@ -3,8 +3,10 @@
   Lists an actor's resources in aligned columns: less, value, maximum, then more or use.
 
   Takes one column, or more where it is given the width.
+  A foldable list closes to its heading with a count, and remembers it.
 -->
 <script lang="ts">
+  import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { getUnusedResourceSlug } from "#utils/getUnusedResourceSlug.ts";
   import GenericActorResourceConfigDialog from "#view/dialogs/actor/GenericActorResourceConfigDialog.svelte";
   import { GenericConfigDialog } from "#view/dialogs/initializers/GenericConfigDialog.svelte.ts";
@@ -13,6 +15,7 @@
   type Props = {
     actor: any;
     isLocked: boolean;
+    foldable?: boolean;
   };
 
   function add() {
@@ -46,7 +49,7 @@
     actor.system.resources[row.resourceKey as string]?.useResource();
   }
 
-  let { actor, isLocked }: Props = $props();
+  let { actor, isLocked, foldable = false }: Props = $props();
 
   let rows = $derived(getResourceRows(actor.reactive));
   let hideGeneric = $derived(
@@ -55,6 +58,8 @@
   // Viewers have nothing to add, so an empty list is left out for them.
   let isShown = $derived(rows.length || (actor.isOwner && !hideGeneric));
   let canChange = $derived(actor.isOwner && isLocked);
+  let foldKey = $derived(`${actor.uuid}|core|resources`);
+  let isOpen = $derived(!foldable || isRowOpen(foldKey, true));
 </script>
 
 {#snippet button(label: string, icon: string, disabled: boolean, onclick: () => void)}
@@ -74,98 +79,118 @@
 {#if isShown}
   <section class="a5e-resources">
     <header class="a5e-resources__header">
-      <h2 class="a5e-resources__heading">{_loc("A5E.corePage.resources")}</h2>
+      <h2 class="a5e-resources__heading">
+        {#if foldable}
+          <button
+            type="button"
+            class="a5e-resources__toggle"
+            aria-expanded={isOpen}
+            onclick={() => setRowOpen(foldKey, !isOpen)}
+          >
+            <i class="fa-solid {isOpen ? 'fa-chevron-down' : 'fa-chevron-right'}" inert></i>
+            {_loc("A5E.corePage.resources")}
+          </button>
+
+          {#if !isOpen && rows.length}
+            <span class="a5e-resources__count">{rows.length}</span>
+          {/if}
+        {:else}
+          {_loc("A5E.corePage.resources")}
+        {/if}
+      </h2>
 
       {#if actor.isOwner && !hideGeneric}
         {@render button(_loc("A5E.corePage.addResource"), "fa-plus", false, add)}
       {/if}
     </header>
 
-    <ul class="a5e-resources__list">
-      {#each rows as row (row.key)}
-        <li class="a5e-resources__row">
-          <span class="a5e-resources__name">{row.name}</span>
+    {#if isOpen}
+      <ul class="a5e-resources__list">
+        {#each rows as row (row.key)}
+          <li class="a5e-resources__row">
+            <span class="a5e-resources__name">{row.name}</span>
 
-          <span class="a5e-resources__slots" class:a5e-resources__slots--edit={!isLocked}>
-            <span>
-              {#if canChange && row.path && !row.dice}
-                {@render button(
-                  _loc("A5E.corePage.spendResource", { name: row.name }),
-                  "fa-minus",
-                  (row.value ?? 0) <= 0,
-                  () => set(row, Math.max(0, (row.value ?? 0) - 1)),
-                )}
+            <span class="a5e-resources__slots" class:a5e-resources__slots--edit={!isLocked}>
+              <span>
+                {#if canChange && row.path && !row.dice}
+                  {@render button(
+                    _loc("A5E.corePage.spendResource", { name: row.name }),
+                    "fa-minus",
+                    (row.value ?? 0) <= 0,
+                    () => set(row, Math.max(0, (row.value ?? 0) - 1)),
+                  )}
+                {/if}
+              </span>
+
+              {#if row.path}
+                <input
+                  class="a5e-resources__input"
+                  type="text"
+                  inputmode="numeric"
+                  aria-label={row.name}
+                  value={row.value}
+                  disabled={!actor.isOwner}
+                  onchange={({ currentTarget }) => onType(row, currentTarget)}
+                />
+              {:else if row.fromItem}
+                <strong class="a5e-resources__value" data-tooltip={_loc("A5E.corePage.setOnItem")}>
+                  {row.value ?? "–"}
+                </strong>
               {/if}
+
+              {#if row.dice}
+                <strong class="a5e-resources__dice" class:a5e-resources__dice--wide={!row.path}>
+                  {row.dice}
+                </strong>
+              {:else}
+                <span class="a5e-resources__max">{row.max === null ? "" : `/ ${row.max}`}</span>
+              {/if}
+
+              <span>
+                {#if canChange && row.usable}
+                  {@render button(
+                    _loc(row.dice ? "A5E.corePage.rollResource" : "A5E.corePage.useResource", {
+                      name: row.name,
+                    }),
+                    "fa-dice-d20",
+                    !!row.fromItem && !row.value,
+                    () => use(row),
+                  )}
+                {:else if canChange && row.path}
+                  {@render button(
+                    _loc("A5E.corePage.regainResource", { name: row.name }),
+                    "fa-plus",
+                    !!row.max && (row.value ?? 0) >= row.max,
+                    () => set(row, (row.value ?? 0) + 1),
+                  )}
+                {/if}
+              </span>
             </span>
 
-            {#if row.path}
-              <input
-                class="a5e-resources__input"
-                type="text"
-                inputmode="numeric"
-                aria-label={row.name}
-                value={row.value}
-                disabled={!actor.isOwner}
-                onchange={({ currentTarget }) => onType(row, currentTarget)}
-              />
-            {:else if row.fromItem}
-              <strong class="a5e-resources__value" data-tooltip={_loc("A5E.corePage.setOnItem")}>
-                {row.value ?? "–"}
-              </strong>
-            {/if}
-
-            {#if row.dice}
-              <strong class="a5e-resources__dice" class:a5e-resources__dice--wide={!row.path}>
-                {row.dice}
-              </strong>
-            {:else}
-              <span class="a5e-resources__max">{row.max === null ? "" : `/ ${row.max}`}</span>
-            {/if}
-
-            <span>
-              {#if canChange && row.usable}
-                {@render button(
-                  _loc(row.dice ? "A5E.corePage.rollResource" : "A5E.corePage.useResource", {
-                    name: row.name,
-                  }),
-                  "fa-dice-d20",
-                  !!row.fromItem && !row.value,
-                  () => use(row),
-                )}
-              {:else if canChange && row.path}
-                {@render button(
-                  _loc("A5E.corePage.regainResource", { name: row.name }),
-                  "fa-plus",
-                  !!row.max && (row.value ?? 0) >= row.max,
-                  () => set(row, (row.value ?? 0) + 1),
-                )}
+            {#if !isLocked && row.resourceKey}
+              {@const key = row.resourceKey}
+              {#if row.grantedBy}
+                {@const hint = _loc("A5E.corePage.grantedBy", { name: row.grantedBy })}
+                <span class="a5e-resources__config" role="img" aria-label={hint} data-tooltip={hint}>
+                  <i class="fa-solid fa-circle-info" inert></i>
+                </span>
+              {:else}
+                <span class="a5e-resources__config">
+                  {@render button(
+                    _loc("A5E.corePage.configureResource", { name: row.name }),
+                    "fa-gear",
+                    false,
+                    () => configure(key),
+                  )}
+                </span>
               {/if}
-            </span>
-          </span>
-
-          {#if !isLocked && row.resourceKey}
-            {@const key = row.resourceKey}
-            {#if row.grantedBy}
-              {@const hint = _loc("A5E.corePage.grantedBy", { name: row.grantedBy })}
-              <span class="a5e-resources__config" role="img" aria-label={hint} data-tooltip={hint}>
-                <i class="fa-solid fa-circle-info" inert></i>
-              </span>
-            {:else}
-              <span class="a5e-resources__config">
-                {@render button(
-                  _loc("A5E.corePage.configureResource", { name: row.name }),
-                  "fa-gear",
-                  false,
-                  () => configure(key),
-                )}
-              </span>
             {/if}
-          {/if}
-        </li>
-      {:else}
-        <li class="a5e-resources__empty">{_loc("A5E.corePage.emptyResources")}</li>
-      {/each}
-    </ul>
+          </li>
+        {:else}
+          <li class="a5e-resources__empty">{_loc("A5E.corePage.emptyResources")}</li>
+        {/each}
+      </ul>
+    {/if}
   </section>
 {/if}
 
@@ -219,6 +244,28 @@
     color: var(--a5e-color-brass);
     font-family: var(--a5e-font-family-display);
     font-size: var(--a5e-text-lg);
+  }
+
+  .a5e-resources .a5e-resources__toggle {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    width: auto;
+    height: auto;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+
+    & i {
+      font-size: 0.7rem;
+    }
+  }
+
+  .a5e-resources__count {
+    margin-inline-start: 0.35rem;
+    color: var(--a5e-color-ink-quiet);
+    font-family: var(--a5e-font-family-primary);
+    font-size: var(--a5e-text-sm);
   }
 
   .a5e-resources__list {
