@@ -21,7 +21,7 @@
     /** Keeps what is folded apart between pages. */
     page: string;
     /** The page's cells on the right, given the Action whose uses it shows and whether this is an Action's row. */
-    columns?: Snippet<[any, string | null, boolean]>;
+    columns?: Snippet<[any, string | null, boolean, string | null]>;
     /** Sets this row to one of the item's Actions. */
     actionId?: string | null;
     /** Rows that sit under this one, such as a container's contents. */
@@ -182,6 +182,8 @@
     class="a5e-item-row__line"
     class:a5e-item-row__line--open={open}
     class:a5e-item-row__line--equipped={data.equipped}
+    class:a5e-item-row__line--bloodied={data.bloodied === "active"}
+    class:a5e-item-row__line--needs-blood={data.bloodied === "waiting"}
     draggable="true"
     data-item-id={item.id}
     data-action-id={actionId ?? undefined}
@@ -215,6 +217,22 @@
         <button type="button" class="a5e-item-row__name" data-row-toggle aria-expanded={open}>
           {data.name}
         </button>
+
+        {#if data.level}
+          <span class="a5e-item-row__level">
+            {_loc("A5E.featuresPage.levelShort", { level: data.level })}
+          </span>
+        {/if}
+
+        {#if data.bloodied}
+          {@const hint = _loc("A5E.items.requiresBloodied")}
+          <i
+            class="fa-solid fa-droplet a5e-item-row__droplet"
+            role="img"
+            aria-label={hint}
+            data-tooltip={hint}
+          ></i>
+        {/if}
 
         {#if showQuantity}
           <span class="a5e-item-row__quantity">
@@ -301,7 +319,7 @@
     </div>
 
     <div class="a5e-item-row__columns" class:a5e-item-row__columns--spent={data.spent}>
-      {@render columns?.(item, data.usesActionId, !!actionId)}
+      {@render columns?.(item, data.usesActionId, !!actionId, actionId)}
     </div>
 
     {#if actor.isOwner}
@@ -332,6 +350,10 @@
           <div>{@html description.action.text}</div>
         {/if}
       {/await}
+
+      {#if data.origin.length}
+        <p class="a5e-item-row__origin">{data.origin.join(" · ")}</p>
+      {/if}
 
       {#if showRowButtons() && buttons.length}
         <div class="a5e-item-row__buttons">
@@ -426,6 +448,35 @@
     &.a5e-item-row__line--open {
       background: var(--a5e-color-row-hover);
     }
+  }
+
+  /* Faint until the creature is bloodied. */
+  .a5e-item-row .a5e-item-row__line--bloodied,
+  .a5e-item-row .a5e-item-row__line--needs-blood {
+    background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-bloodied-faint) 70%);
+  }
+
+  .a5e-item-row .a5e-item-row__line--bloodied {
+    --a5e-color-ink-quiet: var(--a5e-color-ink-quiet-tinted);
+    --a5e-color-brass: var(--a5e-color-brass-tinted);
+    background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-bloodied) 70%);
+  }
+
+  .a5e-item-row__level {
+    flex: none;
+    color: var(--a5e-color-ink-quiet);
+    font-size: var(--a5e-text-xs);
+  }
+
+  .a5e-item-row__droplet {
+    flex: none;
+    color: var(--a5e-color-warn);
+    font-size: 0.75rem;
+  }
+
+  .a5e-item-row__origin {
+    color: var(--a5e-color-ink-quiet);
+    font-size: var(--a5e-text-xs);
   }
 
   .a5e-item-row .a5e-item-row__art {

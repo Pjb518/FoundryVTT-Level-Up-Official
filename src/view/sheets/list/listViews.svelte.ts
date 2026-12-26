@@ -15,6 +15,8 @@ interface ListView {
 	search: string;
 	choices: FilterChoices;
 	sort: string;
+	/** The choice of the page's quick switch, where it has one. */
+	quick?: string;
 }
 
 // ----------------------------------------------

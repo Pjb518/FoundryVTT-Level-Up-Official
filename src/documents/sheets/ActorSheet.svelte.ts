@@ -531,6 +531,10 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		// A sorted list isn't shown in the saved order, so a drop there can't reorder.
 		if (dropTarget.closest('[data-sorted]')) return;
 
+		// Rows of a group reorder among themselves only.
+		const group = dropTarget.closest('[data-sort-group]');
+		if (group && !group.querySelector(`[data-item-id="${source.id}"]`)) return;
+
 		// Identify sibling items based on adjacent HTML elements
 		// Note: Bypassing svelte css wrapper
 		const parent = dropTarget.closest('ul');

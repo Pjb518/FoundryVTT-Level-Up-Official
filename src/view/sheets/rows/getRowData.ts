@@ -3,6 +3,12 @@ import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
 
 import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
+import {
+	getExcerpt,
+	getFeatureLevel,
+	getFeatureOrigin,
+	isUsableFeature,
+} from './getFeatureDetails.ts';
 
 /** Gathers what a row shows of an item, or of one of its Actions. */
 function getRowData(
@@ -30,19 +36,25 @@ function getRowData(
 			? system.rarity
 			: '';
 
+	const isFeature = !actionId && item.type === 'feature';
+	const facts = getFacts(actor, item, {
+		actionId,
+		action,
+		actions,
+		rarity,
+		concealed,
+		listsActions,
+		omitDamage,
+	});
+
 	return {
 		name: actionId ? action.name : item.name,
 		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
 		rarity,
-		facts: getFacts(actor, item, {
-			actionId,
-			action,
-			actions,
-			rarity,
-			concealed,
-			listsActions,
-			omitDamage,
-		}),
+		facts: isFeature ? getFeatureFacts(item, facts) : facts,
+		level: isFeature ? getFeatureLevel(actor, item) : null,
+		origin: isFeature ? getFeatureOrigin(actor, item) : [],
+		bloodied: getBloodied(actor, item),
 		cost: getCost(item, listsActions ? null : action),
 		concentration: !!(action?.requiresConcentration || (!actionId && system.concentration)),
 		actionIds: listsActions ? actions.map(([id]) => id) : [],
@@ -104,6 +116,25 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 	if (action) facts.push(omitDamage ? '' : getDamageLabel(action), getRangeLabels(action));
 
 	return facts.filter(Boolean);
+}
+
+/** Puts a follower Feature's type first, and shows the start of a passive Feature's text. */
+function getFeatureFacts(item: any, facts: string[]): string[] {
+	const { followerType, featureType, description } = item.system;
+	const follower =
+		featureType === 'followerFeature' && followerType
+			? _loc((CONFIG.A5E.followerTypes as Record<string, string>)[followerType] ?? followerType)
+			: '';
+	const rest = isUsableFeature(item) ? facts : [getExcerpt(description)];
+
+	return [follower, ...rest].filter(Boolean);
+}
+
+/** Says whether a row needs its creature bloodied, and whether it is. Spells show nothing. */
+function getBloodied(actor: any, item: any): RowData['bloodied'] {
+	if (item.type === 'spell' || !item.system.requiresBloodied) return '';
+
+	return actor.isBloodied ? 'active' : 'waiting';
 }
 
 /** Gets the letter on the art and its tooltip, for the costs that matter in a turn. */
@@ -171,6 +202,11 @@ interface RowData {
 	img: string;
 	rarity: string;
 	facts: string[];
+	/** The level a Feature came at, where known. */
+	level: number | null;
+	/** Where a Feature came from, what it requires and gives. */
+	origin: string[];
+	bloodied: '' | 'waiting' | 'active';
 	cost: { letter: string; tooltip: string } | null;
 	concentration: boolean;
 	/** The Actions listed under the row. */

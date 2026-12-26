@@ -86,13 +86,13 @@ const itemMappings = {
 	spell: createSpell,
 };
 
-export default async function createItem(actor, itemType, subType) {
+export default async function createItem(actor, itemType, subType?: any, system = {}) {
 	const updateData = {
 		name: _loc('A5E.items.new', {
 			type: _loc(getItemName(itemType, subType)),
 		}),
 		type: itemType,
-		system: itemMappings[itemType](subType, { actor }),
+		system: { ...itemMappings[itemType](subType, { actor }), ...system },
 	};
 
 	const documents = await actor.createEmbeddedDocuments('Item', [updateData]);
