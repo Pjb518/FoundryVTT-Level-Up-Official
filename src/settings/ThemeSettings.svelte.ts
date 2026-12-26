@@ -71,25 +71,6 @@ class ThemeSettings extends SvelteApplicationMixin(foundry.applications.api.Appl
 		return data;
 	}
 
-	static getActiveApp(): ThemeSettings {
-		// @ts-expect-error
-		return Object.values(ui.windows).find((app) => app.id === 'a5e-theme-settings');
-	}
-
-	static async show(options = {}, dialogData = {}) {
-		const app = this.getActiveApp();
-		// @ts-expect-error
-		if (app) return app.render(false, { focus: true });
-
-		return new Promise((resolve) => {
-			// @ts-expect-error
-			options.resolve = resolve;
-
-			// @ts-expect-error
-			new this(options, dialogData).render(true, { focus: true });
-		});
-	}
-
 	/** @inheritdoc */
 	override close(options) {
 		// Reset variables
