@@ -21,7 +21,7 @@ function getRowData(
 	actor: any,
 	item: any,
 	actionId: string | null,
-	{ omitDamage = false } = {},
+	{ omitDamage = false, omitRarity = false } = {},
 ): RowData {
 	const system = item.system;
 	const isObject = item.type === 'object';
@@ -50,7 +50,7 @@ function getRowData(
 		actionId,
 		action,
 		actions,
-		rarity,
+		rarity: omitRarity ? '' : rarity,
 		concealed,
 		listsActions,
 		omitDamage,
