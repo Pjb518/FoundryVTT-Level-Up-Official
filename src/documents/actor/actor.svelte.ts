@@ -466,7 +466,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const supplyCount = actor.items.reduce((acc, item) => {
 			if (item.type !== 'object') return acc;
 			if (item.system.supply && item.system.equippedState) {
-				acc += item.system.quantity || 1;
+				acc += item.system.quantity ?? 1;
 			}
 
 			return acc;

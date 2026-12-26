@@ -18,7 +18,7 @@ export function calculateInventoryWeight(actor: Actor) {
 		const { quantity } = curr.system;
 		const itemWeight = parseFloat(String(curr.weight || 0)) || 0;
 
-		return acc + (quantity ? itemWeight * quantity : itemWeight);
+		return acc + itemWeight * (quantity ?? 1);
 	}, 0);
 
 	const coinWeight = Object.values(actorData.currency as Record<string, number>).reduce(
