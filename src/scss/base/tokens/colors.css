@@ -4,39 +4,41 @@
   ------------------------------------ */
   --a5e-color-primary-base: oklch(46.793% 0.0365 211.469);
 
-  /* Primary Color Scale */
-  --a5e-color-primary-50: oklch(from var(--a5e-color-primary-base) 0.985 0.007 h);
-  --a5e-color-primary-100: oklch(from var(--a5e-color-primary-base) 0.95847 0.013 h);
-  --a5e-color-primary-200: oklch(from var(--a5e-color-primary-base) 0.9054 0.022 h);
-  --a5e-color-primary-300: oklch(from var(--a5e-color-primary-base) 0.82049 0.031 h);
-  --a5e-color-primary-400: oklch(from var(--a5e-color-primary-base) 0.70374 0.037 h);
-  --a5e-color-primary-500: oklch(from var(--a5e-color-primary-base) 0.57638 0.039 h);
-  --a5e-color-primary-600: oklch(from var(--a5e-color-primary-base) 0.48085 0.039 h);
-  --a5e-color-primary-700: oklch(from var(--a5e-color-primary-base) 0.40792 0.036 h);
-  --a5e-color-primary-800: oklch(from var(--a5e-color-primary-base) 0.32587 0.033 h);
-  --a5e-color-primary-900: oklch(from var(--a5e-color-primary-base) 0.25293 0.027 h);
-  --a5e-color-primary-950: oklch(from var(--a5e-color-primary-base) 0.18 0.022 h);
+  /* Primary Color Scale
+   * Chroma follows a grey seed to 0, its missing hue would otherwise turn pink
+   */
+  --a5e-color-primary-50: oklch(from var(--a5e-color-primary-base) 0.985 min(0.007, c * 2) h);
+  --a5e-color-primary-100: oklch(from var(--a5e-color-primary-base) 0.95847 min(0.013, c * 2) h);
+  --a5e-color-primary-200: oklch(from var(--a5e-color-primary-base) 0.9054 min(0.022, c * 2) h);
+  --a5e-color-primary-300: oklch(from var(--a5e-color-primary-base) 0.82049 min(0.031, c * 2) h);
+  --a5e-color-primary-400: oklch(from var(--a5e-color-primary-base) 0.70374 min(0.037, c * 2) h);
+  --a5e-color-primary-500: oklch(from var(--a5e-color-primary-base) 0.57638 min(0.039, c * 2) h);
+  --a5e-color-primary-600: oklch(from var(--a5e-color-primary-base) 0.48085 min(0.039, c * 2) h);
+  --a5e-color-primary-700: oklch(from var(--a5e-color-primary-base) 0.40792 min(0.036, c * 2) h);
+  --a5e-color-primary-800: oklch(from var(--a5e-color-primary-base) 0.32587 min(0.033, c * 2) h);
+  --a5e-color-primary-900: oklch(from var(--a5e-color-primary-base) 0.25293 min(0.027, c * 2) h);
+  --a5e-color-primary-950: oklch(from var(--a5e-color-primary-base) 0.18 min(0.022, c * 2) h);
 
   /* ----------------------------------
       Neutrals
   ------------------------------------ */
   /* Light: barely-there tint */
   --a5e-color-neutral-0: oklch(1 0 0);
-  --a5e-color-neutral-50: oklch(from var(--a5e-color-primary-base) 0.985 0.002 h);
-  --a5e-color-neutral-100: oklch(from var(--a5e-color-primary-base) 0.96 0.004 h);
-  --a5e-color-neutral-200: oklch(from var(--a5e-color-primary-base) 0.91 0.007 h);
-  --a5e-color-neutral-300: oklch(from var(--a5e-color-primary-base) 0.83 0.01 h);
+  --a5e-color-neutral-50: oklch(from var(--a5e-color-primary-base) 0.985 min(0.002, c * 2) h);
+  --a5e-color-neutral-100: oklch(from var(--a5e-color-primary-base) 0.96 min(0.004, c * 2) h);
+  --a5e-color-neutral-200: oklch(from var(--a5e-color-primary-base) 0.91 min(0.007, c * 2) h);
+  --a5e-color-neutral-300: oklch(from var(--a5e-color-primary-base) 0.83 min(0.01, c * 2) h);
 
   /* Mid */
-  --a5e-color-neutral-400: oklch(from var(--a5e-color-primary-base) 0.72 0.011 h);
-  --a5e-color-neutral-500: oklch(from var(--a5e-color-primary-base) 0.6 0.012 h);
+  --a5e-color-neutral-400: oklch(from var(--a5e-color-primary-base) 0.72 min(0.011, c * 2) h);
+  --a5e-color-neutral-500: oklch(from var(--a5e-color-primary-base) 0.6 min(0.012, c * 2) h);
 
   /* Dark */
-  --a5e-color-neutral-600: oklch(from var(--a5e-color-primary-base) 0.51 0.012 h);
-  --a5e-color-neutral-700: oklch(from var(--a5e-color-primary-base) 0.43 0.011 h);
-  --a5e-color-neutral-800: oklch(from var(--a5e-color-primary-base) 0.34 0.01 h);
-  --a5e-color-neutral-900: oklch(from var(--a5e-color-primary-base) 0.26 0.008 h);
-  --a5e-color-neutral-950: oklch(from var(--a5e-color-primary-base) 0.18 0.007 h);
+  --a5e-color-neutral-600: oklch(from var(--a5e-color-primary-base) 0.51 min(0.012, c * 2) h);
+  --a5e-color-neutral-700: oklch(from var(--a5e-color-primary-base) 0.43 min(0.011, c * 2) h);
+  --a5e-color-neutral-800: oklch(from var(--a5e-color-primary-base) 0.34 min(0.01, c * 2) h);
+  --a5e-color-neutral-900: oklch(from var(--a5e-color-primary-base) 0.26 min(0.008, c * 2) h);
+  --a5e-color-neutral-950: oklch(from var(--a5e-color-primary-base) 0.18 min(0.007, c * 2) h);
 
   /* ----------------------------------
       Status Color Tokens
