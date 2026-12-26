@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { getUnusedResourceSlug } from "#utils/getUnusedResourceSlug.ts";
   import handleDeterministicInput from "#utils/handleDeterministicInput.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 
@@ -36,19 +37,22 @@
     }
   }
 
-  async function updateSlug(slug: string, updateName = false) {
-    let name = "";
-    if (updateName) name = slug;
-    slug = slug.slugify({ strict: true });
-
+  async function updateSlug(value: string, updateName = false) {
     const originalSlug = `${source}`;
+    const slug = getUnusedResourceSlug(
+      actor.system.resources,
+      value.slugify({ strict: true }),
+      originalSlug,
+    );
     const r = resource.toObject();
     r.slug = slug;
-    if (updateName) r.name = name;
+    if (updateName) r.name = value;
 
     await actor.update({
       [`system.resources.${slug}`]: r,
     });
+
+    if (slug === originalSlug) return;
 
     source = slug;
 

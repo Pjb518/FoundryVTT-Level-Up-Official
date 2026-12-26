@@ -6,9 +6,13 @@
     import ItemCategory from "#view/sheets/components/ItemCategory.svelte";
     import Section from "#view/snippets/Section.svelte";
     import ActorSkillsPage from "./ActorSkillsPage.svelte";
+    import { getUnusedResourceSlug } from "#utils/getUnusedResourceSlug.ts";
 
-    // The new sheet's Core page lists skills itself and always shows favorites.
-    let { showSkills = true } = $props();
+    function addResource() {
+        const slug = getUnusedResourceSlug(actor.system.resources, "new-resource");
+
+        actor.update({ [`system.resources.${slug}`]: { type: "uses", slug } });
+    }
 
     const actor = getContext("actor");
 
@@ -30,13 +34,7 @@
                     {
                         htmlString: '<i class="fa-solid fa-plus"></i>',
                         tooltip: "Add Resource",
-                        handler: () =>
-                            actor.update({
-                                "system.resources.new-resource": {
-                                    type: "uses",
-                                    slug: "new-resource",
-                                },
-                            }),
+                        handler: addResource,
                     },
                 ]}
             >
@@ -45,7 +43,7 @@
         </div>
     {/if}
 
-    {#if !showSkills || (flags.a5e?.showFavoritesSection ?? true)}
+    {#if flags.a5e?.showFavoritesSection ?? true}
         <ItemCategory
             label="A5E.tabs.favoriteItems"
             icon="fas fa-star a5e-section-header__icon"

@@ -346,7 +346,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		const quantity = await dialog.promise;
 		if (!quantity) return;
 
-		sourceActor.transferItemToActor(recipient, item, quantity, containerId, false, false);
+		await sourceActor.transferItemToActor(recipient, item, quantity, containerId, false, false);
 	}
 
 	/** Handle dropping of a spell item */
@@ -467,7 +467,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 		if (spellBookId) {
 			const spellBook = this.actor.spellBooks.get(spellBookId);
-			spellBook?.addSpell(item);
+			await spellBook?.addSpell(item);
 		} else {
 			ui.notifications.warn('No Spell Book selected.');
 		}
@@ -671,4 +671,8 @@ interface SheetDropContext {
 	spellBookId?: string;
 	/** A container to place the item into. */
 	containerId?: string;
+	/** Drop landed on the new Character sheet's Core page. Favorite it. */
+	favorite?: boolean;
 }
+
+export type { SheetDropContext };
