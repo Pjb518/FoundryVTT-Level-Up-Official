@@ -2,9 +2,9 @@
   import { getContext } from "svelte";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getExpertiseDieSize } from "#utils/getExpertiseDieSize.ts";
+  import { getSkillModifier } from "#utils/getSkillModifier.ts";
   import { replaceHyphenWithMinusSign } from "#utils/replaceHyphenWithMinusSign.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
-  import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
 
   type Props = {
     columnFlow: boolean;
@@ -53,20 +53,6 @@
     actor.update({ [`system.skills.${skillKey}.proficient`]: newState });
   }
 
-  function getSkillBonus() {
-    const skillBonus = skill.deterministicBonus;
-
-    if (showDeterministicBonus) {
-      return skillBonus;
-    }
-
-    const checkBonus = getDeterministicBonus(
-      $actor.BonusesManager.getAbilityBonusesFormula(skill.ability, "check"),
-      actor.getRollData(),
-    );
-    return skillBonus - checkBonus;
-  }
-
   let { columnFlow, skillKey, skill }: Props = $props();
   const { skills } = CONFIG.A5E;
 
@@ -80,7 +66,6 @@
   let showDeterministicBonus = $derived(flags.includeAbilityModifiersForSkills ?? true);
 
   let abilityBonus = $derived(actorStore.abilities[skill.ability].check.mod);
-  let skillBonus = $derived(getSkillBonus());
   let proficiencyLevel = $derived(getProficiencyLevel());
   let proficiencyTooltip = $derived(getProficiencyTooltip(proficiencyLevel));
 </script>
@@ -132,7 +117,7 @@
   <div class="skill__mod-wrapper">
     <span class="skill__mod">
       {replaceHyphenWithMinusSign(
-        showDeterministicBonus ? skillBonus + abilityBonus : skillBonus,
+        getSkillModifier(skill, abilityBonus, showDeterministicBonus),
       )}
     </span>
 
