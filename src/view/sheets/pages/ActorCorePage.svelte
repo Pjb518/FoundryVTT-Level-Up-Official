@@ -7,6 +7,9 @@
     import Section from "#view/snippets/Section.svelte";
     import ActorSkillsPage from "./ActorSkillsPage.svelte";
 
+    // The new sheet's Core page lists skills itself and always shows favorites.
+    let { showSkills = true } = $props();
+
     const actor = getContext("actor");
 
     let flags = $derived(actor.reactive.flags);
@@ -42,7 +45,7 @@
         </div>
     {/if}
 
-    {#if flags.a5e?.showFavoritesSection ?? true}
+    {#if !showSkills || (flags.a5e?.showFavoritesSection ?? true)}
         <ItemCategory
             label="A5E.tabs.favoriteItems"
             icon="fas fa-star a5e-section-header__icon"
