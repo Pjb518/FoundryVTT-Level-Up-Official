@@ -52,7 +52,7 @@
             checked={flags?.includeAbilityModifiersForSkills ?? true}
             onUpdateSelection={(checked) => {
                 updateDocumentDataFromField(
-                    $actor,
+                    actor,
                     "flags.a5e.includeAbilityModifiersForSkills",
                     checked,
                 );
