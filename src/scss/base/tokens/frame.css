@@ -19,6 +19,11 @@
   --a5e-color-hp-full-base: oklch(0.573 0.142 135.8);
   --a5e-color-hp-empty-base: oklch(0.452 0.162 29.3);
   --a5e-color-hp-temp-base: oklch(0.519 0.078 234);
+  --a5e-color-rarity-uncommon-base: oklch(0.47 0.12 144);
+  --a5e-color-rarity-rare-base: oklch(0.47 0.14 260);
+  --a5e-color-rarity-very-rare-base: oklch(0.47 0.18 303);
+  --a5e-color-rarity-legendary-base: oklch(0.49 0.11 75);
+  --a5e-color-rarity-artifact-base: oklch(0.47 0.16 31);
 }
 
 :root,
@@ -94,6 +99,12 @@
   --a5e-color-row-innate: oklch(from var(--a5e-color-innate-base) l c h / 0.27);
   --a5e-color-row-bloodied: oklch(from var(--a5e-color-bloodied-base) l c h / 0.3);
   --a5e-color-row-bloodied-faint: oklch(from var(--a5e-color-bloodied-base) l c h / 0.1);
+
+  --a5e-color-rarity-uncommon: oklch(from var(--a5e-color-rarity-uncommon-base) 0.47 c h);
+  --a5e-color-rarity-rare: oklch(from var(--a5e-color-rarity-rare-base) 0.47 c h);
+  --a5e-color-rarity-very-rare: oklch(from var(--a5e-color-rarity-very-rare-base) 0.47 c h);
+  --a5e-color-rarity-legendary: oklch(from var(--a5e-color-rarity-legendary-base) 0.49 c h);
+  --a5e-color-rarity-artifact: oklch(from var(--a5e-color-rarity-artifact-base) 0.47 c h);
 }
 
 .theme-dark {
@@ -122,4 +133,11 @@
   --a5e-color-row-innate: oklch(from var(--a5e-color-innate-base) 0.43 c h / 0.6);
   --a5e-color-row-bloodied: oklch(from var(--a5e-color-bloodied-base) 0.404 c h / 0.65);
   --a5e-color-row-bloodied-faint: oklch(from var(--a5e-color-bloodied-base) 0.404 c h / 0.25);
+
+  /* Muted on the dark page */
+  --a5e-color-rarity-uncommon: oklch(from var(--a5e-color-rarity-uncommon-base) 0.62 calc(c * 0.5) h);
+  --a5e-color-rarity-rare: oklch(from var(--a5e-color-rarity-rare-base) 0.61 calc(c * 0.4) h);
+  --a5e-color-rarity-very-rare: oklch(from var(--a5e-color-rarity-very-rare-base) 0.61 calc(c * 0.35) h);
+  --a5e-color-rarity-legendary: oklch(from var(--a5e-color-rarity-legendary-base) 0.66 calc(c * 0.65) h);
+  --a5e-color-rarity-artifact: oklch(from var(--a5e-color-rarity-artifact-base) 0.62 calc(c * 0.4) h);
 }

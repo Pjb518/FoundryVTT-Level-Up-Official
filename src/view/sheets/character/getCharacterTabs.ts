@@ -10,12 +10,12 @@ import ActorEffectsPage from '../pages/ActorEffectsPage.svelte';
 import ActorFeaturesPage from '../pages/ActorFeaturesPage.svelte';
 import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
-import ActorInventoryPage from '../pages/ActorInventoryPage.svelte';
 import ActorManeuversPage from '../pages/ActorManeuversPage.svelte';
 import ActorNotesPage from '../pages/ActorNotesPage.svelte';
 import ActorSettingsPage from '../pages/ActorSettingsPage.svelte';
 import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
 import CorePage from './CorePage.svelte';
+import InventoryPage from './pages/InventoryPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
 function getCharacterTabs(actor: any): Tab[] {
@@ -27,7 +27,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'inventory',
 			label: 'A5E.tabs.inventory',
 			icon: 'fa-solid fa-box-open',
-			component: ActorInventoryPage,
+			component: InventoryPage,
 			footerComponent: ActorInventoryFooter,
 		},
 		{

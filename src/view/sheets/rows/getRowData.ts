@@ -1,0 +1,178 @@
+import getActivationCostLabel from '#utils/summaries/getActivationCostLabel.ts';
+import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
+import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
+
+import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
+
+/** Gathers what a row shows of an item, or of one of its Actions. */
+function getRowData(actor: any, item: any, actionId: string | null): RowData {
+	const system = item.system;
+	const isObject = item.type === 'object';
+	const concealed = isObject && system.unidentified && !game.user?.isGM;
+
+	const actions: [string, any][] = [...(item.actions?.entries() ?? [])];
+	const single = actions.length === 1 ? actions[0] : null;
+	const action = actionId ? item.actions.get(actionId) : (single?.[1] ?? null);
+
+	const ownUses = !!system.uses?.max;
+	// A single Action gets its own row only when it has uses beside the item's.
+	const listsActions = !actionId && (actions.length > 1 || (ownUses && !!single?.[1].uses?.max));
+	const merged = !actionId && !listsActions ? (single?.[0] ?? null) : null;
+	const usesActionId = actionId ?? (!ownUses && single?.[1].uses?.max ? merged : null);
+
+	const rarity =
+		!actionId && isObject && !concealed && system.rarity && system.rarity !== 'mundane'
+			? system.rarity
+			: '';
+
+	return {
+		name: actionId ? action.name : item.name,
+		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
+		rarity,
+		facts: getFacts(actor, item, { actionId, action, actions, rarity, concealed, listsActions }),
+		cost: getCost(item, listsActions ? null : action),
+		concentration: !!(action?.requiresConcentration || (!actionId && system.concentration)),
+		actionIds: listsActions ? actions.map(([id]) => id) : [],
+		usesActionId,
+		spent: isSpent(actor, item, usesActionId),
+		ammo: listsActions ? null : getAmmunition(actor, item, actionId ?? single?.[0] ?? null),
+		isContainer: !actionId && isObject && system.objectType === 'container',
+		capacity: !actionId && !concealed ? getCapacity(item) : '',
+		quantity: !actionId && isObject ? (system.quantity ?? 1) : null,
+		usesQuantity: actions.some(([, a]) =>
+			Object.values(a.consumers ?? {}).some((c: any) => c.type === 'quantity'),
+		),
+		damaged:
+			!actionId && isObject && !game.settings.get('a5e', 'hideBrokenAndDamaged')
+				? (system.damagedState ?? 0)
+				: 0,
+		attunement:
+			!actionId && isObject && !concealed && system.requiresAttunement
+				? system.attuned
+					? 'attuned'
+					: 'needed'
+				: '',
+		favorite: !actionId && !!system.favorite,
+		hidden: !actionId && !!system.hidden,
+		hasActions: !!actions.length,
+		concealed,
+	};
+}
+
+// ----------------------------------------------
+// Helpers
+// ----------------------------------------------
+function getFacts(actor: any, item: any, context: FactContext): string[] {
+	const { actionId, action, actions, rarity, concealed, listsActions } = context;
+	const facts: string[] = [];
+
+	if (rarity) facts.push(_loc(CONFIG.A5E.itemRarity[rarity] ?? rarity));
+	if (concealed) return facts;
+
+	if (listsActions) {
+		facts.push(_loc('A5E.rows.actionCount', { count: actions.length }));
+		return facts;
+	}
+
+	if (actionId && action.activation?.type) {
+		facts.push(getActivationCostLabel(item, action) ?? '');
+	}
+
+	if (item.system.objectType === 'armor' && item.system.ac?.formula) {
+		const ac = getDeterministicBonus(item.system.ac.formula, actor.getRollData(item));
+		if (ac) facts.push(_loc('A5E.rows.armorClass', { value: ac }));
+	}
+
+	if (action) facts.push(getDamageLabel(action), getRangeLabels(action));
+
+	return facts.filter(Boolean);
+}
+
+/** Gets the letter on the art and its tooltip, for the costs that matter in a turn. */
+function getCost(item: any, action: any) {
+	const type = action?.activation?.type;
+	const letters = ['action', 'bonusAction', 'reaction', 'legendaryAction'];
+	if (!letters.includes(type)) return null;
+
+	let letter = _loc(`A5E.rows.costLetter.${type}`);
+	if (type === 'legendaryAction' && action.activation.cost > 1) {
+		letter = `${action.activation.cost}${letter}`;
+	}
+
+	return { letter, tooltip: getActivationCostLabel(item, action) ?? '' };
+}
+
+function getAmmunition(actor: any, item: any, actionId: string | null) {
+	if (!actionId) return null;
+
+	const consumers = Object.entries<any>(item.actions.get(actionId)?.consumers ?? {});
+	const consumer = consumers.find(([, c]) => c?.type === 'ammunition');
+	if (!consumer) return null;
+
+	const options = actor.items
+		.filter((i: any) => i.type === 'object' && i.system.objectType === 'ammunition')
+		.map((i: any) => ({ id: i.id, name: i.name, quantity: i.system.quantity }))
+		.sort((a: any, b: any) => a.name.localeCompare(b.name));
+
+	return {
+		path: `system.actions.${actionId}.consumers.${consumer[0]}.itemId`,
+		selected: consumer[1].itemId as string,
+		options: options as { id: string; name: string; quantity: number }[],
+	};
+}
+
+function getCapacity(item: any): string {
+	if (item.system.objectType !== 'container' || !item.system.capacity?.value) return '';
+
+	const { value, max, unit } = item.containerItems.capacity();
+	return `${Math.round(value * 10) / 10} / ${max} ${unit}`;
+}
+
+function isSpent(actor: any, item: any, actionId: string | null): boolean {
+	const uses = actionId ? item.actions.get(actionId)?.uses : item.system.uses;
+	if (!uses?.max || String(uses.max).includes('@resource.')) return false;
+
+	return !uses.value && getDeterministicBonus(uses.max, actor.getRollData(item)) > 0;
+}
+
+// ----------------------------------------------
+// Types
+// ----------------------------------------------
+interface FactContext {
+	actionId: string | null;
+	action: any;
+	actions: [string, any][];
+	rarity: string;
+	concealed: boolean;
+	listsActions: boolean;
+}
+
+interface RowData {
+	name: string;
+	img: string;
+	rarity: string;
+	facts: string[];
+	cost: { letter: string; tooltip: string } | null;
+	concentration: boolean;
+	/** The Actions listed under the row. */
+	actionIds: string[];
+	/** The Action whose uses the row shows, or null for the item's own. */
+	usesActionId: string | null;
+	spent: boolean;
+	ammo: ReturnType<typeof getAmmunition>;
+	isContainer: boolean;
+	capacity: string;
+	quantity: number | null;
+	usesQuantity: boolean;
+	damaged: number;
+	attunement: '' | 'attuned' | 'needed';
+	favorite: boolean;
+	hidden: boolean;
+	hasActions: boolean;
+	concealed: boolean;
+}
+
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
+export { getRowData, type RowData };
