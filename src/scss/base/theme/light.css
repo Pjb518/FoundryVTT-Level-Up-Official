@@ -27,6 +27,8 @@
   --a5e-color-primary-subtle: var(--a5e-color-primary-50);
   --a5e-color-primary-border: var(--a5e-color-primary-200);
   --a5e-color-focus-ring: var(--a5e-color-primary-500);
+  /* Picks white text below 0.62 lightness and black above it */
+  --a5e-color-primary-text: oklch(from var(--a5e-color-primary) clamp(0, (0.62 - l) * 1000, 1) 0 0);
 
   --a5e-color-danger: var(--a5e-color-danger-600);
   --a5e-color-danger-subtle: var(--a5e-color-danger-50);
@@ -236,7 +238,7 @@
   --a5e-primary-nav-background: var(--a5e-color-primary);
   --a5e-primary-nav-color: var(--a5e-text-color-light);
   --a5e-primary-nav-border: var(--a5e-border-color);
-  --a5e-primary-nav-box-shadow-start: functions.darken-color(var(--a5e-color-primary), 10);
+  --a5e-primary-nav-box-shadow-start: oklch(from var(--a5e-color-primary) calc(l - 0.1) c h);
   --a5e-primary-nav-box-shadow-end: oklch(0 0 0 / 0.4);
   --a5e-primary-nav-item-background: oklch(37.561% 0.01 164.427);
   --a5e-primary-nav-item-color: oklch(1 0 0);
@@ -279,10 +281,10 @@
      ----------------------------------- **/
   /** Area **/
   --a5e-action-area-button-checked: var(--a5e-button-primary);
-  --a5e-action-area-button-checked-border: functions.darken-color(var(--a5e-button-primary), 5);
+  --a5e-action-area-button-checked-border: oklch(from var(--a5e-button-primary) calc(l - 0.05) c h);
   --a5e-action-area-button-checked-color: var(--a5e-text-color-light);
   --a5e-action-area-button-checked-hover: var(--a5e-button-primary);
-  --a5e-action-area-button-checked-shadow: functions.darken-color(var(--a5e-button-primary), 10);
+  --a5e-action-area-button-checked-shadow: oklch(from var(--a5e-button-primary) calc(l - 0.1) c h);
 
   --a5e-action-area-label-border: oklch(79.2074% 0 0);
   --a5e-action-area-label-background: transparent;
