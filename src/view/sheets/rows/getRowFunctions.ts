@@ -3,6 +3,9 @@ import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import { setEquippedState } from '#utils/setEquippedState.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
 
+import { getContainerOrders, takeOut } from '../inventory/containers.ts';
+import { combineStacks, findTwin } from '../inventory/stacks.ts';
+
 /** Uses an item or one of its Actions through the system's activation. */
 function useItem(item: any, actionId: string | null = null) {
 	item.activate(actionId, getKeyPressAsOptions(pressedKeys));
@@ -16,13 +19,13 @@ function useItem(item: any, actionId: string | null = null) {
 function getRowFunctions(
 	item: any,
 	actionId: string | null,
-	{ editing }: { editing: boolean },
+	{ editing, onSplit }: RowFunctionOptions,
 ): RowGroup[] {
 	if (!item.actor?.isOwner) return [];
 
 	const groups = actionId
 		? getActionFunctions(item, actionId, editing)
-		: getItemFunctions(item, editing);
+		: getItemFunctions(item, { editing, onSplit });
 
 	return groups.filter((group) => group.commands.length);
 }
@@ -52,7 +55,7 @@ function getActionFunctions(item: any, actionId: string, editing: boolean): RowG
 	];
 }
 
-function getItemFunctions(item: any, editing: boolean): RowGroup[] {
+function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): RowGroup[] {
 	const isObject = item.type === 'object';
 	const { favorite, hidden, objectType } = item.system;
 	const hasActions = !!item.actions?.count;
@@ -70,7 +73,11 @@ function getItemFunctions(item: any, editing: boolean): RowGroup[] {
 	];
 
 	const groups: RowGroup[] = [{ commands: first }];
-	if (isObject) groups.push(...getObjectStateFunctions(item));
+	if (isObject) {
+		groups.push(...getObjectStateFunctions(item));
+		groups.push({ commands: getStackFunctions(item, onSplit) });
+		if (objectType === 'container') groups.push(getContentsOrderFunctions(item));
+	}
 
 	if (editing) {
 		const commands = [configureCommand(() => item.configureItem())];
@@ -101,7 +108,23 @@ function getObjectStateFunctions(item: any): RowGroup[] {
 	const concealed = system.unidentified && !game.user?.isGM;
 	const groups: RowGroup[] = [];
 
-	if (!system.containerId) {
+	if (system.containerId) {
+		const container = item.actor.items.find((other: any) => other.uuid === system.containerId);
+
+		groups.push({
+			commands: [
+				{
+					id: 'takeOut',
+					icon: 'fa-solid fa-arrow-up-from-bracket',
+					label: container
+						? _loc('A5E.rows.takeOutOf', { name: container.name })
+						: _loc('A5E.rows.takeOut'),
+					brief: _loc('A5E.rows.takeOut'),
+					run: () => takeOut(item),
+				},
+			],
+		});
+	} else {
 		const icons = {
 			[EQUIPPED_STATES.EQUIPPED]: 'fa-solid fa-shield-halved',
 			[EQUIPPED_STATES.CARRIED]: 'fa-solid fa-person-carry-box',
@@ -161,6 +184,57 @@ function getObjectStateFunctions(item: any): RowGroup[] {
 	return groups;
 }
 
+function getStackFunctions(item: any, onSplit?: () => void): RowCommand[] {
+	const commands: RowCommand[] = [];
+	const { quantity, objectType } = item.system;
+
+	if (onSplit && objectType !== 'container' && quantity > 1) {
+		const label = _loc('A5E.rows.split');
+		commands.push({ id: 'split', icon: 'fa-solid fa-code-branch', label, run: onSplit });
+	}
+
+	const twin = findTwin(item);
+	if (twin) {
+		const where = twin.system.containerId
+			? item.actor.items.find((other: any) => other.uuid === twin.system.containerId)
+			: null;
+		let key = 'A5E.rows.combineWith';
+		if (twin.system.containerId !== item.system.containerId) {
+			key = where ? 'A5E.rows.combineWithInside' : 'A5E.rows.combineWithOutside';
+		}
+
+		commands.push({
+			id: 'combine',
+			icon: 'fa-solid fa-code-merge',
+			label: _loc(key, { quantity: twin.system.quantity, name: where?.name }),
+			brief: _loc('A5E.rows.combine'),
+			run: () => combineStacks(item, twin),
+		});
+	}
+
+	return commands;
+}
+
+function getContentsOrderFunctions(item: any): RowGroup {
+	const { containerSortMethod: method, containerSortDirection: direction } = item.system;
+
+	return {
+		label: _loc('A5E.rows.contentsOrder'),
+		asList: true,
+		commands: getContainerOrders().map((order) => ({
+			id: `contents-${order.id}`,
+			icon: 'fa-solid fa-sort',
+			label: order.label,
+			checked: order.method === method && (method === 'none' || order.direction === direction),
+			run: () =>
+				item.update({
+					'system.containerSortMethod': order.method,
+					'system.containerSortDirection': order.direction,
+				}),
+		})),
+	};
+}
+
 function useCommand(name: string, run: () => unknown, hasActions = true): RowCommand {
 	return {
 		id: 'use',
@@ -209,7 +283,15 @@ interface RowCommand {
 interface RowGroup {
 	/** Set when the commands are choices of one thing. */
 	label?: string;
+	/** Too many choices for buttons, so an opened row gets a list to pick from. */
+	asList?: boolean;
 	commands: RowCommand[];
+}
+
+interface RowFunctionOptions {
+	editing: boolean;
+	/** Starts splitting the stack in its row. Left out where that isn't possible. */
+	onSplit?: () => void;
 }
 
 // ----------------------------------------------

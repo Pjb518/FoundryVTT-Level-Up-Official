@@ -104,6 +104,9 @@
   {#each groups as group (group.commands[0].id)}
     <!-- biome-ignore lint/a11y/useSemanticElements: A fieldset is not a menu group -->
     <div class="a5e-row-menu__group" role="group" aria-label={group.label}>
+      {#if group.asList}
+        <span class="a5e-row-menu__heading" aria-hidden="true">{group.label}</span>
+      {/if}
       {#each group.commands as command (command.id)}
         <!-- biome-ignore lint/a11y/useAriaPropsSupportedByRole: Only choices get aria-checked -->
         <button
@@ -154,6 +157,13 @@
     margin-top: 0.25rem;
     padding-top: 0.25rem;
     border-top: 1px solid var(--a5e-color-line);
+  }
+
+  .a5e-row-menu__heading {
+    display: block;
+    padding: 0.1rem 0.4rem;
+    color: var(--a5e-color-brass);
+    font-size: var(--a5e-text-xs);
   }
 
   .a5e-row-menu__item {

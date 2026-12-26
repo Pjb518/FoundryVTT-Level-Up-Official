@@ -26,6 +26,8 @@ function getRowData(
 	const action = actionId ? item.actions.get(actionId) : (single?.[1] ?? null);
 
 	const ownUses = !!system.uses?.max;
+	const isContainer = !actionId && isObject && system.objectType === 'container';
+	const holds = isContainer && !concealed ? getCapacity(item) : null;
 	// A single Action gets its own row only when it has uses beside the item's.
 	const listsActions = !actionId && (actions.length > 1 || (ownUses && !!single?.[1].uses?.max));
 	const merged = !actionId && !listsActions ? (single?.[0] ?? null) : null;
@@ -61,8 +63,10 @@ function getRowData(
 		usesActionId,
 		spent: isSpent(actor, item, usesActionId),
 		ammo: listsActions ? null : getAmmunition(actor, item, actionId ?? single?.[0] ?? null),
-		isContainer: !actionId && isObject && system.objectType === 'container',
-		capacity: !actionId && !concealed ? getCapacity(item) : '',
+		isContainer,
+		isEmpty: isContainer && !item.containerItems?.size,
+		capacity: holds?.text ?? '',
+		overfull: !!holds?.over,
 		quantity: !actionId && isObject ? (system.quantity ?? 1) : null,
 		equipped:
 			!actionId &&
@@ -170,11 +174,16 @@ function getAmmunition(actor: any, item: any, actionId: string | null) {
 	};
 }
 
-function getCapacity(item: any): string {
-	if (item.system.objectType !== 'container' || !item.system.capacity?.value) return '';
+function getCapacity(item: any) {
+	if (!item.system.capacity?.value || !item.containerItems) return null;
 
-	const { value, max, unit } = item.containerItems.capacity();
-	return `${Math.round(value * 10) / 10} / ${max} ${unit}`;
+	const { value, max } = item.containerItems.capacity();
+	const text = _loc(`A5E.rows.holds.${item.system.capacity.type}`, {
+		value: Math.round(value * 10) / 10,
+		max,
+	});
+
+	return { text, over: value > max };
 }
 
 function isSpent(actor: any, item: any, actionId: string | null): boolean {
@@ -216,7 +225,11 @@ interface RowData {
 	spent: boolean;
 	ammo: ReturnType<typeof getAmmunition>;
 	isContainer: boolean;
+	/** A container with nothing in it. */
+	isEmpty: boolean;
 	capacity: string;
+	/** A container holding more than it has room for. */
+	overfull: boolean;
 	quantity: number | null;
 	equipped: boolean;
 	usesQuantity: boolean;

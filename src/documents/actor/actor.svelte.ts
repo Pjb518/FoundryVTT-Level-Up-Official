@@ -2553,7 +2553,10 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		const item = sourceItem as Item.OfType<'object'>;
 
-		const container = targetActor.items.get(containerId ?? '');
+		// Sheets name a container by its uuid, as contents do.
+		const container =
+			targetActor.items.get(containerId ?? '') ??
+			targetActor.items.find((i: Item.Implementation) => i.uuid === containerId);
 		if (container && !(container.isType('object') && container.system.objectType === 'container')) {
 			ui.notifications.error('Selected Container Id is referring to a non-container Item.');
 			return;
@@ -2581,7 +2584,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				source,
 				target,
 				quantity,
-				containerId: container?.id,
+				containerId: container?.uuid,
 				mode,
 			}).request();
 			return null;
@@ -2610,7 +2613,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		newItemData._id = foundry.utils.randomID();
 		newItemData.system.quantity = quantity;
 		newItemData.system.equippedState = CONFIG.A5E.EQUIPPED_STATES.CARRIED;
-		newItemData.system.containerId = containerId;
+		newItemData.system.containerId = container?.uuid ?? '';
 
 		const itemTransfer = [newItemData];
 
