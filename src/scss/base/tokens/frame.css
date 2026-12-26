@@ -40,7 +40,7 @@
   --a5e-color-frame-tint: oklch(from var(--a5e-color-primary-base) 0.75 c h / 0.26);
   --a5e-color-frame-ink: var(--a5e-color-neutral-base);
   --a5e-color-frame-ink-strong: oklch(from var(--a5e-color-neutral-base) 0.964 c h);
-  --a5e-color-frame-ink-quiet: oklch(from var(--a5e-color-neutral-base) 0.776 0.027 calc(h - 15));
+  --a5e-color-frame-ink-quiet: oklch(from var(--a5e-color-neutral-base) 0.776 min(0.027, c * 2) calc(h - 15));
   --a5e-color-frame-brass: var(--a5e-color-brass-base);
   --a5e-color-frame-edge: oklch(from var(--a5e-color-brass-base) 0.601 c h);
   --a5e-color-frame-line: oklch(from var(--a5e-color-brass-base) l c h / 0.22);
@@ -62,7 +62,7 @@
   --a5e-page-texture: url("/ui/parchment.jpg");
 
   --a5e-color-page: var(--a5e-color-parchment-base);
-  --a5e-color-popover: oklch(from var(--a5e-color-parchment-base) 0.927 0.012 h);
+  --a5e-color-popover: oklch(from var(--a5e-color-parchment-base) 0.927 min(0.012, c * 2) h);
   --a5e-color-ink: oklch(from var(--a5e-color-neutral-base) 0.252 0 h);
   --a5e-color-ink-strong: oklch(from var(--a5e-color-neutral-base) 0.178 0 h);
   --a5e-color-ink-quiet: oklch(from var(--a5e-color-neutral-base) 0.387 0 h);
@@ -105,7 +105,7 @@
   --a5e-color-tint: var(--a5e-color-frame-tint);
   --a5e-color-accent-ink: var(--a5e-color-frame-accent-ink);
   --a5e-color-focus: var(--a5e-color-frame-focus);
-  --a5e-color-warn: oklch(from var(--a5e-color-warn-base) 0.777 0.108 calc(h + 11));
+  --a5e-color-warn: oklch(from var(--a5e-color-warn-base) 0.777 min(0.108, c * 2) calc(h + 11));
 
   --a5e-color-row-equipped: oklch(from var(--a5e-color-equipped-base) 0.454 c h / 0.6);
   --a5e-color-row-always-prepared: oklch(from var(--a5e-color-always-prepared-base) 0.427 c h / 0.58);
