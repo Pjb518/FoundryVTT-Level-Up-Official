@@ -9,6 +9,7 @@ import getDocumentSourceTooltip from '#utils/getDocumentSourceTooltip.ts';
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
 import ObjectQuantitySelector from '#view/dialogs/ObjectQuantitySelector.svelte';
 import ActorSheetComponent from '#view/sheets/ActorSheet.svelte';
+import LimitedSheetComponent from '#view/sheets/LimitedSheet.svelte';
 
 export default class ActorSheet extends SvelteApplicationMixin(
 	foundry.applications.sheets.ActorSheetV2,
@@ -30,7 +31,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			options.classes = ['a5e-sheet', 'a5e-sheet--actor', 'a5e-sheet--actor-limited'];
 			options.position = { width: 512, height: 'auto' };
 			options.window = { resizable: false };
-			root = null;
+			root = LimitedSheetComponent;
 		} else {
 			root = ActorSheetComponent;
 			options.position ??= {};
