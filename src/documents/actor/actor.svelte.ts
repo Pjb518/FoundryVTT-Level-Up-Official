@@ -2609,7 +2609,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const newItemData = item.toObject();
 		newItemData._id = foundry.utils.randomID();
 		newItemData.system.quantity = quantity;
-		newItemData.system.equipped = CONFIG.A5E.EQUIPPED_STATES.CARRIED;
+		newItemData.system.equippedState = CONFIG.A5E.EQUIPPED_STATES.CARRIED;
 		newItemData.system.containerId = containerId;
 
 		const itemTransfer = [newItemData];
