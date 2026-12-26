@@ -8,9 +8,10 @@
     itemDocument: Item;
     hideDeleteSection: boolean;
     type?: string;
+    message?: string;
   };
 
-  let { dialog, itemDocument, hideDeleteSection, type }: Props = $props();
+  let { dialog, itemDocument, hideDeleteSection, type, message }: Props = $props();
 
   function onSubmit() {
     dialog.submit({ confirmDeletion: true, hideDeleteConfirmation });
@@ -26,6 +27,10 @@
 </script>
 
 <form>
+  {#if message}
+    <p>{message}</p>
+  {/if}
+
   {#if !hideDeleteSection}
     <FieldWrapper
       hint="You can reenable this dialog at any time by turning off the 'Hide Deletion Confirmation Dialog' system setting."
