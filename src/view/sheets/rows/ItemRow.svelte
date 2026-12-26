@@ -26,6 +26,8 @@
     /** Rows that sit under this one, such as a container's contents. */
     contents?: any[];
     getContents?: (item: any) => any[];
+    /** Shows a row's contents whatever is remembered, such as while searching. */
+    opensContents?: (item: any) => boolean;
   };
 
   let {
@@ -35,6 +37,7 @@
     actionId = null,
     contents = [],
     getContents,
+    opensContents,
   }: Props = $props();
 
   function toggle() {
@@ -137,7 +140,8 @@
     isRowOpen(actionsKey, !game.settings.get("a5e", "collapseActionList")),
   );
   let contentsKey = $derived(`${actor.uuid}|${page}|${item.id}|contents`);
-  let contentsOpen = $derived(isRowOpen(contentsKey, true));
+  let forced = $derived(!!opensContents?.(item));
+  let contentsOpen = $derived(forced || isRowOpen(contentsKey, true));
 
   let showQuantity = $derived(
     data.quantity !== null &&
@@ -249,7 +253,7 @@
           {@render fold(_loc("A5E.rows.actions", { name: data.name }), actionsOpen, actionsKey)}
         {/if}
 
-        {#if contents.length}
+        {#if contents.length && !forced}
           {@render fold(_loc("A5E.rows.contents", { name: data.name }), contentsOpen, contentsKey)}
         {/if}
       </div>
@@ -351,7 +355,14 @@
   {#if contents.length && contentsOpen}
     <ul class="a5e-item-row__under">
       {#each contents as child (child.id)}
-        <Self item={child} {page} {columns} {getContents} contents={getContents?.(child)} />
+        <Self
+          item={child}
+          {page}
+          {columns}
+          {getContents}
+          {opensContents}
+          contents={getContents?.(child)}
+        />
       {/each}
     </ul>
   {/if}

@@ -1,22 +1,42 @@
 <!--
   @component
-  Lists a creature's Objects by type, with their uses and weight.
+  Lists a creature's Objects by type, with their uses and weight, under the list toolbar.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
+  import createItem from "#utils/createItem.ts";
   import { groupItemsByType } from "#utils/view/groupItemsByType.ts";
+  import ListSection from "../../list/ListSection.svelte";
+  import ListToolbar from "../../list/ListToolbar.svelte";
+  import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import { getListView } from "../../list/listViews.svelte.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
   import RowUses from "../../rows/RowUses.svelte";
+  import {
+    getInventoryFilters,
+    getInventorySorts,
+    getInventoryTags,
+    getStackWeight,
+  } from "./getInventoryList.ts";
 
   function getObjects() {
     return [...actor.reactive.items]
       .filter((item: any) => item.type === "object")
-      .filter((item: any) => !item.reactive.system.hidden || !sheetIsLocked())
-      .sort((a: any, b: any) => a.sort - b.sort);
+      .filter((item: any) => !item.reactive.system.hidden || !sheetIsLocked());
   }
 
   function getContents(container: any) {
     return objects.filter((item: any) => item.system.containerId === container.uuid);
+  }
+
+  /** Gets the Objects in no container, or in one that is gone, by type. */
+  function getGroups(all: any[]): [string, any[]][] {
+    const uuids = new Set([...actor.reactive.items].map((item: any) => item.uuid));
+    const loose = all.filter((item: any) => !uuids.has(item.system.containerId));
+
+    return (Object.entries(groupItemsByType(loose, "objectType")) as [string, any[]][]).filter(
+      ([, items]) => items.length,
+    );
   }
 
   function getHeading(type: string) {
@@ -24,30 +44,56 @@
     return _loc(objectTypesPlural[type] ?? objectTypes[type] ?? "A5E.Uncategorized");
   }
 
-  /** Gets the weight of the whole stack, including what a container holds. */
   function getWeight(item: any) {
     actor.reactive;
-    const { quantity, objectType } = item.reactive.system;
-    const weight = objectType === "container" ? item.weight : item.weight * (quantity ?? 1);
+    item.reactive.system;
+    return getStackWeight(item);
+  }
 
-    return Math.round(weight * 100) / 100;
+  function getShownGroups() {
+    return groups.flatMap(([type, items]) => {
+      const list = narrowList(items, { getChildren: getContents, matcher, compare });
+      return list.items.length ? [{ type, ...list }] : [];
+    });
+  }
+
+  /** Saves the sorting inside each group and container. */
+  async function keepOrder() {
+    const containers = objects.filter((item: any) => item.system.objectType === "container");
+    const lists = [...groups.map(([, items]) => items), ...containers.map(getContents)];
+
+    await actor.updateEmbeddedDocuments("Item", getKeptOrder(lists, compare));
   }
 
   let actor: any = getContext("actor");
+  let sheet: any = getContext("sheet");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
-  let objects = $derived.by(getObjects);
-  // Objects whose container is gone are listed by their type.
-  let containers = $derived(new Set([...actor.reactive.items].map((item: any) => item.uuid)));
-  let groups = $derived(
-    Object.entries(
-      groupItemsByType(
-        objects.filter((item: any) => !containers.has(item.system.containerId)),
-        "objectType",
-      ),
-    ).filter(([, items]) => (items as any[]).length) as [string, any[]][],
-  );
+  const view = getListView(`${actor.uuid}|inventory`);
+  const canChange = actor.isOwner && sheet.isEditable;
+  const addOptions = Object.entries<string>(CONFIG.A5E.objectTypes).map(([value, label]) => ({
+    value,
+    label: _loc(label),
+    icon: "fa-solid fa-plus",
+  }));
+
   let showWeight = $derived(actor.reactive.flags?.a5e?.trackInventoryWeight ?? true);
+  let filterGroups = $derived(getInventoryFilters({ editing: !sheetIsLocked() }));
+  let sorts = $derived(getInventorySorts({ showWeight }));
+  let compare = $derived(getComparison(sorts.find((order) => order.id === view.sort)));
+  let sorted = $derived(sorts.some((order) => order.id === view.sort && order.compare));
+  let matcher = $derived(
+    createMatcher({
+      groups: filterGroups,
+      choices: view.choices,
+      search: view.search,
+      getName: (item) => item.reactive.name,
+      getTags: (item) => getInventoryTags(item.reactive),
+    }),
+  );
+  let objects = $derived.by(getObjects);
+  let groups = $derived(getGroups(objects));
+  let shown = $derived.by(getShownGroups);
 </script>
 
 {#snippet columns(item: any, usesActionId: string | null, isAction: boolean)}
@@ -60,28 +106,59 @@
   {/if}
 {/snippet}
 
-<div class="a5e-inventory">
-  {#each groups as [type, items] (type)}
-    <section>
-      <header class="a5e-inventory__heading">
-        <h3>{getHeading(type)}</h3>
-        <span class="a5e-inventory__uses">{_loc("A5E.rows.uses")}</span>
-        {#if showWeight}
-          <span class="a5e-inventory__weight">{_loc("A5E.rows.weight")}</span>
-        {/if}
-      </header>
+{#snippet headings()}
+  <span class="a5e-inventory__uses">{_loc("A5E.rows.uses")}</span>
+  {#if showWeight}
+    <span class="a5e-inventory__weight">{_loc("A5E.rows.weight")}</span>
+  {/if}
+{/snippet}
 
-      <ul class="a5e-inventory__list">
-        {#each items as item (item.id)}
-          <ItemRow {item} page="inventory" {columns} {getContents} contents={getContents(item)} />
+<div class="a5e-inventory">
+  <ListToolbar
+    {view}
+    searchLabel={_loc("A5E.listTools.searchInventory")}
+    {filterGroups}
+    {sorts}
+    onKeepOrder={canChange ? keepOrder : undefined}
+    add={canChange
+      ? {
+          label: _loc("A5E.listTools.addItem"),
+          options: addOptions,
+          onAdd: (type) => createItem(actor, "object", type),
+        }
+      : undefined}
+  />
+
+  <div class="a5e-inventory__list" data-sorted={sorted ? "" : undefined}>
+    {#each shown as group (group.type)}
+      <ListSection
+        title={getHeading(group.type)}
+        count={group.items.length}
+        foldKey="{actor.uuid}|inventory|group:{group.type}"
+        forceOpen={matcher.narrowed}
+        columns={headings}
+      >
+        {#each group.items as item (item.id)}
+          <ItemRow
+            {item}
+            page="inventory"
+            {columns}
+            contents={group.contents.get(item)}
+            getContents={(child) => group.contents.get(child) ?? []}
+            opensContents={(row) => group.opened.has(row)}
+          />
         {/each}
-      </ul>
-    </section>
-  {:else}
-    <p class="a5e-inventory__empty">
-      {_loc(actor.isOwner ? "A5E.rows.emptyInventory" : "A5E.rows.emptyInventoryView")}
-    </p>
-  {/each}
+      </ListSection>
+    {:else}
+      <p class="a5e-inventory__empty">
+        {#if objects.length}
+          {_loc("A5E.listTools.noMatch")}
+        {:else}
+          {_loc(actor.isOwner ? "A5E.rows.emptyInventory" : "A5E.rows.emptyInventoryView")}
+        {/if}
+      </p>
+    {/each}
+  </div>
 </div>
 
 <style>
@@ -91,32 +168,19 @@
     flex-direction: column;
     gap: 0.6rem;
     min-height: 0;
-    overflow-y: auto;
-  }
-
-  .a5e-inventory__heading {
-    display: flex;
-    align-items: flex-end;
-    padding-right: 1.3rem;
-    border-bottom: 1px solid var(--a5e-color-edge);
-    color: var(--a5e-color-ink-quiet);
-    font-size: var(--a5e-text-xs);
-
-    & h3 {
-      flex: 1;
-      margin: 0;
-      border: 0;
-      color: var(--a5e-color-brass);
-      font-family: var(--a5e-font-family-display);
-      font-size: 1.3rem;
-      line-height: 1.1;
-    }
   }
 
   .a5e-inventory__list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: 0;
+    overflow-y: auto;
+
+    & > :global(*) {
+      flex: none;
+    }
   }
 
   .a5e-inventory__uses {

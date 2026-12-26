@@ -525,6 +525,9 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			return;
 		}
 
+		// A sorted list isn't shown in the saved order, so a drop there can't reorder.
+		if (dropTarget.closest('[data-sorted]')) return;
+
 		// Identify sibling items based on adjacent HTML elements
 		// Note: Bypassing svelte css wrapper
 		const parent = dropTarget.closest('ul');
