@@ -147,7 +147,7 @@ export class SpellBook extends foundry.abstract.DataModel<
 
 		const spell = this.#updateSpellData(item);
 		if (!spell) return;
-		actor.createEmbeddedDocuments('Item', [spell]);
+		return actor.createEmbeddedDocuments('Item', [spell]);
 	}
 
 	/** Add multiple spells to this book */

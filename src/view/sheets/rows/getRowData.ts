@@ -5,7 +5,12 @@ import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
 import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
 
 /** Gathers what a row shows of an item, or of one of its Actions. */
-function getRowData(actor: any, item: any, actionId: string | null): RowData {
+function getRowData(
+	actor: any,
+	item: any,
+	actionId: string | null,
+	{ omitDamage = false } = {},
+): RowData {
 	const system = item.system;
 	const isObject = item.type === 'object';
 	const concealed = isObject && system.unidentified && !game.user?.isGM;
@@ -29,7 +34,15 @@ function getRowData(actor: any, item: any, actionId: string | null): RowData {
 		name: actionId ? action.name : item.name,
 		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
 		rarity,
-		facts: getFacts(actor, item, { actionId, action, actions, rarity, concealed, listsActions }),
+		facts: getFacts(actor, item, {
+			actionId,
+			action,
+			actions,
+			rarity,
+			concealed,
+			listsActions,
+			omitDamage,
+		}),
 		cost: getCost(item, listsActions ? null : action),
 		concentration: !!(action?.requiresConcentration || (!actionId && system.concentration)),
 		actionIds: listsActions ? actions.map(([id]) => id) : [],
@@ -63,7 +76,7 @@ function getRowData(actor: any, item: any, actionId: string | null): RowData {
 // Helpers
 // ----------------------------------------------
 function getFacts(actor: any, item: any, context: FactContext): string[] {
-	const { actionId, action, actions, rarity, concealed, listsActions } = context;
+	const { actionId, action, actions, rarity, concealed, listsActions, omitDamage } = context;
 	const facts: string[] = [];
 
 	if (rarity) facts.push(_loc(CONFIG.A5E.itemRarity[rarity] ?? rarity));
@@ -83,7 +96,7 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 		if (ac) facts.push(_loc('A5E.rows.armorClass', { value: ac }));
 	}
 
-	if (action) facts.push(getDamageLabel(action), getRangeLabels(action));
+	if (action) facts.push(omitDamage ? '' : getDamageLabel(action), getRangeLabels(action));
 
 	return facts.filter(Boolean);
 }
@@ -145,6 +158,7 @@ interface FactContext {
 	rarity: string;
 	concealed: boolean;
 	listsActions: boolean;
+	omitDamage: boolean;
 }
 
 interface RowData {

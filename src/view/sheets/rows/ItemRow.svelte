@@ -116,7 +116,11 @@
   let open = $state(false);
   let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
 
-  let data = $derived.by(() => getRowData(actor.reactive, item.reactive, actionId));
+  // Core shows damage in its own column, and lists only favorites.
+  let isCore = $derived(page === "core");
+  let data = $derived.by(() =>
+    getRowData(actor.reactive, item.reactive, actionId, { omitDamage: isCore }),
+  );
   let functions = $derived.by(() => {
     actor.reactive;
     return getRowFunctions(item.reactive, actionId, { editing: !sheetIsLocked() });
@@ -205,7 +209,7 @@
           <span class="a5e-item-row__quantity">×{data.quantity}</span>
         {/if}
 
-        {#if data.favorite}
+        {#if data.favorite && !isCore}
           <i
             class="fa-solid fa-star a5e-item-row__mark"
             role="img"

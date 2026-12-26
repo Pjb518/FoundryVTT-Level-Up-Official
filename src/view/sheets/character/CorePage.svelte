@@ -1,26 +1,41 @@
 <!--
   @component
   The Core page: abilities across the top, then skills beside resources and favorites.
+  Dropping an item anywhere on it makes a favorite.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
 
   import AbilityCards from "../core/AbilityCards.svelte";
+  import Favorites from "../core/Favorites.svelte";
+  import Resources from "../core/Resources.svelte";
   import SkillList from "../core/SkillList.svelte";
-  import ActorCorePage from "../pages/ActorCorePage.svelte";
+
+  function onDrop(event: DragEvent) {
+    const data: any = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+    // Anything else is left to the sheet's own drop handling.
+    if (data?.type !== "Item") return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    sheet.handleDrop(data, event, { favorite: true });
+  }
 
   const actor: any = getContext("actor");
+  const sheet: any = getContext("sheet");
   const sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
   let isLocked = $derived(sheetIsLocked());
 </script>
 
-<div class="a5e-core">
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class="a5e-core" ondrop={onDrop}>
   <AbilityCards {actor} {isLocked} />
 
   <div class="a5e-core__columns">
     <div class="a5e-core__main">
-      <ActorCorePage showSkills={false} />
+      <Resources {actor} {isLocked} />
+      <Favorites {actor} {isLocked} />
     </div>
 
     <SkillList {actor} {isLocked} />
@@ -49,6 +64,8 @@
   .a5e-core__main {
     display: flex;
     flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
     min-height: 0;
     overflow-y: auto;
   }
