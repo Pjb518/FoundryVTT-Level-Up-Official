@@ -1,0 +1,218 @@
+import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
+import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
+import { setEquippedState } from '#utils/setEquippedState.ts';
+import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
+
+/** Uses an item or one of its Actions through the system's activation. */
+function useItem(item: any, actionId: string | null = null) {
+	item.activate(actionId, getKeyPressAsOptions(pressedKeys));
+}
+
+/**
+ * Lists what this user may do with an item, or one of its Actions, in groups.
+ *
+ * The menu and the buttons of an opened row are both drawn from this list.
+ */
+function getRowFunctions(
+	item: any,
+	actionId: string | null,
+	{ editing }: { editing: boolean },
+): RowGroup[] {
+	if (!item.actor?.isOwner) return [];
+
+	const groups = actionId
+		? getActionFunctions(item, actionId, editing)
+		: getItemFunctions(item, editing);
+
+	return groups.filter((group) => group.commands.length);
+}
+
+// ----------------------------------------------
+// Helpers
+// ----------------------------------------------
+function getActionFunctions(item: any, actionId: string, editing: boolean): RowGroup[] {
+	const action = item.actions.get(actionId);
+
+	return [
+		{
+			commands: [
+				useCommand(action.name, () => useItem(item, actionId)),
+				shareCommand(() => item.shareItemDescription(action, {})),
+			],
+		},
+		{
+			commands: editing
+				? [
+						configureCommand(() => item.actions.configure(actionId)),
+						duplicateCommand(() => item.actions.duplicate(actionId)),
+						deleteCommand(() => item.actions.remove(actionId)),
+					]
+				: [],
+		},
+	];
+}
+
+function getItemFunctions(item: any, editing: boolean): RowGroup[] {
+	const isObject = item.type === 'object';
+	const { favorite, hidden, objectType } = item.system;
+	const hasActions = !!item.actions?.count;
+
+	const first: RowCommand[] = [
+		useCommand(item.name, () => useItem(item), hasActions),
+		shareCommand(() => item.shareItemDescription(null, {})),
+		{
+			id: 'favorite',
+			icon: 'fa-solid fa-star',
+			label: _loc(favorite ? 'A5E.rows.unfavorite' : 'A5E.rows.favorite'),
+			brief: _loc(favorite ? 'A5E.rows.unfavoriteBrief' : 'A5E.rows.favoriteBrief'),
+			run: () => item.toggleFavorite(),
+		},
+	];
+
+	const groups: RowGroup[] = [{ commands: first }];
+	if (isObject) groups.push(...getObjectStateFunctions(item));
+
+	if (editing) {
+		const commands = [configureCommand(() => item.configureItem())];
+
+		if (isObject) {
+			commands.push({
+				id: 'hide',
+				icon: hidden ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash',
+				label: _loc(hidden ? 'A5E.rows.showWhenLocked' : 'A5E.rows.hideWhenLocked'),
+				run: () => item.update({ 'system.hidden': !hidden }),
+			});
+		}
+
+		if (objectType !== 'container') {
+			commands.push(duplicateCommand(() => item.duplicateItem()));
+		}
+
+		commands.push(deleteCommand(() => deleteWithConfirmation(item)));
+		groups.push({ commands });
+	}
+
+	return groups;
+}
+
+function getObjectStateFunctions(item: any): RowGroup[] {
+	const { EQUIPPED_STATES, DAMAGED_STATES, equippedStates, damagedStates } = CONFIG.A5E;
+	const system = item.system;
+	const concealed = system.unidentified && !game.user?.isGM;
+	const groups: RowGroup[] = [];
+
+	if (!system.containerId) {
+		const icons = {
+			[EQUIPPED_STATES.EQUIPPED]: 'fa-solid fa-shield-halved',
+			[EQUIPPED_STATES.CARRIED]: 'fa-solid fa-person-carry-box',
+			[EQUIPPED_STATES.NOT_CARRIED]: 'fa-solid fa-tents',
+		};
+
+		groups.push({
+			label: _loc('A5E.rows.whereItIs'),
+			commands: [
+				EQUIPPED_STATES.EQUIPPED,
+				EQUIPPED_STATES.CARRIED,
+				EQUIPPED_STATES.NOT_CARRIED,
+			].map((state) => ({
+				id: `equipped-${state}`,
+				icon: icons[state],
+				label: _loc(equippedStates[state]),
+				checked: system.equippedState === state,
+				run: () => setEquippedState(item, state),
+			})),
+		});
+	}
+
+	if (system.requiresAttunement && !concealed) {
+		groups.push({
+			commands: [
+				{
+					id: 'attune',
+					icon: system.attuned ? 'fa-solid fa-link-slash' : 'fa-solid fa-link',
+					label: _loc(system.attuned ? 'A5E.rows.endAttunement' : 'A5E.rows.attune'),
+					run: () => item.toggleAttunement(),
+				},
+			],
+		});
+	}
+
+	if (!game.settings.get('a5e', 'hideBrokenAndDamaged')) {
+		const icons = {
+			[DAMAGED_STATES.INTACT]: 'fa-solid fa-heart',
+			[DAMAGED_STATES.DAMAGED]: 'fa-solid fa-heart-crack',
+			[DAMAGED_STATES.BROKEN]: 'fa-solid fa-heart-pulse',
+		};
+
+		groups.push({
+			label: _loc('A5E.rows.condition'),
+			commands: [DAMAGED_STATES.INTACT, DAMAGED_STATES.DAMAGED, DAMAGED_STATES.BROKEN].map(
+				(state) => ({
+					id: `damaged-${state}`,
+					icon: icons[state],
+					label: _loc(damagedStates[state]),
+					checked: system.damagedState === state,
+					run: () => item.update({ 'system.damagedState': state }),
+				}),
+			),
+		});
+	}
+
+	return groups;
+}
+
+function useCommand(name: string, run: () => unknown, hasActions = true): RowCommand {
+	return {
+		id: 'use',
+		icon: 'fa-solid fa-dice-d20',
+		label: _loc(hasActions ? 'A5E.rows.use' : 'A5E.rows.postToChat', { name }),
+		isUse: true,
+		run,
+	};
+}
+
+function shareCommand(run: () => unknown): RowCommand {
+	return { id: 'share', icon: 'fa-solid fa-share', label: _loc('A5E.rows.share'), run };
+}
+
+function configureCommand(run: () => unknown): RowCommand {
+	const label = _loc('A5E.buttons.tooltips.configure');
+	return { id: 'configure', icon: 'fa-solid fa-gear', label, run };
+}
+
+function duplicateCommand(run: () => unknown): RowCommand {
+	const label = _loc('A5E.buttons.tooltips.duplicate');
+	return { id: 'duplicate', icon: 'fa-solid fa-clone', label, run };
+}
+
+function deleteCommand(run: () => unknown): RowCommand {
+	const label = _loc('A5E.buttons.tooltips.delete');
+	return { id: 'delete', icon: 'fa-solid fa-trash', label, run };
+}
+
+// ----------------------------------------------
+// Types
+// ----------------------------------------------
+interface RowCommand {
+	id: string;
+	icon: string;
+	label: string;
+	/** A shorter label for the button in an opened row. */
+	brief?: string;
+	/** Marks one choice of a labelled group. */
+	checked?: boolean;
+	/** Also done by clicking the art, so it gets no button. */
+	isUse?: boolean;
+	run: () => unknown;
+}
+
+interface RowGroup {
+	/** Set when the commands are choices of one thing. */
+	label?: string;
+	commands: RowCommand[];
+}
+
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
+export { getRowFunctions, useItem, type RowCommand, type RowGroup };

@@ -169,7 +169,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 		// Add spell book and container id to context
 		// @ts-expect-error
-		const target = event.target?.closest('.a5e-item') as HTMLElement;
+		const target = event.target?.closest('.a5e-item, [data-row]') as HTMLElement;
 		if (target) {
 			context.containerId = target.dataset?.containerId;
 			context.spellBookId =
@@ -494,7 +494,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		const source = items.get(item.id) as unknown as Item.Implementation;
 
 		// Confirm the drop target
-		const dropTarget = event.target.closest('[data-item-id]');
+		const dropTarget = event.target.closest('[data-item-id]:not([data-sub-row])');
 		if (!dropTarget) return;
 		const target = items.get(dropTarget.dataset.itemId) as unknown as Item.Implementation;
 		if (!target) return;
@@ -531,7 +531,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		// Identify sibling items based on adjacent HTML elements
 		// Note: Bypassing svelte css wrapper
 		const parent = dropTarget.closest('ul');
-		const children = parent.querySelectorAll(':scope > * > li');
+		const children = parent.querySelectorAll(':scope > li[data-row], :scope > * > li');
 
 		const siblings = [];
 		for (const element of children) {

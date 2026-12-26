@@ -52,7 +52,7 @@
             checked={flags?.includeAbilityModifiersForSkills ?? true}
             onUpdateSelection={(checked) => {
                 updateDocumentDataFromField(
-                    $actor,
+                    actor,
                     "flags.a5e.includeAbilityModifiersForSkills",
                     checked,
                 );
@@ -136,7 +136,7 @@
         <FieldWrapper>
             <Checkbox
                 label="A5E.settings.automateHitDice"
-                checked={flags?.automateHitDice ?? true}
+                checked={flags?.automateHitDice ?? actor.reactive.automationAvailable}
                 onUpdateSelection={(checked) => {
                     updateDocumentDataFromField(
                         actor,
@@ -150,7 +150,7 @@
         <FieldWrapper>
             <Checkbox
                 label="A5E.settings.automateSpellResources"
-                checked={flags?.automateSpellResources ?? true}
+                checked={flags?.automateSpellResources ?? actor.reactive.automationAvailable}
                 onUpdateSelection={(checked) => {
                     updateDocumentDataFromField(
                         actor,

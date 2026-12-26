@@ -1041,6 +1041,7 @@ const objectTypesPlural = {
 	clothing: 'A5E.objects.types.singular.clothing',
 	consumable: 'A5E.objects.types.plural.consumable',
 	container: 'A5E.objects.types.plural.container',
+	endemicLife: 'A5E.objects.types.singular.endemicLife',
 	helm: 'A5E.objects.types.plural.helm',
 	jewelry: 'A5E.objects.types.singular.jewelry',
 	miscellaneous: 'A5E.objects.types.singular.miscellaneous',

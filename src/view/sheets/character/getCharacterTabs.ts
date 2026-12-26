@@ -1,3 +1,4 @@
+import { countActiveConditions } from '#utils/view/conditionStates.ts';
 import type { Tab } from '#view/navigation/data.ts';
 
 import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
@@ -6,35 +7,29 @@ import ActorInventoryFooter from '../components/actor/ActorInventoryFooter.svelt
 import ActorManeuverFooter from '../components/actor/ActorManueverFooter.svelte';
 import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
-import ActorCorePage from '../pages/ActorCorePage.svelte';
-import ActorEffectsPage from '../pages/ActorEffectsPage.svelte';
 import ActorFeaturesPage from '../pages/ActorFeaturesPage.svelte';
 import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
-import ActorInventoryPage from '../pages/ActorInventoryPage.svelte';
 import ActorManeuversPage from '../pages/ActorManeuversPage.svelte';
 import ActorNotesPage from '../pages/ActorNotesPage.svelte';
-import ActorSettingsPage from '../pages/ActorSettingsPage.svelte';
-import ActorSkillsPage from '../pages/ActorSkillsPage.svelte';
 import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
+import CorePage from './CorePage.svelte';
+import EffectsPage from './effects/EffectsPage.svelte';
+import { getTabVisibility } from './getTabVisibility.ts';
+import InventoryPage from './pages/InventoryPage.svelte';
+import SettingsPage from './settings/SettingsPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
 function getCharacterTabs(actor: any): Tab[] {
-	const flags = actor.reactive.flags?.a5e ?? {};
+	const visible = getTabVisibility(actor.reactive);
 
 	return [
-		{ name: 'core', label: 'A5E.tabs.core', icon: 'fa-solid fa-home', component: ActorCorePage },
-		{
-			name: 'skills',
-			label: 'A5E.tabs.skills',
-			icon: 'fa-solid fa-graduation-cap',
-			component: ActorSkillsPage,
-		},
+		{ name: 'core', label: 'A5E.tabs.core', icon: 'fa-solid fa-home', component: CorePage },
 		{
 			name: 'inventory',
 			label: 'A5E.tabs.inventory',
 			icon: 'fa-solid fa-box-open',
-			component: ActorInventoryPage,
+			component: InventoryPage,
 			footerComponent: ActorInventoryFooter,
 		},
 		{
@@ -49,7 +44,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			label: 'A5E.tabs.hacking',
 			icon: 'fa-solid fa-laptop-code',
 			component: ActorHackingPage,
-			display: flags.showHackingTab ?? false,
+			display: visible.hacking,
 		},
 		{
 			name: 'maneuvers',
@@ -57,7 +52,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			icon: 'fa-solid fa-hand-fist',
 			component: ActorManeuversPage,
 			footerComponent: ActorManeuverFooter,
-			display: flags.showManeuverTab,
+			display: visible.maneuvers,
 		},
 		{
 			name: 'spells',
@@ -65,7 +60,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			icon: 'fa-solid fa-wand-sparkles',
 			component: ActorSpellsPage,
 			footerComponent: ActorSpellsFooter,
-			display: flags.showSpellTab,
+			display: visible.spells,
 		},
 		{
 			name: 'interactions',
@@ -90,13 +85,14 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'effects',
 			label: 'A5E.tabs.effects',
 			icon: 'fa-solid fa-person-rays',
-			component: ActorEffectsPage,
+			component: EffectsPage,
+			count: countActiveConditions(actor.reactive),
 		},
 		{
 			name: 'settings',
 			label: 'A5E.tabs.settings',
 			icon: 'fa-solid fa-gear',
-			component: ActorSettingsPage,
+			component: SettingsPage,
 			display: actor.isOwner && !actor.pack,
 		},
 	];

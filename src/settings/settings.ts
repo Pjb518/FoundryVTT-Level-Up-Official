@@ -1,5 +1,6 @@
 import { A5E as CONFIG } from '../config.ts';
 import { MigrationRunnerFoundry } from '../migration/runner/foundryRunner.ts';
+import { onRowPreferenceChange } from '../stores/rowPreferences.svelte.ts';
 import { schema as themeSettingsSchema } from './ThemeSettings.svelte.ts';
 
 const namespace = 'a5e';
@@ -11,6 +12,30 @@ const scope = {
 };
 
 export const settings = [
+	{
+		namespace,
+		key: 'showRowButtons',
+		options: {
+			name: 'A5E.settings.showRowButtons',
+			hint: 'A5E.settings.hints.showRowButtons',
+			scope: scope.user,
+			config: true,
+			default: true,
+			type: Boolean,
+			onChange: onRowPreferenceChange,
+		},
+	},
+	{
+		namespace,
+		key: 'openRows',
+		options: {
+			scope: scope.user,
+			config: false,
+			default: {},
+			type: Object,
+			onChange: onRowPreferenceChange,
+		},
+	},
 	{
 		namespace,
 		key: 'lastSeenChangelogVersion',

@@ -748,15 +748,11 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	async duplicateItem() {
 		const owningActor = this.actor;
 
-		let create: boolean | undefined = true;
-
-		const newItem = foundry.utils.deepClone(this);
+		// Copies the data, changing the document itself would rename the original
+		const newItem: any = this.toObject();
 		newItem.name = `${newItem.name} (Copy)`;
 
-		// @ts-expect-error
-		if (this.isType('object')) create = await this.duplicateObject(newItem);
-
-		if (create === false) return;
+		if (this.isType('object') && (await this.duplicateObject(newItem)) === false) return;
 
 		if (owningActor) owningActor.createEmbeddedDocuments('Item', [newItem]);
 		else Item.createDocuments([newItem]);
@@ -766,7 +762,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	// Object
 	/** ---------------------------------- */
 	/** Duplicate data for objects */
-	async duplicateObject(this: Item.OfType<'object'>, newItem: Item.OfType<'object'>) {
+	async duplicateObject(this: Item.OfType<'object'>, newItem: any) {
 		newItem.system.containerId = '';
 
 		// This is done here because we don't want to call super
@@ -1603,8 +1599,8 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 					i.system.equippedState === EQUIPPED_STATES.EQUIPPED && i.system.objectType === 'shield',
 			);
 
-			if (shields.length >= 2) newState = EQUIPPED_STATES.EQUIPPED;
-			if (newState === EQUIPPED_STATES.EQUIPPED) {
+			if (shields.length >= 2) {
+				newState = EQUIPPED_STATES.NOT_CARRIED;
 				ui.notifications.warn(_loc('A5E.armorClass.shieldAlreadyEquipped'));
 			}
 		}

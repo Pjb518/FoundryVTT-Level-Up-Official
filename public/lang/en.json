@@ -770,6 +770,19 @@
 		"save": "Save",
 		"valueIfOriginalIsZero": "Value if Original is Zero"
 	},
+	"A5E.corePage": {
+		"abilityScore": "{ability} score",
+		"changeProficiency": "Change {skill} proficiency",
+		"disadvantage": "Disadvantage",
+		"disadvantageFrom": "Disadvantage from {sources}",
+		"expertiseDie": "expertise die {die}",
+		"modifierColumn": "Mod",
+		"passiveColumn": "Pass.",
+		"rollSkill": "Roll {skill}",
+		"save": "Save",
+		"saveProficiency": "{ability} saving throw proficiency",
+		"specialties": "{skill} specialties"
+	},
 	"A5E.currency": {
 		"copper": "Copper",
 		"silver": "Silver",
@@ -1024,7 +1037,10 @@
 			"passiveEffect": "Granted by a passive effect.",
 			"immune": "{actor} is immune.",
 			"lower": "Lower {condition}",
-			"raise": "Raise {condition}"
+			"raise": "Raise {condition}",
+			"parts": "Part of the page",
+			"endConcentration": "On {spell}. Click to end it.",
+			"onSpell": "On {spell}."
 		},
 		"riders": {
 			"hint": "Added to the affected creature when this effect is applied, and removed with it.",
@@ -2590,8 +2606,47 @@
 			"truesight": "Truesight"
 		}
 	},
+	"A5E.rows": {
+		"actionCount": "{count} actions",
+		"actions": "Actions of {name}",
+		"ammunition": "Ammunition for {name}",
+		"armorClass": "AC {value}",
+		"attune": "Attune",
+		"attuned": "Attuned",
+		"condition": "Condition",
+		"contents": "Contents of {name}",
+		"costLetter": {
+			"action": "A",
+			"bonusAction": "B",
+			"legendaryAction": "L",
+			"reaction": "R"
+		},
+		"currentUses": "Current uses",
+		"emptyInventory": "Nothing here yet. Drop items from a compendium or another sheet.",
+		"emptyInventoryView": "Nothing here.",
+		"endAttunement": "End attunement",
+		"favorite": "Add to favorites",
+		"favoriteBrief": "Favorite",
+		"hidden": "Hidden",
+		"hideWhenLocked": "Hide when locked",
+		"isFavorite": "Favorite",
+		"needsAttunement": "Needs attunement",
+		"noAmmunition": "No ammunition",
+		"options": "Options for {name}",
+		"postToChat": "Post {name} to chat",
+		"share": "Share",
+		"showWhenLocked": "Show when locked",
+		"unfavorite": "Remove from favorites",
+		"unfavoriteBrief": "Unfavorite",
+		"use": "Use {name}",
+		"uses": "Uses",
+		"usesLeft": "{value} of {max} uses",
+		"weight": "Weight",
+		"whereItIs": "Where it is"
+	},
 	"A5E.settings": {
 		"hints": {
+			"showRowButtons": "Also shows what a row's menu offers as small buttons when the row is opened on the new Character sheet.",
 			"5eStyleDeathSaves": "When enabled, rolling a one on a Death Saving Throw incurs two failures. When disabled, the standard A5e rules are used (one failure and one point of Fatigue and Strife).",
 			"5eStyleExpertise": "When enabled, players will be able to select a two different tiers of proficiency for skills, as per the various 5e Expertise features.",
 			"5eStyleJackOfAllTrades": "When enabled, you can add half your proficiency bonus, rounded down, to any ability check you make that doesn't already include your proficiency bonus.",
@@ -2660,6 +2715,7 @@
 			"useNPCExpertisePassiveRulesForCharacters": "When enabled, characters will use the NPC expertise passive rules for skills.",
 			"usePoSTables": "When enabled, critical skill successes and failures will roll on the Paradigms of Skill roll tables, instead of the standard Level Up tables."
 		},
+		"showRowButtons": "Buttons in opened rows",
 		"navigation": {
 			"actor": "Actor",
 			"activeEffects": "Effects",
@@ -2793,6 +2849,35 @@
 		"useNPCExpertisePassiveRulesForCharacters": "Use NPC expertise passive rules for characters",
 		"usePoSTables": "Use Paradigms of Skill Critical Tables"
 	},
+	"A5E.ProficiencyExpertise": "Expertise",
+	"A5E.ProficiencyJack": "Half proficiency (Jack of All Trades)",
+	"A5E.ProficiencyProficient": "Proficient",
+	"A5E.sidebar": {
+		"ac": "AC",
+		"addInspiration": "Add inspiration",
+		"armorClass": "Armor Class",
+		"blindDeathSaves": "Only the Narrator sees the result",
+		"bonus": "Bonus",
+		"changePortrait": "Change portrait",
+		"currentXP": "Current XP",
+		"dead": "Dead",
+		"deathSave": "Death save",
+		"hitDice": "Hit Dice",
+		"hp": "HP",
+		"hpHint": "Type a number, or +5 to heal and -5 to take damage",
+		"initiative": "Init",
+		"inspiration": "Insp.",
+		"level": "Level",
+		"name": "Name",
+		"passivePerception": "Passive Perception",
+		"proficiency": "Prof.",
+		"removeInspiration": "Remove inspiration",
+		"requiredXP": "Required XP",
+		"stable": "Stable",
+		"temp": "Temp",
+		"viewPicture": "View picture",
+		"xp": "XP"
+	},
 	"A5E.sheet": {
 		"pages": "Sheet pages",
 		"lock": "Lock the sheet to play",
@@ -2800,6 +2885,59 @@
 		"editing": "Editing",
 		"viewOnly": "View only",
 		"viewOnlyHint": "You can look, but not roll or change anything"
+	},
+	"A5E.settingsPage": {
+		"jumpTo": "Jump to",
+		"switches": {
+			"sheet": "Sheet",
+			"tabs": "Tabs",
+			"rolls": "Rolls",
+			"resting": "Resting",
+			"inventory": "Inventory",
+			"automation": "Automation"
+		},
+		"sections": {
+			"sheet": "Sheet",
+			"tabs": "Tabs",
+			"rolls": "Rolls",
+			"resting": "Resting and spells",
+			"inventory": "Inventory",
+			"automation": "Automation"
+		},
+		"reset": "{name}: back to the default",
+		"followWorld": "{name}: follow the world setting again",
+		"followsWorld": "Follows the world setting.",
+		"weight": "{weight} lb",
+		"hideGenericResources": "Hide generic resources on Core",
+		"showManeuverTab": "Always show the Maneuvers tab",
+		"showSpellTab": "Always show the Spells tab",
+		"showHackingTab": "Always show the Hacking tab",
+		"recoverExertion": "Recover exertion on a rest",
+		"automateTokenSize": "Set the token size",
+		"hints": {
+			"showXP": "The line with experience points under the name.",
+			"passiveScores": "The second number beside each skill.",
+			"hideGenericResources": "Takes away the ones you add yourself. Exertion and favor points stay.",
+			"abilityModifiers": "When this is off, the list only shows what proficiency adds. Rolls still use both.",
+			"maneuverTab": "It shows by itself with an exertion pool, or a maneuver besides the basic ones everyone gets.",
+			"spellTab": "It shows by itself with a spell, a spell slot or another casting resource.",
+			"hackingTab": "It shows by itself with a hacking maneuver.",
+			"halflingLuck": "A d20 that lands on a 1 is rerolled automatically.",
+			"jackOfAllTrades": "Adds half your proficiency bonus, rounded down, to skill and tool checks that don't already include it.",
+			"deathSaveThreshold": "A lower roll than this is a failure.",
+			"criticalHitWeapon": "A weapon attack that rolls this or higher is a critical hit.",
+			"criticalHitSpell": "A spell attack that rolls this or higher is a critical hit.",
+			"recoverExertion": "All of it, on a short or a long rest.",
+			"spellSlots": "A long rest always restores them.",
+			"spellPoints": "A long rest always restores them.",
+			"spellcasting": "For spell books without an ability of their own.",
+			"trackWeight": "Shows what your items weigh, and warns when you carry too much.",
+			"coinWeight": "Each coin adds 0.02 lb.",
+			"hitDice": "Sets their number and size from your classes.",
+			"spellResources": "Sets spell slots, points and the like from your classes.",
+			"macros": "Using an item also runs its macro, if it has one.",
+			"tokenSize": "The prototype token follows the character's size."
+		}
 	},
 	"A5E.sheetClasses": {
 		"character": "Default A5e Character Sheet",

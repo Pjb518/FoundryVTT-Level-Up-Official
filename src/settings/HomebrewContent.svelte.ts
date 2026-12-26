@@ -19,15 +19,16 @@ export class HomebrewContent extends SvelteApplicationMixin(
 		return { dialog: this };
 	}
 
-	static getActiveApp(): HomebrewContent {
-		// @ts-expect-error
-		return Object.values(ui.windows).find((app) => app.id === 'a5e-homebrew-content');
+	static getActiveApp() {
+		return foundry.applications.instances.get('a5e-homebrew-content') as
+			| HomebrewContent
+			| undefined;
 	}
 
 	static async show() {
 		const app = this.getActiveApp();
-		if (app) return app.render(false, { focus: true });
+		if (app) return app.render({ force: true });
 
-		return new this().render(true, { focus: true });
+		return new this().render({ force: true });
 	}
 }
