@@ -44,12 +44,15 @@ function createMatcher({ groups, choices, search, getName, getTags }: MatcherOpt
  *
  * An item stays if it matches or holds a match, and one holding a match is opened on its matches.
  */
-function narrowList(items: any[], { getChildren, matcher, compare }: NarrowOptions): NarrowedList {
+function narrowList(
+	items: any[],
+	{ getChildren, matcher, compare, getCompare }: NarrowOptions,
+): NarrowedList {
 	const contents = new Map<any, any[]>();
 	const opened = new Set<any>();
 
 	function keeps(item: any): boolean {
-		const children = [...getChildren(item)].sort(compare);
+		const children = [...getChildren(item)].sort(getCompare?.(item) ?? compare);
 		const kept = children.filter(keeps);
 		contents.set(item, children);
 
@@ -126,6 +129,8 @@ interface NarrowOptions {
 	getChildren: (item: any) => any[];
 	matcher: Matcher;
 	compare: (a: any, b: any) => number;
+	/** Gives an item's contents an order of their own. */
+	getCompare?: (item: any) => ((a: any, b: any) => number) | undefined;
 }
 
 interface NarrowedList {

@@ -1,5 +1,6 @@
 import CharacterSheetComponent from '#view/sheets/character/CharacterSheet.svelte';
 import LimitedWindow from '#view/sheets/frame/LimitedWindow.svelte';
+import { aimDrop, applyDrop } from '#view/sheets/inventory/containers.ts';
 
 import ActorSheet, { type SheetDropContext } from './ActorSheet.svelte.ts';
 import { addFavorite, FAVORITE_TYPES } from './addFavorite.ts';
@@ -23,11 +24,27 @@ export default class CharacterSheet extends ActorSheet {
 		const drop = (dropContext: SheetDropContext) =>
 			super._onDropItem(event, item, data, dropContext);
 
+		// Dragging an Action's row moves nothing on the Inventory.
+		if (data.actionId && (event.target as HTMLElement).closest('.a5e-inventory__list')) {
+			if (item.parent?.uuid === this.actor.uuid) return null;
+		}
+
 		if (!context.favorite || !this.isEditable || !FAVORITE_TYPES.includes(item.type)) {
 			return drop(context);
 		}
 
 		// A new item never goes into the container it was dropped on.
 		return addFavorite(this.actor, event, item, () => drop({ ...context, containerId: undefined }));
+	}
+
+	/** Moves Objects in and out of containers on the Inventory, by where they are dropped. */
+	override _onSortItem(event, item) {
+		const list = (event.target as HTMLElement).closest('.a5e-inventory__list');
+		if (!list || item.type !== 'object') return super._onSortItem(event, item);
+
+		const source = this.actor.items.get(item.id);
+		const aim = aimDrop(event, this.actor, source);
+		if (aim) applyDrop(this.actor, source, aim);
+		return undefined;
 	}
 }

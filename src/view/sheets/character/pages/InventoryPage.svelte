@@ -6,6 +6,8 @@
   import { getContext } from "svelte";
   import createItem from "#utils/createItem.ts";
   import { groupItemsByType } from "#utils/view/groupItemsByType.ts";
+  import { aimDrop, getContainerCompare, type DropAim } from "../../inventory/containers.ts";
+  import { getStackWeight } from "../../inventory/getStackWeight.ts";
   import InventoryStrip from "../../inventory/InventoryStrip.svelte";
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
@@ -18,7 +20,6 @@
     getInventoryFilters,
     getInventorySorts,
     getInventoryTags,
-    getStackWeight,
   } from "./getInventoryList.ts";
 
   function getObjects() {
@@ -54,17 +55,56 @@
 
   function getShownGroups() {
     return groups.flatMap(([type, items]) => {
-      const list = narrowList(items, { getChildren: getContents, matcher, compare });
+      const list = narrowList(items, {
+        getChildren: getContents,
+        matcher,
+        compare,
+        getCompare: (container) => getContainerCompare(container.reactive),
+      });
       return list.items.length ? [{ type, ...list }] : [];
     });
   }
 
   /** Saves the sorting inside each group and container. */
   async function keepOrder() {
-    const containers = objects.filter((item: any) => item.system.objectType === "container");
+    // A container with an order of its own keeps it.
+    const containers = objects.filter(
+      (item: any) => item.system.objectType === "container" && !getContainerCompare(item),
+    );
     const lists = [...groups.map(([, items]) => items), ...containers.map(getContents)];
 
     await actor.updateEmbeddedDocuments("Item", getKeptOrder(lists, compare));
+  }
+
+  function clearAim() {
+    aimed?.element.removeAttribute("data-drop");
+    aimed = null;
+  }
+
+  function onDragStart(event: DragEvent) {
+    const row = (event.target as HTMLElement).closest<HTMLElement>("[data-item-id]");
+    // An Action's row is not the Object itself.
+    dragged = row?.dataset.actionId ? null : (row?.dataset.itemId ?? null);
+  }
+
+  /** Marks where a drop would land. */
+  function onDragOver(event: DragEvent) {
+    clearAim();
+    if (!canChange) return;
+
+    aimed = aimDrop(event, actor, dragged ? actor.items.get(dragged) : null);
+    aimed?.element.setAttribute("data-drop", aimed.kind);
+  }
+
+  function onDragLeave(event: DragEvent) {
+    const list = event.currentTarget as HTMLElement;
+    if (!list.contains(event.relatedTarget as Node | null)) clearAim();
+  }
+
+  /** Leaves the drop itself to the sheet. */
+  function onDragDone() {
+    clearAim();
+    dragged = null;
   }
 
   let actor: any = getContext("actor");
@@ -78,6 +118,9 @@
     label: _loc(label),
     icon: "fa-solid fa-plus",
   }));
+
+  let dragged: string | null = null;
+  let aimed: DropAim | null = null;
 
   let showWeight = $derived(actor.reactive.flags?.a5e?.trackInventoryWeight ?? true);
   let filterGroups = $derived(getInventoryFilters({ editing: !sheetIsLocked() }));
@@ -140,7 +183,16 @@
       : undefined}
   />
 
-  <div class="a5e-inventory__list" data-sorted={sorted ? "" : undefined}>
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div
+    class="a5e-inventory__list"
+    data-sorted={sorted ? "" : undefined}
+    ondragstartcapture={onDragStart}
+    ondragover={onDragOver}
+    ondragleave={onDragLeave}
+    ondragend={onDragDone}
+    ondrop={onDragDone}
+  >
     {#each shown as group (group.type)}
       <ListSection
         title={getHeading(group.type)}
@@ -193,6 +245,35 @@
     & > :global(*) {
       flex: none;
     }
+  }
+
+  /* The drop line, set while something is dragged over the list. */
+  .a5e-inventory__list :global([data-drop]) {
+    position: relative;
+  }
+
+  .a5e-inventory__list :global(:is([data-drop="into"], [data-drop="out"])) {
+    outline: 2px solid var(--a5e-color-unlocked);
+    outline-offset: -2px;
+  }
+
+  .a5e-inventory__list :global(:is([data-drop="before"], [data-drop="after"])::after) {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: var(--a5e-color-unlocked);
+    content: "";
+    pointer-events: none;
+  }
+
+  .a5e-inventory__list :global([data-drop="before"]::after) {
+    top: -2px;
+  }
+
+  .a5e-inventory__list :global([data-drop="after"]::after) {
+    bottom: -2px;
   }
 
   .a5e-inventory__states {

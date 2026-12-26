@@ -1,3 +1,4 @@
+import { getStackWeight } from '../../inventory/getStackWeight.ts';
 import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
 
 /** Gets the filters the Inventory offers, where only an unlocked sheet lists hidden Objects. */
@@ -57,14 +58,6 @@ function getInventoryTags(item: any): string[] {
 	return tags;
 }
 
-/** Gets the weight of the whole stack, including what a container holds. */
-function getStackWeight(item: any): number {
-	const { quantity, objectType } = item.system;
-	const weight = objectType === 'container' ? item.weight : item.weight * (quantity ?? 1);
-
-	return Math.round(weight * 100) / 100;
-}
-
 function getInventorySorts({ showWeight }: { showWeight: boolean }): SortOrder[] {
 	const byName = (a: any, b: any) => a.name.localeCompare(b.name);
 	const sorts: SortOrder[] = [
@@ -95,4 +88,4 @@ function getInventorySorts({ showWeight }: { showWeight: boolean }): SortOrder[]
 	return sorts;
 }
 
-export { getInventoryFilters, getInventorySorts, getInventoryTags, getStackWeight };
+export { getInventoryFilters, getInventorySorts, getInventoryTags };

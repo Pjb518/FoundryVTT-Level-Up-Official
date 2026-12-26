@@ -10,6 +10,8 @@
   import { isRowOpen, setRowOpen, showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { getSummaryData } from "#utils/summaries/getSummaryData.ts";
   import ItemSummary from "../components/item/ItemSummary.svelte";
+  import { getCoins } from "../inventory/getCoins.ts";
+  import { splitStack } from "../inventory/stacks.ts";
   import AmountInput from "../list/AmountInput.svelte";
   import { getRowData } from "./getRowData.ts";
   import { getRowFunctions, useItem } from "./getRowFunctions.ts";
@@ -46,6 +48,40 @@
 
   function toggle() {
     open = !open;
+    splitAmount = null;
+  }
+
+  function startSplit() {
+    open = true;
+    splitAmount = String(Math.floor((item.system.quantity ?? 0) / 2));
+  }
+
+  function endSplit() {
+    splitAmount = null;
+    line?.querySelector<HTMLElement>("[data-row-toggle]")?.focus({ preventScroll: true });
+  }
+
+  function confirmSplit() {
+    const amount = Number(splitAmount);
+    endSplit();
+    if (amount) splitStack(item, amount);
+  }
+
+  /** Keeps keys from Foundry, which would close the window on Escape. */
+  function onSplitKeyDown(event: KeyboardEvent) {
+    if (event.key !== "Escape" && event.key !== "Enter") return;
+    // A focused button handles Enter itself.
+    if (event.key === "Enter" && !(event.target instanceof HTMLInputElement)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === "Enter") confirmSplit();
+    else endSplit();
+  }
+
+  function focusAmount(input: HTMLInputElement) {
+    input.focus({ preventScroll: true });
+    input.select();
   }
 
   function onClick(event: MouseEvent) {
@@ -124,6 +160,9 @@
 
   let open = $state(false);
   let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
+  /** What is typed to split off, or null while not splitting. */
+  let splitAmount: string | null = $state(null);
+  let line: HTMLElement | undefined = $state();
 
   // Core shows damage in its own column, and lists only favorites.
   let isCore = $derived(page === "core");
@@ -132,7 +171,10 @@
   );
   let functions = $derived.by(() => {
     actor.reactive;
-    return getRowFunctions(item.reactive, actionId, { editing: !sheetIsLocked() });
+    return getRowFunctions(item.reactive, actionId, {
+      editing: !sheetIsLocked(),
+      onSplit: canChange ? startSplit : undefined,
+    });
   });
   let buttons = $derived(
     functions
@@ -152,12 +194,39 @@
   let contentsKey = $derived(`${actor.uuid}|${page}|${item.id}|contents`);
   let forced = $derived(!!opensContents?.(item));
   let contentsOpen = $derived(forced || isRowOpen(contentsKey, true));
+  /** Whether this page lists what a container holds. */
+  let listsContents = $derived(!!getContents && (contents.length > 0 || data.isEmpty));
+  let coins = $derived(data.isContainer && !data.concealed ? getCoins() : []);
 
   let showQuantity = $derived(
     data.quantity !== null &&
       (data.quantity !== 1 || data.usesQuantity || open || !sheetIsLocked()),
   );
 </script>
+
+{#snippet splitForm()}
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <span class="a5e-item-row__split" onkeydown={onSplitKeyDown}>
+    <label>
+      {_loc("A5E.rows.splitOff")}
+      <input
+        {@attach focusAmount}
+        type="number"
+        min="1"
+        max={(item.reactive.system.quantity ?? 2) - 1}
+        step="1"
+        value={splitAmount}
+        oninput={({ currentTarget }) => (splitAmount = currentTarget.value)}
+      />
+    </label>
+    <button type="button" class="a5e-item-row__button" onclick={confirmSplit}>
+      {_loc("A5E.rows.split")}
+    </button>
+    <button type="button" class="a5e-item-row__button" onclick={endSplit}>
+      {_loc("A5E.rows.cancel")}
+    </button>
+  </span>
+{/snippet}
 
 {#snippet fold(label: string, isOpen: boolean, key: string)}
   <button
@@ -179,6 +248,7 @@
 >
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   <div
+    bind:this={line}
     class="a5e-item-row__line"
     class:a5e-item-row__line--open={open}
     class:a5e-item-row__line--equipped={data.equipped}
@@ -270,7 +340,7 @@
           {@render fold(_loc("A5E.rows.actions", { name: data.name }), actionsOpen, actionsKey)}
         {/if}
 
-        {#if contents.length && !forced}
+        {#if listsContents && !forced}
           {@render fold(_loc("A5E.rows.contents", { name: data.name }), contentsOpen, contentsKey)}
         {/if}
       </div>
@@ -293,6 +363,16 @@
                 </option>
               {/each}
             </select>
+          {/if}
+
+          {#if data.overfull}
+            {@const hint = _loc("A5E.rows.overfull")}
+            <i
+              class="fa-solid fa-triangle-exclamation a5e-item-row__overfull"
+              role="img"
+              aria-label={hint}
+              data-tooltip={hint}
+            ></i>
           {/if}
 
           <span>{[data.capacity, ...data.facts].filter(Boolean).join(" · ")}</span>
@@ -333,6 +413,26 @@
         {/if}
       {/await}
 
+      {#if coins.length}
+        <div class="a5e-item-row__coins">
+          <span>{_loc("A5E.rows.coinsInside")}</span>
+          {#each coins as [key, name] (key)}
+            <span>
+              <AmountInput
+                label={_loc("A5E.rows.coinsIn", {
+                  coin: _loc(`A5E.currency.${name}`),
+                  name: data.name,
+                })}
+                value={item.reactive.system.currency?.[key] ?? 0}
+                disabled={!canChange}
+                onChange={(value) => item.update({ [`system.currency.${key}`]: value })}
+              />
+              <span aria-hidden="true">{_loc(`A5E.inventoryStrip.coins.${key}`)}</span>
+            </span>
+          {/each}
+        </div>
+      {/if}
+
       {#if showRowButtons() && buttons.length}
         <div class="a5e-item-row__buttons">
           {#each buttons as group (group.commands[0].id)}
@@ -343,20 +443,40 @@
               role="group"
               aria-label={group.label}
             >
-              {#each group.commands as command (command.id)}
-                <button
-                  type="button"
-                  class="a5e-item-row__button"
-                  aria-pressed={command.checked}
-                  onclick={() => command.run()}
-                >
-                  <i class={command.icon} inert></i>
-                  <span>{command.brief ?? command.label}</span>
-                </button>
-              {/each}
+              {#if group.asList}
+                <label class="a5e-item-row__list">
+                  {group.label}
+                  <select
+                    onchange={({ currentTarget }) =>
+                      group.commands.find((c) => c.id === currentTarget.value)?.run()}
+                  >
+                    {#each group.commands as command (command.id)}
+                      <option value={command.id} selected={command.checked}>{command.label}</option>
+                    {/each}
+                  </select>
+                </label>
+              {:else}
+                {#each group.commands as command (command.id)}
+                  {#if command.id === "split" && splitAmount !== null}
+                    {@render splitForm()}
+                  {:else}
+                    <button
+                      type="button"
+                      class="a5e-item-row__button"
+                      aria-pressed={command.checked}
+                      onclick={() => command.run()}
+                    >
+                      <i class={command.icon} inert></i>
+                      <span>{command.brief ?? command.label}</span>
+                    </button>
+                  {/if}
+                {/each}
+              {/if}
             </div>
           {/each}
         </div>
+      {:else if splitAmount !== null}
+        <div class="a5e-item-row__buttons">{@render splitForm()}</div>
       {/if}
     </div>
   {/if}
@@ -369,8 +489,8 @@
     </ul>
   {/if}
 
-  {#if contents.length && contentsOpen}
-    <ul class="a5e-item-row__under">
+  {#if listsContents && contentsOpen}
+    <ul class="a5e-item-row__under a5e-item-row__under--contents" data-contents>
       {#each contents as child (child.id)}
         <Self
           item={child}
@@ -381,6 +501,8 @@
           {opensContents}
           contents={getContents?.(child)}
         />
+      {:else}
+        <li class="a5e-item-row__empty">{_loc("A5E.rows.emptyContainer")}</li>
       {/each}
     </ul>
   {/if}
@@ -735,6 +857,75 @@
 
     & > :global(li:last-child) {
       border-bottom: 0;
+    }
+
+    &.a5e-item-row__under--contents {
+      margin-left: 1.1875rem;
+      padding-left: 0;
+      border-left: 1px solid var(--a5e-color-edge);
+    }
+  }
+
+  .a5e-item-row__empty {
+    padding: 0.35rem 0.5rem;
+    color: var(--a5e-color-ink-quiet);
+    font-size: var(--a5e-text-sm);
+  }
+
+  .a5e-item-row__overfull {
+    flex: none;
+    color: var(--a5e-color-warn);
+  }
+
+  .a5e-item-row__coins {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    align-items: center;
+    margin-top: 0.375rem;
+  }
+
+  .a5e-item-row__split {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+
+    & label {
+      display: inline-flex;
+      gap: 0.3rem;
+      align-items: center;
+      color: var(--a5e-color-brass);
+      font-size: 0.75rem;
+    }
+
+    & input {
+      width: 3.5rem;
+      height: 1.375rem;
+      padding: 0 0.2rem;
+      border: 1px solid var(--a5e-color-edge);
+      border-radius: 3px;
+      background: var(--a5e-color-well);
+      color: var(--a5e-color-ink-strong);
+      text-align: center;
+    }
+  }
+
+  .a5e-item-row__list {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    color: var(--a5e-color-brass);
+    font-size: 0.75rem;
+
+    & select {
+      width: auto;
+      height: 1.375rem;
+      padding: 0;
+      border: 1px solid var(--a5e-color-edge);
+      border-radius: 3px;
+      background: var(--a5e-color-well);
+      color: var(--a5e-color-ink);
+      font-size: 0.75rem;
     }
   }
 </style>

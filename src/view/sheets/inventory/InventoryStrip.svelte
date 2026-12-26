@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
   import AmountInput from "../list/AmountInput.svelte";
+  import { getCoins } from "./getCoins.ts";
   import { getLoad } from "./getLoad.ts";
 
   type Props = {
@@ -20,17 +21,8 @@
     actor.update({ [path]: value });
   }
 
-  const useCredits = game.settings.get("a5e", "useCredits") as boolean;
   const showImplants = game.settings.get("a5e", "showVRCImplants") as boolean;
-  const coins = useCredits
-    ? [["cr", "credits"]]
-    : [
-        ["pp", "platinum"],
-        ["gp", "gold"],
-        ["ep", "electrum"],
-        ["sp", "silver"],
-        ["cp", "copper"],
-      ];
+  const coins = getCoins();
 
   let load = $derived(getLoad(actor.reactive));
   let showWeight = $derived(actor.reactive.flags?.a5e?.trackInventoryWeight ?? true);
