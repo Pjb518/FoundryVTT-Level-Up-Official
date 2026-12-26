@@ -66,7 +66,7 @@
 
   /** Shows the menu above everything, then moves it inside the sheet. */
   function place(node: HTMLDivElement) {
-    node.showPopover();
+    if (!node.matches(":popover-open")) node.showPopover();
 
     const box = (opener.closest(".application") ?? document.body).getBoundingClientRect();
     node.style.maxHeight = `${box.height - 8}px`;
