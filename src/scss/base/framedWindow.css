@@ -1,0 +1,40 @@
+/*
+ * The window around a framed sheet.
+ *
+ * Foundry draws the title bar, outside any component, so it is styled here.
+ * Every rule stays under .a5e-framed-sheet to leave other windows alone.
+ */
+.application.a5e-framed-sheet {
+  background: var(--a5e-page-texture) repeat, var(--a5e-color-page);
+  border: 1px solid var(--a5e-color-frame-border);
+  color: var(--a5e-color-ink);
+
+  & .window-header {
+    background: var(--a5e-color-frame-badge);
+    border-bottom-color: var(--a5e-color-frame-border);
+    color: var(--a5e-color-frame-ink);
+
+    & .window-title {
+      color: var(--a5e-color-frame-ink);
+    }
+
+    & button.header-control {
+      --button-text-color: var(--a5e-color-frame-ink);
+      --button-hover-text-color: var(--a5e-color-frame-accent-ink);
+      --button-hover-background-color: var(--a5e-color-frame-tint);
+    }
+
+    & button:focus-visible {
+      outline: 2px solid var(--a5e-color-frame-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  & .window-content {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--a5e-color-ink);
+  }
+}
