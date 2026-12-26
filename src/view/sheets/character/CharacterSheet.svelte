@@ -5,6 +5,7 @@
   import LockToggle from "../frame/LockToggle.svelte";
   import SheetFrame from "../frame/SheetFrame.svelte";
   import TabBar from "../frame/TabBar.svelte";
+  import Sidebar from "../sidebar/Sidebar.svelte";
   import { getCharacterTabs } from "./getCharacterTabs.ts";
 
   let { actor, sheet } = $props();
@@ -46,10 +47,14 @@
   </TabBar>
 {/snippet}
 
+{#snippet sidebar()}
+  <Sidebar {actor} {isLocked} />
+{/snippet}
+
 {#snippet footer()}
   <currentTab.footerComponent />
 {/snippet}
 
-<SheetFrame {nav} footer={currentTab.footerComponent ? footer : undefined}>
+<SheetFrame {nav} {sidebar} footer={currentTab.footerComponent ? footer : undefined}>
   <currentTab.component />
 </SheetFrame>
