@@ -44,7 +44,7 @@ export default class CharacterSheet extends ActorSheet {
 
 		const source = this.actor.items.get(item.id);
 		const aim = aimDrop(event, this.actor, source);
-		if (aim) applyDrop(this.actor, source, aim);
+		if (aim) void applyDrop(this.actor, source, aim);
 		return undefined;
 	}
 }

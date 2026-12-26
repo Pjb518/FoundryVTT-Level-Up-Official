@@ -149,6 +149,7 @@
     </div>
 
     {#if everything.length}
+      <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset brings form styling -->
       <div class="a5e-board__views" role="group" aria-label={_loc("A5E.turnBoard.shown")}>
         {@render view(
           _loc("A5E.corePage.favorites"),

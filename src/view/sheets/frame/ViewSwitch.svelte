@@ -18,6 +18,7 @@
   ] as const;
 </script>
 
+<!-- biome-ignore lint/a11y/useSemanticElements: a fieldset brings form styling -->
 <div class="a5e-view-switch" role="group" aria-label={_loc("A5E.sheet.view")}>
   {#each views as { key, label, icon } (key)}
     <button

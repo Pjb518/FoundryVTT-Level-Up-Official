@@ -46,7 +46,7 @@ function markUsedAction(item: any, { actionId, action }: { actionId?: string; ac
 	// Without a fight only the combat view shows the marks, so other use leaves none behind.
 	if (!getFightId(actor) && getSheetView(actor.uuid) !== 'combat') return;
 
-	setSpentMark(actor, cost, true);
+	void setSpentMark(actor, cost, true);
 }
 
 // ----------------------------------------------
