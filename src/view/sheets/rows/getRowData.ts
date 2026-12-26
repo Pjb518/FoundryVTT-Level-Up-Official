@@ -9,6 +9,12 @@ import {
 	getFeatureOrigin,
 	isUsableFeature,
 } from './getFeatureDetails.ts';
+import {
+	canPayExertion,
+	getManeuverOrigin,
+	getSaveFact,
+	getTraditionName,
+} from './getManeuverDetails.ts';
 
 /** Gathers what a row shows of an item, or of one of its Actions. */
 function getRowData(
@@ -37,6 +43,7 @@ function getRowData(
 			: '';
 
 	const isFeature = !actionId && item.type === 'feature';
+	const isManeuver = item.type === 'maneuver';
 	const facts = getFacts(actor, item, {
 		actionId,
 		action,
@@ -51,9 +58,19 @@ function getRowData(
 		name: actionId ? action.name : item.name,
 		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
 		rarity,
-		facts: isFeature ? getFeatureFacts(item, facts) : facts,
+		facts: isFeature
+			? getFeatureFacts(item, facts)
+			: // Core has no room for the tradition.
+				isManeuver && !actionId && !omitDamage
+				? [getTraditionName(system.tradition), ...facts].filter(Boolean)
+				: facts,
 		level: isFeature ? getFeatureLevel(actor, item) : null,
-		origin: isFeature ? getFeatureOrigin(actor, item) : [],
+		origin: isFeature
+			? getFeatureOrigin(actor, item)
+			: isManeuver
+				? getManeuverOrigin(actor, item, actionId)
+				: [],
+		low: isManeuver && !canPayExertion(actor, item, actionId),
 		bloodied: getBloodied(actor, item),
 		cost: getCost(item, listsActions ? null : action),
 		concentration: !!(action?.requiresConcentration || (!actionId && system.concentration)),
@@ -114,6 +131,7 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 	}
 
 	if (action) facts.push(omitDamage ? '' : getDamageLabel(action), getRangeLabels(action));
+	if (item.type === 'maneuver') facts.push(getSaveFact(action));
 
 	return facts.filter(Boolean);
 }
@@ -204,8 +222,10 @@ interface RowData {
 	facts: string[];
 	/** The level a Feature came at, where known. */
 	level: number | null;
-	/** Where a Feature came from, what it requires and gives. */
+	/** Where a Feature or Maneuver came from and what it requires. */
 	origin: string[];
+	/** Costs more than is left, which only dims the row. */
+	low: boolean;
 	bloodied: '' | 'waiting' | 'active';
 	cost: { letter: string; tooltip: string } | null;
 	concentration: boolean;

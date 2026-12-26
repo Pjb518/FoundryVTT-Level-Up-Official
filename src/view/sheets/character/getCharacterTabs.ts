@@ -3,12 +3,10 @@ import type { Tab } from '#view/navigation/data.ts';
 
 import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
 import ActorInteractionFooter from '../components/actor/ActorInteractionFooter.svelte';
-import ActorManeuverFooter from '../components/actor/ActorManueverFooter.svelte';
 import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
 import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
-import ActorManeuversPage from '../pages/ActorManeuversPage.svelte';
 import ActorNotesPage from '../pages/ActorNotesPage.svelte';
 import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
 import CorePage from './CorePage.svelte';
@@ -16,6 +14,8 @@ import EffectsPage from './effects/EffectsPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
 import FeaturesPage from './pages/FeaturesPage.svelte';
 import InventoryPage from './pages/InventoryPage.svelte';
+import ManeuversFooter from './pages/ManeuversFooter.svelte';
+import ManeuversPage from './pages/ManeuversPage.svelte';
 import SettingsPage from './settings/SettingsPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
@@ -48,8 +48,8 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'maneuvers',
 			label: 'A5E.tabs.maneuvers',
 			icon: 'fa-solid fa-hand-fist',
-			component: ActorManeuversPage,
-			footerComponent: ActorManeuverFooter,
+			component: ManeuversPage,
+			footerComponent: ManeuversFooter,
 			display: visible.maneuvers,
 		},
 		{

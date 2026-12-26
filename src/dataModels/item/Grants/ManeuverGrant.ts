@@ -140,6 +140,9 @@ class ManeuverGrant extends BaseGrant<ManeuverGrant.Schema> {
 							exertionCost = Math.max(0, baseCost - amount);
 					}
 					foundry.utils.setProperty(doc, 'system.exertionCost', exertionCost);
+					if (isExertion && exertionCost < baseCost) {
+						foundry.utils.setProperty(doc, 'system.originalExertionCost', baseCost);
+					}
 
 					// Update Consumer Data
 					const action = d.actions?.default;
