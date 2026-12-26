@@ -21,6 +21,9 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	/** Sets the component a subclass shows to those with more than limited permission. */
 	static rootComponent: any = ActorSheetComponent;
 
+	/** Sets the component a subclass shows to those with limited permission. */
+	static limitedComponent: any = LimitedSheetComponent;
+
 	protected root;
 
 	constructor(actor: { document: any }, options: any = {}) {
@@ -34,7 +37,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			options.classes = ['a5e-sheet', 'a5e-sheet--actor', 'a5e-sheet--actor-limited'];
 			options.position = { width: 512, height: 'auto' };
 			options.window = { resizable: false };
-			root = LimitedSheetComponent;
+			root = (new.target as unknown as typeof ActorSheet).limitedComponent;
 		} else {
 			root = (new.target as unknown as typeof ActorSheet).rootComponent;
 			options.position ??= {};
