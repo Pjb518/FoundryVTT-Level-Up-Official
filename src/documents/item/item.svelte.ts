@@ -1503,6 +1503,15 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 				: // @ts-expect-error
 					foundry.utils.deepClone(item).system;
 
+		// Skips the targets of consumers that always point at their own Object.
+		for (const data of [thisData, otherData]) {
+			for (const action of Object.values<any>(data.actions ?? {})) {
+				for (const consumer of Object.values<any>(action.consumers ?? {})) {
+					if (consumer.type === 'quantity' || consumer.type === 'quality') consumer.itemId = '';
+				}
+			}
+		}
+
 		thisData.quantity = otherData.quantity;
 		thisData.equippedState = otherData.equippedState;
 		thisData.containerId = otherData.containerId;
