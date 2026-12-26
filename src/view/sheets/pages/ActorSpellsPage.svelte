@@ -49,7 +49,7 @@
 
     const dialog = new DeletionConfirmationDialog(
       { name },
-      false,
+      true,
       "Spell Book",
       _loc(messageKey, { name, count: String(count) }),
     );
