@@ -1,0 +1,697 @@
+<!--
+  @component
+  The row of every list: art that uses the item, name and facts, the page's columns and a menu.
+  A click opens it in place. Its Actions are listed under it, as rows of the same kind.
+
+  Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
+-->
+<script lang="ts">
+  import { getContext, type Snippet } from "svelte";
+  import { isRowOpen, setRowOpen, showRowButtons } from "#stores/rowPreferences.svelte.ts";
+  import { getSummaryData } from "#utils/summaries/getSummaryData.ts";
+  import ItemSummary from "../components/item/ItemSummary.svelte";
+  import { getRowData } from "./getRowData.ts";
+  import { getRowFunctions, useItem } from "./getRowFunctions.ts";
+  import RowMenu from "./RowMenu.svelte";
+  import Self from "./ItemRow.svelte";
+
+  type Props = {
+    item: any;
+    /** Keeps what is folded apart between pages. */
+    page: string;
+    /** The page's cells on the right, given the Action whose uses it shows and whether this is an Action's row. */
+    columns?: Snippet<[any, string | null, boolean]>;
+    /** Sets this row to one of the item's Actions. */
+    actionId?: string | null;
+    /** Rows that sit under this one, such as a container's contents. */
+    contents?: any[];
+    getContents?: (item: any) => any[];
+  };
+
+  let {
+    item,
+    page,
+    columns,
+    actionId = null,
+    contents = [],
+    getContents,
+  }: Props = $props();
+
+  function toggle() {
+    open = !open;
+  }
+
+  function onClick(event: MouseEvent) {
+    const control = (event.target as HTMLElement).closest("button, input, select, a");
+    if (!control || control.hasAttribute("data-row-toggle")) toggle();
+  }
+
+  function openMenu(event: MouseEvent) {
+    if (!actor.isOwner) return;
+    if ((event.target as HTMLElement).closest("input, select")) return;
+
+    event.preventDefault();
+
+    const row = event.currentTarget as HTMLElement;
+    const opener = row.querySelector<HTMLElement>("[data-row-toggle]") ?? row;
+    // The keyboard's menu key gives no position.
+    const rect = (event.target as HTMLElement).getBoundingClientRect();
+    const byKey = !event.clientX && !event.clientY;
+
+    menu = {
+      x: byKey ? rect.left : event.clientX,
+      y: byKey ? rect.bottom : event.clientY,
+      opener,
+    };
+  }
+
+  function toggleMenu(event: MouseEvent) {
+    const opener = event.currentTarget as HTMLElement;
+    const rect = opener.getBoundingClientRect();
+
+    menu = menu ? null : { x: rect.right, y: rect.bottom + 2, opener };
+  }
+
+  function onDragStart(event: DragEvent) {
+    event.stopPropagation();
+    sheet._onDragStart(event);
+  }
+
+  async function getDescriptions() {
+    const doc = item.reactive;
+    const { system } = doc;
+    const rollData = actor.getRollData(item) ?? {};
+    const enrich = (text: string) =>
+      foundry.applications.ux.TextEditor.implementation.enrichHTML(text ?? "", {
+        secrets: doc.isOwner,
+        relativeTo: doc,
+        rollData,
+      });
+
+    if (data.concealed) {
+      const text = system.unidentifiedDescription || _loc("A5E.NoUnidentifiedDescription");
+      return { main: await enrich(text), action: null };
+    }
+
+    if (actionId) {
+      const text = doc.actions.get(actionId)?.description;
+      return { main: await enrich(text || _loc("A5E.NoDescription")), action: null };
+    }
+
+    // A single Action has no row of its own, so its text stands under the item's.
+    const only = !data.actionIds.length && doc.actions?.count === 1 ? doc.actions.first : null;
+
+    return {
+      main: await enrich(system.description || _loc("A5E.NoDescription")),
+      action: only?.description
+        ? { name: only.name, text: await enrich(only.description) }
+        : null,
+    };
+  }
+
+  let actor: any = getContext("actor");
+  let sheet: any = getContext("sheet");
+  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+
+  let open = $state(false);
+  let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
+
+  let data = $derived.by(() => getRowData(actor.reactive, item.reactive, actionId));
+  let functions = $derived.by(() => {
+    actor.reactive;
+    return getRowFunctions(item.reactive, actionId, { editing: !sheetIsLocked() });
+  });
+  let buttons = $derived(
+    functions
+      .map((group) => ({ ...group, commands: group.commands.filter((c) => !c.isUse) }))
+      .filter((group) => group.commands.length),
+  );
+  let summary = $derived.by(() => {
+    if (!open || data.concealed) return null;
+    const doc = item.reactive;
+    return { ...getSummaryData(doc, actionId ? doc.actions.get(actionId) : undefined) };
+  });
+
+  let actionsKey = $derived(`${actor.uuid}|${page}|${item.id}|actions`);
+  let actionsOpen = $derived(
+    isRowOpen(actionsKey, !game.settings.get("a5e", "collapseActionList")),
+  );
+  let contentsKey = $derived(`${actor.uuid}|${page}|${item.id}|contents`);
+  let contentsOpen = $derived(isRowOpen(contentsKey, true));
+
+  let showQuantity = $derived(
+    data.quantity !== null &&
+      (data.quantity !== 1 || data.usesQuantity || open || !sheetIsLocked()),
+  );
+</script>
+
+{#snippet fold(label: string, isOpen: boolean, key: string)}
+  <button
+    type="button"
+    class="a5e-item-row__fold"
+    aria-label={label}
+    aria-expanded={isOpen}
+    onclick={() => setRowOpen(key, !isOpen)}
+  >
+    <i class="fa-solid fa-chevron-down" inert></i>
+  </button>
+{/snippet}
+
+<li
+  class="a5e-item-row"
+  data-row={actionId ? undefined : ""}
+  data-item-id={actionId ? undefined : item.id}
+  data-container-id={data.isContainer ? item.uuid : item.system.containerId || ""}
+>
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+  <div
+    class="a5e-item-row__line"
+    class:a5e-item-row__line--open={open}
+    draggable="true"
+    data-item-id={item.id}
+    data-action-id={actionId ?? undefined}
+    data-sub-row={actionId ? "" : undefined}
+    data-container-id={data.isContainer ? item.uuid : item.system.containerId || ""}
+    ondragstart={onDragStart}
+    onclick={onClick}
+    oncontextmenu={openMenu}
+  >
+    <button
+      type="button"
+      class="a5e-item-row__art a5e-item-row__art--{data.rarity || 'mundane'}"
+      class:a5e-item-row__art--spent={data.spent}
+      aria-label={_loc(data.hasActions ? "A5E.rows.use" : "A5E.rows.postToChat", {
+        name: data.name,
+      })}
+      data-tooltip={data.cost?.tooltip || undefined}
+      data-tooltip-direction="UP"
+      disabled={!actor.isOwner}
+      onclick={() => useItem(item, actionId)}
+    >
+      <img src={data.img} alt="" />
+      <i class="fa-solid {data.hasActions ? 'fa-dice-d20' : 'fa-comment'}" inert></i>
+      {#if data.cost}
+        <kbd>{data.cost.letter}</kbd>
+      {/if}
+    </button>
+
+    <div class="a5e-item-row__main">
+      <div class="a5e-item-row__title">
+        <button type="button" class="a5e-item-row__name" data-row-toggle aria-expanded={open}>
+          {data.name}
+        </button>
+
+        {#if showQuantity}
+          <span class="a5e-item-row__quantity">×{data.quantity}</span>
+        {/if}
+
+        {#if data.favorite}
+          <i
+            class="fa-solid fa-star a5e-item-row__mark"
+            role="img"
+            aria-label={_loc("A5E.rows.isFavorite")}
+          ></i>
+        {/if}
+
+        {#if data.concentration}
+          {@const hint = _loc("A5E.SpellConcentration")}
+          <span class="a5e-item-row__tag" role="img" aria-label={hint} data-tooltip={hint}>
+            {_loc("A5E.spells.concentrationAbbr")}
+          </span>
+        {/if}
+
+        {#if data.attunement}
+          {@const attuned = data.attunement === "attuned"}
+          {@const hint = _loc(attuned ? "A5E.rows.attuned" : "A5E.rows.needsAttunement")}
+          <i
+            class="fa-solid {attuned ? 'fa-link' : 'fa-link-slash'} a5e-item-row__status"
+            role="img"
+            aria-label={hint}
+            data-tooltip={hint}
+          ></i>
+        {/if}
+
+        {#if data.damaged}
+          <span class="a5e-item-row__tag a5e-item-row__tag--warn">
+            <i
+              class="fa-solid {data.damaged === 1 ? 'fa-heart-crack' : 'fa-heart-pulse'}"
+              inert
+            ></i>
+            {_loc(CONFIG.A5E.damagedStates[data.damaged])}
+          </span>
+        {/if}
+
+        {#if data.hidden}
+          <span class="a5e-item-row__tag">{_loc("A5E.rows.hidden")}</span>
+        {/if}
+
+        {#if data.actionIds.length}
+          {@render fold(_loc("A5E.rows.actions", { name: data.name }), actionsOpen, actionsKey)}
+        {/if}
+
+        {#if contents.length}
+          {@render fold(_loc("A5E.rows.contents", { name: data.name }), contentsOpen, contentsKey)}
+        {/if}
+      </div>
+
+      {#if data.facts.length || data.capacity || data.ammo}
+        <div class="a5e-item-row__facts">
+          {#if data.ammo}
+            {@const ammo = data.ammo}
+            <select
+              class="a5e-item-row__ammo"
+              aria-label={_loc("A5E.rows.ammunition", { name: data.name })}
+              disabled={!actor.isOwner}
+              onchange={({ currentTarget }) =>
+                item.update({ [ammo.path]: currentTarget.value })}
+            >
+              <option value="" selected={!ammo.selected}>{_loc("A5E.rows.noAmmunition")}</option>
+              {#each ammo.options as option (option.id)}
+                <option value={option.id} selected={ammo.selected === option.id}>
+                  {option.name} ×{option.quantity}
+                </option>
+              {/each}
+            </select>
+          {/if}
+
+          <span>{[data.capacity, ...data.facts].filter(Boolean).join(" · ")}</span>
+        </div>
+      {/if}
+    </div>
+
+    <div class="a5e-item-row__columns" class:a5e-item-row__columns--spent={data.spent}>
+      {@render columns?.(item, data.usesActionId, !!actionId)}
+    </div>
+
+    {#if actor.isOwner}
+      <button
+        type="button"
+        class="a5e-item-row__more"
+        aria-label={_loc("A5E.rows.options", { name: data.name })}
+        aria-haspopup="menu"
+        aria-expanded={!!menu}
+        onclick={toggleMenu}
+      >
+        <i class="fa-solid fa-ellipsis-vertical" inert></i>
+      </button>
+    {/if}
+  </div>
+
+  {#if open}
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div class="a5e-item-row__body" oncontextmenu={openMenu}>
+      {#if summary && Object.values(summary).some(Boolean)}
+        <ItemSummary summaryData={summary} />
+      {/if}
+
+      {#await getDescriptions() then description}
+        <div>{@html description.main}</div>
+        {#if description.action}
+          <h4>{description.action.name}</h4>
+          <div>{@html description.action.text}</div>
+        {/if}
+      {/await}
+
+      {#if showRowButtons() && buttons.length}
+        <div class="a5e-item-row__buttons">
+          {#each buttons as group (group.commands[0].id)}
+            <!-- biome-ignore lint/a11y/useSemanticElements: A fieldset brings its own box and legend -->
+            <div
+              class="a5e-item-row__group"
+              class:a5e-item-row__group--choice={group.label}
+              role="group"
+              aria-label={group.label}
+            >
+              {#each group.commands as command (command.id)}
+                <button
+                  type="button"
+                  class="a5e-item-row__button"
+                  aria-pressed={command.checked}
+                  onclick={() => command.run()}
+                >
+                  <i class={command.icon} inert></i>
+                  <span>{command.brief ?? command.label}</span>
+                </button>
+              {/each}
+            </div>
+          {/each}
+        </div>
+      {/if}
+    </div>
+  {/if}
+
+  {#if data.actionIds.length && actionsOpen}
+    <ul class="a5e-item-row__under">
+      {#each data.actionIds as id (id)}
+        <Self {item} {page} {columns} actionId={id} />
+      {/each}
+    </ul>
+  {/if}
+
+  {#if contents.length && contentsOpen}
+    <ul class="a5e-item-row__under">
+      {#each contents as child (child.id)}
+        <Self item={child} {page} {columns} {getContents} contents={getContents?.(child)} />
+      {/each}
+    </ul>
+  {/if}
+
+  {#if menu}
+    <RowMenu groups={functions} name={data.name} {...menu} onClose={() => (menu = null)} />
+  {/if}
+</li>
+
+<style>
+  .a5e-item-row {
+    margin: 0;
+    border-bottom: 1px solid var(--a5e-color-line);
+    list-style: none;
+
+    &:nth-child(even) {
+      background: var(--a5e-color-stripe);
+    }
+
+    & button {
+      min-height: 0;
+      margin: 0;
+
+      &:focus-visible {
+        outline: 2px solid var(--a5e-color-focus);
+        outline-offset: -2px;
+      }
+    }
+
+    & i {
+      margin: 0;
+    }
+  }
+
+  .a5e-item-row__line {
+    display: grid;
+    grid-template-columns: 2.375rem minmax(0, 1fr) auto 1.3rem;
+    align-items: stretch;
+    min-height: 2.375rem;
+    cursor: pointer;
+
+    &:hover,
+    &.a5e-item-row__line--open {
+      background: var(--a5e-color-row-hover);
+    }
+  }
+
+  .a5e-item-row .a5e-item-row__art {
+    position: relative;
+    display: block;
+    width: 2.375rem;
+    height: 2.375rem;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--a5e-color-frame);
+    border-radius: 0;
+    background: var(--a5e-color-frame);
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    & i {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: var(--a5e-color-frame-well);
+      color: var(--a5e-color-frame-ink-strong);
+      font-size: 1.25rem;
+      opacity: 0;
+    }
+
+    & kbd {
+      position: absolute;
+      top: 0;
+      left: 0;
+      min-width: 0.95rem;
+      padding: 0;
+      border: 0;
+      border-radius: 0 0 5px;
+      background: var(--a5e-color-frame);
+      color: var(--a5e-color-frame-ink-strong);
+      font-family: var(--a5e-font-family-primary);
+      font-size: 0.6875rem;
+      font-weight: var(--a5e-text-semibold);
+      line-height: 0.95rem;
+      text-align: center;
+    }
+
+    &:not(:disabled):is(:hover, :focus-visible) i {
+      opacity: 1;
+    }
+
+    &.a5e-item-row__art--uncommon {
+      border: 2px solid var(--a5e-color-rarity-uncommon);
+    }
+
+    &.a5e-item-row__art--rare {
+      border: 2px solid var(--a5e-color-rarity-rare);
+    }
+
+    &.a5e-item-row__art--veryRare {
+      border: 2px solid var(--a5e-color-rarity-very-rare);
+    }
+
+    &.a5e-item-row__art--legendary {
+      border: 2px solid var(--a5e-color-rarity-legendary);
+    }
+
+    &.a5e-item-row__art--artifact {
+      border: 2px solid var(--a5e-color-rarity-artifact);
+    }
+
+    &.a5e-item-row__art--spent img {
+      filter: grayscale(1);
+      opacity: 0.4;
+    }
+  }
+
+  .a5e-item-row__main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding-left: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .a5e-item-row__title {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .a5e-item-row .a5e-item-row__name {
+    display: block;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: var(--a5e-color-ink-strong);
+    font-family: var(--a5e-font-family-primary);
+    font-size: 0.9rem;
+    font-weight: var(--a5e-text-semibold);
+    line-height: 1.2;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .a5e-item-row__quantity {
+    flex: none;
+    color: var(--a5e-color-ink-quiet);
+    font-weight: var(--a5e-text-semibold);
+  }
+
+  .a5e-item-row__mark,
+  .a5e-item-row__status {
+    flex: none;
+    color: var(--a5e-color-ink-quiet);
+    font-size: 0.75rem;
+  }
+
+  .a5e-item-row__tag {
+    flex: none;
+    padding: 0 0.2rem;
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 2px;
+    color: var(--a5e-color-brass);
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    &.a5e-item-row__tag--warn {
+      border-color: var(--a5e-color-warn);
+      color: var(--a5e-color-warn);
+    }
+  }
+
+  .a5e-item-row .a5e-item-row__fold {
+    flex: none;
+    width: 1.25rem;
+    height: 1.1rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--a5e-color-ink-quiet);
+    font-size: 0.625rem;
+
+    &:hover {
+      background: var(--a5e-color-tint);
+    }
+
+    &[aria-expanded="false"] i {
+      rotate: -90deg;
+    }
+  }
+
+  .a5e-item-row__facts {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-width: 0;
+    color: var(--a5e-color-ink-quiet);
+    font-size: var(--a5e-text-xs);
+
+    & span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .a5e-item-row__ammo {
+    flex: none;
+    width: auto;
+    max-width: 10rem;
+    height: 1.1rem;
+    padding: 0;
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 3px;
+    background: var(--a5e-color-well);
+    color: var(--a5e-color-ink);
+    font-size: var(--a5e-text-xs);
+  }
+
+  .a5e-item-row__columns {
+    display: flex;
+    align-items: center;
+
+    &.a5e-item-row__columns--spent {
+      color: var(--a5e-color-ink-quiet);
+    }
+  }
+
+  .a5e-item-row .a5e-item-row__more {
+    grid-column: 4;
+    width: 1.3rem;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--a5e-color-ink-quiet);
+
+    &:hover {
+      background: var(--a5e-color-tint);
+      color: var(--a5e-color-ink-strong);
+    }
+  }
+
+  .a5e-item-row__body {
+    padding: 0.35rem 0.5rem 0.5rem 2.875rem;
+    background: var(--a5e-color-row-hover);
+    font-size: var(--a5e-text-sm);
+
+    & h4 {
+      margin: 0.35rem 0 0;
+      border: 0;
+      color: var(--a5e-color-brass);
+      font-size: var(--a5e-text-sm);
+    }
+
+    & :global(p) {
+      margin-block: 0.25rem;
+    }
+  }
+
+  .a5e-item-row__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.375rem;
+  }
+
+  .a5e-item-row__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+
+    &.a5e-item-row__group--choice {
+      gap: 0;
+    }
+  }
+
+  .a5e-item-row .a5e-item-row__button {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    width: auto;
+    height: 1.375rem;
+    padding: 0 0.4rem;
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 4px;
+    background: var(--a5e-color-well);
+    color: var(--a5e-color-ink);
+    font-family: var(--a5e-font-family-primary);
+    font-size: 0.75rem;
+
+    &:hover {
+      background: var(--a5e-color-tint);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--a5e-color-accent);
+      background: var(--a5e-color-accent);
+      color: var(--a5e-color-on-accent);
+    }
+  }
+
+  .a5e-item-row__group--choice .a5e-item-row__button {
+    border-radius: 0;
+
+    &:first-child {
+      border-radius: 4px 0 0 4px;
+    }
+
+    &:last-child {
+      border-radius: 0 4px 4px 0;
+    }
+  }
+
+  .a5e-item-row__under {
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    border-left: 0;
+    list-style: none;
+
+    & > :global(li:last-child) {
+      border-bottom: 0;
+    }
+  }
+</style>
