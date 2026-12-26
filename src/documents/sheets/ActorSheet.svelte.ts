@@ -18,6 +18,9 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 	public tempSettings: any;
 
+	/** Sets the component a subclass shows to those with more than limited permission. */
+	static rootComponent: any = ActorSheetComponent;
+
 	protected root;
 
 	constructor(actor: { document: any }, options: any = {}) {
@@ -33,7 +36,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			options.window = { resizable: false };
 			root = LimitedSheetComponent;
 		} else {
-			root = ActorSheetComponent;
+			root = (new.target as unknown as typeof ActorSheet).rootComponent;
 			options.position ??= {};
 			const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 			options.position.width = ActorSheet.DEFAULT_OPTIONS.position.width * scale;

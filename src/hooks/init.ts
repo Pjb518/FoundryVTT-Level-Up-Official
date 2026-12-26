@@ -35,6 +35,7 @@ import trackableAttributes from '../documents/actor/trackableAttributes.js';
 import { ChatMessageA5e } from '../documents/chatMessage.ts';
 import ActiveEffectSheetA5e from '../documents/sheets/ActiveEffectSheet.svelte.ts';
 import ActorSheetA5e from '../documents/sheets/ActorSheet.svelte.ts';
+import CharacterSheetA5e from '../documents/sheets/CharacterSheet.svelte.ts';
 import { FollowerSheetA5E } from '../documents/sheets/FollowerSheet.svelte.ts';
 import ItemSheetA5e from '../documents/sheets/ItemSheet.svelte.ts';
 import { PartySheetA5E } from '../documents/sheets/PartySheet.svelte.ts';
@@ -198,6 +199,12 @@ export default function init() {
 		types: ['character'],
 		makeDefault: true,
 		label: 'A5E.sheetClasses.character',
+	});
+
+	foundry.documents.collections.Actors.registerSheet('a5e', CharacterSheetA5e, {
+		types: ['character'],
+		makeDefault: false,
+		label: 'A5E.sheetClasses.characterNew',
 	});
 
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
