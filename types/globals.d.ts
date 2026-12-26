@@ -215,7 +215,10 @@ declare module 'fvtt-types/configuration' {
 	}
 
 	namespace Hooks {
-		interface HookConfig {}
+		interface HookConfig {
+			/** Reports a used or shared item, only a use has an `actionId`. */
+			'a5e.itemActivate': (item: any, data: { actionId?: string; action?: any }) => void;
+		}
 	}
 
 	interface SettingConfig {

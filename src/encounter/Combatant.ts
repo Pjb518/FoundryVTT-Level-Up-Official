@@ -1,4 +1,5 @@
 import { RestManager } from '#managers/RestManager.ts';
+import { clearSpentMarks } from '#utils/spentMarks.ts';
 
 import BaseCombatant = foundry.documents.BaseCombatant;
 
@@ -17,6 +18,8 @@ class CombatantA5e extends Combatant {
 		if (!actor || !encounter) return;
 
 		this.update({ 'flags.a5e.roundOfLastTurn': encounter.round }, { render: false });
+
+		await clearSpentMarks(actor);
 
 		const eventType = 'turn-start';
 		await this.#performActorUpdates(eventType);

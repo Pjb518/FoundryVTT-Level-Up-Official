@@ -16,6 +16,7 @@ import renderSettings from './hooks/renderSettings.ts';
 import renderTokenHUDA5E from './hooks/renderTokenHUDA5E.ts';
 import setup from './hooks/setup.ts';
 import updateActor from './hooks/updateActor.ts';
+import { markUsedAction } from './utils/spentMarks.ts';
 
 Hooks.once('init', init);
 Hooks.once('setup', setup);
@@ -38,6 +39,7 @@ Hooks.on('createActor', createActor);
 Hooks.on('createToken', createToken);
 
 Hooks.on('updateActor', updateActor);
+Hooks.on('a5e.itemActivate', markUsedAction);
 
 Hooks.on('renderAbstractSidebarTab', renderAbstractSideBarTab);
 Hooks.on('renderApplicationV2', renderApplication);

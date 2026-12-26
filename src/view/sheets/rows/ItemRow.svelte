@@ -31,6 +31,8 @@
     opensContents?: (item: any) => boolean;
     /** Leaves the attunement mark off the name, for a page whose columns have the button. */
     hasStateColumn?: boolean;
+    /** Puts a star beside the name of a favorite, for a page that also lists other things. */
+    hasFavoriteMark?: boolean;
   };
 
   let {
@@ -42,6 +44,7 @@
     getContents,
     opensContents,
     hasStateColumn = false,
+    hasFavoriteMark = page !== "core",
   }: Props = $props();
 
   function toggle() {
@@ -125,10 +128,15 @@
   let open = $state(false);
   let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
 
-  // Core shows damage in its own column, and lists only favorites.
+  // Core shows damage in its own column.
   let isCore = $derived(page === "core");
+  // The turn board's columns already say the cost, and have no room for the rarity word.
+  let isBoard = $derived(page === "board");
   let data = $derived.by(() =>
-    getRowData(actor.reactive, item.reactive, actionId, { omitDamage: isCore }),
+    getRowData(actor.reactive, item.reactive, actionId, {
+      omitDamage: isCore,
+      omitRarity: isBoard,
+    }),
   );
   let functions = $derived.by(() => {
     actor.reactive;
@@ -207,7 +215,7 @@
     >
       <img src={data.img} alt="" />
       <i class="fa-solid {data.hasActions ? 'fa-dice-d20' : 'fa-comment'}" inert></i>
-      {#if data.cost}
+      {#if data.cost && !isBoard}
         <kbd>{data.cost.letter}</kbd>
       {/if}
     </button>
@@ -244,7 +252,7 @@
           </span>
         {/if}
 
-        {#if data.favorite && !isCore}
+        {#if data.favorite && hasFavoriteMark}
           <i
             class="fa-solid fa-star a5e-item-row__mark"
             role="img"
@@ -386,7 +394,7 @@
   {#if data.actionIds.length && actionsOpen}
     <ul class="a5e-item-row__under">
       {#each data.actionIds as id (id)}
-        <Self {item} {page} {columns} {hasStateColumn} actionId={id} />
+        <Self {item} {page} {columns} {hasStateColumn} {hasFavoriteMark} actionId={id} />
       {/each}
     </ul>
   {/if}
@@ -399,6 +407,7 @@
           {page}
           {columns}
           {hasStateColumn}
+          {hasFavoriteMark}
           {getContents}
           {opensContents}
           contents={getContents?.(child)}
