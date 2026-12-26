@@ -185,7 +185,7 @@
   }
 
   function generateUsesConfig() {
-    const usesData = {
+    const usesData: Record<"action" | "item", Record<string, any>> = {
       action: {
         value: action ? action.uses?.value : 0,
         max: action
