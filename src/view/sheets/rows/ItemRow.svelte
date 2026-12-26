@@ -252,6 +252,7 @@
     class="a5e-item-row__line"
     class:a5e-item-row__line--open={open}
     class:a5e-item-row__line--equipped={data.equipped}
+    class:a5e-item-row__line--low={data.low}
     class:a5e-item-row__line--bloodied={data.bloodied === "active"}
     class:a5e-item-row__line--needs-blood={data.bloodied === "waiting"}
     draggable="true"
@@ -582,6 +583,10 @@
     --a5e-color-ink-quiet: var(--a5e-color-ink-quiet-tinted);
     --a5e-color-brass: var(--a5e-color-brass-tinted);
     background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-bloodied) 70%);
+  }
+
+  .a5e-item-row__line--low :is(.a5e-item-row__art img, .a5e-item-row__columns) {
+    opacity: 0.5;
   }
 
   .a5e-item-row__level {

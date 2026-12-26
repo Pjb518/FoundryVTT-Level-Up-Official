@@ -20,7 +20,16 @@ const schema = {
 		min: 0,
 	}),
 	isStance: new fields.BooleanField({ required: true, initial: false }),
+	/** The cost before a grant lowered it, so both can be shown. */
+	originalExertionCost: new fields.NumberField({
+		required: true,
+		nullable: true,
+		initial: null,
+		integer: true,
+		min: 0,
+	}),
 	prerequisite: new fields.StringField({ required: true, initial: '' }),
+	requiresBloodied: new fields.BooleanField({ required: true, initial: false }),
 	tradition: new fields.StringField({ required: true, initial: '' }),
 };
 

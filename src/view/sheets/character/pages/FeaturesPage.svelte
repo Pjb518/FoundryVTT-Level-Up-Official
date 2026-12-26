@@ -6,11 +6,12 @@
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
-  import getActivationCostLabel from "#utils/summaries/getActivationCostLabel.ts";
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
+  import QuickSwitch from "../../list/QuickSwitch.svelte";
+  import { getActionCosts } from "../../rows/getActionCosts.ts";
   import { getSpends, isUsableFeature } from "../../rows/getFeatureDetails.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
   import RowUses from "../../rows/RowUses.svelte";
@@ -39,24 +40,6 @@
 
       return list.items.length || headed ? [{ ...group, items: list.items }] : [];
     });
-  }
-
-  function getCosts(item: any, actionId: string | null) {
-    const doc = item.reactive;
-    const actions = actionId ? [doc.actions.get(actionId)] : [...(doc.actions?.values() ?? [])];
-    const costs = actions.flatMap((action: any) => {
-      const type = action?.activation?.type;
-      if (!type || type === "none") return [];
-
-      return [
-        {
-          short: _loc(CONFIG.A5E.abilityActivationTypes[type]),
-          long: getActivationCostLabel(doc, action) ?? "",
-        },
-      ];
-    });
-
-    return [...new Map(costs.map((cost) => [cost.short, cost])).values()];
   }
 
   function getSpent(item: any, actionId: string | null) {
@@ -88,7 +71,10 @@
   const view = getListView(`${actor.uuid}|features`);
   const canChange = actor.isOwner && sheet.isEditable;
   const filterGroups = getFeatureFilters();
-  const kinds = ["all", "usable", "passive"];
+  const kinds = ["all", "usable", "passive"].map((id) => ({
+    id,
+    label: _loc(`A5E.featuresPage.kinds.${id}`),
+  }));
   const addOptions = Object.keys(CONFIG.A5E.featureTypes)
     .filter((value) => value !== "driverFeature")
     .map((value) => ({
@@ -116,25 +102,18 @@
 </script>
 
 {#snippet quickSwitch()}
-  <!-- biome-ignore lint/a11y/useSemanticElements: A fieldset brings its own box and legend -->
-  <div class="a5e-features__kinds" role="group" aria-label={_loc("A5E.featuresPage.which")}>
-    {#each kinds as option (option)}
-      <button
-        type="button"
-        class="a5e-features__kind"
-        aria-pressed={kind === option}
-        onclick={() => (view.quick = option)}
-      >
-        {_loc(`A5E.featuresPage.kinds.${option}`)}
-      </button>
-    {/each}
-  </div>
+  <QuickSwitch
+    label={_loc("A5E.featuresPage.which")}
+    options={kinds}
+    value={kind}
+    onChange={(id) => (view.quick = id)}
+  />
 {/snippet}
 
 {#snippet columns(item: any, usesActionId: string | null, isAction: boolean, actionId: string | null)}
   {@const usable = isAction || isUsableFeature(item.reactive)}
   {#if usable}
-    {@const costs = getCosts(item, actionId)}
+    {@const costs = getActionCosts(item.reactive, actionId)}
     <span class="a5e-features__cost" data-tooltip={costs.map((cost) => cost.long).join(", ") || undefined}>
       {#each costs.slice(0, 2) as cost (cost.short)}
         <span>{cost.short}</span>
@@ -250,48 +229,6 @@
 
     & > :global(*) {
       flex: none;
-    }
-  }
-
-  .a5e-features__kinds {
-    display: flex;
-    flex: none;
-  }
-
-  .a5e-features .a5e-features__kind {
-    width: auto;
-    height: 1.7rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0 0.5rem;
-    border: 1px solid var(--a5e-color-edge);
-    border-radius: 0;
-    background: var(--a5e-color-well);
-    color: var(--a5e-color-ink);
-    font-family: var(--a5e-font-family-primary);
-    font-size: var(--a5e-text-sm);
-
-    &:first-child {
-      border-radius: 4px 0 0 4px;
-    }
-
-    &:last-child {
-      border-radius: 0 4px 4px 0;
-    }
-
-    &:hover {
-      background: var(--a5e-color-tint);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
-
-    &[aria-pressed="true"] {
-      border-color: var(--a5e-color-accent);
-      background: var(--a5e-color-accent);
-      color: var(--a5e-color-on-accent);
     }
   }
 
