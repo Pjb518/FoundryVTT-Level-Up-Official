@@ -16,33 +16,66 @@
     forceOpen?: boolean;
     /** Column headings on the right. */
     columns?: Snippet;
+    /** Takes the place of the title, beside a fold button of its own. */
+    heading?: Snippet;
+    /** Controls after the title. */
+    tools?: Snippet;
+    /** Keeps rows from being dragged to reorder outside this group. */
+    sortGroup?: boolean;
     children: Snippet;
   };
 
-  let { title, count, foldKey, forceOpen = false, columns, children }: Props = $props();
+  let {
+    title,
+    count,
+    foldKey,
+    forceOpen = false,
+    columns,
+    heading,
+    tools,
+    sortGroup = false,
+    children,
+  }: Props = $props();
 
   let open = $derived(forceOpen || isRowOpen(foldKey, true));
 </script>
 
-<section>
+{#snippet fold()}
+  <button
+    type="button"
+    class="a5e-list-section__fold"
+    aria-label={heading ? title : undefined}
+    aria-expanded={open}
+    disabled={forceOpen}
+    onclick={() => setRowOpen(foldKey, !open)}
+  >
+    <i class="fa-solid fa-chevron-down" inert></i>
+    {#if !heading}
+      <span>{title}</span>
+      {#if !open}
+        <span class="a5e-list-section__count">{count}</span>
+      {/if}
+    {/if}
+  </button>
+{/snippet}
+
+<section data-sort-group={sortGroup ? "" : undefined}>
   <header class="a5e-list-section__heading">
-    <h3>
-      <button
-        type="button"
-        class="a5e-list-section__fold"
-        aria-expanded={open}
-        disabled={forceOpen}
-        onclick={() => setRowOpen(foldKey, !open)}
-      >
-        <i class="fa-solid fa-chevron-down" inert></i>
-        <span>{title}</span>
+    {#if heading}
+      <div class="a5e-list-section__custom">
+        {@render fold()}
+        {@render heading()}
         {#if !open}
           <span class="a5e-list-section__count">{count}</span>
         {/if}
-      </button>
-    </h3>
+      </div>
+    {:else}
+      <h3>{@render fold()}</h3>
+    {/if}
 
-    {#if open}
+    {@render tools?.()}
+
+    {#if open && count}
       {@render columns?.()}
     {/if}
   </header>
@@ -73,6 +106,15 @@
       font-size: 1.3rem;
       line-height: 1.1;
     }
+  }
+
+  .a5e-list-section__custom {
+    display: flex;
+    flex: 1;
+    gap: 0.35rem;
+    align-items: center;
+    min-width: 0;
+    color: var(--a5e-color-brass);
   }
 
   .a5e-list-section__heading .a5e-list-section__fold {
