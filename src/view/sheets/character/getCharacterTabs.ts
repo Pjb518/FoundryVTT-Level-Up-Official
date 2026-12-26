@@ -3,7 +3,6 @@ import type { Tab } from '#view/navigation/data.ts';
 
 import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
 import ActorInteractionFooter from '../components/actor/ActorInteractionFooter.svelte';
-import ActorInventoryFooter from '../components/actor/ActorInventoryFooter.svelte';
 import ActorManeuverFooter from '../components/actor/ActorManueverFooter.svelte';
 import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
@@ -30,7 +29,6 @@ function getCharacterTabs(actor: any): Tab[] {
 			label: 'A5E.tabs.inventory',
 			icon: 'fa-solid fa-box-open',
 			component: InventoryPage,
-			footerComponent: ActorInventoryFooter,
 		},
 		{
 			name: 'features',

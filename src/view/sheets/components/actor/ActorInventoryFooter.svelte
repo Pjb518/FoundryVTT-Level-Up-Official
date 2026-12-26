@@ -85,7 +85,7 @@
     actor.reactive.items.reduce((supplyCount: number, item: Item) => {
       if (item.system.supply && item.system.equippedState)
         supplyCount +=
-          (item as Item.OfType<"object">).reactive.system.quantity || 1;
+          (item as Item.OfType<"object">).reactive.system.quantity ?? 1;
 
       return supplyCount;
     }, 0),
