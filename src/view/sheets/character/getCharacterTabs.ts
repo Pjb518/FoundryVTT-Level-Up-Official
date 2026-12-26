@@ -6,7 +6,6 @@ import ActorInventoryFooter from '../components/actor/ActorInventoryFooter.svelt
 import ActorManeuverFooter from '../components/actor/ActorManueverFooter.svelte';
 import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
-import ActorCorePage from '../pages/ActorCorePage.svelte';
 import ActorEffectsPage from '../pages/ActorEffectsPage.svelte';
 import ActorFeaturesPage from '../pages/ActorFeaturesPage.svelte';
 import ActorHackingPage from '../pages/ActorHackingPage.svelte';
@@ -15,21 +14,15 @@ import ActorInventoryPage from '../pages/ActorInventoryPage.svelte';
 import ActorManeuversPage from '../pages/ActorManeuversPage.svelte';
 import ActorNotesPage from '../pages/ActorNotesPage.svelte';
 import ActorSettingsPage from '../pages/ActorSettingsPage.svelte';
-import ActorSkillsPage from '../pages/ActorSkillsPage.svelte';
 import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
+import CorePage from './CorePage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
 function getCharacterTabs(actor: any): Tab[] {
 	const flags = actor.reactive.flags?.a5e ?? {};
 
 	return [
-		{ name: 'core', label: 'A5E.tabs.core', icon: 'fa-solid fa-home', component: ActorCorePage },
-		{
-			name: 'skills',
-			label: 'A5E.tabs.skills',
-			icon: 'fa-solid fa-graduation-cap',
-			component: ActorSkillsPage,
-		},
+		{ name: 'core', label: 'A5E.tabs.core', icon: 'fa-solid fa-home', component: CorePage },
 		{
 			name: 'inventory',
 			label: 'A5E.tabs.inventory',
