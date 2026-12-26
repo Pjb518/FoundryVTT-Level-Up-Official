@@ -264,7 +264,7 @@ class ItemResource extends DataModel<ItemResource.Schema> {
 		let newValue = item.system.uses?.value;
 		newValue = Math.max((newValue ?? 0) - quantity, 0);
 
-		const data = { 'item.system.uses.value': newValue };
+		const data = { 'system.uses.value': newValue };
 
 		// @ts-expect-error
 		item.update(data);
