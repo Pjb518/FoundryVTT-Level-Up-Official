@@ -19,7 +19,7 @@
 
 <div class="a5e-tab-bar">
   <nav class="a5e-tab-bar__tabs" aria-label={_loc("A5E.sheet.pages")}>
-    {#each tabs as { name, label, icon, display } (name)}
+    {#each tabs as { name, label, icon, display, count } (name)}
       {#if display ?? true}
         {@const text = _loc(label ?? name)}
         {@const isCurrent = name === currentTab.name}
@@ -28,7 +28,7 @@
           type="button"
           class="a5e-tab-bar__tab"
           class:a5e-tab-bar__tab--current={isCurrent}
-          aria-label={text}
+          aria-label={count ? `${text} (${count})` : text}
           aria-current={isCurrent ? "page" : undefined}
           data-tooltip={isCurrent ? undefined : text}
           data-tooltip-direction="UP"
@@ -38,6 +38,10 @@
 
           {#if isCurrent}
             <span class="a5e-tab-bar__label">{text}</span>
+          {/if}
+
+          {#if count}
+            <span class="a5e-tab-bar__count">{count}</span>
           {/if}
         </button>
       {/if}
@@ -112,6 +116,17 @@
       height: 3px;
       background: var(--a5e-color-frame-accent-ink);
     }
+  }
+
+  .a5e-tab-bar__count {
+    min-width: 1rem;
+    padding: 0 0.2rem;
+    border-radius: 0.5rem;
+    background: var(--a5e-color-frame-ink-strong);
+    color: var(--a5e-color-frame);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    text-align: center;
   }
 
   .a5e-tab-bar__label {

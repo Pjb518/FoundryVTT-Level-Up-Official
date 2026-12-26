@@ -1,3 +1,4 @@
+import { countActiveConditions } from '#utils/view/conditionStates.ts';
 import type { Tab } from '#view/navigation/data.ts';
 
 import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
@@ -6,7 +7,6 @@ import ActorInventoryFooter from '../components/actor/ActorInventoryFooter.svelt
 import ActorManeuverFooter from '../components/actor/ActorManueverFooter.svelte';
 import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
-import ActorEffectsPage from '../pages/ActorEffectsPage.svelte';
 import ActorFeaturesPage from '../pages/ActorFeaturesPage.svelte';
 import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
@@ -17,6 +17,7 @@ import CorePage from './CorePage.svelte';
 import InventoryPage from './pages/InventoryPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
 import SettingsPage from './settings/SettingsPage.svelte';
+import EffectsPage from './effects/EffectsPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
 function getCharacterTabs(actor: any): Tab[] {
@@ -84,7 +85,8 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'effects',
 			label: 'A5E.tabs.effects',
 			icon: 'fa-solid fa-person-rays',
-			component: ActorEffectsPage,
+			component: EffectsPage,
+			count: countActiveConditions(actor.reactive),
 		},
 		{
 			name: 'settings',
