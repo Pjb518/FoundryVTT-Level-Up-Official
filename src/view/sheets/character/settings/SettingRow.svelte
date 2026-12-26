@@ -175,6 +175,17 @@
     }
   }
 
+  .a5e-setting__number {
+    width: 4.5rem;
+    height: 1.7rem;
+    padding: 0 0.25rem;
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 3px;
+    background: var(--a5e-color-well);
+    color: var(--a5e-color-ink);
+    text-align: center;
+  }
+
   .a5e-setting__check {
     display: grid;
     place-content: center;
@@ -204,7 +215,7 @@
       &::after {
         content: "\f00c";
         color: var(--a5e-color-on-accent);
-        font-family: "Font Awesome 6 Pro";
+        font-family: "Font Awesome 6 Pro", sans-serif;
         font-size: 0.7rem;
         font-weight: 900;
       }
@@ -219,17 +230,6 @@
   .a5e-setting__number:focus-visible {
     outline: 2px solid var(--a5e-color-focus);
     outline-offset: 1px;
-  }
-
-  .a5e-setting__number {
-    width: 4.5rem;
-    height: 1.7rem;
-    padding: 0 0.25rem;
-    border: 1px solid var(--a5e-color-edge);
-    border-radius: 3px;
-    background: var(--a5e-color-well);
-    color: var(--a5e-color-ink);
-    text-align: center;
   }
 
   .a5e-setting__reset {

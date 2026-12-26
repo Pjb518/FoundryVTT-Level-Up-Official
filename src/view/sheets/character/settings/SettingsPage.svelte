@@ -34,7 +34,7 @@
 
   const actor: any = getContext("actor");
   const sections = getSettingSections();
-  const elements: Partial<Record<Id, HTMLElement>> = {};
+  const elements: Partial<Record<Id, HTMLElement>> = $state({});
 
   let list: HTMLElement | undefined;
   let jumpedTo = -10;
