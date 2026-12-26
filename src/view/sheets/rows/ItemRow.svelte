@@ -10,6 +10,7 @@
   import { isRowOpen, setRowOpen, showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { getSummaryData } from "#utils/summaries/getSummaryData.ts";
   import ItemSummary from "../components/item/ItemSummary.svelte";
+  import AmountInput from "../list/AmountInput.svelte";
   import { getRowData } from "./getRowData.ts";
   import { getRowFunctions, useItem } from "./getRowFunctions.ts";
   import RowMenu from "./RowMenu.svelte";
@@ -28,6 +29,8 @@
     getContents?: (item: any) => any[];
     /** Shows a row's contents whatever is remembered, such as while searching. */
     opensContents?: (item: any) => boolean;
+    /** Leaves the attunement mark off the name, for a page whose columns have the button. */
+    hasStateColumn?: boolean;
   };
 
   let {
@@ -38,6 +41,7 @@
     contents = [],
     getContents,
     opensContents,
+    hasStateColumn = false,
   }: Props = $props();
 
   function toggle() {
@@ -116,6 +120,8 @@
   let sheet: any = getContext("sheet");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
+  const canChange = actor.isOwner && sheet.isEditable;
+
   let open = $state(false);
   let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
 
@@ -171,6 +177,7 @@
   <div
     class="a5e-item-row__line"
     class:a5e-item-row__line--open={open}
+    class:a5e-item-row__line--equipped={data.equipped}
     draggable="true"
     data-item-id={item.id}
     data-action-id={actionId ?? undefined}
@@ -206,7 +213,13 @@
         </button>
 
         {#if showQuantity}
-          <span class="a5e-item-row__quantity">×{data.quantity}</span>
+          <span class="a5e-item-row__quantity">
+            ×{#if canChange}<AmountInput
+                label={_loc("A5E.rows.quantityOf", { name: data.name })}
+                value={data.quantity ?? 0}
+                onChange={(value) => item.update({ "system.quantity": value })}
+              />{:else}{data.quantity}{/if}
+          </span>
         {/if}
 
         {#if data.favorite}
@@ -224,7 +237,7 @@
           </span>
         {/if}
 
-        {#if data.attunement}
+        {#if data.attunement && !hasStateColumn}
           {@const attuned = data.attunement === "attuned"}
           {@const hint = _loc(attuned ? "A5E.rows.attuned" : "A5E.rows.needsAttunement")}
           <i
@@ -347,7 +360,7 @@
   {#if data.actionIds.length && actionsOpen}
     <ul class="a5e-item-row__under">
       {#each data.actionIds as id (id)}
-        <Self {item} {page} {columns} actionId={id} />
+        <Self {item} {page} {columns} {hasStateColumn} actionId={id} />
       {/each}
     </ul>
   {/if}
@@ -359,6 +372,7 @@
           item={child}
           {page}
           {columns}
+          {hasStateColumn}
           {getContents}
           {opensContents}
           contents={getContents?.(child)}
@@ -487,6 +501,14 @@
     }
   }
 
+  /* Green whatever the accent, over the hover and stripe colors. */
+  .a5e-item-row .a5e-item-row__line--equipped,
+  .a5e-item-row__line--equipped + .a5e-item-row__body {
+    --a5e-color-ink-quiet: var(--a5e-color-ink-quiet-tinted);
+    --a5e-color-brass: var(--a5e-color-brass-tinted);
+    background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-equipped) 70%);
+  }
+
   .a5e-item-row__main {
     display: flex;
     flex-direction: column;
@@ -526,6 +548,12 @@
   .a5e-item-row__quantity {
     flex: none;
     color: var(--a5e-color-ink-quiet);
+    font-weight: var(--a5e-text-semibold);
+  }
+
+  .a5e-item-row__quantity :global(input) {
+    height: 1.1rem;
+    margin-left: 0.1rem;
     font-weight: var(--a5e-text-semibold);
   }
 

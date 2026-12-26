@@ -39,6 +39,11 @@ function getRowData(actor: any, item: any, actionId: string | null): RowData {
 		isContainer: !actionId && isObject && system.objectType === 'container',
 		capacity: !actionId && !concealed ? getCapacity(item) : '',
 		quantity: !actionId && isObject ? (system.quantity ?? 1) : null,
+		equipped:
+			!actionId &&
+			isObject &&
+			!system.containerId &&
+			system.equippedState === CONFIG.A5E.EQUIPPED_STATES.EQUIPPED,
 		usesQuantity: actions.some(([, a]) =>
 			Object.values(a.consumers ?? {}).some((c: any) => c.type === 'quantity'),
 		),
@@ -163,6 +168,7 @@ interface RowData {
 	isContainer: boolean;
 	capacity: string;
 	quantity: number | null;
+	equipped: boolean;
 	usesQuantity: boolean;
 	damaged: number;
 	attunement: '' | 'attuned' | 'needed';

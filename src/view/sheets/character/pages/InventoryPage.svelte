@@ -1,16 +1,18 @@
 <!--
   @component
-  Lists a creature's Objects by type, with their uses and weight, under the list toolbar.
+  Lists a creature's Objects by type under its coins and load, with their states, uses and weight.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
   import createItem from "#utils/createItem.ts";
   import { groupItemsByType } from "#utils/view/groupItemsByType.ts";
+  import InventoryStrip from "../../inventory/InventoryStrip.svelte";
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
+  import RowStates from "../../rows/RowStates.svelte";
   import RowUses from "../../rows/RowUses.svelte";
   import {
     getInventoryFilters,
@@ -97,6 +99,12 @@
 </script>
 
 {#snippet columns(item: any, usesActionId: string | null, isAction: boolean)}
+  <span class="a5e-inventory__states">
+    {#if !isAction}
+      <RowStates {item} />
+    {/if}
+  </span>
+
   <span class="a5e-inventory__uses">
     <RowUses {item} actionId={usesActionId} />
   </span>
@@ -107,6 +115,7 @@
 {/snippet}
 
 {#snippet headings()}
+  <span class="a5e-inventory__states"></span>
   <span class="a5e-inventory__uses">{_loc("A5E.rows.uses")}</span>
   {#if showWeight}
     <span class="a5e-inventory__weight">{_loc("A5E.rows.weight")}</span>
@@ -114,6 +123,8 @@
 {/snippet}
 
 <div class="a5e-inventory">
+  <InventoryStrip {actor} isLocked={sheetIsLocked()} {canChange} />
+
   <ListToolbar
     {view}
     searchLabel={_loc("A5E.listTools.searchInventory")}
@@ -143,6 +154,7 @@
             {item}
             page="inventory"
             {columns}
+            hasStateColumn
             contents={group.contents.get(item)}
             getContents={(child) => group.contents.get(child) ?? []}
             opensContents={(row) => group.opened.has(row)}
@@ -181,6 +193,10 @@
     & > :global(*) {
       flex: none;
     }
+  }
+
+  .a5e-inventory__states {
+    width: 3.5rem;
   }
 
   .a5e-inventory__uses {
