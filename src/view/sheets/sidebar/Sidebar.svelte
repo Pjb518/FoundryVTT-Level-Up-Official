@@ -8,6 +8,7 @@
   import HitPoints from "./HitPoints.svelte";
   import Identity from "./Identity.svelte";
   import Portrait from "./Portrait.svelte";
+  import Traits from "./Traits.svelte";
 
   type Props = {
     actor: any;
@@ -38,6 +39,7 @@
     </div>
   {/if}
 
+  <Traits {actor} {isLocked} />
   <Defenses {actor} />
 </div>
 

@@ -245,7 +245,7 @@ export default function registerActiveEffectConfig() {
 		'flags.a5e.effects.rollMode.abilitySave.all',
 		'flags.a5e.effects.rollMode.skillCheck.all',
 
-		'flags.a5e.effects.senses.allSenses',
+		'flags.a5e.effects.senses.allDistances',
 		'flags.a5e.effects.senses.allUnits',
 	]);
 

@@ -84,7 +84,7 @@ export function generateExpandedChanges(changes) {
 			removalKeys.push(change.key);
 		}
 
-		if (change.key === 'flags.a5e.effects.movements.allUnits') {
+		if (change.key === 'flags.a5e.effects.movement.allUnits') {
 			const movementTypes = Object.keys(CONFIG.A5E.movement);
 			movementTypes.forEach((movementType) => {
 				const expandedChange = foundry.utils.deepClone(change);
@@ -99,11 +99,11 @@ export function generateExpandedChanges(changes) {
 		/** --------------------------- */
 		// Senses
 		/** --------------------------- */
-		if (change.key === 'flags.a5e.effects.senses.allSenses') {
+		if (change.key === 'flags.a5e.effects.senses.allDistances') {
 			const senses = Object.keys(CONFIG.A5E.senses);
 			senses.forEach((sense) => {
 				const expandedChange = foundry.utils.deepClone(change);
-				expandedChange.key = `system.attributes.senses.${sense}.value`;
+				expandedChange.key = `system.attributes.senses.${sense}.distance`;
 				expandedChange.effect = change.effect;
 				additionalChanges.push(expandedChange);
 			});
