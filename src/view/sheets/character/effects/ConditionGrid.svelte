@@ -85,10 +85,11 @@
       const lockReason = getLockReason(doc, id, effect, active);
 
       const spell = id === "concentration" && active ? getSpellName(effect) : undefined;
-      const endHint =
-        spell && doc.isOwner && !lockReason
-          ? _loc("A5E.effects.conditionsTab.endConcentration", { spell })
-          : "";
+      // Viewers can't end it, so they only get the spell's name
+      const hintKey = doc.isOwner && !lockReason ? "endConcentration" : "onSpell";
+      const spellHint = spell
+        ? _loc(`A5E.effects.conditionsTab.${hintKey}`, { spell })
+        : "";
 
       return {
         id,
@@ -99,7 +100,7 @@
         leveled: manager.isLeveled(id),
         max: manager.getMaxLevel(id) ?? Infinity,
         lockReason,
-        tooltip: getTooltip(name, [endHint, lockReason], getRulesText(definition, level)),
+        tooltip: getTooltip(name, [spellHint, lockReason], getRulesText(definition, level)),
       };
     });
   });
@@ -292,11 +293,6 @@
       margin: 0;
     }
 
-    &:hover:not(:disabled) {
-      background: var(--a5e-color-tint);
-      color: inherit;
-    }
-
     &:focus-visible {
       outline: 2px solid var(--a5e-color-focus);
       outline-offset: -2px;
@@ -304,6 +300,11 @@
 
     &:disabled {
       opacity: 0.4;
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--a5e-color-tint);
+      color: inherit;
     }
   }
 
