@@ -14,6 +14,7 @@ const FIELD_MAPPINGS = {
 		'system.source',
 		'system.synergy',
 	],
+	hacking: ['system.description', 'system.diceCost', 'system.source'],
 	interaction: ['system.description', 'system.interactionType', 'system.source'],
 	maneuver: [
 		'system.description',
