@@ -38,3 +38,20 @@
     color: var(--a5e-color-ink);
   }
 }
+
+/* The limited window has no title bar, so Foundry's header floats over the picture. */
+.application.a5e-framed-sheet.a5e-sheet--actor-limited:not(.minimized) {
+  & .window-header {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    background: linear-gradient(var(--a5e-color-shadow), transparent);
+    border-bottom: 0;
+
+    /* Keeps the space, which is the handle for dragging. */
+    & .window-title,
+    & .window-icon {
+      visibility: hidden;
+    }
+  }
+}
