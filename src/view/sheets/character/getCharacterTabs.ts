@@ -14,10 +14,10 @@ import ActorManeuversPage from '../pages/ActorManeuversPage.svelte';
 import ActorNotesPage from '../pages/ActorNotesPage.svelte';
 import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
 import CorePage from './CorePage.svelte';
-import InventoryPage from './pages/InventoryPage.svelte';
-import { getTabVisibility } from './getTabVisibility.ts';
-import SettingsPage from './settings/SettingsPage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
+import { getTabVisibility } from './getTabVisibility.ts';
+import InventoryPage from './pages/InventoryPage.svelte';
+import SettingsPage from './settings/SettingsPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
 function getCharacterTabs(actor: any): Tab[] {
