@@ -1,20 +1,23 @@
 <!--
   @component
-  The menu of a row, opened at a point of the window and kept inside its sheet.
+  The menu of a row or a toolbar button, opened at a point of the window and kept inside its sheet.
 -->
 <script lang="ts">
   import type { RowCommand, RowGroup } from "./getRowFunctions.ts";
 
   type Props = {
     groups: RowGroup[];
-    name: string;
+    /** The row's name. */
+    name?: string;
+    /** Names a menu that is not a row's. */
+    label?: string;
     x: number;
     y: number;
     opener: HTMLElement;
     onClose: () => void;
   };
 
-  let { groups, name, x, y, opener, onClose }: Props = $props();
+  let { groups, name, label, x, y, opener, onClose }: Props = $props();
 
   function getItems(): HTMLButtonElement[] {
     return [...(menu?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
@@ -91,7 +94,7 @@
   popover="manual"
   role="menu"
   tabindex="-1"
-  aria-label={_loc("A5E.rows.options", { name })}
+  aria-label={label ?? _loc("A5E.rows.options", { name })}
   onkeydown={onKeyDown}
   oncontextmenu={(event) => {
     event.preventDefault();
