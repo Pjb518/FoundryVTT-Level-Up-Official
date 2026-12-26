@@ -1,0 +1,27 @@
+/** Decides which optional tabs show, from what the actor has and the "always show" settings. */
+function getTabVisibility(actor: any) {
+	const flags = actor.flags?.a5e ?? {};
+	const items = [...actor.items];
+	const { attributes, spellResources } = actor.system;
+
+	const hasSpellResource =
+		Object.values<any>(spellResources?.slots ?? {}).some((slot) => slot.max > 0) ||
+		[spellResources?.points, spellResources?.inventions, spellResources?.artifactCharges].some(
+			(resource) => resource?.max > 0,
+		);
+
+	return {
+		hacking: Boolean(flags.showHackingTab) || items.some((item) => item.type === 'hacking'),
+		maneuvers:
+			Boolean(flags.showManeuverTab) ||
+			attributes.exertion?.max > 0 ||
+			// Degree 0 holds the basic Maneuvers that every Character gets
+			items.some((item) => item.type === 'maneuver' && item.system.degree > 0),
+		spells:
+			Boolean(flags.showSpellTab) ||
+			hasSpellResource ||
+			items.some((item) => item.type === 'spell'),
+	};
+}
+
+export { getTabVisibility };

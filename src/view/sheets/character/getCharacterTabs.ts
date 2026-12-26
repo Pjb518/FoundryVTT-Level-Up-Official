@@ -12,14 +12,15 @@ import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
 import ActorManeuversPage from '../pages/ActorManeuversPage.svelte';
 import ActorNotesPage from '../pages/ActorNotesPage.svelte';
-import ActorSettingsPage from '../pages/ActorSettingsPage.svelte';
 import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
 import CorePage from './CorePage.svelte';
 import InventoryPage from './pages/InventoryPage.svelte';
+import { getTabVisibility } from './getTabVisibility.ts';
+import SettingsPage from './settings/SettingsPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
 function getCharacterTabs(actor: any): Tab[] {
-	const flags = actor.reactive.flags?.a5e ?? {};
+	const visible = getTabVisibility(actor.reactive);
 
 	return [
 		{ name: 'core', label: 'A5E.tabs.core', icon: 'fa-solid fa-home', component: CorePage },
@@ -42,7 +43,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			label: 'A5E.tabs.hacking',
 			icon: 'fa-solid fa-laptop-code',
 			component: ActorHackingPage,
-			display: flags.showHackingTab ?? false,
+			display: visible.hacking,
 		},
 		{
 			name: 'maneuvers',
@@ -50,7 +51,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			icon: 'fa-solid fa-hand-fist',
 			component: ActorManeuversPage,
 			footerComponent: ActorManeuverFooter,
-			display: flags.showManeuverTab,
+			display: visible.maneuvers,
 		},
 		{
 			name: 'spells',
@@ -58,7 +59,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			icon: 'fa-solid fa-wand-sparkles',
 			component: ActorSpellsPage,
 			footerComponent: ActorSpellsFooter,
-			display: flags.showSpellTab,
+			display: visible.spells,
 		},
 		{
 			name: 'interactions',
@@ -89,7 +90,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'settings',
 			label: 'A5E.tabs.settings',
 			icon: 'fa-solid fa-gear',
-			component: ActorSettingsPage,
+			component: SettingsPage,
 			display: actor.isOwner && !actor.pack,
 		},
 	];

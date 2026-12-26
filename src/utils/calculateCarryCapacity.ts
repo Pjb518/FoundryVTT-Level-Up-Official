@@ -1,7 +1,9 @@
 import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
 
-export function calculateCarryCapacity(actor: Creature) {
-	const data = actor.system.attributes.carryingCapacity;
+export function calculateCarryCapacity(
+	actor: Creature,
+	data = actor.system.attributes.carryingCapacity,
+) {
 	const granted = getGrantedCarryingCapacity(actor);
 
 	const ability = getHighestAbility(actor, [data.ability || 'str', ...granted.abilities]);
