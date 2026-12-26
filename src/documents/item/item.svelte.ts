@@ -1603,8 +1603,8 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 					i.system.equippedState === EQUIPPED_STATES.EQUIPPED && i.system.objectType === 'shield',
 			);
 
-			if (shields.length >= 2) newState = EQUIPPED_STATES.EQUIPPED;
-			if (newState === EQUIPPED_STATES.EQUIPPED) {
+			if (shields.length >= 2) {
+				newState = EQUIPPED_STATES.NOT_CARRIED;
 				ui.notifications.warn(_loc('A5E.armorClass.shieldAlreadyEquipped'));
 			}
 		}
