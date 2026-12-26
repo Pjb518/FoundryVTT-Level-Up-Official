@@ -175,7 +175,7 @@ class ActorInventory extends foundry.utils.Collection<Item.OfType<'object'>> {
 
 		const itemCreates: any[] = [];
 		const newQuantities: Record<string, number> = {};
-		const containerId = container?.id ?? options.containerId ?? '';
+		const containerId = container?.uuid ?? options.containerId ?? '';
 		const resultIds: string[] = [];
 
 		for (const item of items) {
