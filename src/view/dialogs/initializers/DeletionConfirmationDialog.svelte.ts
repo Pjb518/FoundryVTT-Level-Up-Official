@@ -12,7 +12,7 @@ export class DeletionConfirmationDialog extends SvelteApplicationMixin(
 
 	root = Component;
 
-	constructor(itemDocument: any = undefined, hideDeleteSection = false, type = '') {
+	constructor(itemDocument: any = undefined, hideDeleteSection = false, type = '', message = '') {
 		const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 		const width = 420 * scale;
 
@@ -24,7 +24,7 @@ export class DeletionConfirmationDialog extends SvelteApplicationMixin(
 			},
 		});
 
-		this.data = { itemDocument, hideDeleteSection, type };
+		this.data = { itemDocument, hideDeleteSection, type, message };
 
 		this.promise = new Promise((resolve) => {
 			this.resolve = resolve;

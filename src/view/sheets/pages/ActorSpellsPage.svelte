@@ -38,12 +38,27 @@
   async function deleteSpellBook(spellBookId: string) {
     const initialSpellBookQuantity = Object.keys(actor.system.spellBooks ?? {}).length;
 
-    const dialog = new DeletionConfirmationDialog(undefined, false, "SpellBook");
+    const spellBook = actor.spellBooks.get(spellBookId);
+    if (!spellBook) return;
+
+    const { name } = spellBook;
+    const count = spellBook.spells.size;
+    let messageKey = "A5E.spells.deleteBook.withSpells";
+    if (count === 0) messageKey = "A5E.spells.deleteBook.empty";
+    if (count === 1) messageKey = "A5E.spells.deleteBook.withOneSpell";
+
+    const dialog = new DeletionConfirmationDialog(
+      { name },
+      false,
+      "Spell Book",
+      _loc(messageKey, { name, count: String(count) }),
+    );
     await dialog.render(true);
 
-    const { confirmDeletion } = await dialog.promise;
+    // Resolves with null when the window is closed
+    const dialogData: any = await dialog.promise;
 
-    if (!confirmDeletion) return;
+    if (!dialogData?.confirmDeletion) return;
 
     await actor.spellBooks.remove(spellBookId);
 
