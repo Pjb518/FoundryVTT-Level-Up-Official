@@ -370,7 +370,7 @@ class BonusesManager {
 				const label = game.i18n.localize('A5E.bonuses.labels.abilityBonusGlobal');
 
 				counts += 1;
-				bonus.defaultLabel = `${label} #${counts[key]}`;
+				bonus.defaultLabel = `${label} #${counts}`;
 			}
 
 			return [key, bonus];
@@ -817,7 +817,7 @@ class BonusesManager {
 				const label = game.i18n.localize('A5E.bonuses.labels.skillBonusGlobal');
 
 				counts += 1;
-				bonus.defaultLabel = `${label} #${counts[key]}`;
+				bonus.defaultLabel = `${label} #${counts}`;
 			}
 
 			return [key, bonus];
