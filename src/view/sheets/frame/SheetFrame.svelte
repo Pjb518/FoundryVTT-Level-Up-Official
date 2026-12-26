@@ -1,6 +1,7 @@
 <!--
   @component
   Lays out a framed actor sheet: an optional sidebar beside the tabs, the page and its footer.
+  The tabs can also run down the side, with a header above the page.
 -->
 <script lang="ts">
   import type { Snippet } from "svelte";
@@ -9,19 +10,30 @@
     nav: Snippet;
     children: Snippet;
     sidebar?: Snippet;
+    header?: Snippet;
     footer?: Snippet;
+    /** Puts the tabs down the side. */
+    rail?: boolean;
   };
 
-  let { nav, children, sidebar, footer }: Props = $props();
+  let { nav, children, sidebar, header, footer, rail = false }: Props = $props();
 </script>
 
 <div class="a5e-frame">
+  {#if rail}
+    {@render nav()}
+  {/if}
+
   {#if sidebar}
     <aside class="a5e-frame__sidebar">{@render sidebar()}</aside>
   {/if}
 
   <div class="a5e-frame__main">
-    {@render nav()}
+    {#if !rail}
+      {@render nav()}
+    {/if}
+
+    {@render header?.()}
 
     <section class="a5e-frame__page">{@render children()}</section>
 

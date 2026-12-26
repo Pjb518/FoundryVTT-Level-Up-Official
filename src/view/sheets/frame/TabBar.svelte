@@ -1,6 +1,7 @@
 <!--
   @component
   Shows a frame's pages as icon tabs, with the name on the active one.
+  Down the side, the active one is filled instead of named.
 -->
 <script lang="ts">
   import type { Snippet } from "svelte";
@@ -12,12 +13,13 @@
     onTabChange: (name: string) => void;
     /** Controls at the far end, such as the lock. */
     end?: Snippet;
+    vertical?: boolean;
   };
 
-  let { tabs, currentTab, onTabChange, end }: Props = $props();
+  let { tabs, currentTab, onTabChange, end, vertical = false }: Props = $props();
 </script>
 
-<div class="a5e-tab-bar">
+<div class="a5e-tab-bar" class:a5e-tab-bar--vertical={vertical}>
   <nav class="a5e-tab-bar__tabs" aria-label={_loc("A5E.sheet.pages")}>
     {#each tabs as { name, label, icon, display, count } (name)}
       {#if display ?? true}
@@ -30,13 +32,13 @@
           class:a5e-tab-bar__tab--current={isCurrent}
           aria-label={count ? `${text} (${count})` : text}
           aria-current={isCurrent ? "page" : undefined}
-          data-tooltip={isCurrent ? undefined : text}
-          data-tooltip-direction="UP"
+          data-tooltip={isCurrent && !vertical ? undefined : text}
+          data-tooltip-direction={vertical ? "RIGHT" : "UP"}
           onclick={() => onTabChange(name)}
         >
           <i class={icon} inert></i>
 
-          {#if isCurrent}
+          {#if isCurrent && !vertical}
             <span class="a5e-tab-bar__label">{text}</span>
           {/if}
 
@@ -133,5 +135,50 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  .a5e-tab-bar--vertical {
+    flex-direction: column;
+    width: 2.75rem;
+    min-height: 0;
+    padding-block: 0.375rem;
+    background: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame));
+    border-right: 1px solid var(--a5e-color-frame-border);
+    border-bottom: 0;
+
+    & .a5e-tab-bar__tabs {
+      flex-direction: column;
+      min-height: 0;
+      padding: 0;
+      overflow-y: auto;
+    }
+
+    & .a5e-tab-bar__tab {
+      flex: none;
+    }
+
+    & .a5e-tab-bar__tab--current {
+      background: var(--a5e-color-accent);
+      color: var(--a5e-color-on-accent);
+
+      &::after {
+        content: none;
+      }
+    }
+
+    & .a5e-tab-bar__count {
+      position: absolute;
+      top: 0.15rem;
+      right: 0.2rem;
+    }
+
+    /* The rail has room for the lock's icon alone, its name stays on the button. */
+    & :global(.a5e-lock-toggle) {
+      padding: 0;
+    }
+
+    & :global(.a5e-lock-toggle__label) {
+      display: none;
+    }
   }
 </style>

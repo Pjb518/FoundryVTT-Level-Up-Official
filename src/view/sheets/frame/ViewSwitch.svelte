@@ -1,0 +1,85 @@
+<!--
+  @component
+  Switches a sheet between its regular and combat view.
+-->
+<script lang="ts">
+  import type { SheetView } from "#stores/sheetView.svelte.ts";
+
+  type Props = {
+    view: SheetView;
+    onViewChange: (view: SheetView) => void;
+  };
+
+  let { view, onViewChange }: Props = $props();
+
+  const views = [
+    { key: "regular", label: "A5E.sheet.viewRegular", icon: "fa-user" },
+    { key: "combat", label: "A5E.sheet.viewCombat", icon: "fa-swords" },
+  ] as const;
+</script>
+
+<div class="a5e-view-switch" role="group" aria-label={_loc("A5E.sheet.view")}>
+  {#each views as { key, label, icon } (key)}
+    <button
+      type="button"
+      class="a5e-view-switch__button"
+      aria-pressed={view === key}
+      onclick={() => onViewChange(key)}
+    >
+      <i class="fa-solid {icon}" inert></i>
+      <span>{_loc(label)}</span>
+    </button>
+  {/each}
+</div>
+
+<style>
+  .a5e-view-switch {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--a5e-color-frame-edge);
+    border-radius: 4px;
+    background: var(--a5e-color-frame-well);
+    font-size: var(--a5e-text-sm);
+  }
+
+  .a5e-view-switch__button {
+    display: flex;
+    flex: 1 0 auto;
+    gap: 0.3rem;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 1.875rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0.35rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--a5e-color-frame-ink);
+    font-size: inherit;
+    white-space: nowrap;
+
+    & i {
+      margin: 0;
+    }
+
+    &:hover {
+      background: var(--a5e-color-frame-tint);
+      color: var(--a5e-color-frame-ink-strong);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--a5e-color-accent);
+      color: var(--a5e-color-on-accent);
+      font-weight: var(--a5e-text-semibold);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--a5e-color-frame-focus);
+      outline-offset: -2px;
+    }
+  }
+</style>
