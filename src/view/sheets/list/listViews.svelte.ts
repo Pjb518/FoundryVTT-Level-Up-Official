@@ -1,10 +1,15 @@
 /** Holds each list page's search, filters and sorting until reload, never on the actor. */
 import type { FilterChoices } from './listTools.ts';
 
-const views: Record<string, ListView> = $state({});
+const views: Record<string, ListView> = {};
 
+/** Each view is state of its own, so that a `$derived` may ask for one not made yet. */
 function getListView(key: string): ListView {
-	views[key] ??= { search: '', choices: {}, sort: 'mine' };
+	if (!views[key]) {
+		const view: ListView = $state({ search: '', choices: {}, sort: 'mine' });
+		views[key] = view;
+	}
+
 	return views[key];
 }
 
