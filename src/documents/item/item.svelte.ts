@@ -6,6 +6,7 @@ import { ContainerManager } from '#managers/ContainerManager.ts';
 import { ItemGrantsManager } from '#managers/ItemGrantsManager.ts';
 import { RollStateManager } from '#managers/RollStateManager.ts';
 import type { Action } from '#types/action.d.ts';
+import { endDeletedStance } from '#utils/activeStance.ts';
 import { isNonFriendlyNpc } from '#utils/isNonFriendlyNpc.ts';
 import { getSummaryData } from '#utils/summaries/getSummaryData.ts';
 import ActionSelectionDialog from '#view/dialogs/action/ActionSelectionDialog.svelte';
@@ -2080,6 +2081,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		// Call sub methods
 		if (this.isType('feature')) this._onDeleteFeature(options, userId);
 		if (this.isType('object')) this._onDeleteObject(options, userId);
+		if (this.isType('maneuver')) endDeletedStance(this, userId);
 
 		if (this.isOriginItem()) this._onDeleteOrigin(options, userId);
 	}

@@ -1,0 +1,135 @@
+<!--
+  @component
+  One of a creature's texts, which Foundry's editor replaces in place while it is being written.
+-->
+<script lang="ts">
+  import { foldHeadings } from "./foldHeadings.ts";
+  import { isBlank, type NoteText } from "./getNotesPage.ts";
+  import { noteEditor } from "./noteEditor.ts";
+
+  type Props = {
+    actor: any;
+    field: NoteText;
+    name: string;
+    /** Said in place of a text with nothing in it. */
+    hint: string;
+    canChange: boolean;
+    editing: boolean;
+    onDone: () => void;
+  };
+
+  function revealSecret(event: Event) {
+    const block = event.target as any;
+    if (block.tagName !== "SECRET-BLOCK") return;
+
+    // Keeps it from the sheet's own form.
+    event.stopPropagation();
+
+    const path = `system.details.${field}`;
+    const stored = foundry.utils.getProperty(actor._source, path) as string;
+    void actor.update({ [path]: block.toggleRevealed(stored) });
+  }
+
+  /** Hides the reveal buttons from those who can't use them. */
+  function setRevealable(node: HTMLElement) {
+    for (const block of node.querySelectorAll("secret-block")) {
+      (block as any).revealable = canChange;
+    }
+  }
+
+  let { actor, field, name, hint, canChange, editing, onDone }: Props = $props();
+
+  let content: string = $derived(actor.reactive.system.details[field] ?? "");
+  let enriched: string | null = $state(null);
+
+  $effect(() => {
+    const source = content;
+
+    foundry.applications.ux.TextEditor.implementation
+      .enrichHTML(source, {
+        secrets: actor.isOwner,
+        rollData: actor.getRollData(),
+        relativeTo: actor,
+      })
+      .then((html: string) => {
+        if (source === content) enriched = html;
+      });
+  });
+</script>
+
+{#if enriched !== null}
+  {#if editing}
+    <div
+      class="a5e-note__editor"
+      use:noteEditor={{ actor, field, name, enriched, onDone }}
+    ></div>
+  {:else if isBlank(enriched)}
+    <p class="a5e-note__hint">{hint}</p>
+  {:else}
+    {#key enriched}
+      <div
+        class="a5e-note__text"
+        use:foldHeadings={`${actor.uuid}|notes|${field}`}
+        use:setRevealable
+        onchange={revealSecret}
+      >
+        {@html enriched}
+      </div>
+    {/key}
+  {/if}
+{/if}
+
+<style>
+  .a5e-note__hint {
+    margin: 0;
+    color: var(--a5e-color-ink-quiet);
+    font-size: var(--a5e-text-sm);
+  }
+
+  .a5e-note__editor {
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 4px;
+    background: var(--a5e-color-well);
+
+    & :global(prose-mirror) {
+      min-height: 12rem;
+    }
+  }
+
+  .a5e-note__text {
+    max-width: 72ch;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    & :global(:is(h1, h2, h3, h4)) {
+      margin-block: 0.5rem 0.25rem;
+      border: 0;
+    }
+
+    & :global(.a5e-note__fold) {
+      display: inline-block;
+      width: 1.1rem;
+      height: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--a5e-color-brass);
+      font-size: 0.625rem;
+      vertical-align: middle;
+    }
+
+    & :global(.a5e-note__fold[aria-expanded="false"] i) {
+      rotate: -90deg;
+    }
+
+    & :global(.a5e-note__fold:focus-visible) {
+      outline: 2px solid var(--a5e-color-focus);
+    }
+
+    & :global([hidden]) {
+      display: none;
+    }
+  }
+</style>

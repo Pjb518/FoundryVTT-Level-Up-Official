@@ -6,7 +6,6 @@ import ActorInteractionFooter from '../components/actor/ActorInteractionFooter.s
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
 import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
-import ActorNotesPage from '../pages/ActorNotesPage.svelte';
 import CorePage from './CorePage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
@@ -14,6 +13,7 @@ import FeaturesPage from './pages/FeaturesPage.svelte';
 import InventoryPage from './pages/InventoryPage.svelte';
 import ManeuversFooter from './pages/ManeuversFooter.svelte';
 import ManeuversPage from './pages/ManeuversPage.svelte';
+import NotesPage from './pages/NotesPage.svelte';
 import SpellsFooter from './pages/SpellsFooter.svelte';
 import SpellsPage from './pages/SpellsPage.svelte';
 import SettingsPage from './settings/SettingsPage.svelte';
@@ -71,7 +71,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'notes',
 			label: 'A5E.tabs.notes',
 			icon: 'fa-solid fa-file-lines',
-			component: ActorNotesPage,
+			component: NotesPage,
 		},
 		{
 			name: 'bonuses',

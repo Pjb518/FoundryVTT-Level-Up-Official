@@ -1,3 +1,4 @@
+import { getActiveStance } from '#utils/activeStance.ts';
 import getActivationCostLabel from '#utils/summaries/getActivationCostLabel.ts';
 import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
@@ -73,6 +74,12 @@ function getRowData(
 			: isManeuver
 				? getManeuverOrigin(actor, item, actionId)
 				: [],
+		stance:
+			!actionId && isManeuver && system.isStance
+				? getActiveStance(actor)?.id === item.id
+					? 'active'
+					: 'idle'
+				: '',
 		low: isManeuver && !canPayExertion(actor, item, actionId),
 		bloodied: getBloodied(actor, item),
 		cost: getCost(item, listsActions ? null : action),
@@ -252,6 +259,8 @@ interface RowData {
 	level: number | null;
 	/** Where a Feature or Maneuver came from and what it requires. */
 	origin: string[];
+	/** Whether this is a stance, and the one the actor is in. */
+	stance: '' | 'idle' | 'active';
 	/** Costs more than is left, which only dims the row. */
 	low: boolean;
 	bloodied: '' | 'waiting' | 'active';
