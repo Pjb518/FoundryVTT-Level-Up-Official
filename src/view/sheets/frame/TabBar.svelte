@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { type Snippet, tick } from "svelte";
+  import type { Snippet } from "svelte";
   import type { Tab } from "#view/navigation/data.ts";
+  import { keepFocus } from "./keepFocus.ts";
 
   type Props = {
     tabs: Tab[];
@@ -10,16 +11,6 @@
     end?: Snippet;
     vertical?: boolean;
   };
-
-  /** Puts focus back when changing page moved the tab bar, as between the combat and regular layouts. */
-  async function changeTab(tab: HTMLElement, name: string) {
-    const sheet = tab.closest(".application");
-    onTabChange(name);
-    await tick();
-
-    if (tab.isConnected) return;
-    sheet?.querySelector<HTMLElement>('.a5e-tab-bar [aria-current="page"]')?.focus({ preventScroll: true });
-  }
 
   let { tabs, currentTab, onTabChange, end, vertical = false }: Props = $props();
 </script>
@@ -39,7 +30,8 @@
           aria-current={isCurrent ? "page" : undefined}
           data-tooltip={text}
           data-tooltip-direction={vertical ? "RIGHT" : "UP"}
-          onclick={({ currentTarget }) => changeTab(currentTarget, name)}
+          onclick={({ currentTarget }) =>
+            keepFocus(currentTarget, '.a5e-tab-bar [aria-current="page"]', () => onTabChange(name))}
         >
           <i class={icon} inert></i>
 

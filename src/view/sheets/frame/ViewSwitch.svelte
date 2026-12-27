@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { SheetView } from "#stores/sheetView.svelte.ts";
+  import { keepFocus } from "./keepFocus.ts";
 
   type Props = {
     view: SheetView;
@@ -21,7 +22,8 @@
       type="button"
       class="a5e-view-switch__button"
       aria-pressed={view === key}
-      onclick={() => onViewChange(key)}
+      onclick={({ currentTarget }) =>
+        keepFocus(currentTarget, '.a5e-view-switch [aria-pressed="true"]', () => onViewChange(key))}
     >
       <i class="fa-solid {icon}" inert></i>
       <span>{_loc(label)}</span>
