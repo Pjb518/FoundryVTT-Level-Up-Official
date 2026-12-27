@@ -1,6 +1,7 @@
 <!--
   @component
-  Death saving throws: three marks each way and the roll.
+  Shows three death save marks each way and the roll.
+
   Blind death saves hide the marks and the outcome from players.
 -->
 <script lang="ts">
@@ -12,11 +13,11 @@
     actor: any;
   };
 
+  type Key = "success" | "failure";
+
   function setCount(key: Key, value: number) {
     actor.update({ [`system.attributes.death.${key}`]: value });
   }
-
-  type Key = "success" | "failure";
 
   let { actor }: Props = $props();
 

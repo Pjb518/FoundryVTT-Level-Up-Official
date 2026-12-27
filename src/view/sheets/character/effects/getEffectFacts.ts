@@ -1,6 +1,6 @@
 /** Puts what an effect changes, triggers and brings into plain words. */
 
-/** The config maps that hold the names of values stored in changes. */
+/** Maps stored change values to the config that holds their names. */
 const NAMED_VALUES = [
 	'damageTypes',
 	'conditions',
@@ -53,7 +53,7 @@ function getRiderFacts(effect: any): string[] {
 // Helpers
 // ----------------------------------------------
 
-/** A key without a name shows as it is stored, with its mode and value. */
+/** Shows a key without a name as it is stored, with its mode and value. */
 function describeChange({ key, type, value }: any): string {
 	const known = (CONFIG.A5E.effectsKeyLocalizations as Record<string, string>)?.[key];
 	if (!known) return `${key} ${type} ${formatStored(value)}`.trim();
@@ -95,7 +95,7 @@ function formatValue(key: string, value: any): string {
 	if (value === false || value === 'false') return _loc('A5E.effectsPage.changes.no');
 	if (Array.isArray(value)) return value.map(nameValue).join(', ');
 
-	// A bonus or resistance is an object, named by its label or what it applies to.
+	// Names a bonus or resistance object by its label or what it applies to.
 	if (value && typeof value === 'object') {
 		const { label, formula, condition } = value;
 		if (condition) return nameValue(condition);

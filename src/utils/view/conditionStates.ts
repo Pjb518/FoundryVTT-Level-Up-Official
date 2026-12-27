@@ -1,3 +1,5 @@
+import type { Condition } from '#managers/ConditionManager.ts';
+
 /** Lists the conditions that get a tile, in A to Z order. Token markers are left out. */
 function getConditionTiles(): Condition[] {
 	return [...game.a5e.ConditionManager.conditions.values()]
@@ -31,13 +33,6 @@ function isLooseCondition(effect: any): boolean {
 }
 
 // ----------------------------------------------
-// Types
-// ----------------------------------------------
-
-import type { Condition } from '#managers/ConditionManager.ts';
-
-// ----------------------------------------------
 // Exports
 // ----------------------------------------------
-
 export { countActiveConditions, getConditionTiles, isConditionActive, isLooseCondition };

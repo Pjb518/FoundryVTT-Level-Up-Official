@@ -1,6 +1,6 @@
 <!--
   @component
-  A Character's texts and details on one page, in sections that fold, with quick switches to reach them.
+  Shows a Character's texts and details on one page, in folding sections with quick switches.
 -->
 <script lang="ts">
   import { getContext, tick, untrack } from "svelte";
@@ -24,14 +24,14 @@
   }
 
   function isOpen(id: Id) {
-    // GM notes start folded.
+    // Starts GM notes folded.
     return isRowOpen(getFoldKey(id), id !== "gm");
   }
 
   async function toggle({ id, texts }: NoteSection) {
     const open = !isOpen(id);
 
-    // Taking the editor away saves it, and it shouldn't come back on unfolding.
+    // Saves by taking the editor away, which shouldn't come back on unfolding.
     if (!open && editing && texts.includes(editing)) editing = null;
 
     await setRowOpen(getFoldKey(id), open);
@@ -79,7 +79,7 @@
   let list: HTMLElement | undefined;
   let jumpedTo = -10;
   let current: Id | null = $state(null);
-  /** The one text being written. Opening another saves it first. */
+  /** Holds the one text being written, saved before another opens. */
   let editing: NoteText | null = $state(null);
 
   let isEditing = $derived(canChange && !sheetIsLocked());
@@ -93,12 +93,12 @@
   );
   let shownDetails = $derived(Object.entries(DETAIL_FIELDS).filter(([key]) => details[key]));
   let showRoll = $derived.by(() => {
-    // The formulas may come from the Heritage.
+    // Reads the formulas, which may come from the Heritage.
     [...actor.reactive.items];
     return canRollHeightAndWeight(details, actor.heightWeightFormulas, isEditing);
   });
 
-  // Locking and unlocking save the open text.
+  // Saves the open text on locking and unlocking.
   $effect.pre(() => {
     sheetIsLocked();
     untrack(() => (editing = null));
@@ -236,7 +236,7 @@
             {:else if id === "looks"}
               {@render detailBlock()}
 
-              <!-- Viewers have no texts listed when there is nothing to read. -->
+              <!-- Lists no texts for viewers when there is nothing to read. -->
               {#each texts as field (field)}
                 <header class="a5e-notes__subheading">
                   <h3>{getTextName(field)}</h3>

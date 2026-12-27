@@ -1,6 +1,6 @@
 <!--
   @component
-  The slots of one spell level: pips to click, or what is left and the maximum in edit mode.
+  Shows one spell level's slots as pips, or what is left and the maximum in edit mode.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -8,21 +8,21 @@
 
   type Props = {
     level: number;
-    /** The level's name. */
+    /** Names the level. */
     name: string;
     editing: boolean;
   };
-
-  let { level, name, editing }: Props = $props();
 
   function setCurrent(value: number) {
     actor.update({ [`system.spellResources.slots.${level}.current`]: Math.max(0, value) });
   }
 
-  // A typed maximum overrides what the Classes give, and 0 goes back to theirs.
+  // Overrides what the Classes give with a typed maximum, where 0 goes back to theirs.
   function setMaximum(value: number) {
     actor.update({ [`system.spellResources.slots.${level}.override`]: Math.max(0, value) });
   }
+
+  let { level, name, editing }: Props = $props();
 
   let actor: any = getContext("actor");
   let sheet: any = getContext("sheet");

@@ -33,7 +33,7 @@ function getSettingSections(): SettingSection[] {
 			settings: [
 				flag('halflingLuck', 'A5E.settings.halflingLuck', 'halflingLuck', false),
 				flag('jackOfAllTrades', 'A5E.settings.jackOfAllTrades', 'jackOfAllTrades', false),
-				// Allows 0, which the old sheet can store
+				// Allows 0, which the old sheet can store.
 				threshold('deathSaveThreshold', 'deathSaveThreshold', 10, 0),
 				threshold('criticalHitThresholdWeapon', 'criticalHitWeapon', 20, 1),
 				threshold('criticalHitThresholdSpell', 'criticalHitSpell', 20, 1),
@@ -214,7 +214,7 @@ type Setting = {
 	path: string;
 	label: string;
 	hint: string;
-	/** The value while nothing is stored. */
+	/** Holds the value shown while nothing is stored. */
 	fallback: (actor: any) => SettingValue;
 	/** Stays changed even while it matches the fallback, which can move. */
 	pinned?: boolean;

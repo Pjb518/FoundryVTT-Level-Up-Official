@@ -1,9 +1,8 @@
 <!--
   @component
-  One Active Effect: art that posts it to chat, name and source, time left, uses, its switch and a menu.
-  A click opens it in place.
+  Shows one Active Effect with its source, time left, uses, switch and menu.
 
-  Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
+  Clicking the art posts it to chat, and clicking the row opens it in place. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -31,8 +30,6 @@
     share: (effect: any) => unknown;
     goTo: (item: any) => unknown;
   };
-
-  let { effect, group, share, goTo }: Props = $props();
 
   function getRound(): number | null {
     const id = getFightId(actor);
@@ -97,7 +94,7 @@
 
     const row = event.currentTarget as HTMLElement;
     const opener = row.querySelector<HTMLElement>("[data-row-toggle]") ?? row;
-    // The keyboard's menu key gives no position.
+    // Places the menu by the row for the keyboard's menu key, which gives no position.
     const rect = (event.target as HTMLElement).getBoundingClientRect();
     const byKey = !event.clientX && !event.clientY;
 
@@ -121,6 +118,8 @@
     const data = { ...effect.toDragData(), parentId: effect.parent?.id };
     event.dataTransfer?.setData("text/plain", JSON.stringify(data));
   }
+
+  let { effect, group, share, goTo }: Props = $props();
 
   const actor: any = getContext("actor");
   const sheet: any = getContext("sheet");
@@ -222,7 +221,7 @@
 
     <span class="a5e-effect-row__state">
       {#if !canChange}
-        <!-- Viewers get no switch -->
+        <!-- Leaves viewers without a switch. -->
       {:else if row.stance}
         <button
           type="button"

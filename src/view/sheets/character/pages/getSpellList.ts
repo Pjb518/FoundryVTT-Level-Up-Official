@@ -1,5 +1,6 @@
-/*
- * The rules of the spell list: a spell's state, its book, the level groups and the prepared count.
+/**
+ * Holds the rules of the spell list: state, book, level groups and prepared count.
+ *
  * Imports only types, so these can run outside Foundry.
  */
 
@@ -25,7 +26,7 @@ const PREPARED = { unprepared: 0, prepared: 1, always: 2 };
 
 const SPELL_STATES: SpellState[] = ['unprepared', 'prepared', 'always', 'innate'];
 
-/** Innate counts only while the spell is always prepared, since the old sheet can change that. */
+/** Counts innate only while always prepared, since the old sheet can change that. */
 function getSpellState(spell: any): SpellState {
 	const { prepared, innate } = spell.system;
 
@@ -101,7 +102,7 @@ function getPreparedTally(
 
 	return {
 		count: counted.length,
-		// One unlimited pool leaves the total without a limit.
+		// Leaves the total without a limit when one pool is unlimited.
 		max: shares && !actorMax ? 0 : ownTotal + sharedMax,
 		over:
 			own.some((book) => isOver(countIn(book.id), book.maxPrepared)) ||
@@ -147,7 +148,7 @@ function getSpellTags(spell: any, { castable }: { castable: boolean }): string[]
 /** Gets the sorting a spell list adds to the usual ones. */
 function getSpellComparisons(getSchoolName: (id: string) => string) {
 	return {
-		/** By primary school, then name, with those without a school last. */
+		/** Sorts by primary school, then name, with spells without a school last. */
 		school(a: any, b: any): number {
 			const [first, second] = [a, b].map((spell) => getSchoolName(spell.system.schools.primary));
 			if (!first || !second) return Number(!first) - Number(!second);
@@ -198,7 +199,7 @@ function getQuickestTime(spell: any): { rank: number; cost: number } {
 	});
 	times.sort((a, b) => a.rank - b.rank || a.cost - b.cost);
 
-	// A spell without Actions goes after all that have one.
+	// Sorts a spell without Actions after all that have one.
 	return times[0] ?? { rank: CASTING_TIMES.length + 1, cost: 0 };
 }
 
@@ -223,7 +224,7 @@ interface SpellGroup {
 	spells: any[];
 }
 
-/** What a row shows of whether it can be used. */
+/** Holds what a row shows of whether it can be used. */
 interface RowState {
 	short: boolean;
 	spent: boolean;
@@ -234,14 +235,14 @@ interface SpellFilterGroup extends FilterGroup {
 	/** Says how many spells answer to each filter. */
 	counted?: boolean;
 	options: (FilterGroup['options'][number] & {
-		/** A tag that must be on offer in place of the filter's own. */
+		/** Names a tag that must be on offer in place of the filter's own. */
 		needs?: string;
 	})[];
 }
 
 interface BookMaximum {
 	id: string;
-	/** 0 to use the actor's. */
+	/** Uses 0 for the actor's own. */
 	maxPrepared: number;
 }
 

@@ -1,6 +1,6 @@
 <!--
   @component
-  An actor's name in the frame, as a field in edit mode.
+  Shows an actor's name in the frame, as a field in edit mode.
 -->
 <script lang="ts">
   type Props = {
@@ -11,7 +11,7 @@
   function updateName(input: HTMLInputElement) {
     const value = input.value.trim();
 
-    // Foundry rejects an empty name.
+    // Skips an empty name, which Foundry rejects.
     if (!value) input.value = actor.name;
     else actor.update({ name: value });
   }

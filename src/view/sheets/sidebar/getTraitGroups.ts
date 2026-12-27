@@ -136,7 +136,7 @@ function getTraitGroups(actor: any): TraitGroup[] {
 			.filter((key) => key !== 'traits')
 			.flatMap((key) => {
 				const data = { [key]: distances[key] };
-				// Only movement has this, and the senses helper would choke on an empty one.
+				// Skips an empty entry, which would choke the senses helper and only movement has.
 				if (distances.traits) data.traits = distances.traits;
 				const [label] = prepare({ system: { attributes: { [type]: data } } });
 
@@ -155,7 +155,7 @@ function getTraitGroups(actor: any): TraitGroup[] {
 				});
 				if (!label) return [];
 
-				// Effects add entries under new ids, so only an unstored entry can be theirs.
+				// Treats only unstored entries as an Effect's, as Effects add them under new ids.
 				const isStored = id in (source.traits.conditionResistances ?? {});
 
 				return pill(label, [id], {
@@ -414,7 +414,7 @@ function isTraitGrant(grant: any, type: string, key: string): boolean {
 	const { grantType, traitType, selected, upgraded } = grant.applied;
 	if (grantType !== 'trait') return false;
 
-	// A damage resistance can be upgraded into an immunity instead.
+	// Handles a damage resistance upgraded into an immunity instead.
 	if (traitType === 'damageResistances' && upgraded?.includes(key)) {
 		return type === 'damageImmunities';
 	}
@@ -448,7 +448,7 @@ function compareLabels(a: TraitPill, b: TraitPill): number {
 type TraitSource = {
 	kind: 'grant' | 'effect' | 'hand';
 	name: string;
-	/** The class level that granted it. */
+	/** Holds the class level that granted it. */
 	level?: number;
 };
 

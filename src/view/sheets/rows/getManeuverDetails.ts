@@ -9,7 +9,7 @@ function getExertionSpends(item: any, actionId: string | null): number[] {
 			.map((c) => (c.quantity ?? 0) as number),
 	);
 
-	// A grant can lower a cost to nothing, which is worth showing. A plain 0 is not.
+	// Keeps a cost a grant lowered to nothing, which a plain 0 is not.
 	const lowered = item.system.originalExertionCost > item.system.exertionCost;
 
 	return [...new Set(amounts)].filter((a) => a > 0 || lowered).sort((a, b) => a - b);

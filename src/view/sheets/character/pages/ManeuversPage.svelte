@@ -1,6 +1,6 @@
 <!--
   @component
-  A creature's Maneuvers by degree, under the list toolbar and the action cost or stance switch.
+  Lists a creature's Maneuvers by degree, under the toolbar and the cost or stance switch.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -210,7 +210,7 @@
     min-height: 0;
   }
 
-  /* The five choices take a line of their own when the sheet is narrow. */
+  /* Gives the five choices a line of their own when the sheet is narrow. */
   @container (max-width: 36rem) {
     .a5e-maneuvers > :global(.a5e-list-toolbar) {
       flex-wrap: wrap;

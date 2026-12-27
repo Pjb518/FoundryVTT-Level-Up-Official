@@ -1,8 +1,8 @@
 <!--
   @component
-  One Bonus: art, name, what it applies to and where from, its value and a menu. Rows don't open.
+  Shows one Bonus with what it applies to, where it is from, its value and a menu.
 
-  Needs the `actor` context.
+  Rows don't open. Needs the `actor` context.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -16,7 +16,7 @@
     line: { short: string; full: string };
     functions: RowGroup[];
     draggable: boolean;
-    /** Where the dragged row would land on this one. */
+    /** Says where the dragged row would land on this one. */
     drop?: "before" | "after";
     ondragstart: (event: DragEvent) => void;
     ondragover: (event: DragEvent) => void;
@@ -24,25 +24,13 @@
     ondragend: () => void;
   };
 
-  let {
-    bonus,
-    line,
-    functions,
-    draggable,
-    drop,
-    ondragstart,
-    ondragover,
-    ondrop,
-    ondragend,
-  }: Props = $props();
-
   function openMenu(event: MouseEvent) {
     if (!functions.length) return;
     event.preventDefault();
 
     const row = event.currentTarget as HTMLElement;
     const opener = row.querySelector<HTMLElement>("button") ?? row;
-    // The keyboard's menu key gives no position.
+    // Places the menu by the row for the keyboard's menu key, which gives no position.
     const rect = (event.target as HTMLElement).getBoundingClientRect();
     const byKey = !event.clientX && !event.clientY;
 
@@ -59,6 +47,18 @@
 
     menu = menu ? null : { x: rect.right, y: rect.bottom + 2, opener };
   }
+
+  let {
+    bonus,
+    line,
+    functions,
+    draggable,
+    drop,
+    ondragstart,
+    ondragover,
+    ondrop,
+    ondragend,
+  }: Props = $props();
 
   const actor: any = getContext("actor");
 

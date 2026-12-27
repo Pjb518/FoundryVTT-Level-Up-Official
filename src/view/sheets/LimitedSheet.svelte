@@ -10,7 +10,7 @@
     ? (game.settings.get("a5e", "showDescriptionOnLimitedPerms") ?? false)
     : false;
 
-  // Limited viewers must not see secret blocks.
+  // Hides secret blocks from limited viewers.
   function enrich(text) {
     return foundry.applications.ux.TextEditor.enrichHTML(text, {
       secrets: false,

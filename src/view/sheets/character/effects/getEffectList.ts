@@ -6,7 +6,7 @@ import { isLooseCondition } from '#utils/view/conditionStates.ts';
 
 import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
 
-/** The groups in their order on the page. */
+/** Lists the groups in their order on the page. */
 const EFFECT_GROUPS = ['onUse', 'passive', 'plain', 'condition', 'inactive'] as const;
 
 const SOURCE_TYPES = ['object', 'feature', 'spell', 'maneuver'];
@@ -89,7 +89,7 @@ function getSourceItem(effect: any): any {
 	const uuid = effect.system.origin?.item ?? effect.origin;
 	if (!uuid?.includes('Item.')) return null;
 
-	// An Action's effect can name its item inside a longer id.
+	// Cuts the item's id out of the longer one an Action's effect can use.
 	return fromUuidSync(uuid.match(/^.*?Item\.[a-zA-Z0-9]+/)[0]);
 }
 

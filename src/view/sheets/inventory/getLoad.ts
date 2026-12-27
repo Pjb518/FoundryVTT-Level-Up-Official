@@ -10,7 +10,7 @@ function getLoad(actor: any): Load {
 	const supply = system.supply ?? 0;
 	const freeLimit = system.abilities[ability]?.value ?? 0;
 
-	// Worn armor isn't bulky
+	// Skips worn armor, which isn't bulky.
 	const bulky = carried.filter((item) => {
 		const { objectType, equippedState } = item.system;
 		const worn = equippedState === CONFIG.A5E.EQUIPPED_STATES.EQUIPPED;

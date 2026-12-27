@@ -528,10 +528,10 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			return;
 		}
 
-		// A sorted list isn't shown in the saved order, so a drop there can't reorder.
+		// Blocks reordering by drop, as a sorted list isn't shown in the saved order.
 		if (dropTarget.closest('[data-sorted]')) return;
 
-		// Rows of a group reorder among themselves only.
+		// Reorders rows only within their own group.
 		const group = dropTarget.closest('[data-sort-group]');
 		if (group && !group.querySelector(`[data-item-id="${source.id}"]`)) return;
 
@@ -675,7 +675,7 @@ interface SheetDropContext {
 	spellBookId?: string;
 	/** A container to place the item into. */
 	containerId?: string;
-	/** Drop landed on the new Character sheet's Core page. Favorite it. */
+	/** Favorites what was dropped on the new Character sheet's Core page. */
 	favorite?: boolean;
 }
 

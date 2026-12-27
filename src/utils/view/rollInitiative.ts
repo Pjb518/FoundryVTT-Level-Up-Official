@@ -11,4 +11,7 @@ function rollInitiative(actor: any) {
 	actor.rollInitiative({ createCombatants: true, initiativeOptions: { rollOptions } });
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { rollInitiative };

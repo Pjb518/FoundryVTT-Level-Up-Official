@@ -88,4 +88,7 @@ function getInventorySorts({ showWeight }: { showWeight: boolean }): SortOrder[]
 	return sorts;
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { getInventoryFilters, getInventorySorts, getInventoryTags };

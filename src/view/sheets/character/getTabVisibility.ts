@@ -34,4 +34,7 @@ function getTabVisibility(actor: any) {
 	};
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { getTabVisibility };

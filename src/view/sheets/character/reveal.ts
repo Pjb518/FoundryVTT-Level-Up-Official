@@ -39,7 +39,7 @@ async function revealPage(sheet: any, actor: any, page: string) {
 }
 
 async function revealCore(sheet: any, actor: any, selector: string) {
-	// The turn board keeps its skills in a folded list, which shares its place with "Other".
+	// Unfolds the turn board's skills, which share their place with "Other".
 	if (selector.startsWith('[data-skill') && getSheetView(actor.uuid) === 'combat') {
 		await setRowOpen(getFoldKey(actor.uuid, 'core', 'combatOther'), false);
 		await setRowOpen(getFoldKey(actor.uuid, 'core', 'combatSkills'), true);
@@ -137,7 +137,7 @@ async function revealSetting(
 		await tick();
 	}
 
-	// The row takes the focus itself, so a key pressed next changes nothing.
+	// Focuses the row itself, so a key pressed next changes nothing.
 	mark(sheet.element.querySelector(`[data-setting="${path}"]`));
 }
 
@@ -191,7 +191,7 @@ async function unfoldItem(actor: any, item: any, page: string) {
 		const bookIds = books.map((book) => book.id);
 		const book = getBookOfSpell(item, bookIds);
 
-		// "All" already lists the spell, any other book has to be swapped for the spell's own.
+		// Swaps to the spell's own book, unless "All" already lists it.
 		if (getOpenSpellBook(actor, books) !== 'all') {
 			const settings = actorSheetTempSettings[actor.uuid];
 			if (book) settings.currentSpellBook = book;

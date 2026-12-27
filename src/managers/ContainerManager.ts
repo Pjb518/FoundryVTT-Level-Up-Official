@@ -100,15 +100,15 @@ class ContainerManager extends Collection<ObjectA5E> {
 		return Object.entries(this.#item.system.items ?? {});
 	}
 
-	/** Gets the weight the contents add to the container's own, none if they are weightless */
+	/** Gets the weight the contents add to the container's own, none if they are weightless. */
 	get weight(): number {
 		const hasWeightlessContents = this.#item.system?.capacity?.weightlessContents ?? false;
 		return hasWeightlessContents ? 0 : this.contentsWeight;
 	}
 
-	/** Gets the weight of everything inside, weightless or not */
+	/** Gets the weight of everything inside, weightless or not. */
 	get contentsWeight(): number {
-		// Direct children only, a container inside already counts what it holds
+		// Counts direct children only, as a container inside already counts what it holds.
 		const contents = this.items;
 
 		const includeCurrency =

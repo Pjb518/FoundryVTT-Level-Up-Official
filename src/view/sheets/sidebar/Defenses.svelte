@@ -1,6 +1,6 @@
 <!--
   @component
-  The numbers others roll against: Maneuver DC, Spell DC and passive Perception.
+  Shows the numbers others roll against: Maneuver DC, Spell DC and passive Perception.
 -->
 <script lang="ts">
   type Props = {

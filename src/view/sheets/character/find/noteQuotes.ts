@@ -178,7 +178,7 @@ interface SearchableText {
 interface Quote extends Excerpt {
 	section: string;
 	field: NoteText;
-	/** Which match of its text this is. */
+	/** Counts which match of its text this is. */
 	index: number;
 	query: string;
 }

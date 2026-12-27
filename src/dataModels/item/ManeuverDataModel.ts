@@ -20,7 +20,7 @@ const schema = {
 		min: 0,
 	}),
 	isStance: new fields.BooleanField({ required: true, initial: false }),
-	/** The cost before a grant lowered it, so both can be shown. */
+	/** Keeps the cost from before a grant lowered it, so both can be shown. */
 	originalExertionCost: new fields.NumberField({
 		required: true,
 		nullable: true,

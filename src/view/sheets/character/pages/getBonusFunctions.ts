@@ -35,7 +35,7 @@ function getBonusFunctions(
 		);
 	}
 
-	// An item or Effect decides whether its Bonus exists.
+	// Leaves out deleting, as an item or Effect decides whether its Bonus exists.
 	if (change && !fromEffect && !item) {
 		add('delete', 'fa-trash', _loc('A5E.buttons.tooltips.delete'), () =>
 			deleteWithConfirmation({ name, type: 'Bonus', delete: () => actor.deleteBonus(id, type) }),
@@ -49,9 +49,9 @@ function getBonusFunctions(
 // Types
 // ----------------------------------------------
 interface Options {
-	/** The user owns the actor and the sheet can be edited. */
+	/** Says whether the user owns the actor and the sheet can be edited. */
 	canChange: boolean;
-	/** The sheet is unlocked. */
+	/** Says whether the sheet is unlocked. */
 	editing: boolean;
 	goTo: (source: any) => unknown;
 }

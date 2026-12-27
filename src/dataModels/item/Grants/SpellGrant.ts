@@ -161,7 +161,7 @@ class SpellGrant extends BaseGrant<SpellGrant.Schema> {
 							delete doc.system.actions[actionId].consumers[spellConsumer[0]];
 						}
 
-						// Add uses consumer, which an at will spell has none of
+						// Adds a uses consumer, which an at will spell has none of.
 						if (this.config.consumerData.type !== 'atWill') {
 							const consumerId = foundry.utils.randomID();
 							foundry.utils.setProperty(doc, `system.actions.${actionId}.consumers.${consumerId}`, {

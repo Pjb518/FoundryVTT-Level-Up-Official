@@ -1,6 +1,6 @@
 <!--
   @component
-  A Character's Active Effects by type under the list toolbar, with the inactive ones at the bottom.
+  Lists a Character's Active Effects by type under the toolbar, with inactive ones last.
 -->
 <script lang="ts">
   import { getContext, type Snippet } from "svelte";
@@ -29,8 +29,6 @@
     switcher?: Snippet;
   };
 
-  let { switcher }: Props = $props();
-
   function getGroups(): EffectGroup[] {
     watchEffects();
     for (const item of actor.reactive.items) item.reactive.system;
@@ -40,7 +38,7 @@
   function getShownGroups() {
     return groups.flatMap((group) => {
       const { items } = narrowList(group.effects, { getChildren: () => [], matcher, compare });
-      // Plain Effects always show for those who can add to them.
+      // Keeps plain Effects shown for those who can add to them.
       const hint = group.id === "plain" && canChange && !matcher.narrowed && !items.length;
 
       return items.length || hint ? [{ id: group.id, effects: items, hint }] : [];
@@ -72,6 +70,8 @@
     ChatMessage.applyMode(chatData, game.settings.get("core", "messageMode") as any);
     await ChatMessage.create(chatData);
   }
+
+  let { switcher }: Props = $props();
 
   const actor: any = getContext("actor");
   const sheet: any = getContext("sheet");

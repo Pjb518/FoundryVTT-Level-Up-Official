@@ -38,7 +38,7 @@ function getRowFunctions(
 		? getActionFunctions(item, actionId, editing)
 		: getItemFunctions(item, { editing, onSplit });
 
-	// A locked compendium refuses every change, so only what changes nothing is left.
+	// Keeps only what changes nothing, as a locked compendium refuses every change.
 	const offered = canModify(item.actor)
 		? groups
 		: groups.map((group) => ({
@@ -185,7 +185,7 @@ function getSpellFunctions(item: any): RowGroup[] {
 		},
 	];
 
-	// A cantrip costs nothing anyway.
+	// Skips At will for a cantrip, which costs nothing anyway.
 	if (!isCantrip) {
 		const { atWill } = item.system;
 
@@ -400,19 +400,19 @@ interface RowCommand {
 	id: string;
 	icon: string;
 	label: string;
-	/** A shorter label for the button in an opened row. */
+	/** Holds a shorter label for the button in an opened row. */
 	brief?: string;
 	/** Marks one choice of a labelled group. */
 	checked?: boolean;
-	/** Also done by clicking the art, so it gets no button. */
+	/** Marks what clicking the art does too, so it gets no button. */
 	isUse?: boolean;
 	run: () => unknown;
 }
 
 interface RowGroup {
-	/** Set when the commands are choices of one thing. */
+	/** Names the thing the commands are choices of. */
 	label?: string;
-	/** Too many choices for buttons, so an opened row gets a list to pick from. */
+	/** Lists the choices to pick from in an opened row, when too many for buttons. */
 	asList?: boolean;
 	commands: RowCommand[];
 }

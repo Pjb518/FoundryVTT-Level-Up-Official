@@ -1,9 +1,9 @@
 /** Works out what an interaction's row says about it: what to roll, how long it takes and where it leads. */
 
-/** The keys of a journey activity's results, worst first. */
+/** Lists the keys of a journey activity's results, worst first. */
 const JOURNEY_RESULTS = ['criticalFailure', 'failure', 'success', 'criticalSuccess'];
 
-/** The compendium actions that stand for a page of the sheet, by id and by name. */
+/** Maps the compendium actions that stand for a page of the sheet, by id and by name. */
 const PAGE_ACTIONS = [
 	{ id: 'LTqX56OBfR8yXOOQ', name: 'Attack', tab: 'inventory' },
 	{ id: 'Q5C1re55J27oUyMF', name: 'Cast a Spell', tab: 'spells' },

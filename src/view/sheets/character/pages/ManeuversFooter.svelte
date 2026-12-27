@@ -1,6 +1,6 @@
 <!--
   @component
-  The Exertion pool with its Regain button, and the Maneuver DC. Without a pool only the DC shows.
+  Shows the Exertion pool with Regain and the Maneuver DC, or only the DC without a pool.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -19,7 +19,7 @@
 
   let attributes = $derived(actor.reactive.system.attributes);
   let exertion = $derived(attributes.exertion);
-  // Without a Class to calculate it, the maximum is typed.
+  // Types the maximum without a Class to calculate it.
   let typesMax = $derived(canChange && !actor.reactive.automationAvailable);
   let hasPool = $derived(
     !!(exertion.max || exertion.current) || (typesMax && !sheetIsLocked()),

@@ -1,7 +1,7 @@
 import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
 import { getCheckText } from '../../rows/getInteractionDetails.ts';
 
-/** The groups of the page, in order. */
+/** Lists the groups of the page in order. */
 const INTERACTION_TYPES = ['basicAction', 'journey', 'downtime', 'other'] as const;
 
 /** Groups the actor's interactions by type, keeping the rules without an Action apart. */
@@ -59,7 +59,7 @@ function getInteractionTags(item: any): string[] {
 	const costs = actions.map((action) => `cost:${action.activation?.type || 'none'}`);
 
 	const rolls = actions.flatMap((action) => {
-		// Craft and Engineering take any ability, so they answer to "Tools" alone.
+		// Tags Craft and Engineering as "Tools" alone, as they take any ability.
 		if (getCheckText([action]) === _loc('A5E.interactionsPage.toolCheck')) return ['roll:tool'];
 
 		return Object.values<any>(action.rolls ?? {}).flatMap((roll) => {

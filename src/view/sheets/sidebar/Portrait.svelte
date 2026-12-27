@@ -1,6 +1,6 @@
 <!--
   @component
-  An actor's picture with only the name on it, if anything.
+  Shows an actor's picture with only the name on it, if anything.
 -->
 <script lang="ts">
   import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
@@ -76,8 +76,8 @@
       height: 5.5rem;
       background: linear-gradient(
         transparent,
-        oklch(from var(--a5e-color-frame-badge) l c h / 0.75) 45%,
-        oklch(from var(--a5e-color-frame-badge) l c h / 0.94)
+        var(--a5e-color-frame-badge-fade) 45%,
+        var(--a5e-color-frame-badge-shade)
       );
       pointer-events: none;
     }
@@ -137,7 +137,7 @@
     z-index: 1;
   }
 
-  /* Without the name there is nothing to fade the picture for. */
+  /* Drops the fade without the name, as there is nothing to fade the picture for. */
   .a5e-portrait--unnamed::after {
     display: none;
   }

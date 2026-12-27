@@ -64,7 +64,7 @@ function aimDrop(event: DragEvent, actor: any, source: any): DropAim | null {
 	const container = getContainer(actor, item);
 	const isContainer = item.system.objectType === 'container';
 
-	// A container's edges are left for reordering, unless its contents are shown below it.
+	// Leaves a container's edges for reordering, unless its contents are shown below it.
 	const hasContentsShown = !!row.querySelector('[data-contents]');
 	if (isContainer && (!source || (at > 0.25 && (at < 0.75 || hasContentsShown)))) {
 		return source?.system.containerId === item.uuid
@@ -156,11 +156,11 @@ interface ContainerOrder {
 
 interface DropAim {
 	kind: 'into' | 'out' | 'before' | 'after';
-	/** The element that shows where the Object would land. */
+	/** Holds the element that shows where the Object would land. */
 	element: HTMLElement;
-	/** The container it lands in, when not taken out. */
+	/** Holds the container it lands in, when not taken out. */
 	container?: any;
-	/** The Object it lands beside. */
+	/** Holds the Object it lands beside. */
 	target?: any;
 }
 

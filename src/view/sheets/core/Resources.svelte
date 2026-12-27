@@ -57,7 +57,7 @@
   let hideGeneric = $derived(
     actor.reactive.flags?.a5e?.hideGenericResources ?? actor.type === "npc",
   );
-  // Viewers have nothing to add, so an empty list is left out for them.
+  // Leaves an empty list out for viewers, who have nothing to add.
   let isShown = $derived(rows.length || (actor.isOwner && !hideGeneric));
   let canChange = $derived(canModify(actor) && isLocked);
   let foldKey = $derived(getFoldKey(actor.uuid, "core", "resources"));

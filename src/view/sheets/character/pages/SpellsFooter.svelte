@@ -1,6 +1,6 @@
 <!--
   @component
-  The prepared count, the pools the open book casts with, and the spell attack and DC.
+  Shows the prepared count, the open book's pools, and the spell attack and DC.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -13,11 +13,11 @@
   interface Pool {
     key: string;
     label: string;
-    /** Null for a resource that only has a maximum. */
+    /** Holds null for a resource that only has a maximum. */
     current: number | null;
     max: number;
     currentPath: string;
-    /** Empty where the maximum isn't typed. */
+    /** Stays empty where the maximum isn't typed. */
     maxPath: string;
     regain?: () => unknown;
     regainHint?: string;
@@ -58,7 +58,7 @@
         current,
         max,
         currentPath: "system.attributes.exertion.current",
-        // With a Class to calculate it, the maximum isn't typed.
+        // Skips typing the maximum with a Class to calculate it.
         maxPath: actor.reactive.automationAvailable ? "" : "system.attributes.exertion.max",
         regain: () => actor.recoverExertionUsingHitDice(),
         regainHint: _loc("A5E.exertion.rechargeFromHitDice"),
@@ -81,7 +81,7 @@
     actor.update({ [path]: Math.max(0, Math.trunc(value)) });
   }
 
-  // A book with a maximum of its own keeps it, and the rest share the actor's.
+  // Keeps a book's own maximum, while the rest share the actor's.
   function setMaxPrepared(value: number) {
     const [book] = openBooks;
 

@@ -108,7 +108,7 @@ interface SortOrder {
 	id: string;
 	label: string;
 	icon: string;
-	/** Left out for the saved order. */
+	/** Leaves this out for the saved order. */
 	compare?: (a: any, b: any) => number;
 }
 
@@ -121,7 +121,7 @@ interface MatcherOptions {
 }
 
 interface Matcher {
-	/** A search or filter is at work. */
+	/** Says whether a search or filter is at work. */
 	narrowed: boolean;
 	hits: (item: any) => boolean;
 	hides: (item: any) => boolean;

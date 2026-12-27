@@ -1,13 +1,13 @@
 <!--
   @component
-  The menu of a row or a toolbar button, opened at a point of the window and kept inside its sheet.
+  Shows the menu of a row or toolbar button at a point of the window, inside its sheet.
 -->
 <script lang="ts">
   import type { RowCommand, RowGroup } from "./getRowFunctions.ts";
 
   type Props = {
     groups: RowGroup[];
-    /** The row's name. */
+    /** Names the row. */
     name?: string;
     /** Names a menu that is not a row's. */
     label?: string;
@@ -16,8 +16,6 @@
     opener: HTMLElement;
     onClose: () => void;
   };
-
-  let { groups, name, label, x, y, opener, onClose }: Props = $props();
 
   function getItems(): HTMLButtonElement[] {
     return [...(menu?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
@@ -61,7 +59,7 @@
   function onOutside(event: Event) {
     const target = event.target as Node;
     if (menu?.contains(target)) return;
-    // The menu button closes the menu itself.
+    // Leaves the menu button to close the menu itself.
     if (event.type === "pointerdown" && opener.contains(target)) return;
 
     close(false);
@@ -81,6 +79,8 @@
 
     node.querySelector("button")?.focus({ preventScroll: true });
   }
+
+  let { groups, name, label, x, y, opener, onClose }: Props = $props();
 
   let menu: HTMLDivElement | undefined = $state();
 </script>

@@ -1,6 +1,6 @@
 <!--
   @component
-  The facts under the picture: classes or level, proficiency and XP.
+  Shows the facts under the picture: classes or level, proficiency and XP.
 -->
 <script lang="ts">
   import { formatModifier } from "#utils/formatModifier.ts";

@@ -1,4 +1,4 @@
-/** The interactions every Character starts with, and adding back the ones that are missing. */
+/** Lists the interactions every Character starts with, and adds back the missing ones. */
 
 const STANDARD_IDS = [
 	'LTqX56OBfR8yXOOQ',
@@ -50,7 +50,7 @@ const STANDARD_IDS = [
 	'rrMBjCBjIapcg0Zp',
 ];
 
-/** Network uses favor points, so it only comes with them. */
+/** Adds Network only with favor points, which it uses. */
 const FAVOR_POINT_ID = '8ysPqygBCvjoMZlQ';
 
 function getStandardUuids(showFavorPoints: boolean): string[] {

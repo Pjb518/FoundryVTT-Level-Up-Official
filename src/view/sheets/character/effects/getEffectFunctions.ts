@@ -108,9 +108,9 @@ function command(id: string, icon: string, label: string, run: () => unknown): R
 // Types
 // ----------------------------------------------
 interface Options {
-	/** The user owns the actor and the sheet can be edited. */
+	/** Says whether the user owns the actor and the sheet can be edited. */
 	canChange: boolean;
-	/** The sheet is unlocked. */
+	/** Says whether the sheet is unlocked. */
 	editing: boolean;
 	share: (effect: any) => unknown;
 	goTo: (item: any) => unknown;

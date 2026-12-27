@@ -1,6 +1,6 @@
 <!--
   @component
-  The hacking countdown, changed only by hand. Viewers read it.
+  Shows the hacking countdown, changed only by hand and read only for viewers.
 -->
 <script lang="ts">
   import { getContext } from "svelte";

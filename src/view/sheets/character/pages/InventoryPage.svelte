@@ -69,7 +69,7 @@
 
   /** Saves the sorting inside each group and container. */
   async function keepOrder() {
-    // A container with an order of its own keeps it.
+    // Keeps the own order of a container that has one.
     const containers = objects.filter(
       (item: any) => item.system.objectType === "container" && !getContainerCompare(item),
     );
@@ -85,7 +85,7 @@
 
   function onDragStart(event: DragEvent) {
     const row = (event.target as HTMLElement).closest<HTMLElement>("[data-item-id]");
-    // An Action's row is not the Object itself.
+    // Skips Action rows, which are not the Object itself.
     dragged = row?.dataset.actionId ? null : (row?.dataset.itemId ?? null);
   }
 
@@ -256,7 +256,7 @@
     }
   }
 
-  /* The drop line, set while something is dragged over the list. */
+  /* Draws the drop line, set while something is dragged over the list. */
   .a5e-inventory__list :global([data-drop]) {
     position: relative;
   }

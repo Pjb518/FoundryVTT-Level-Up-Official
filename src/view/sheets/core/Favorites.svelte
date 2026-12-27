@@ -29,7 +29,7 @@
 {#snippet columns(item: any, actionId: string | null)}
   {@const rolls = getFavoriteRolls(actor.reactive, item.reactive, actionId)}
 
-  <!-- Empty cells stay, so the row's text stops before the columns. -->
+  <!-- Keeps empty cells, so the row's text stops before the columns. -->
   <span class="a5e-favorites__roll">{rolls.roll}</span>
   <span class="a5e-favorites__formula" data-tooltip={rolls.damage || undefined}>
     {rolls.formula}

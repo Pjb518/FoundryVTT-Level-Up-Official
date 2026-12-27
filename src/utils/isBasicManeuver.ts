@@ -3,7 +3,7 @@ function isBasicManeuver(item: any): boolean {
 	const source: string = item._stats?.compendiumSource ?? item.flags?.core?.sourceId ?? '';
 	if (BASIC_IDS.includes(source.split('.').at(-1) ?? '')) return true;
 
-	// Older imports kept no source.
+	// Falls back to the name, as older imports kept no source.
 	return item.system.degree === 0 && BASIC_NAMES.includes(item.name);
 }
 

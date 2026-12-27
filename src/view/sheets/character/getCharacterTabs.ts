@@ -97,4 +97,7 @@ function getCharacterTabs(actor: any): Tab[] {
 	];
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { getCharacterTabs };

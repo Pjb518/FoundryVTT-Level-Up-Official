@@ -1,6 +1,7 @@
 <!--
   @component
-  The filters of a list, as chips that cycle through "show only", "hide" and off.
+  Shows a list's filters as chips that cycle through "show only", "hide" and off.
+
   It opens under its button and stays inside the sheet.
 -->
 <script lang="ts">
@@ -12,8 +13,6 @@
     opener: HTMLElement;
     onClose: () => void;
   };
-
-  let { groups, choices, opener, onClose }: Props = $props();
 
   function close(returnFocus = true) {
     if (returnFocus) opener.focus({ preventScroll: true });
@@ -77,7 +76,7 @@
   function onOutside(event: Event) {
     const target = event.target as Node;
     if (panel?.contains(target)) return;
-    // The filter button closes the panel itself.
+    // Leaves the filter button to close the panel itself.
     if (event.type === "pointerdown" && opener.contains(target)) return;
 
     close(false);
@@ -102,6 +101,8 @@
 
     node.querySelector("button")?.focus({ preventScroll: true });
   }
+
+  let { groups, choices, opener, onClose }: Props = $props();
 
   let panel: HTMLDivElement | undefined = $state();
   let unfolded: Record<string, boolean> = $state({});

@@ -1,6 +1,7 @@
 <!--
   @component
   Lists an actor's skills, with each one's specialties opening under it.
+
   It takes one column, or more where it is given the width.
 -->
 <script lang="ts">
@@ -266,7 +267,7 @@
     list-style: none;
   }
 
-  /* Alphabetical across rows by default, down the columns with the list direction setting. */
+  /* Orders skills across rows by default, or down the columns with the list direction setting. */
   .a5e-skills__list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
@@ -454,7 +455,7 @@
     }
   }
 
-  /* The sheet is too narrow for the passive column, as in the design. */
+  /* Hides the passive column when the sheet is too narrow, as in the design. */
   @container core-page (max-width: 36rem) {
     .a5e-skills--passive {
       --end-width: 0rem;

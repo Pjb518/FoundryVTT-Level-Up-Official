@@ -10,7 +10,7 @@
   type Props = {
     document: any;
     spellBookId: string;
-    /** Only the new Character sheet counts against a book's own maximum. */
+    /** Counts against a book's own maximum on the new Character sheet only. */
     showPreparedMaximum?: boolean;
   };
 

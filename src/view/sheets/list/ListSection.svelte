@@ -1,6 +1,7 @@
 <!--
   @component
-  A group of rows under a heading that folds, remembered per player.
+  Groups rows under a heading that folds, remembered per player.
+
   A folded group shows how many it holds.
 -->
 <script lang="ts">
@@ -14,7 +15,7 @@
     foldKey: string;
     /** Opens the group whatever is remembered, such as while searching. */
     forceOpen?: boolean;
-    /** Column headings on the right. */
+    /** Draws column headings on the right. */
     columns?: Snippet;
     /** Takes the place of the title, beside a fold button of its own. */
     heading?: Snippet;

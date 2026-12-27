@@ -1,6 +1,6 @@
 <!--
   @component
-  A creature's coins and load above its Objects, warning about each limit it is over.
+  Shows a creature's coins and load above its Objects, warning about each limit it is over.
 
   Takes the actor, so NPCs can use it too. Attunement and Supply show only where the actor has them.
 -->
@@ -15,18 +15,18 @@
     canChange: boolean;
   };
 
-  let { actor, isLocked, canChange }: Props = $props();
-
   function update(path: string, value: number) {
     actor.update({ [path]: value });
   }
+
+  let { actor, isLocked, canChange }: Props = $props();
 
   const showImplants = game.settings.get("a5e", "showVRCImplants") as boolean;
   const coins = getCoins();
 
   let load = $derived(getLoad(actor.reactive));
   let showWeight = $derived(actor.reactive.flags?.a5e?.trackInventoryWeight ?? true);
-  // The stored number, so an Effect isn't saved back as a manual change.
+  // Reads the stored number, so an Effect isn't saved back as a manual change.
   let storedAttunementMax = $derived(
     actor.reactive._source.system.attributes.attunement?.max ?? 0,
   );

@@ -14,4 +14,7 @@ async function deleteWithConfirmation(document: any) {
 	await document.delete();
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { deleteWithConfirmation };

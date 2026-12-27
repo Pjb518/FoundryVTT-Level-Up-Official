@@ -83,12 +83,12 @@ interface Bonus {
 	data: any;
 	name: string;
 	img: string;
-	/** The item whose Grant gave it. */
+	/** Holds the item whose Grant gave it. */
 	item: any;
-	/** The Active Effect it comes from. */
+	/** Holds the Active Effect it comes from. */
 	effect: any;
 	fromEffect: boolean;
-	/** Its place in "my order". */
+	/** Holds its place in "my order". */
 	sort: number;
 }
 

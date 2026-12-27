@@ -66,7 +66,7 @@
     white-space: nowrap;
 
     & i {
-      /* Font Awesome 7 gives every icon the same wide box. */
+      /* Evens out icons, which Font Awesome 7 gives the same wide box. */
       --fa-width: auto;
       margin: 0;
     }

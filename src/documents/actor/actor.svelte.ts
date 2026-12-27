@@ -198,7 +198,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 						(triggeringDocument: any, _, { diff }) => {
 							if (diff === false) return;
 
-							// Effects on the actor's items sit one level deeper
+							// Looks one level deeper for effects on the actor's items.
 							const parent = triggeringDocument?.parent;
 							if (parent?._id === this.id || parent?.parent?._id === this.id) update();
 						},

@@ -1,6 +1,6 @@
 <!--
   @component
-  The uses of an item or effect, as dots up to five and numbers above, with a die when there is something to roll.
+  Shows uses as dots up to five and numbers above, with a die when there is something to roll.
 -->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";
@@ -12,8 +12,6 @@
   type Props = {
     item: any;
   };
-
-  let { item }: Props = $props();
 
   function getUses() {
     const owner = actor.reactive;
@@ -28,7 +26,7 @@
           document: doc,
           path: "system.uses.value",
           value: uses.value ?? 0,
-          // An effect has uses of its own but no roll data to add.
+          // Skips roll data for an effect, which has uses of its own but none to add.
           max:
             getDeterministicBonus(
               formula,
@@ -50,6 +48,8 @@
     if (input.value.trim() === "" || !Number.isFinite(value)) input.value = String(uses?.value);
     else set(Math.trunc(value));
   }
+
+  let { item }: Props = $props();
 
   let actor: any = getContext("actor");
 

@@ -6,4 +6,7 @@ function getStackWeight(item: any): number {
 	return Math.round(weight * 100) / 100;
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { getStackWeight };

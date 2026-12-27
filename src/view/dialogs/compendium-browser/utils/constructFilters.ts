@@ -297,7 +297,7 @@ const typeMap = {
 	vehicle: vehicleFilterConfig,
 };
 
-// Matches when any of the document's actions has the activation type
+// Matches when any of the document's actions has the activation type.
 function activationFilter(key, value, mode) {
 	return (doc) => {
 		const actions = Object.values<any>(foundry.utils.getProperty(doc, key) ?? {});

@@ -3,10 +3,10 @@ import { getExpertiseDieSize } from '#utils/getExpertiseDieSize.ts';
 import { getSkillModifier } from '#utils/getSkillModifier.ts';
 import { replaceHyphenWithMinusSign } from '#utils/replaceHyphenWithMinusSign.ts';
 
-/*
- * These return new objects on every call.
- * The actor's data objects keep their identity through updates, so a component holding one
- * of them would not redraw.
+/**
+ * Returns new objects on every call.
+ *
+ * The actor's data objects keep their identity through updates, so a component holding one of them would not redraw.
  */
 
 function getAbilityRows(actor: any): AbilityRow[] {
@@ -14,7 +14,7 @@ function getAbilityRows(actor: any): AbilityRow[] {
 		key,
 		name: _loc((CONFIG.A5E.abilities as Record<string, string>)[key]),
 		value: ability.value,
-		// Edit mode shows the score without what Effects add.
+		// Shows the score without what Effects add in edit mode.
 		sourceValue: actor._source.system.abilities[key].value,
 		check: formatModifier(ability.check.deterministicBonus),
 		checkCause: getDisadvantageCause(ability.check),

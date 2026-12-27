@@ -1,6 +1,7 @@
 <!--
   @component
-  The Class, Heritage or other item that heads a group of Features, with what can be done to it.
+  Heads a group of Features with its Class, Heritage or other item and what can be done to it.
+
   A Class shows its Archetype, whose functions are in the same menu.
 -->
 <script lang="ts">
@@ -11,13 +12,11 @@
 
   type Props = {
     item: any;
-    /** The type's name, shown after items whose name doesn't say what they are. */
+    /** Names the type, shown after items whose name doesn't say what they are. */
     typeLabel?: string;
     /** Adds a Feature to this group. Left out unless the sheet is unlocked. */
     onAdd?: () => unknown;
   };
-
-  let { item, typeLabel, onAdd }: Props = $props();
 
   function getArchetype() {
     const items = [...actor.reactive.items];
@@ -95,6 +94,8 @@
 
     menu = menu ? null : { x: rect.right, y: rect.bottom + 2, opener };
   }
+
+  let { item, typeLabel, onAdd }: Props = $props();
 
   let actor: any = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");

@@ -75,13 +75,13 @@ interface Excerpt {
 
 interface RowState {
 	actionCount: number;
-	/** Its uses are gone. */
+	/** Says whether its uses are gone. */
 	spent: boolean;
-	/** A spell with too little left to pay for it. */
+	/** Marks a spell with too little left to pay for it. */
 	short: boolean;
-	/** A Maneuver with too little Exertion left. */
+	/** Marks a Maneuver with too little Exertion left. */
 	low?: boolean;
-	/** The quantity or ammunition it takes is gone. */
+	/** Says whether the quantity or ammunition it takes is gone. */
 	outOfStock: boolean;
 }
 

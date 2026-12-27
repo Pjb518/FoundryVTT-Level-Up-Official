@@ -1,6 +1,6 @@
 <!--
   @component
-  The combat view's header: the sidebar's vitals across the top, with traits behind a button.
+  Shows the sidebar's vitals across the top in the combat view, with traits behind a button.
 -->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";

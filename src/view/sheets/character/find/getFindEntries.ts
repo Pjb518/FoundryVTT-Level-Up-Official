@@ -187,7 +187,7 @@ function getItemEntries({ actor, sheet, isLocked }: FindContext): FindEntry[] {
 }
 
 function getBonusEntries({ actor, sheet }: FindContext): FindEntry[] {
-	// Without its page, a Bonus has nowhere to be shown.
+	// Skips Bonuses without their page, as they have nowhere to be shown.
 	if (!getTabVisibility(actor).bonuses) return [];
 
 	return getBonusGroups(actor)
@@ -294,7 +294,7 @@ interface FindContext {
 	actor: any;
 	sheet: any;
 	isLocked: boolean;
-	/** The round of the actor's fight, or null outside one. */
+	/** Holds the round of the actor's fight, or null outside one. */
 	round: number | null;
 }
 

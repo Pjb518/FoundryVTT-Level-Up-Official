@@ -39,7 +39,7 @@ function getRowData(
 
 	const isContainer = !actionId && isObject && system.objectType === 'container';
 	const holds = isContainer && !concealed ? getCapacity(item) : null;
-	// A single Action folds into its item's row.
+	// Folds a single Action into its item's row.
 	const listsActions = !actionId && actions.length > 1;
 	const merged = !actionId && !listsActions ? (single?.[0] ?? null) : null;
 
@@ -94,7 +94,7 @@ function getRowData(
 		cost: getCost(item, listsActions ? null : action),
 		costLeft: spellCost?.left ?? '',
 		short: !!spellCost?.short,
-		// An item listing its Actions may not be flagged itself, but still needs the mark to light.
+		// Lights the mark for an item listing its Actions, even if it isn't flagged itself.
 		concentration:
 			concentrating || !!(action?.requiresConcentration || (!actionId && system.concentration)),
 		concentrating,
@@ -159,7 +159,7 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 	}
 
 	if (action && item.type === 'spell') {
-		// Range, then save or attack, then what it does.
+		// Lists range, then save or attack, then what it does.
 		facts.push(getRangeLabels(action), getSaveFact(action) || getAttackFact(action));
 		facts.push(omitDamage ? '' : getDamageLabel(action) || getHealingFact(action));
 		return facts.filter(Boolean);
@@ -303,32 +303,32 @@ interface RowData {
 	img: string;
 	rarity: string;
 	facts: string[];
-	/** The level a Feature came at, where known. */
+	/** Holds the level a Feature came at, where known. */
 	level: number | null;
-	/** Where a Feature or Maneuver came from and what it requires. */
+	/** Holds where a Feature or Maneuver came from and what it requires. */
 	origin: string[];
-	/** Whether this is a stance, and the one the actor is in. */
+	/** Says whether this is a stance, and the one the actor is in. */
 	stance: '' | 'idle' | 'active';
 	/** Costs more than is left, which only dims the row. */
 	low: boolean;
 	bloodied: '' | 'waiting' | 'active';
 	cost: { letter: string; tooltip: string } | null;
-	/** What a spell's cost leaves to pay it with. */
+	/** Says what a spell's cost leaves to pay it with. */
 	costLeft: string;
-	/** A spell with too little left to pay for it, which dims its art and cost. */
+	/** Marks a spell with too little left to pay for it, which dims its art and cost. */
 	short: boolean;
 	concentration: boolean;
-	/** Whether the actor concentrates on this now. */
+	/** Says whether the actor concentrates on this now. */
 	concentrating: boolean;
-	/** The Actions listed under the row. */
+	/** Lists the Actions under the row. */
 	actionIds: string[];
 	spent: boolean;
 	ammo: ReturnType<typeof getAmmunition>;
 	isContainer: boolean;
-	/** A container with nothing in it. */
+	/** Marks a container with nothing in it. */
 	isEmpty: boolean;
 	capacity: string;
-	/** A container holding more than it has room for. */
+	/** Marks a container holding more than it has room for. */
 	overfull: boolean;
 	quantity: number | null;
 	equipped: boolean;
@@ -339,7 +339,7 @@ interface RowData {
 	hidden: boolean;
 	hasActions: boolean;
 	concealed: boolean;
-	/** Empty for anything but a spell's own row. */
+	/** Stays empty for anything but a spell's own row. */
 	spell: SpellState | '';
 	ritual: boolean;
 }

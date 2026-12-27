@@ -1,6 +1,6 @@
 <!--
   @component
-  The regular view's sidebar: who the actor is and how they are doing.
+  Shows who the actor is and how they are doing, in the regular view.
 -->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";

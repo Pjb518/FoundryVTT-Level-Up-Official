@@ -1,6 +1,6 @@
 <!--
   @component
-  The three badges: AC as a shield, initiative as a d20 and inspiration as a round seal.
+  Shows the three badges: AC as a shield, initiative as a d20 and inspiration as a seal.
 -->
 <script lang="ts">
   import { formatModifier } from "#utils/formatModifier.ts";
@@ -92,7 +92,7 @@
   {/if}
 
   {#if actor.type === "character"}
-    <!-- Stored as yes or no until the data becomes a number. -->
+    <!-- Reads the yes or no that is stored until the data becomes a number. -->
     <InspirationBadge
       value={Number(actor.reactive.system.attributes.inspiration)}
       max={1}

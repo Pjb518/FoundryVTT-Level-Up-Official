@@ -66,7 +66,7 @@ function resolveFormula(formula: string, rollData: Record<string, unknown>): str
 interface FavoriteRolls {
 	roll: string;
 	formula: string;
-	/** The damage with its types, for the tooltip. */
+	/** Holds the damage with its types, for the tooltip. */
 	damage: string;
 }
 

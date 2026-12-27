@@ -1,6 +1,6 @@
 <!--
   @component
-  A Character's save DC Bonuses, then every other Bonus grouped by type.
+  Lists a Character's save DC Bonuses, then every other Bonus grouped by type.
 
   Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
@@ -111,7 +111,7 @@
     const id = await actor.addBonus(type);
     if (!id) return;
 
-    // The new row mustn't be hidden by what was searched or folded.
+    // Unfolds and clears the list, so the new row isn't hidden.
     view.search = "";
     view.choices = {};
     await setRowOpen(getFoldKey(type), true);
@@ -210,7 +210,7 @@
       groups: filterGroups,
       choices: view.choices,
       search: view.search,
-      // Search also looks at what a Bonus applies to.
+      // Searches what a Bonus applies to as well.
       getName: (bonus) => `${bonus.name} ${getReach(bonus.type, bonus.data).full}`,
       getTags,
     }),

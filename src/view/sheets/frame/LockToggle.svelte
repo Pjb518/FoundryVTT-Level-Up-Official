@@ -1,7 +1,8 @@
 <!--
   @component
-  Switches an actor's sheet between play and edit mode. Those who don't own it only see "View only",
-  and a locked compendium leaves nothing to switch.
+  Switches an actor's sheet between play and edit mode.
+
+  Those who don't own it only see "View only", and a locked compendium leaves nothing to switch.
 -->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";

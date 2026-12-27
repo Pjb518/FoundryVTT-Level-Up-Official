@@ -1,6 +1,6 @@
 <!--
   @component
-  A creature's spells by level, one book at a time or all of them, with slots in the headings.
+  Lists a creature's spells by level, one book or all of them, with slots in the headings.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -61,7 +61,7 @@
     if (!cost) return "";
 
     const heading = getHeadingCost(level);
-    // A slot goes without saying, unless the heading shows something else.
+    // Leaves a slot unsaid, unless the heading shows something else.
     if (cost.kind === "slot") {
       return heading && heading.kind !== "slot" ? getCostText(cost) : "";
     }
@@ -164,7 +164,7 @@
   }
 
   async function addSpell(level: string) {
-    // A spell can't be made without a book.
+    // Stops here, as a spell can't be made without a book.
     const spellBook =
       (open === "all" ? actor.spellBooks.default?._id : open) ?? (await actor.spellBooks.add({}));
 
@@ -203,7 +203,7 @@
   let books = $derived(getSpellBooks(actor));
   let bookIds = $derived(books.map((book) => book.id));
   let open = $derived(getOpenSpellBook(actor, books));
-  // Every book, and "All", is searched, filtered and sorted on its own.
+  // Keeps search, filters and sorting apart for every book and "All".
   let view = $derived(getListView(`${actor.uuid}|spells|${open}`));
   let quick = $derived(view.quick ?? "all");
   let usesSlots = $derived(

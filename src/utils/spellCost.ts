@@ -1,5 +1,6 @@
-/*
- * What the sheet shows a spell costs, and whether enough is left. Display only, it never pays.
+/**
+ * Works out what a spell costs on the sheet and whether enough is left, without paying.
+ *
  * Imports only the payment rules, so these can run outside Foundry.
  */
 import { getSpellPayment, type SpellConsumer, type SpellPayment } from './spellPayment.ts';
@@ -42,7 +43,7 @@ function getSpellCost(
 	const amount = kind === 'points' ? payment.points : payment.charges;
 	if (!amount) return null;
 
-	// A psyknight's points are taken from Exertion.
+	// Takes a psyknight's points from Exertion.
 	const pool = kind === 'charges' ? pools.charges : (pools.exertion ?? pools.points);
 
 	return { kind, amount, level: payment.level, left: pool.current, low: pool.current < amount };
@@ -79,11 +80,11 @@ function getKind(
 	if (payment.consume === 'spellPoint') return 'points';
 	if (payment.consume === 'artifactCharge') return 'charges';
 
-	// With every pool spent, the cost is still the book's, so the spell shows as too expensive.
+	// Keeps the book's cost when every pool is spent, so the spell shows as too expensive.
 	const variable = !consumer.mode || consumer.mode === 'variable';
 	if (!variable || !payment.level) return null;
 	if (book.showArtifactCharges) return 'charges';
-	// The activation never picks Exertion by itself.
+	// Leaves out Exertion, which the activation never picks by itself.
 	if (book.showSpellPoints && !pools.exertion) return 'points';
 	return book.showSpellSlots ? 'slot' : null;
 }
@@ -100,7 +101,7 @@ interface SpellPools {
 	charges: Pool;
 	points: Pool;
 	slots: Record<number, Pool>;
-	/** Set for a psyknight. */
+	/** Marks a psyknight. */
 	exertion: Pool | null;
 }
 
@@ -113,7 +114,7 @@ interface BookCostConfig {
 
 interface CostedSpell {
 	level: number;
-	/** The spell consumer the activation selects by itself, or null. */
+	/** Holds the spell consumer the activation selects by itself, or null. */
 	consumer: SpellConsumer | null;
 }
 
@@ -124,10 +125,10 @@ interface UsualCost {
 
 interface SpellCost extends UsualCost {
 	amount: number;
-	/** The level the cost is for, which for slots is the one that would be spent. */
+	/** Holds the level the cost is for, which for slots is the one that would be spent. */
 	level: number;
 	left: number;
-	/** The slots the level has, only for slots. */
+	/** Counts the slots the level has, only for slots. */
 	max?: number;
 	low: boolean;
 }

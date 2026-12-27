@@ -1,9 +1,8 @@
 <!--
   @component
-  Core in the combat view: a column each for Action, Bonus action and Reaction with a spent mark,
-  over a bar that shows the active stance and concentration, and folds out Skills or what fits no column. Its children stand above the columns.
+  Shows Core in the combat view as columns for Action, Bonus action and Reaction.
 
-  Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
+  A bar under them shows the active stance and concentration, and folds out Skills or what fits no column. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
   import { getFoldKey } from "../list/foldKeys.ts";
@@ -26,7 +25,7 @@
     children?: Snippet;
   };
 
-  // The two share the room under the board, so opening one closes the other.
+  // Closes one of the two on opening the other, as they share the room under the board.
   async function toggleFold(key: string, isOpen: boolean, otherKey: string) {
     if (!isOpen) await setRowOpen(otherKey, false);
     await setRowOpen(key, !isOpen);
@@ -299,7 +298,7 @@
       border-bottom-style: dashed;
     }
 
-    /* Dimmed until pointed at, since a spent mark blocks nothing. */
+    /* Dims the mark until pointed at, since a spent mark blocks nothing. */
     & :global(.a5e-item-row__line:not(:hover, :focus-within, .a5e-item-row__line--open)) {
       & :global(img) {
         filter: grayscale(1);
@@ -493,7 +492,7 @@
     display: flex;
     flex-direction: column;
 
-    /* The fold's heading names the list, so its own header is left out. */
+    /* Leaves out the list's own header, as the fold's heading names it. */
     & :global(.a5e-skills__header) {
       display: none;
     }

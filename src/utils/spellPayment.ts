@@ -1,5 +1,6 @@
-/*
- * What casting a spell spends. The activation and the sheet both read this, so they can't differ.
+/**
+ * Decides what casting a spell spends, for both the activation and the sheet.
+ *
  * Imports nothing, so these can run outside Foundry.
  */
 
@@ -7,7 +8,7 @@
 function getSpellPayment(consumer: SpellConsumer, state: PaymentState): SpellPayment {
 	const { itemLevel, disabled, slotLevels, levelCosts } = state;
 	const mode = consumer.mode || 'variable';
-	// Unset values are saved as 0.
+	// Treats 0 as unset, which is how unset values are saved.
 	const baseLevel = consumer.spellLevel || itemLevel || 0;
 	const consume = disabled ? 'noConsume' : getConsume(mode, baseLevel, state);
 
@@ -37,7 +38,7 @@ function getConsume(mode: string, baseLevel: number, state: PaymentState): Spell
 
 	if (state.charges > 0) return 'artifactCharge';
 	if (state.points > 0) return 'spellPoint';
-	// A cantrip would otherwise spend the lowest slot.
+	// Stops a cantrip from spending the lowest slot.
 	if (baseLevel > 0 && state.slotLevels.length) return 'spellSlot';
 	return 'noConsume';
 }
@@ -54,13 +55,13 @@ interface SpellConsumer {
 
 interface PaymentState {
 	itemLevel?: number | null;
-	/** Whether the spell's book has spell costs turned off. */
+	/** Says whether the spell's book has spell costs turned off. */
 	disabled: boolean;
-	/** Artifact charges left. */
+	/** Counts the artifact charges left. */
 	charges: number;
-	/** Spell points left, not counting a psyknight's Exertion. */
+	/** Counts the spell points left, without a psyknight's Exertion. */
 	points: number;
-	/** The levels with a slot left. */
+	/** Lists the levels with a slot left. */
 	slotLevels: number[];
 	levelCosts: Record<number, number>;
 }

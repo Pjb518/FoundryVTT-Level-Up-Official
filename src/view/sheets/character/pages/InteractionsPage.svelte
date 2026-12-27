@@ -1,6 +1,6 @@
 <!--
   @component
-  A Character's interactions by type, with the Downtime values under their heading.
+  Lists a Character's interactions by type, with the Downtime values under their heading.
 -->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";
@@ -46,7 +46,7 @@
       const interactions = narrow(group.interactions);
       const rules = narrow(group.rules);
       const count = interactions.length + rules.length;
-      // Filled in values keep Downtime on the page, and edit mode brings them up while empty.
+      // Keeps Downtime on the page for filled in values, and in edit mode while empty.
       const holdsValues =
         group.type === "downtime" &&
         !matcher.narrowed &&
@@ -363,7 +363,7 @@
 
   }
 
-  /* Once one row has uses, all keep the room, so no text runs under them. */
+  /* Keeps room for uses on all rows once one has them, so no text runs under them. */
   .a5e-interactions:has(:global(.a5e-row-uses)) .a5e-interactions__uses {
     width: 4.5rem;
   }
@@ -411,7 +411,7 @@
     }
   }
 
-  /* Only favorites show their star until the row is pointed at or reached by keyboard. */
+  /* Shows the stars of favorites only, until a row is pointed at or reached by keyboard. */
   .a5e-interactions .a5e-interactions__favorite[aria-pressed="false"] {
     opacity: 0;
   }

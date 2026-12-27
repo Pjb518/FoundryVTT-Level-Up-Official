@@ -749,7 +749,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	async duplicateItem() {
 		const owningActor = this.actor;
 
-		// Copies the data, changing the document itself would rename the original
+		// Copies the data, as changing the document itself would rename the original.
 		const newItem: any = this.toObject();
 		newItem.name = `${newItem.name} (Copy)`;
 
