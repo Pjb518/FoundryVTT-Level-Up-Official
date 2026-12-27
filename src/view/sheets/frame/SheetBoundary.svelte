@@ -22,9 +22,9 @@
   {@render children()}
 
   {#snippet failed(_error, reset)}
-    <svelte:element this={as} class="a5e-boundary" role="alert">
+    <svelte:element this={as} class="a5e-boundary">
       <i class="fa-solid fa-triangle-exclamation" inert></i>
-      <span>{_loc("A5E.boundary.failed", { name })}</span>
+      <span role="alert">{_loc("A5E.boundary.failed", { name })}</span>
       <button type="button" class="a5e-boundary__button" onclick={reset}>
         {_loc("A5E.boundary.retry")}
       </button>
