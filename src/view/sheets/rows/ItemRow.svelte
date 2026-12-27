@@ -35,6 +35,8 @@
     hasStateColumn?: boolean;
     /** Puts a star beside the name of a favorite, for a page that also lists other things. */
     hasFavoriteMark?: boolean;
+    /** Starts the second line, such as a spell's book on a page showing several. */
+    getLeadFact?: (item: any) => string;
   };
 
   let {
@@ -47,6 +49,7 @@
     opensContents,
     hasStateColumn = false,
     hasFavoriteMark = page !== "core",
+    getLeadFact,
   }: Props = $props();
 
   function toggle() {
@@ -123,6 +126,17 @@
     sheet._onDragStart(event);
   }
 
+  /** The parts of a spell that its summary leaves out. */
+  function getSpellExtras(system: any): string[] {
+    const { rare, prerequisite, materialsConsumed } = system;
+
+    return [
+      rare ? _loc("A5E.spells.rare") : "",
+      prerequisite ? _loc("A5E.spellsPage.needs", { value: prerequisite }) : "",
+      materialsConsumed ? _loc("A5E.spellsPage.materialConsumed") : "",
+    ].filter(Boolean);
+  }
+
   async function getDescriptions() {
     const doc = item.reactive;
     const { system } = doc;
@@ -192,8 +206,11 @@
   let summary = $derived.by(() => {
     if (!open || data.concealed) return null;
     const doc = item.reactive;
-    return { ...getSummaryData(doc, actionId ? doc.actions.get(actionId) : undefined) };
+    const action = actionId ? doc.actions.get(actionId) : undefined;
+    return { ...getSummaryData(doc, action, { hideSpellClasses: true }) };
   });
+  let leadFact = $derived(actionId ? "" : (getLeadFact?.(item) ?? ""));
+  let origin = $derived(data.spell ? getSpellExtras(item.reactive.system) : data.origin);
 
   let actionsKey = $derived(`${actor.uuid}|${page}|${item.id}|actions`);
   let actionsOpen = $derived(
@@ -259,7 +276,9 @@
     bind:this={line}
     class="a5e-item-row__line"
     class:a5e-item-row__line--open={open}
-    class:a5e-item-row__line--equipped={data.equipped}
+    class:a5e-item-row__line--equipped={data.equipped || data.spell === "prepared"}
+    class:a5e-item-row__line--always={data.spell === "always"}
+    class:a5e-item-row__line--innate={data.spell === "innate"}
     class:a5e-item-row__line--low={data.low}
     class:a5e-item-row__line--bloodied={data.bloodied === "active"}
     class:a5e-item-row__line--needs-blood={data.bloodied === "waiting"}
@@ -338,6 +357,13 @@
           </span>
         {/if}
 
+        {#if data.ritual}
+          {@const hint = _loc("A5E.spells.ritual")}
+          <span class="a5e-item-row__tag" role="img" aria-label={hint} data-tooltip={hint}>
+            {_loc("A5E.spells.ritualAbbr")}
+          </span>
+        {/if}
+
         {#if data.attunement && !hasStateColumn}
           {@const attuned = data.attunement === "attuned"}
           {@const hint = _loc(attuned ? "A5E.rows.attuned" : "A5E.rows.needsAttunement")}
@@ -372,7 +398,7 @@
         {/if}
       </div>
 
-      {#if data.facts.length || data.capacity || data.ammo}
+      {#if data.facts.length || data.capacity || data.ammo || leadFact}
         <div class="a5e-item-row__facts">
           {#if data.ammo}
             {@const ammo = data.ammo}
@@ -402,7 +428,7 @@
             ></i>
           {/if}
 
-          <span>{[data.capacity, ...data.facts].filter(Boolean).join(" · ")}</span>
+          <span>{[leadFact, data.capacity, ...data.facts].filter(Boolean).join(" · ")}</span>
         </div>
       {/if}
     </div>
@@ -440,8 +466,8 @@
         {/if}
       {/await}
 
-      {#if data.origin.length}
-        <p class="a5e-item-row__origin">{data.origin.join(" · ")}</p>
+      {#if origin.length}
+        <p class="a5e-item-row__origin">{origin.join(" · ")}</p>
       {/if}
 
       {#if coins.length}
@@ -698,6 +724,20 @@
     --a5e-color-ink-quiet: var(--a5e-color-ink-quiet-tinted);
     --a5e-color-brass: var(--a5e-color-brass-tinted);
     background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-equipped) 70%);
+  }
+
+  .a5e-item-row .a5e-item-row__line--always,
+  .a5e-item-row__line--always + .a5e-item-row__body,
+  .a5e-item-row .a5e-item-row__line--innate,
+  .a5e-item-row__line--innate + .a5e-item-row__body {
+    --a5e-color-ink-quiet: var(--a5e-color-ink-quiet-tinted);
+    --a5e-color-brass: var(--a5e-color-brass-tinted);
+    background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-always-prepared) 70%);
+  }
+
+  .a5e-item-row .a5e-item-row__line--innate,
+  .a5e-item-row__line--innate + .a5e-item-row__body {
+    background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-innate) 70%);
   }
 
   .a5e-item-row__main {

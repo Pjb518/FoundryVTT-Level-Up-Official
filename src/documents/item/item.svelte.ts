@@ -1639,6 +1639,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		await this.update({
 			'system.prepared': newState,
+			'system.innate': false,
 		});
 	}
 

@@ -3,6 +3,12 @@ import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import { setEquippedState } from '#utils/setEquippedState.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
 
+import {
+	getSpellState,
+	getStateUpdate,
+	SPELL_STATES,
+	type SpellState,
+} from '../character/pages/getSpellList.ts';
 import { getContainerOrders, takeOut } from '../inventory/containers.ts';
 import { combineStacks, findTwin } from '../inventory/stacks.ts';
 
@@ -79,8 +85,22 @@ function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): 
 		if (objectType === 'container') groups.push(getContentsOrderFunctions(item));
 	}
 
+	if (item.type === 'spell') groups.push(...getSpellFunctions(item));
+
 	if (editing) {
 		const commands = [configureCommand(() => item.configureItem())];
+
+		if (item.type === 'spell') {
+			const book = item.actor.spellBooks?.get(item.system.spellBook);
+			if (book && hasActions) {
+				commands.push({
+					id: 'consumer',
+					icon: 'fa-solid fa-bolt',
+					label: _loc('A5E.spellsPage.addConsumer'),
+					run: () => book.addSpellConsumers([item]),
+				});
+			}
+		}
 
 		if (isObject) {
 			commands.push({
@@ -97,6 +117,52 @@ function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): 
 
 		commands.push(deleteCommand(() => deleteWithConfirmation(item)));
 		groups.push({ commands });
+	}
+
+	return groups;
+}
+
+function getSpellFunctions(item: any): RowGroup[] {
+	const icons: Record<SpellState, string> = {
+		unprepared: 'fa-regular fa-book',
+		prepared: 'fa-solid fa-book',
+		always: 'fa-solid fa-book-sparkles',
+		innate: 'fa-solid fa-hand-sparkles',
+	};
+	const isCantrip = item.system.level === 0;
+	const current = getSpellState(item);
+	const states = isCantrip ? (['unprepared', 'innate'] as const) : SPELL_STATES;
+
+	const groups: RowGroup[] = [
+		{
+			label: _loc(isCantrip ? 'A5E.spellsPage.whatItIs' : 'A5E.spells.prepared'),
+			commands: states.map((state) => ({
+				id: `spell-${state}`,
+				icon: icons[state],
+				label: _loc(
+					isCantrip && state === 'unprepared'
+						? 'A5E.spells.levels.0'
+						: `A5E.spellsPage.states.${state}`,
+				),
+				checked: isCantrip ? (state === 'innate') === (current === 'innate') : state === current,
+				run: () => item.update(getStateUpdate(state)),
+			})),
+		},
+	];
+
+	const books = [...(item.actor.spellBooks?.values() ?? [])];
+	if (books.length > 1) {
+		groups.push({
+			label: _loc('A5E.spellsPage.book'),
+			asList: books.length > 3,
+			commands: books.map((book: any) => ({
+				id: `book-${book._id}`,
+				icon: 'fa-solid fa-book-open',
+				label: book.name,
+				checked: item.system.spellBook === book._id,
+				run: () => item.update({ 'system.spellBook': book._id }),
+			})),
+		});
 	}
 
 	return groups;
