@@ -283,10 +283,13 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		// Custom Handling for arrays
 		if (field instanceof fields.ArrayField && currentType === 'Array' && changeType === 'Array') {
 			const newValues = change.value as any[];
-			if (change.type === 'override') return newValues;
+			if (change.type === 'override') {
+				if (modifyTarget) foundry.utils.setProperty(targetDoc, change.key, newValues);
+				return newValues;
+			}
 			newValues.forEach((value) => {
 				if (change.type === 'add') current.push(value);
-				if (change.type === 'subtract') current.findSplice((v) => v === 'value');
+				if (change.type === 'subtract') current.findSplice((v) => v === value);
 			});
 			return current;
 		}
@@ -297,8 +300,11 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 			currentType === 'Set' && ['Array', 'Set'].includes(changeType)
 		) {
 			const newValues = [...change.value] as any[];
-			if (change.type === 'override' && changeType === 'Array') return new Set(newValues);
-			if (change.type === 'override' && changeType === 'Set') return newValues;
+			if (change.type === 'override') {
+				const override = new Set(newValues);
+				if (modifyTarget) foundry.utils.setProperty(targetDoc, change.key, override);
+				return override;
+			}
 			newValues.forEach((value) => {
 				if (change.type === 'add') current.add(value);
 				if (change.type === 'subtract') current.delete(value);
