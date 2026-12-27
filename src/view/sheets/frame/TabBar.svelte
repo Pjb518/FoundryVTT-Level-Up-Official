@@ -60,7 +60,7 @@
     align-items: stretch;
     justify-content: space-between;
     min-width: 0;
-    background: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame-accent-deep));
+    background: var(--a5e-gradient-bar);
     border-bottom: 1px solid var(--a5e-color-frame-border);
   }
 
@@ -142,7 +142,7 @@
     width: 2.75rem;
     min-height: 0;
     padding-block: 0.375rem;
-    background: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame));
+    background: var(--a5e-gradient-rail);
     border-right: 1px solid var(--a5e-color-frame-border);
     border-bottom: 0;
 

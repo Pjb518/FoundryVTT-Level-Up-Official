@@ -58,7 +58,7 @@
     flex-direction: column;
     width: 12.75rem;
     min-height: 0;
-    background: linear-gradient(var(--a5e-color-frame-accent) 13rem, var(--a5e-color-frame));
+    background: var(--a5e-gradient-side);
     color: var(--a5e-color-frame-ink);
   }
 

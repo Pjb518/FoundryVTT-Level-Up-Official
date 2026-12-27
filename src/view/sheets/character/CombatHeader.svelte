@@ -84,7 +84,7 @@
     position: relative;
     display: flex;
     flex: none;
-    background: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame));
+    background: var(--a5e-gradient-bar);
     border-bottom: 1px solid var(--a5e-color-frame-edge);
     color: var(--a5e-color-frame-ink);
   }

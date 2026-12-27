@@ -7,6 +7,7 @@
     setSheetView,
     type SheetView,
   } from "#stores/sheetView.svelte.ts";
+  import { sheetTheme } from "#stores/sheetTheme.svelte.ts";
 
   import AbilityCards from "../core/AbilityCards.svelte";
   import { getFightId } from "../frame/getFightId.svelte.ts";
@@ -45,6 +46,9 @@
   let fightId = $derived(getFightId(actor));
   let isCombatLayout = $derived(view === "combat" && currentTab.name === "core");
 
+  // The combat view keeps its tabs down the side whatever the player chose.
+  let isSideNav = $derived(sheetTheme.navigation === "side");
+
   // Runs before the page is drawn, so a sheet opened during a fight never shows the old view.
   $effect.pre(() => {
     const id = fightId;
@@ -62,7 +66,7 @@
 </script>
 
 {#snippet nav()}
-  <TabBar {tabs} {currentTab} onTabChange={updateCurrentTab} vertical={isCombatLayout}>
+  <TabBar {tabs} {currentTab} onTabChange={updateCurrentTab} vertical={isCombatLayout || isSideNav}>
     {#snippet end()}
       <LockToggle {actor} {isLocked} />
     {/snippet}
@@ -77,6 +81,10 @@
   <CombatHeader {actor} {isLocked} {view} onViewChange={changeView} />
 {/snippet}
 
+{#snippet pageName()}
+  <h2 class="a5e-page-name">{_loc(currentTab.label ?? currentTab.name)}</h2>
+{/snippet}
+
 {#snippet abilities()}
   <AbilityCards {actor} {isLocked} compact />
 {/snippet}
@@ -88,9 +96,24 @@
 <SheetFrame
   {nav}
   sidebar={isCombatLayout ? undefined : sidebar}
-  header={isCombatLayout ? header : undefined}
+  header={isCombatLayout ? header : isSideNav ? pageName : undefined}
   footer={isCombatLayout ? abilities : currentTab.footerComponent ? footer : undefined}
-  rail={isCombatLayout}
+  rail={isCombatLayout || isSideNav}
 >
   <currentTab.component />
 </SheetFrame>
+
+<style>
+  .a5e-page-name {
+    flex: none;
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    background: var(--a5e-gradient-bar);
+    border: 0;
+    border-bottom: 1px solid var(--a5e-color-frame-border);
+    color: var(--a5e-color-frame-brass);
+    font-family: var(--a5e-font-family-display);
+    font-size: 1.3rem;
+    line-height: 1.1;
+  }
+</style>

@@ -222,6 +222,7 @@
   .a5e-list-toolbar {
     display: flex;
     flex: none;
+    flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
 
