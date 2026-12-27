@@ -41,7 +41,7 @@ Hooks.on('createToken', createToken);
 
 Hooks.on('updateActor', updateActor);
 Hooks.on('a5e.itemActivate', markUsedAction);
-Hooks.on('a5e.itemActivate', takeStance);
+Hooks.on('a5e.itemActivate', (item, options) => void takeStance(item, options));
 
 Hooks.on('renderAbstractSidebarTab', renderAbstractSideBarTab);
 Hooks.on('renderApplicationV2', renderApplication);

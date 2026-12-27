@@ -2081,7 +2081,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		// Call sub methods
 		if (this.isType('feature')) this._onDeleteFeature(options, userId);
 		if (this.isType('object')) this._onDeleteObject(options, userId);
-		if (this.isType('maneuver')) endDeletedStance(this, userId);
+		if (this.isType('maneuver')) void endDeletedStance(this, userId);
 
 		if (this.isOriginItem()) this._onDeleteOrigin(options, userId);
 	}
