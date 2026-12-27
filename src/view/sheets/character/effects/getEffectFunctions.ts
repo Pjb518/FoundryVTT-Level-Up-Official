@@ -4,11 +4,11 @@ import { endConcentration } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 
 import type { RowCommand, RowGroup } from '../../rows/getRowFunctions.ts';
+import { canDeleteEffect } from './canDeleteEffect.ts';
 import {
 	getLockReason,
 	getSourceItem,
 	isConcentrationEffect,
-	isLegacyCopy,
 	isStanceRow,
 } from './getEffectList.ts';
 
@@ -69,7 +69,6 @@ function getEffectFunctions(
 // Helpers
 // ----------------------------------------------
 
-/** A Passive Effect lives on its item, so only an old copy on the actor can be deleted here. */
 function getEditCommands(effect: any): RowCommand[] {
 	const passive = effect.type === 'passive';
 	const commands = [
@@ -86,7 +85,7 @@ function getEditCommands(effect: any): RowCommand[] {
 		);
 	}
 
-	if (!passive || isLegacyCopy(effect)) {
+	if (canDeleteEffect(effect)) {
 		commands.push(
 			command('delete', 'fa-trash', 'A5E.buttons.tooltips.delete', () =>
 				deleteWithConfirmation({
