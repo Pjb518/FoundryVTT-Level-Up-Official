@@ -75,6 +75,12 @@
     menu = menu?.kind === kind ? null : { kind, opener, x: rect.left, y: rect.bottom + 4 };
   }
 
+  /** Adds straight away when there is nothing to choose between. */
+  function onAddClick(event: MouseEvent) {
+    if (add?.options.length === 1) add.onAdd(add.options[0].value);
+    else toggleMenu(event, "add");
+  }
+
   function toggleFilters(event: MouseEvent) {
     filterOpener = filterOpener ? null : (event.currentTarget as HTMLElement);
   }
@@ -147,9 +153,9 @@
       type="button"
       class="a5e-list-toolbar__button"
       aria-label={add.label}
-      aria-haspopup="menu"
-      aria-expanded={menu?.kind === "add"}
-      onclick={(event) => toggleMenu(event, "add")}
+      aria-haspopup={add.options.length > 1 ? "menu" : undefined}
+      aria-expanded={add.options.length > 1 ? menu?.kind === "add" : undefined}
+      onclick={onAddClick}
     >
       <i class="fa-solid fa-plus" inert></i>
       <span class="a5e-list-toolbar__label">{_loc("A5E.listTools.add")}</span>
