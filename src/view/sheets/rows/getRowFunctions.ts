@@ -1,5 +1,6 @@
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
+import { endConcentration, isConcentratingOn } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import { setEquippedState } from '#utils/setEquippedState.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
@@ -50,6 +51,7 @@ function getActionFunctions(item: any, actionId: string, editing: boolean): RowG
 			commands: [
 				useCommand(action.name, () => useItem(item, actionId)),
 				shareCommand(() => item.shareItemDescription(action, {})),
+				...getConcentrationFunctions(item, actionId),
 			],
 		},
 		{
@@ -72,6 +74,7 @@ function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): 
 	const first: RowCommand[] = [
 		useCommand(item.name, () => useItem(item), hasActions),
 		shareCommand(() => item.shareItemDescription(null, {})),
+		...getConcentrationFunctions(item),
 		{
 			id: 'favorite',
 			icon: 'fa-solid fa-star',
@@ -128,6 +131,19 @@ function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): 
 	}
 
 	return groups;
+}
+
+function getConcentrationFunctions(item: any, actionId: string | null = null): RowCommand[] {
+	if (!isConcentratingOn(item.actor, item, actionId)) return [];
+
+	return [
+		{
+			id: 'endConcentration',
+			icon: 'fa-solid fa-xmark',
+			label: _loc('A5E.effectsPage.endConcentration'),
+			run: () => endConcentration(item.actor),
+		},
+	];
 }
 
 function getSpellFunctions(item: any): RowGroup[] {

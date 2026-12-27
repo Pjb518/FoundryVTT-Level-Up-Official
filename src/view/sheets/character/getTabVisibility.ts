@@ -2,7 +2,14 @@
 function getTabVisibility(actor: any) {
 	const flags = actor.flags?.a5e ?? {};
 	const items = [...actor.items];
-	const { attributes, spellResources } = actor.system;
+	const { attributes, bonuses, spellResources } = actor.system;
+
+	const editing = actor.isOwner && !(flags.sheetIsLocked ?? true);
+	const hasBonus =
+		Boolean(bonuses?.maneuverDC || bonuses?.spellDC) ||
+		Object.keys(CONFIG.A5E.bonusTypes).some(
+			(type) => Object.keys(bonuses?.[type] ?? {}).length > 0,
+		);
 
 	const hasSpellResource =
 		Object.values<any>(spellResources?.slots ?? {}).some((slot) => slot.max > 0) ||
@@ -11,6 +18,7 @@ function getTabVisibility(actor: any) {
 		);
 
 	return {
+		bonuses: editing || hasBonus,
 		hacking: Boolean(flags.showHackingTab) || items.some((item) => item.type === 'hacking'),
 		maneuvers:
 			Boolean(flags.showManeuverTab) ||
