@@ -3162,17 +3162,15 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ================================================================= */
 	// Config Handlers
 	/** ================================================================= */
-	addBonus(this: Creature, type = 'damage') {
+	/** Adds a blank Bonus of a type and returns its id. */
+	async addBonus(this: Creature, type = 'damage') {
 		const bonuses = foundry.utils.duplicate(this._source.system.bonuses[type] ?? {});
 
 		if (!Object.keys(CONFIG.A5E.bonusTypes)?.includes(type)) return;
 
-		this.update({
-			[`system.bonuses.${type}`]: {
-				...bonuses,
-				[foundry.utils.randomID()]: {},
-			},
-		});
+		const id = foundry.utils.randomID();
+		await this.update({ [`system.bonuses.${type}`]: { ...bonuses, [id]: {} } });
+		return id;
 	}
 
 	#configure(this: Creature, key, title, data, options) {
@@ -3481,9 +3479,10 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		let defaultLabel: string;
 		const bonuses = foundry.utils.duplicate(this._source.system.bonuses[type] ?? {});
 
-		if (foundry.utils.isEmpty(bonuses)) return;
+		const source = this.system.bonuses[type]?.[id];
+		if (!source) return;
 
-		const newBonus = foundry.utils.duplicate(this.system.bonuses[type][id]);
+		const newBonus = foundry.utils.duplicate(source);
 
 		if (type === 'damage') defaultLabel = _loc('A5E.NewDamageBonus');
 		else if (type === 'healing') defaultLabel = _loc('A5E.NewHealingBonus');

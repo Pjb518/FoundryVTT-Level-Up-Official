@@ -3,13 +3,13 @@
   A Character's Active Effects by type under the list toolbar, with the inactive ones at the bottom.
 -->
 <script lang="ts">
-  import { getContext, tick, type Snippet } from "svelte";
-  import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
+  import { getContext, type Snippet } from "svelte";
   import { createEffect } from "#utils/createActiveEffect.ts";
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, narrowList } from "../../list/listTools.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
+  import { goToSource } from "../../rows/goToSource.ts";
   import EffectRow from "./EffectRow.svelte";
   import {
     type EffectGroup,
@@ -70,22 +70,6 @@
 
     ChatMessage.applyMode(chatData, game.settings.get("core", "messageMode") as any);
     await ChatMessage.create(chatData);
-  }
-
-  /** Opens the page that lists the item and brings its row into view. */
-  async function goTo(item: any) {
-    const pages: Record<string, string> = {
-      object: "inventory",
-      maneuver: "maneuvers",
-      spell: "spells",
-    };
-
-    actorSheetTempSettings[actor.uuid].currentTab = pages[item.type] ?? "features";
-    await tick();
-
-    const row = sheet.element.querySelector(`[data-item-id="${item.id}"]`) as HTMLElement | null;
-    row?.scrollIntoView({ block: "center" });
-    row?.querySelector<HTMLElement>("[data-row-toggle]")?.focus({ preventScroll: true });
   }
 
   const actor: any = getContext("actor");
@@ -151,7 +135,7 @@
         columns={headings}
       >
         {#each group.effects as effect (effect.uuid)}
-          <EffectRow {effect} group={group.id} {share} {goTo} />
+          <EffectRow {effect} group={group.id} {share} goTo={(item) => goToSource(sheet, actor, item)} />
         {/each}
 
         {#if group.hint}
