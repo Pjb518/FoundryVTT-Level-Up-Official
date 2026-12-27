@@ -28,11 +28,8 @@
     const variable = VAR_MAPPINGS[key];
     if (!variable) return;
 
-    // TODO: Make this better
+    // Sets the root alone, so both color schemes inherit it.
     document.documentElement.style.setProperty(variable, value);
-    const theme = document.querySelector(".theme-dark");
-    // @ts-expect-error
-    theme?.style.setProperty(variable, value);
   }
 
   async function saveSettings() {
@@ -56,7 +53,14 @@
     console.log("A5E | Updated theme settings");
   }
 
-  function resetTheme() {}
+  function resetColor(color) {
+    color.value = color.field.initial;
+    updateVariable(color.key, color.value);
+  }
+
+  function resetTheme() {
+    colors.forEach(resetColor);
+  }
 
   let { config, fields, dialog }: Props = $props();
 
@@ -104,7 +108,7 @@
             aria-label="Reset {colorField.label}"
             data-tooltip="Reset {colorField.label}"
             data-tooltip-direction="UP"
-            onclick={() => (colorField.value = colorField.field.initial)}
+            onclick={() => resetColor(colorField)}
           >
             <i class="fa-solid fa-arrow-rotate-left"></i>
           </button>

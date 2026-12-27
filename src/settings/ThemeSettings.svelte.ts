@@ -81,8 +81,6 @@ class ThemeSettings extends SvelteApplicationMixin(foundry.applications.api.Appl
 
 	/** Apply Selected themes on startup */
 	static applyGlobalTheme() {
-		const lightTheme = document.querySelector<HTMLElement>('.theme-light');
-		const darkTheme = document.querySelector<HTMLElement>('.theme-dark');
 		const themeSettings = game.settings.get('a5e', 'themeSettings');
 
 		const currentTheme = themeSettings.themes[themeSettings.currentTheme] ?? {};
@@ -95,8 +93,6 @@ class ThemeSettings extends SvelteApplicationMixin(foundry.applications.api.Appl
 			if (value instanceof Color) value = value.toString();
 
 			document.documentElement.style.setProperty(variable, value);
-			if (lightTheme) lightTheme.style.setProperty(variable, value);
-			if (darkTheme) darkTheme.style.setProperty(variable, value);
 		});
 	}
 }
