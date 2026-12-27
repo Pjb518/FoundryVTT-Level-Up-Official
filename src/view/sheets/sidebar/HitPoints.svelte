@@ -172,7 +172,7 @@
     color: inherit;
     font-size: 1.3rem;
     font-weight: inherit;
-    text-align: end;
+    text-align: center;
     text-shadow: inherit;
 
     &:focus-visible {

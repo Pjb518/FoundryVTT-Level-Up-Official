@@ -311,18 +311,17 @@
   .a5e-resources__input {
     width: 100%;
     height: 1.25rem;
-    padding: 0 0.15rem 0 0;
+    padding: 0;
     border: 1px solid var(--a5e-color-edge);
     border-radius: 3px;
     background: var(--a5e-color-well);
     color: var(--a5e-color-ink-strong);
     font-size: var(--a5e-text-sm);
-    text-align: right;
+    text-align: center;
   }
 
   .a5e-resources__value {
-    padding-inline-end: 0.15rem;
-    text-align: right;
+    text-align: center;
   }
 
   .a5e-resources__max {
