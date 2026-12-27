@@ -142,6 +142,7 @@
     add={canChange
       ? { label: _loc("A5E.maneuversPage.add"), options: addOptions, onAdd: addToDegree }
       : undefined}
+    compendium="maneuver"
   />
 
   <div class="a5e-maneuvers__list" data-sorted={sorted ? "" : undefined}>
