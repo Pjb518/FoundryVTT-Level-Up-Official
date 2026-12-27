@@ -403,8 +403,16 @@
         {/if}
 
         {#if data.concentration}
-          {@const hint = _loc("A5E.SpellConcentration")}
-          <span class="a5e-item-row__tag" role="img" aria-label={hint} data-tooltip={hint}>
+          {@const hint = _loc(
+            data.concentrating ? "A5E.concentration.now" : "A5E.SpellConcentration",
+          )}
+          <span
+            class="a5e-item-row__tag"
+            class:a5e-item-row__tag--lit={data.concentrating}
+            role="img"
+            aria-label={hint}
+            data-tooltip={hint}
+          >
             {_loc("A5E.spells.concentrationAbbr")}
           </span>
         {/if}
@@ -889,6 +897,13 @@
     font-size: 0.6875rem;
     line-height: 1.2;
     white-space: nowrap;
+
+    &.a5e-item-row__tag--lit {
+      border-color: var(--a5e-color-accent);
+      background: var(--a5e-color-accent);
+      color: var(--a5e-color-on-accent);
+      font-weight: var(--a5e-text-semibold);
+    }
 
     &.a5e-item-row__tag--warn {
       border-color: var(--a5e-color-warn);

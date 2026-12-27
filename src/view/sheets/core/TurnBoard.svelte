@@ -1,7 +1,7 @@
 <!--
   @component
   Core in the combat view: a column each for Action, Bonus action and Reaction with a spent mark,
-  over a bar that shows the active stance and folds out Skills or what fits no column. Its children stand above the columns.
+  over a bar that shows the active stance and concentration, and folds out Skills or what fits no column. Its children stand above the columns.
 
   Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
@@ -9,6 +9,7 @@
   import { getContext, type Snippet } from "svelte";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { endStance, getActiveStance } from "#utils/activeStance.ts";
+  import { endConcentration, getConcentration } from "#utils/concentration.ts";
   import { getSpentMarks, setSpentMark, TURN_COSTS } from "#utils/spentMarks.ts";
 
   import { getFightId } from "../frame/getFightId.svelte.ts";
@@ -50,6 +51,7 @@
     ),
   );
   let stance = $derived(getActiveStance(actor.reactive));
+  let concentration = $derived(getConcentration(actor.reactive));
   let marks = $derived(getSpentMarks(actor.reactive, getFightId(actor)));
   let otherOpen = $derived(!!columns.other.length && isRowOpen(otherKey, false));
 </script>
@@ -152,9 +154,9 @@
 
     {#if stance}
       {@const name = stance.reactive.name}
-      <div class="a5e-board__stance">
+      <div class="a5e-board__now">
         <img src={stance.reactive.img} alt="" />
-        <span class="a5e-board__stance-name" data-tooltip={_loc("A5E.stance.in", { name })}>
+        <span class="a5e-board__now-name" data-tooltip={_loc("A5E.stance.in", { name })}>
           {name}
         </span>
         {#if canMark}
@@ -163,6 +165,30 @@
             class="a5e-board__end"
             aria-label={_loc("A5E.stance.end", { name })}
             onclick={() => endStance(actor)}
+          >
+            {_loc("A5E.stance.endShort")}
+          </button>
+        {/if}
+      </div>
+    {/if}
+
+    {#if concentration}
+      {@const item = concentration.item?.reactive}
+      {@const name = item?.name ?? _loc("A5E.conditions.concentration")}
+      {@const hint = item ? _loc("A5E.concentration.on", { name }) : name}
+      <div class="a5e-board__now a5e-board__now--concentration">
+        <span class="a5e-board__sign" role="img" aria-label={_loc("A5E.concentration.now")}>
+          {_loc("A5E.spells.concentrationAbbr")}
+        </span>
+        <span class="a5e-board__now-name" data-tooltip={hint}>{name}</span>
+        {#if canMark}
+          <button
+            type="button"
+            class="a5e-board__end"
+            aria-label={item
+              ? _loc("A5E.concentration.end", { name })
+              : _loc("A5E.effectsPage.endConcentration")}
+            onclick={() => endConcentration(actor)}
           >
             {_loc("A5E.stance.endShort")}
           </button>
@@ -359,7 +385,7 @@
     font-size: var(--a5e-text-xs);
   }
 
-  .a5e-board__stance {
+  .a5e-board__now {
     display: flex;
     gap: 0.35rem;
     align-items: center;
@@ -375,11 +401,22 @@
     }
   }
 
-  .a5e-board__stance-name {
+  .a5e-board__now-name {
     overflow: hidden;
     color: var(--a5e-color-ink-strong);
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .a5e-board__sign {
+    flex: none;
+    padding: 0 0.25rem;
+    border-radius: 2px;
+    background: var(--a5e-color-accent);
+    color: var(--a5e-color-on-accent);
+    font-size: 0.6875rem;
+    font-weight: var(--a5e-text-semibold);
+    line-height: 1.2;
   }
 
   .a5e-board__end {

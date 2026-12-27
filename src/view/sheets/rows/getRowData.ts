@@ -1,4 +1,5 @@
 import { getActiveStance } from '#utils/activeStance.ts';
+import { isConcentratingOn } from '#utils/concentration.ts';
 import getActivationCostLabel from '#utils/summaries/getActivationCostLabel.ts';
 import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
@@ -63,6 +64,8 @@ function getRowData(
 		showDice,
 	});
 
+	const concentrating = isConcentratingOn(actor, item, actionId);
+
 	return {
 		name: actionId ? action.name : item.name,
 		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
@@ -93,7 +96,10 @@ function getRowData(
 		cost: getCost(item, listsActions ? null : action),
 		costLeft: spellCost?.left ?? '',
 		short: !!spellCost?.short,
-		concentration: !!(action?.requiresConcentration || (!actionId && system.concentration)),
+		// An item listing its Actions may not be flagged itself, but still needs the mark to light.
+		concentration:
+			concentrating || !!(action?.requiresConcentration || (!actionId && system.concentration)),
+		concentrating,
 		actionIds: listsActions ? actions.map(([id]) => id) : [],
 		usesActionId,
 		spent: isSpent(actor, item, usesActionId),
@@ -315,6 +321,8 @@ interface RowData {
 	/** A spell with too little left to pay for it, which dims its art and cost. */
 	short: boolean;
 	concentration: boolean;
+	/** Whether the actor concentrates on this now. */
+	concentrating: boolean;
 	/** The Actions listed under the row. */
 	actionIds: string[];
 	/** The Action whose uses the row shows, or null for the item's own. */
