@@ -56,8 +56,10 @@
   let otherOpen = $derived(!!columns.other.length && isRowOpen(otherKey, false));
 </script>
 
-{#snippet uses(item: any, usesActionId: string | null)}
-  <RowUses {item} actionId={usesActionId} />
+{#snippet uses(item: any, actionId: string | null)}
+  {#if !actionId}
+    <RowUses {item} />
+  {/if}
 {/snippet}
 
 {#snippet row(item: any)}

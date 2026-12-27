@@ -110,25 +110,29 @@
   />
 {/snippet}
 
-{#snippet columns(item: any, usesActionId: string | null, isAction: boolean, actionId: string | null)}
-  {@const usable = isAction || isUsableFeature(item.reactive)}
-  {#if usable}
-    {@const costs = getActionCosts(item.reactive, actionId)}
-    <span class="a5e-features__cost" data-tooltip={costs.map((cost) => cost.long).join(", ") || undefined}>
-      {#each costs.slice(0, 2) as cost (cost.short)}
-        <span>{cost.short}</span>
-      {/each}
-    </span>
+{#snippet columns(item: any, actionId: string | null)}
+  <!-- Empty cells stay for passive Features, so their text stops before the columns. -->
+  {@const usable = !!actionId || isUsableFeature(item.reactive)}
+  {@const costs = usable ? getActionCosts(item.reactive, actionId) : []}
+  <span class="a5e-features__cost" data-tooltip={costs.map((cost) => cost.long).join(", ") || undefined}>
+    {#each costs.slice(0, 2) as cost (cost.short)}
+      <span>{cost.short}</span>
+    {/each}
+  </span>
 
-    <span class="a5e-features__uses">
-      <RowUses {item} actionId={usesActionId} />
+  <span class="a5e-features__uses">
+    {#if usable}
+      {#if !actionId}
+        <RowUses {item} />
+      {/if}
+
       {#each getSpent(item, actionId) as spent (spent)}
         <span class="a5e-features__spends" data-tooltip={_loc("A5E.featuresPage.spends", { value: spent })}>
           {spent}
         </span>
       {/each}
-    </span>
-  {/if}
+    {/if}
+  </span>
 {/snippet}
 
 {#snippet headings()}

@@ -230,7 +230,6 @@
 
       return (
         item.reactive.system.uses?.max ||
-        ids.some((id) => item.reactive.actions.get(id).uses?.max) ||
         [null, ...ids].some((id) => getRowCostText(item, id))
       );
     }),
@@ -247,7 +246,7 @@
   />
 {/snippet}
 
-{#snippet columns(item: any, usesActionId: string | null, isAction: boolean, actionId: string | null)}
+{#snippet columns(item: any, actionId: string | null)}
   {@const costs = getActionCosts(item.reactive, actionId)}
   <span class="a5e-spells__time" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
     {#each costs.slice(0, 2) as cost (cost.short)}
@@ -256,12 +255,9 @@
   </span>
 
   {#if hasUses}
-    {@const source = usesActionId
-      ? item.reactive.actions.get(usesActionId)
-      : item.reactive.system}
     <span class="a5e-spells__uses">
-      {#if source?.uses?.max}
-        <RowUses {item} actionId={usesActionId} />
+      {#if !actionId && item.reactive.system.uses?.max}
+        <RowUses {item} />
       {:else}
         {getRowCostText(item, actionId)}
       {/if}
@@ -269,7 +265,7 @@
   {/if}
 
   <span class="a5e-spells__ready">
-    {#if !isAction}
+    {#if !actionId}
       {@const state = getSpellState(item.reactive)}
       {@const name = item.reactive.name}
       {#if state === "always" || state === "innate"}

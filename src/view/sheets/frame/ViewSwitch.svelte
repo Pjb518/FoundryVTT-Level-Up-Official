@@ -42,20 +42,22 @@
     border: 1px solid var(--a5e-color-frame-edge);
     border-radius: 4px;
     background: var(--a5e-color-frame-well);
-    font-size: var(--a5e-text-sm);
+    /* Keeps both words in the sidebar, beside the rest button. */
+    font-size: 0.8125rem;
   }
 
   .a5e-view-switch__button {
     display: flex;
-    flex: 1 0 auto;
-    gap: 0.3rem;
+    flex: 1 1 auto;
+    gap: 0.25rem;
     align-items: center;
     justify-content: center;
     width: auto;
+    min-width: 0;
     height: 1.875rem;
     min-height: 0;
     margin: 0;
-    padding: 0 0.35rem;
+    padding: 0 0.2rem;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -64,7 +66,14 @@
     white-space: nowrap;
 
     & i {
+      /* Font Awesome 7 gives every icon the same wide box. */
+      --fa-width: auto;
       margin: 0;
+    }
+
+    & span {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     &:hover {

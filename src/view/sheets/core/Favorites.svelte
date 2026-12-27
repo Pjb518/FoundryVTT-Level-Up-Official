@@ -26,27 +26,19 @@
   let favorites = $derived.by(getFavorites);
 </script>
 
-{#snippet columns(item: any, usesActionId: string | null, isAction: boolean)}
-  {@const rolls = getFavoriteRolls(actor.reactive, item.reactive, isAction ? usesActionId : null)}
-  {@const source = usesActionId ? item.reactive.actions.get(usesActionId) : item.reactive.system}
-  {@const hasUses = !!source.uses?.max}
+{#snippet columns(item: any, actionId: string | null)}
+  {@const rolls = getFavoriteRolls(actor.reactive, item.reactive, actionId)}
 
-  <!-- Leading empty cells are left out, so the row's text can run on over them. -->
-  {#if rolls.roll}
-    <span class="a5e-favorites__roll">{rolls.roll}</span>
-  {/if}
-
-  {#if rolls.roll || rolls.formula}
-    <span class="a5e-favorites__formula" data-tooltip={rolls.damage || undefined}>
-      {rolls.formula}
-    </span>
-  {/if}
-
-  {#if rolls.roll || rolls.formula || hasUses}
-    <span class="a5e-favorites__uses">
-      <RowUses {item} actionId={usesActionId} />
-    </span>
-  {/if}
+  <!-- Empty cells stay, so the row's text stops before the columns. -->
+  <span class="a5e-favorites__roll">{rolls.roll}</span>
+  <span class="a5e-favorites__formula" data-tooltip={rolls.damage || undefined}>
+    {rolls.formula}
+  </span>
+  <span class="a5e-favorites__uses">
+    {#if !actionId}
+      <RowUses {item} />
+    {/if}
+  </span>
 {/snippet}
 
 <section class="a5e-favorites">

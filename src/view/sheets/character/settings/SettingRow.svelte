@@ -212,12 +212,16 @@
       border-color: var(--a5e-color-accent);
       background: var(--a5e-color-accent);
 
+      /* Drawn, as the icon font's name changes between Foundry versions. */
       &::after {
-        content: "\f00c";
-        color: var(--a5e-color-on-accent);
-        font-family: "Font Awesome 6 Pro", sans-serif;
-        font-size: 0.7rem;
-        font-weight: 900;
+        content: "";
+        width: 0.35rem;
+        height: 0.65rem;
+        border: solid var(--a5e-color-on-accent);
+        border-width: 0 2px 2px 0;
+        border-radius: 0;
+        translate: 0 -0.0625rem;
+        rotate: 45deg;
       }
 
       &:hover {
