@@ -18,16 +18,24 @@
     type SortOrder,
   } from "../../list/listTools.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
+  import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
+  import { getRowData } from "../../rows/getRowData.ts";
   import { getCostText, getRowSpellCost } from "../../rows/getRowSpellCost.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
   import RowUses from "../../rows/RowUses.svelte";
+  import { getSpellFilters } from "./getSpellFilters.ts";
   import {
     getBookOfSpell,
+    getOfferedFilters,
+    getSpellComparisons,
     getSpellGroups,
     getSpellState,
+    getSpellTags,
     getSpellsInBook,
     getStateUpdate,
+    isCastable,
+    isReadySpell,
     type SpellGroup,
   } from "./getSpellList.ts";
   import SpellBookStrip from "./SpellBookStrip.svelte";
@@ -65,7 +73,7 @@
     return spells;
   }
 
-  function getGroups(): SpellGroup[] {
+  function getGroups(spells: any[]): SpellGroup[] {
     const slots = actor.reactive.system.spellResources.slots;
     const slotLevels = usesSlots
       ? Object.keys(slots)
@@ -73,11 +81,28 @@
           .map(Number)
       : [];
 
-    return getSpellGroups(listed, { slotLevels, everyLevel: editing });
+    return getSpellGroups(spells, { slotLevels, everyLevel: editing });
+  }
+
+  function getTags(): Map<string, string[]> {
+    return new Map(
+      listed.map((item: any) => {
+        const castable = isCastable((actionId) =>
+          getRowData(actor.reactive, item.reactive, actionId),
+        );
+
+        return [item.id, getSpellTags(item.reactive, { castable })];
+      }),
+    );
   }
 
   function getShownGroups() {
-    return groups.flatMap((group) => {
+    const switched =
+      quick === "prepared"
+        ? getGroups(listed.filter((item: any) => isReadySpell(item.reactive)))
+        : groups;
+
+    return switched.flatMap((group) => {
       const list = narrowList(group.spells, { getChildren: () => [], matcher, compare });
       if (matcher.narrowed && !list.items.length) return [];
 
@@ -111,6 +136,24 @@
         icon: "fa-solid fa-arrow-up-z-a",
         compare: (a, b) => byName(b, a),
       },
+      {
+        id: "school",
+        label: _loc("A5E.spellsPage.sorts.school"),
+        icon: "fa-solid fa-hat-wizard",
+        compare: comparisons.school,
+      },
+      {
+        id: "time",
+        label: _loc("A5E.spellsPage.sorts.time"),
+        icon: "fa-solid fa-clock",
+        compare: comparisons.time,
+      },
+      {
+        id: "prepared",
+        label: _loc("A5E.spellsPage.sorts.prepared"),
+        icon: "fa-solid fa-book",
+        compare: comparisons.prepared,
+      },
     ];
   }
 
@@ -138,8 +181,16 @@
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
 
   const canChange = actor.isOwner && sheet.isEditable;
+  const comparisons = getSpellComparisons((school) => {
+    const schools: Record<string, string> = CONFIG.A5E.spellSchools.primary;
+    return school ? _loc(schools[school] ?? school) : "";
+  });
   const sorts = getSorts();
-  const view = getListView(`${actor.uuid}|spells`);
+  const filters = getSpellFilters();
+  const quickOptions = ["all", "prepared"].map((id) => ({
+    id,
+    label: _loc(`A5E.spellsPage.kinds.${id}`),
+  }));
   const addOptions = Object.entries(CONFIG.A5E.spellLevels).map(([value, label]) => ({
     value,
     label: _loc(label as string),
@@ -150,23 +201,28 @@
   let books = $derived(getSpellBooks(actor));
   let bookIds = $derived(books.map((book) => book.id));
   let open = $derived(getOpenSpellBook(actor, books));
+  // Every book, and "All", is searched, filtered and sorted on its own.
+  let view = $derived(getListView(`${actor.uuid}|spells|${open}`));
+  let quick = $derived(view.quick ?? "all");
   let usesSlots = $derived(
     !books.length ||
       books.some((book) => (open === "all" || book.id === open) && book.config.showSpellSlots),
   );
   let compare = $derived(getComparison(sorts.find((order) => order.id === view.sort)));
   let sorted = $derived(sorts.some((order) => order.id === view.sort && order.compare));
+  let listed = $derived(getSpellsInBook(getSpells(), bookIds, open));
+  let tags = $derived.by(getTags);
+  let filterGroups = $derived(getOfferedFilters(filters, [...tags.values()], view.choices));
   let matcher = $derived(
     createMatcher({
-      groups: [],
+      groups: filterGroups,
       choices: view.choices,
       search: view.search,
       getName: (item) => item.reactive.name,
-      getTags: () => [],
+      getTags: (item) => tags.get(item.id) ?? [],
     }),
   );
-  let listed = $derived(getSpellsInBook(getSpells(), bookIds, open));
-  let groups = $derived.by(getGroups);
+  let groups = $derived(getGroups(listed));
   let shown = $derived.by(getShownGroups);
   let hasUses = $derived(
     listed.some((item: any) => {
@@ -181,6 +237,15 @@
   );
   let leadFact = $derived(open === "all" ? getBookName : undefined);
 </script>
+
+{#snippet quickSwitch()}
+  <QuickSwitch
+    label={_loc("A5E.spellsPage.which")}
+    options={quickOptions}
+    value={quick}
+    onChange={(id) => (view.quick = id)}
+  />
+{/snippet}
 
 {#snippet columns(item: any, usesActionId: string | null, isAction: boolean, actionId: string | null)}
   {@const costs = getActionCosts(item.reactive, actionId)}
@@ -254,8 +319,9 @@
   <ListToolbar
     {view}
     searchLabel={_loc("A5E.spellsPage.search")}
-    filterGroups={[]}
+    {filterGroups}
     {sorts}
+    {quickSwitch}
     onKeepOrder={canChange ? keepOrder : undefined}
     add={canChange
       ? { label: _loc("A5E.spellsPage.add"), options: addOptions, onAdd: addSpell }
@@ -313,7 +379,9 @@
           {/each}
         </ListSection>
       {:else}
-        <p class="a5e-spells__empty">{_loc("A5E.listTools.noMatch")}</p>
+        <p class="a5e-spells__empty">
+          {_loc(matcher.narrowed ? "A5E.listTools.noMatch" : "A5E.spellsPage.nonePrepared")}
+        </p>
       {/each}
     {/if}
   </div>

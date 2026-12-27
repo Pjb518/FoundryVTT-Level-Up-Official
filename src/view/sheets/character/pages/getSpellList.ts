@@ -1,7 +1,24 @@
 /*
  * The rules of the spell list: a spell's state, its book, the level groups and the prepared count.
- * Imports nothing, so these can run outside Foundry.
+ * Imports only types, so these can run outside Foundry.
  */
+
+import type { FilterChoices, FilterGroup } from '../../list/listTools.ts';
+
+/** Orders the action costs from the quickest, with what takes a turn first. */
+const CASTING_TIMES = [
+	'action',
+	'bonusAction',
+	'reaction',
+	'legendaryAction',
+	'lairAction',
+	'objectInteraction',
+	'minute',
+	'hour',
+	'day',
+	'special',
+	'none',
+];
 
 /** Matches `CONFIG.A5E.PREPARED_STATES`. */
 const PREPARED = { unprepared: 0, prepared: 1, always: 2 };
@@ -92,6 +109,99 @@ function getPreparedTally(
 	};
 }
 
+/** Says whether a spell shows under the "Prepared" quick switch, which is all that can be cast. */
+function isReadySpell(spell: any): boolean {
+	return spell.system.level === 0 || getSpellState(spell) !== 'unprepared';
+}
+
+/** Says whether a spell's row, or one of its Actions' rows, is left undimmed. */
+function isCastable(getRow: (actionId: string | null) => RowState): boolean {
+	const isLit = (row: RowState) => !row.short && !row.spent;
+	const row = getRow(null);
+
+	return isLit(row) && (!row.actionIds.length || row.actionIds.some((id) => isLit(getRow(id))));
+}
+
+/** Gets the filter keys a spell answers to. "atWill" isn't a filter, it says one is worth offering. */
+function getSpellTags(spell: any, { castable }: { castable: boolean }): string[] {
+	const { level, atWill, ritual, rare, concentration, components, schools } = spell.system;
+	const actions: any[] = [...(spell.actions?.values() ?? [])];
+	const tags = actions.map((action) => `time:${action.activation?.type || 'none'}`);
+
+	if (castable) tags.push('casting:cast');
+	if (atWill || level === 0) tags.push('casting:will');
+	if (atWill && level > 0) tags.push('atWill');
+	if (concentration || actions.some((action) => action.requiresConcentration)) {
+		tags.push('casting:concentration');
+	}
+	if (ritual) tags.push('casting:ritual');
+	if (rare) tags.push('casting:rare');
+
+	for (const [key, has] of Object.entries(components)) if (has) tags.push(`component:${key}`);
+	if (schools.primary) tags.push(`primary:${schools.primary}`);
+	for (const school of schools.secondary) if (school) tags.push(`secondary:${school}`);
+
+	return [...new Set(tags)];
+}
+
+/** Gets the sorting a spell list adds to the usual ones. */
+function getSpellComparisons(getSchoolName: (id: string) => string) {
+	return {
+		/** By primary school, then name, with those without a school last. */
+		school(a: any, b: any): number {
+			const [first, second] = [a, b].map((spell) => getSchoolName(spell.system.schools.primary));
+			if (!first || !second) return Number(!first) - Number(!second);
+
+			return first.localeCompare(second) || a.name.localeCompare(b.name);
+		},
+		time(a: any, b: any): number {
+			const [first, second] = [a, b].map(getQuickestTime);
+
+			return first.rank - second.rank || first.cost - second.cost;
+		},
+		prepared: (a: any, b: any): number => Number(isReadySpell(b)) - Number(isReadySpell(a)),
+	};
+}
+
+/**
+ * Leaves the filters that some spell answers to, with how many do in a counted group.
+ *
+ * A chosen filter stays, so that it can't apply or lapse unseen.
+ */
+function getOfferedFilters(
+	groups: SpellFilterGroup[],
+	tagLists: string[][],
+	choices: FilterChoices,
+): FilterGroup[] {
+	const counts = new Map<string, number>();
+	for (const tag of tagLists.flat()) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+
+	return groups.flatMap((group) => {
+		const options = group.options
+			.filter(({ key, needs = key }) => choices[key] || counts.has(needs))
+			.map(({ needs, ...option }) =>
+				group.counted ? { ...option, count: counts.get(option.key) ?? 0 } : option,
+			);
+
+		return options.length ? [{ ...group, options }] : [];
+	});
+}
+
+// ----------------------------------------------
+// Helpers
+// ----------------------------------------------
+function getQuickestTime(spell: any): { rank: number; cost: number } {
+	const times = [...(spell.actions?.values() ?? [])].map(({ activation }: any) => {
+		const rank = CASTING_TIMES.indexOf(activation?.type || 'none');
+
+		return { rank: rank < 0 ? CASTING_TIMES.length : rank, cost: activation?.cost ?? 0 };
+	});
+	times.sort((a, b) => a.rank - b.rank || a.cost - b.cost);
+
+	// A spell without Actions goes after all that have one.
+	return times[0] ?? { rank: CASTING_TIMES.length + 1, cost: 0 };
+}
+
 // ----------------------------------------------
 // Types
 // ----------------------------------------------
@@ -113,6 +223,22 @@ interface SpellGroup {
 	spells: any[];
 }
 
+/** What a row shows of whether it can be used. */
+interface RowState {
+	short: boolean;
+	spent: boolean;
+	actionIds: string[];
+}
+
+interface SpellFilterGroup extends FilterGroup {
+	/** Says how many spells answer to each filter. */
+	counted?: boolean;
+	options: (FilterGroup['options'][number] & {
+		/** A tag that must be on offer in place of the filter's own. */
+		needs?: string;
+	})[];
+}
+
 interface BookMaximum {
 	id: string;
 	/** 0 to use the actor's. */
@@ -129,14 +255,21 @@ interface PreparedTally {
 // Exports
 // ----------------------------------------------
 export {
+	CASTING_TIMES,
 	getBookOfSpell,
+	getOfferedFilters,
 	getOpenBook,
 	getPreparedTally,
+	getSpellComparisons,
 	getSpellGroups,
 	getSpellState,
+	getSpellTags,
 	getSpellsInBook,
 	getStateUpdate,
+	isCastable,
+	isReadySpell,
 	SPELL_STATES,
+	type SpellFilterGroup,
 	type SpellGroup,
 	type SpellState,
 };
