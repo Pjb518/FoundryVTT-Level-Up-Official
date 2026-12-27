@@ -262,6 +262,7 @@
           onAdd,
         }
       : undefined}
+    compendium="interaction"
   />
 
   <div class="a5e-interactions__list" data-sorted={sorted ? "" : undefined}>

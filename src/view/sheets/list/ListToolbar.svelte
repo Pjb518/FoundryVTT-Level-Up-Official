@@ -1,14 +1,20 @@
 <!--
   @component
-  The toolbar of a list page: search, an optional quick switch, filter, sort and add.
+  The toolbar of a list page: search, an optional quick switch, filter, sort, add and compendiums.
   What it holds is a view setting. Only "Keep this order" writes to the actor.
 -->
 <script lang="ts">
   import type { Snippet } from "svelte";
 
+  import {
+    CompendiumBrowser,
+    type CompendiumBrowserTab,
+  } from "../../dialogs/initializers/CompendiumBrowser.svelte.ts";
+
   import type { RowGroup } from "../rows/getRowFunctions.ts";
   import RowMenu from "../rows/RowMenu.svelte";
   import FilterPanel from "./FilterPanel.svelte";
+  import { getBrowserSearch } from "./getBrowserSearch.ts";
   import { countFilters, type FilterGroup, type SortOrder } from "./listTools.ts";
   import type { ListView } from "./listViews.svelte.ts";
 
@@ -27,9 +33,20 @@
       options?: { value: string; label: string; icon: string }[];
       onAdd: (value: string) => unknown;
     };
+    /** The browser section of what the page lists, offered to those who may add. */
+    compendium?: CompendiumBrowserTab;
   };
 
-  let { view, searchLabel, filterGroups, sorts, quickSwitch, onKeepOrder, add }: Props = $props();
+  let {
+    view,
+    searchLabel,
+    filterGroups,
+    sorts,
+    quickSwitch,
+    onKeepOrder,
+    add,
+    compendium,
+  }: Props = $props();
 
   async function keepOrder() {
     await onKeepOrder?.();
@@ -69,6 +86,10 @@
     const commands = options?.map((o) => ({ ...o, id: o.value, run: () => onAdd(o.value) }));
 
     return [{ commands: commands ?? [] }];
+  }
+
+  function browse(tab: CompendiumBrowserTab) {
+    CompendiumBrowser.openWithFilters(tab, getBrowserSearch(tab, view, filterGroups));
   }
 
   function toggleMenu(event: MouseEvent, kind: "sort" | "add") {
@@ -159,6 +180,19 @@
       <i class="fa-solid fa-plus" inert></i>
       <span class="a5e-list-toolbar__label">{_loc("A5E.listTools.add")}</span>
     </button>
+
+    {#if compendium}
+      {@const label = _loc("A5E.listTools.browse")}
+      <button
+        type="button"
+        class="a5e-list-toolbar__button"
+        aria-label={label}
+        data-tooltip={label}
+        onclick={() => browse(compendium)}
+      >
+        <i class="fa-solid fa-book-atlas" inert></i>
+      </button>
+    {/if}
   {/if}
 </div>
 
