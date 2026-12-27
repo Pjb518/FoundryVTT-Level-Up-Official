@@ -23,7 +23,8 @@
     /** What Add offers. Left out for those who may not add. */
     add?: {
       label: string;
-      options: { value: string; label: string; icon: string }[];
+      /** Left out when there is only one thing to add, which the button then does. */
+      options?: { value: string; label: string; icon: string }[];
       onAdd: (value: string) => unknown;
     };
   };
@@ -65,7 +66,9 @@
     if (!add) return [];
     const { options, onAdd } = add;
 
-    return [{ commands: options.map((o) => ({ ...o, id: o.value, run: () => onAdd(o.value) })) }];
+    const commands = options?.map((o) => ({ ...o, id: o.value, run: () => onAdd(o.value) }));
+
+    return [{ commands: commands ?? [] }];
   }
 
   function toggleMenu(event: MouseEvent, kind: "sort" | "add") {
@@ -73,12 +76,6 @@
     const rect = opener.getBoundingClientRect();
 
     menu = menu?.kind === kind ? null : { kind, opener, x: rect.left, y: rect.bottom + 4 };
-  }
-
-  /** Adds straight away when there is nothing to choose between. */
-  function onAddClick(event: MouseEvent) {
-    if (add?.options.length === 1) add.onAdd(add.options[0].value);
-    else toggleMenu(event, "add");
   }
 
   function toggleFilters(event: MouseEvent) {
@@ -118,22 +115,24 @@
     />
   </label>
 
-  <button
-    type="button"
-    class="a5e-list-toolbar__button"
-    aria-label={filterCount
-      ? `${_loc("A5E.listTools.filter")} (${filterCount})`
-      : _loc("A5E.listTools.filter")}
-    aria-haspopup="dialog"
-    aria-expanded={!!filterOpener}
-    onclick={toggleFilters}
-  >
-    <i class="fa-solid fa-filter" inert></i>
-    <span class="a5e-list-toolbar__label">{_loc("A5E.listTools.filter")}</span>
-    {#if filterCount}
-      <span class="a5e-list-toolbar__count">{filterCount}</span>
-    {/if}
-  </button>
+  {#if filterGroups.length}
+    <button
+      type="button"
+      class="a5e-list-toolbar__button"
+      aria-label={filterCount
+        ? `${_loc("A5E.listTools.filter")} (${filterCount})`
+        : _loc("A5E.listTools.filter")}
+      aria-haspopup="dialog"
+      aria-expanded={!!filterOpener}
+      onclick={toggleFilters}
+    >
+      <i class="fa-solid fa-filter" inert></i>
+      <span class="a5e-list-toolbar__label">{_loc("A5E.listTools.filter")}</span>
+      {#if filterCount}
+        <span class="a5e-list-toolbar__count">{filterCount}</span>
+      {/if}
+    </button>
+  {/if}
 
   <button
     type="button"
@@ -153,9 +152,9 @@
       type="button"
       class="a5e-list-toolbar__button"
       aria-label={add.label}
-      aria-haspopup={add.options.length > 1 ? "menu" : undefined}
-      aria-expanded={add.options.length > 1 ? menu?.kind === "add" : undefined}
-      onclick={onAddClick}
+      aria-haspopup={add.options ? "menu" : undefined}
+      aria-expanded={add.options ? menu?.kind === "add" : undefined}
+      onclick={(event) => (add.options ? toggleMenu(event, "add") : add.onAdd(""))}
     >
       <i class="fa-solid fa-plus" inert></i>
       <span class="a5e-list-toolbar__label">{_loc("A5E.listTools.add")}</span>

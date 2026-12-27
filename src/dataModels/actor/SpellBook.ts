@@ -30,6 +30,14 @@ export const spellBookSchema = () => ({
 			nullable: false,
 			initial: false,
 		}),
+		/** Uses the actor's maximum at 0. */
+		maxPrepared: new fields.NumberField({
+			required: true,
+			nullable: false,
+			initial: 0,
+			integer: true,
+			min: 0,
+		}),
 		showArtifactCharges: new fields.BooleanField({
 			required: true,
 			nullable: false,
@@ -218,6 +226,7 @@ export namespace SpellBook {
 	export interface Config {
 		ability: string;
 		disableSpellConsumers: boolean;
+		maxPrepared: number;
 		showArtifactCharges: boolean;
 		showSpellInventions: boolean;
 		showSpellPoints: boolean;

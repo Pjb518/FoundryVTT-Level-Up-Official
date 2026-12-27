@@ -25,6 +25,18 @@ export default class CharacterSheet extends ActorSheet {
 		const drop = (dropContext: SheetDropContext) =>
 			super._onDropItem(event, item, data, dropContext);
 
+		// Dropping a spell on a book's tab puts it in that book.
+		const spellBook = (event.target as HTMLElement).closest<HTMLElement>('[data-spell-book]')
+			?.dataset.spellBook;
+		if (spellBook && item.type === 'spell') {
+			if (!this.isEditable) return null;
+			if (item.parent?.uuid !== this.actor.uuid)
+				return drop({ ...context, spellBookId: spellBook });
+
+			await item.update({ 'system.spellBook': spellBook } as any);
+			return item;
+		}
+
 		// Dragging an Action's row moves nothing on the Inventory.
 		if (data.actionId && (event.target as HTMLElement).closest('.a5e-inventory__list')) {
 			if (item.parent?.uuid === this.actor.uuid) return null;

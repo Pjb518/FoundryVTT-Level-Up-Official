@@ -3,19 +3,20 @@ import type { Tab } from '#view/navigation/data.ts';
 
 import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
 import ActorInteractionFooter from '../components/actor/ActorInteractionFooter.svelte';
-import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
-import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
-import ActorNotesPage from '../pages/ActorNotesPage.svelte';
-import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
 import CorePage from './CorePage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
 import FeaturesPage from './pages/FeaturesPage.svelte';
+import HackingFooter from './pages/HackingFooter.svelte';
+import HackingPage from './pages/HackingPage.svelte';
 import InventoryPage from './pages/InventoryPage.svelte';
 import ManeuversFooter from './pages/ManeuversFooter.svelte';
 import ManeuversPage from './pages/ManeuversPage.svelte';
+import NotesPage from './pages/NotesPage.svelte';
+import SpellsFooter from './pages/SpellsFooter.svelte';
+import SpellsPage from './pages/SpellsPage.svelte';
 import SettingsPage from './settings/SettingsPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
@@ -41,7 +42,8 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'hacking',
 			label: 'A5E.tabs.hacking',
 			icon: 'fa-solid fa-laptop-code',
-			component: ActorHackingPage,
+			component: HackingPage,
+			footerComponent: HackingFooter,
 			display: visible.hacking,
 		},
 		{
@@ -56,8 +58,8 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'spells',
 			label: 'A5E.tabs.spells',
 			icon: 'fa-solid fa-wand-sparkles',
-			component: ActorSpellsPage,
-			footerComponent: ActorSpellsFooter,
+			component: SpellsPage,
+			footerComponent: SpellsFooter,
 			display: visible.spells,
 		},
 		{
@@ -71,7 +73,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'notes',
 			label: 'A5E.tabs.notes',
 			icon: 'fa-solid fa-file-lines',
-			component: ActorNotesPage,
+			component: NotesPage,
 		},
 		{
 			name: 'bonuses',

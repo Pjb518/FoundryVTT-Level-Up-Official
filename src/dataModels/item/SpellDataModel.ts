@@ -19,6 +19,8 @@ const schema = {
 		required: true,
 		initial: [],
 	}),
+	/** Always ready and not counted as prepared, so it goes with `prepared` set to always. */
+	innate: new fields.BooleanField({ required: true, initial: false }),
 	level: new fields.NumberField({
 		required: true,
 		nullable: false,

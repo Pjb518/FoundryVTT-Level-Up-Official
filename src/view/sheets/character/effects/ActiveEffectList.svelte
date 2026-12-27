@@ -95,9 +95,6 @@
   const canChange = actor.isOwner && sheet.isEditable;
   const filterGroups = getEffectFilters();
   const sorts = getEffectSorts(getSecondsLeft);
-  const addOptions = [
-    { value: "plain", label: _loc("A5E.effectsPage.add"), icon: "fa-solid fa-plus" },
-  ];
 
   let compare = $derived(getComparison(sorts.find((order) => order.id === view.sort)));
   let sorted = $derived(sorts.some((order) => order.id === view.sort && order.compare));
@@ -125,7 +122,6 @@
     add={canChange
       ? {
           label: _loc("A5E.effectsPage.add"),
-          options: addOptions,
           onAdd: () => createEffect(actor),
         }
       : undefined}
