@@ -86,7 +86,7 @@
     {#each skills as skill (skill.key)}
       {@const isOpen = skill.specialties.length > 0 && isSkillOpen(actor.uuid, skill.key)}
 
-      <li class="a5e-skills__item">
+      <li class="a5e-skills__item" data-skill={skill.key}>
         <div class="a5e-skills__line" class:a5e-skills__line--specialties={skill.specialties.length}>
           {#if isLocked}
             <button
@@ -160,7 +160,7 @@
         {#if isOpen}
           <ul class="a5e-skills__specialties">
             {#each skill.specialties as specialty (specialty.name)}
-              <li class="a5e-skills__item">
+              <li class="a5e-skills__item" data-specialty={specialty.name}>
                 {#if isLocked}
                   <button
                     type="button"

@@ -10,6 +10,7 @@
   import { sheetTheme } from "#stores/sheetTheme.svelte.ts";
 
   import AbilityCards from "../core/AbilityCards.svelte";
+  import FindAnything from "./find/FindAnything.svelte";
   import { getFightId } from "../frame/getFightId.svelte.ts";
 
   import LockToggle from "../frame/LockToggle.svelte";
@@ -68,6 +69,7 @@
 {#snippet nav()}
   <TabBar {tabs} {currentTab} onTabChange={updateCurrentTab} vertical={isCombatLayout || isSideNav}>
     {#snippet end()}
+      <FindAnything />
       <LockToggle {actor} {isLocked} />
     {/snippet}
   </TabBar>

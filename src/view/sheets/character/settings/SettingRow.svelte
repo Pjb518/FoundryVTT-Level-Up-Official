@@ -78,7 +78,7 @@
   </p>
 {/snippet}
 
-<li class="a5e-setting a5e-setting--{setting.kind}">
+<li class="a5e-setting a5e-setting--{setting.kind}" data-setting={setting.path}>
   {#if setting.kind === "ability"}
     <div class="a5e-setting__head">
       <span id={nameId}>{name}</span>

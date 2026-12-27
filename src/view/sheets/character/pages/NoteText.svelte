@@ -69,6 +69,7 @@
     {#key enriched}
       <div
         class="a5e-note__text"
+        data-note={field}
         use:foldHeadings={`${actor.uuid}|notes|${field}`}
         use:setRevealable
         onchange={revealSecret}

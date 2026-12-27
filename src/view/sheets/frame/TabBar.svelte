@@ -64,6 +64,14 @@
     border-bottom: 1px solid var(--a5e-color-frame-border);
   }
 
+  /* Makes room for every tab at 700px wide. */
+  @container (max-width: 34rem) {
+    .a5e-tab-bar__tab {
+      min-width: 2rem;
+      padding: 0 0.35rem;
+    }
+  }
+
   .a5e-tab-bar__tabs {
     display: flex;
     min-width: 0;
