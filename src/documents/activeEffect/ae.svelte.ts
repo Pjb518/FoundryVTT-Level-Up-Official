@@ -139,7 +139,9 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 							const parts = change.key.split('.');
 							const type = parts.at(-1);
 							newKey = `system.bonuses.${type}.${foundry.utils.randomID()}`;
-							result = change.value;
+							result = foundry.utils.isPlainObject(change.value)
+								? { ...(change.value as object), sourceEffect: (change as any).effect?.uuid }
+								: change.value;
 							break;
 						}
 						break;

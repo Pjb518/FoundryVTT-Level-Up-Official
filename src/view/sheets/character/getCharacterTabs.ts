@@ -3,11 +3,11 @@ import type { Tab } from '#view/navigation/data.ts';
 
 import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
 import ActorInteractionFooter from '../components/actor/ActorInteractionFooter.svelte';
-import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
 import CorePage from './CorePage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
+import BonusesPage from './pages/BonusesPage.svelte';
 import FeaturesPage from './pages/FeaturesPage.svelte';
 import HackingFooter from './pages/HackingFooter.svelte';
 import HackingPage from './pages/HackingPage.svelte';
@@ -79,7 +79,8 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'bonuses',
 			label: 'A5E.tabs.bonuses',
 			icon: 'fa-solid fa-angles-up',
-			component: ActorBonusesPage,
+			component: BonusesPage,
+			display: visible.bonuses,
 		},
 		{
 			name: 'effects',
