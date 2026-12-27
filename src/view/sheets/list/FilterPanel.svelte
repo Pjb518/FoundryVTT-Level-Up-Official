@@ -37,6 +37,26 @@
     for (const key of Object.keys(choices)) choices[key] = undefined;
   }
 
+  function isOpen(group: FilterGroup) {
+    return !group.folded || !!unfolded[group.id];
+  }
+
+  function getShownOptions(group: FilterGroup) {
+    if (!group.folded) return group.options;
+    const term = (searches[group.id] ?? "").trim().toLocaleLowerCase();
+
+    return group.options.filter((option) => option.label.toLocaleLowerCase().includes(term));
+  }
+
+  /** Clears the search before Escape closes the panel. */
+  function onSearchKeyDown(event: KeyboardEvent, id: string) {
+    if (event.key !== "Escape" || !searches[id]) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    searches[id] = "";
+  }
+
   function getChipLabel(name: string, key: string) {
     const state = { show: "A5E.listTools.chipShown", hide: "A5E.listTools.chipHidden" };
     const choice = choices[key];
@@ -84,6 +104,8 @@
   }
 
   let panel: HTMLDivElement | undefined = $state();
+  let unfolded: Record<string, boolean> = $state({});
+  let searches: Record<string, string> = $state({});
 </script>
 
 <svelte:window onpointerdowncapture={onOutside} onwheelcapture={onOutside} onresize={() => close(false)} />
@@ -103,30 +125,66 @@
     <!-- biome-ignore lint/a11y/useSemanticElements: A fieldset brings its own box and legend -->
     <div role="group" aria-label={group.label}>
       <header class="a5e-filter-panel__header">
-        <h3>{group.label}</h3>
+        <h3>
+          {#if group.folded}
+            <button
+              type="button"
+              class="a5e-filter-panel__fold"
+              aria-expanded={isOpen(group)}
+              onclick={() => (unfolded[group.id] = !isOpen(group))}
+            >
+              <i class="fa-solid {isOpen(group) ? 'fa-chevron-down' : 'fa-chevron-right'}" inert></i>
+              {group.label}
+            </button>
+          {:else}
+            {group.label}
+          {/if}
+        </h3>
         <button type="button" class="a5e-filter-panel__all" onclick={() => toggleAll(group)}>
           {_loc(isAllShown(group) ? "A5E.listTools.clear" : "A5E.listTools.all")}
         </button>
       </header>
 
-      <div class="a5e-filter-panel__chips">
-        {#each group.options as option (option.key)}
-          {@const choice = choices[option.key]}
-          <button
-            type="button"
-            class="a5e-filter-panel__chip"
-            class:a5e-filter-panel__chip--show={choice === "show"}
-            class:a5e-filter-panel__chip--hide={choice === "hide"}
-            aria-label={getChipLabel(option.label, option.key)}
-            onclick={() => cycle(option.key)}
-          >
-            {#if choice}
-              <i class="fa-solid {choice === 'show' ? 'fa-check' : 'fa-xmark'}" inert></i>
-            {/if}
-            <span>{option.label}</span>
-          </button>
-        {/each}
-      </div>
+      {#if isOpen(group)}
+        {@const options = getShownOptions(group)}
+        {#if group.folded}
+          <input
+            type="search"
+            class="a5e-filter-panel__search"
+            value={searches[group.id] ?? ""}
+            placeholder={_loc("A5E.listTools.search")}
+            aria-label={_loc("A5E.listTools.searchGroup", { name: group.label })}
+            autocomplete="off"
+            oninput={({ currentTarget }) => (searches[group.id] = currentTarget.value)}
+            onkeydown={(event) => onSearchKeyDown(event, group.id)}
+          />
+        {/if}
+
+        <div class="a5e-filter-panel__chips">
+          {#each options as option (option.key)}
+            {@const choice = choices[option.key]}
+            {@const count = option.count === undefined ? "" : ` (${option.count})`}
+            <button
+              type="button"
+              class="a5e-filter-panel__chip"
+              class:a5e-filter-panel__chip--show={choice === "show"}
+              class:a5e-filter-panel__chip--hide={choice === "hide"}
+              aria-label={getChipLabel(`${option.label}${count}`, option.key)}
+              onclick={() => cycle(option.key)}
+            >
+              {#if choice}
+                <i class="fa-solid {choice === 'show' ? 'fa-check' : 'fa-xmark'}" inert></i>
+              {/if}
+              <span>{option.label}</span>
+              {#if option.count !== undefined}
+                <small>{option.count}</small>
+              {/if}
+            </button>
+          {:else}
+            <span>{_loc("A5E.listTools.noMatch")}</span>
+          {/each}
+        </div>
+      {/if}
     </div>
   {/each}
 
@@ -213,6 +271,45 @@
     &:hover {
       background: var(--a5e-color-tint);
       color: var(--a5e-color-ink-strong);
+    }
+  }
+
+  .a5e-filter-panel .a5e-filter-panel__fold {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+
+    & i {
+      width: 0.8em;
+      font-size: 0.7em;
+    }
+  }
+
+  .a5e-filter-panel .a5e-filter-panel__search {
+    width: 100%;
+    height: 1.5rem;
+    margin: 0 0 0.3rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 4px;
+    background: var(--a5e-color-well);
+    color: var(--a5e-color-ink-strong);
+    font-family: var(--a5e-font-family-primary);
+    font-size: var(--a5e-text-sm);
+
+    &::placeholder {
+      color: var(--a5e-color-ink-quiet);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--a5e-color-focus);
+      outline-offset: -2px;
     }
   }
 
