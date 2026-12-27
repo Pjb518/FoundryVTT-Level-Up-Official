@@ -38,11 +38,11 @@
   let rightClickConfigure = game.settings?.get("a5e", "itemRightClickConfigure") ?? true;
 
   let disableManeuverDC = $derived(
-    determineIfPropertyModifiedByEffect(actorStore, "bonuses.maneuverDC"),
+    determineIfPropertyModifiedByEffect(actor.reactive, "system.bonuses.maneuverDC"),
   );
 
   let disableSpellDC = $derived(
-    determineIfPropertyModifiedByEffect(actorStore, "bonuses.spellDC"),
+    determineIfPropertyModifiedByEffect(actor.reactive, "system.bonuses.spellDC"),
   );
 </script>
 
