@@ -5,7 +5,7 @@
 <script lang="ts">
   type Props = {
     label: string;
-    options: { id: string; label: string }[];
+    options: { id: string; label: string; icon?: string }[];
     value: string;
     onChange: (id: string) => void;
   };
@@ -22,6 +22,9 @@
       aria-pressed={value === option.id}
       onclick={() => onChange(option.id)}
     >
+      {#if option.icon}
+        <i class="fa-solid {option.icon}" inert></i>
+      {/if}
       {option.label}
     </button>
   {/each}

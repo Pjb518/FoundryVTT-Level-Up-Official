@@ -23,7 +23,8 @@
   }
 
   function isOpen(id: Id) {
-    return isRowOpen(getFoldKey(id), true);
+    // GM notes start folded.
+    return isRowOpen(getFoldKey(id), id !== "gm");
   }
 
   async function toggle({ id, texts }: NoteSection) {
@@ -83,7 +84,11 @@
   let isEditing = $derived(canChange && !sheetIsLocked());
   let details: any = $derived(actor.reactive.system.details);
   let sections = $derived(
-    getNoteSections(details, { editing: isEditing, viewer: !actor.isOwner }),
+    getNoteSections(details, {
+      editing: isEditing,
+      viewer: !actor.isOwner,
+      gm: game.user?.isGM ?? false,
+    }),
   );
   let shownDetails = $derived(Object.entries(DETAIL_FIELDS).filter(([key]) => details[key]));
   let showRoll = $derived.by(() => {
@@ -171,7 +176,11 @@
     <div class="a5e-notes__switches">
       <QuickSwitch
         label={_loc("A5E.notesPage.jumpTo")}
-        options={sections.map(({ id }) => ({ id, label: _loc(`A5E.notesPage.switches.${id}`) }))}
+        options={sections.map(({ id }) => ({
+          id,
+          label: _loc(`A5E.notesPage.switches.${id}`),
+          icon: id === "gm" ? "fa-eye-slash" : undefined,
+        }))}
         value={current ?? sections[0].id}
         onChange={jumpTo}
       />
@@ -197,8 +206,15 @@
             </button>
           </h2>
 
-          {#if open && (id === "notes" || id === "bio")}
-            {@render pencil(id)}
+          {#if id === "gm"}
+            <span class="a5e-notes__hidden">
+              <i class="fa-solid fa-eye-slash" inert></i>
+              {_loc("A5E.notesPage.hiddenFromPlayers")}
+            </span>
+          {/if}
+
+          {#if open && (id === "notes" || id === "bio" || id === "gm")}
+            {@render pencil(texts[0])}
           {/if}
         </header>
 
@@ -228,7 +244,7 @@
                 {@render body(field, _loc("A5E.notesPage.empty"))}
               {/each}
             {:else}
-              {@render body(id, _loc("A5E.notesPage.empty"))}
+              {@render body(texts[0], _loc("A5E.notesPage.empty"))}
             {/if}
           </div>
         {/if}
@@ -293,6 +309,19 @@
       font-family: var(--a5e-font-family-display);
       font-size: 1.3rem;
       line-height: 1.1;
+    }
+  }
+
+  .a5e-notes__hidden {
+    display: inline-flex;
+    flex: none;
+    gap: 0.3rem;
+    align-items: center;
+    color: var(--a5e-color-ink-quiet);
+    font-size: var(--a5e-text-sm);
+
+    & i {
+      margin: 0;
     }
   }
 
