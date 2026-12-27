@@ -1,4 +1,4 @@
-import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
 
 function getHackingItems(actor: any): any[] {
 	return [...actor.items]
@@ -37,22 +37,8 @@ function getHackingTags(item: any): string[] {
 }
 
 function getHackingSorts(): SortOrder[] {
-	const byName = (a: any, b: any) => a.name.localeCompare(b.name);
-
 	return [
-		{ id: 'mine', label: _loc('A5E.listTools.myOrder'), icon: 'fa-solid fa-grip-lines' },
-		{
-			id: 'name',
-			label: _loc('A5E.listTools.nameAscending'),
-			icon: 'fa-solid fa-arrow-down-a-z',
-			compare: byName,
-		},
-		{
-			id: 'nameDescending',
-			label: _loc('A5E.listTools.nameDescending'),
-			icon: 'fa-solid fa-arrow-up-z-a',
-			compare: (a, b) => byName(b, a),
-		},
+		...getNameSorts(),
 		{
 			id: 'dice',
 			label: _loc('A5E.hackingPage.byDice'),

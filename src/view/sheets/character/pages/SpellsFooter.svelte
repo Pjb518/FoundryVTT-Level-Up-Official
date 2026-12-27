@@ -3,6 +3,7 @@
   Shows the prepared count, the open book's pools, and the spell attack and DC.
 -->
 <script lang="ts">
+  import { formatModifier } from "#utils/formatModifier.ts";
   import { getContext } from "svelte";
   import { getMaxPreparedSpells } from "#utils/getMaxPreparedSpells.ts";
   import { replaceHyphenWithMinusSign } from "#utils/replaceHyphenWithMinusSign.ts";
@@ -91,10 +92,6 @@
         : "system.spellResources.maxPrepared",
       value,
     );
-  }
-
-  function formatModifier(value: number) {
-    return value < 0 ? replaceHyphenWithMinusSign(value) : `+${value}`;
   }
 
   let actor: any = getContext("actor");

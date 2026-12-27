@@ -5,6 +5,7 @@
   Clicking the art posts it to chat, and clicking the row opens it in place. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
+  import { getButtonAnchor, getContextAnchor, type Anchor } from "../../rows/popups.ts";
   import { getContext } from "svelte";
   import { showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { endStance } from "#utils/activeStance.ts";
@@ -90,26 +91,11 @@
     if (!actor.isOwner) return;
     if ((event.target as HTMLElement).closest("input")) return;
 
-    event.preventDefault();
-
-    const row = event.currentTarget as HTMLElement;
-    const opener = row.querySelector<HTMLElement>("[data-row-toggle]") ?? row;
-    // Places the menu by the row for the keyboard's menu key, which gives no position.
-    const rect = (event.target as HTMLElement).getBoundingClientRect();
-    const byKey = !event.clientX && !event.clientY;
-
-    menu = {
-      x: byKey ? rect.left : event.clientX,
-      y: byKey ? rect.bottom : event.clientY,
-      opener,
-    };
+    menu = getContextAnchor(event, "[data-row-toggle]");
   }
 
   function toggleMenu(event: MouseEvent) {
-    const opener = event.currentTarget as HTMLElement;
-    const rect = opener.getBoundingClientRect();
-
-    menu = menu ? null : { x: rect.right, y: rect.bottom + 2, opener };
+    menu = menu ? null : getButtonAnchor(event);
   }
 
   function onDragStart(event: DragEvent) {
@@ -128,7 +114,7 @@
   const canChange = actor.isOwner && sheet.isEditable;
 
   let open = $state(false);
-  let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
+  let menu: Anchor | null = $state(null);
 
   let row = $derived.by(getRow);
   let description = $derived.by(() => {

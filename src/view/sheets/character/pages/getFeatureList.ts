@@ -1,4 +1,4 @@
-import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
 import {
 	findGrantingItem,
 	getFeatureLevel,
@@ -118,24 +118,11 @@ function getFeatureTags(item: any): string[] {
 }
 
 function getFeatureSorts(actor: any): SortOrder[] {
-	const byName = (a: any, b: any) => a.name.localeCompare(b.name);
 	// Sorts Features without a known level last.
 	const level = (item: any) => getFeatureLevel(actor, item) ?? 99;
 
 	return [
-		{ id: 'mine', label: _loc('A5E.listTools.myOrder'), icon: 'fa-solid fa-grip-lines' },
-		{
-			id: 'name',
-			label: _loc('A5E.listTools.nameAscending'),
-			icon: 'fa-solid fa-arrow-down-a-z',
-			compare: byName,
-		},
-		{
-			id: 'nameDescending',
-			label: _loc('A5E.listTools.nameDescending'),
-			icon: 'fa-solid fa-arrow-up-z-a',
-			compare: (a, b) => byName(b, a),
-		},
+		...getNameSorts(),
 		{
 			id: 'level',
 			label: _loc('A5E.featuresPage.byLevel'),

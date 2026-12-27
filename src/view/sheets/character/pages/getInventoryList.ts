@@ -1,5 +1,5 @@
 import { getStackWeight } from '../../inventory/getStackWeight.ts';
-import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
 
 /** Gets the filters the Inventory offers, where only an unlocked sheet lists hidden Objects. */
 function getInventoryFilters({ editing }: { editing: boolean }): FilterGroup[] {
@@ -59,22 +59,7 @@ function getInventoryTags(item: any): string[] {
 }
 
 function getInventorySorts({ showWeight }: { showWeight: boolean }): SortOrder[] {
-	const byName = (a: any, b: any) => a.name.localeCompare(b.name);
-	const sorts: SortOrder[] = [
-		{ id: 'mine', label: _loc('A5E.listTools.myOrder'), icon: 'fa-solid fa-grip-lines' },
-		{
-			id: 'name',
-			label: _loc('A5E.listTools.nameAscending'),
-			icon: 'fa-solid fa-arrow-down-a-z',
-			compare: byName,
-		},
-		{
-			id: 'nameDescending',
-			label: _loc('A5E.listTools.nameDescending'),
-			icon: 'fa-solid fa-arrow-up-z-a',
-			compare: (a, b) => byName(b, a),
-		},
-	];
+	const sorts: SortOrder[] = [...getNameSorts()];
 
 	if (showWeight) {
 		sorts.push({

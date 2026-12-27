@@ -5,6 +5,7 @@
   A click opens it in place. Its Actions are listed under it as rows of the same kind. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
+  import { getButtonAnchor, getContextAnchor, type Anchor } from "./popups.ts";
   import { canModify } from "#utils/canModify.ts";
   import { getFoldKey } from "../list/foldKeys.ts";
   import { getContext, type Snippet } from "svelte";
@@ -91,26 +92,11 @@
     if (!actor.isOwner) return;
     if ((event.target as HTMLElement).closest("input, select")) return;
 
-    event.preventDefault();
-
-    const row = event.currentTarget as HTMLElement;
-    const opener = row.querySelector<HTMLElement>("[data-row-toggle]") ?? row;
-    // Places the menu by the row for the keyboard's menu key, which gives no position.
-    const rect = (event.target as HTMLElement).getBoundingClientRect();
-    const byKey = !event.clientX && !event.clientY;
-
-    menu = {
-      x: byKey ? rect.left : event.clientX,
-      y: byKey ? rect.bottom : event.clientY,
-      opener,
-    };
+    menu = getContextAnchor(event, "[data-row-toggle]");
   }
 
   function toggleMenu(event: MouseEvent) {
-    const opener = event.currentTarget as HTMLElement;
-    const rect = opener.getBoundingClientRect();
-
-    menu = menu ? null : { x: rect.right, y: rect.bottom + 2, opener };
+    menu = menu ? null : getButtonAnchor(event);
   }
 
   function onDragStart(event: DragEvent) {
@@ -187,7 +173,7 @@
   const canChange = actor.isOwner && sheet.isEditable;
 
   let open = $state(false);
-  let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
+  let menu: Anchor | null = $state(null);
   /** Holds what is typed to split off, or null while not splitting. */
   let splitAmount: string | null = $state(null);
   let line: HTMLElement | undefined = $state();

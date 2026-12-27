@@ -1,4 +1,5 @@
 import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
+import { formatModifier } from '#utils/formatModifier.ts';
 import { getExpertiseDieSize } from '#utils/getExpertiseDieSize.ts';
 import { getSkillModifier } from '#utils/getSkillModifier.ts';
 import { replaceHyphenWithMinusSign } from '#utils/replaceHyphenWithMinusSign.ts';
@@ -76,10 +77,6 @@ function getNextProficiency(current: number): number {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
-function formatModifier(value: number): string {
-	return value < 0 ? replaceHyphenWithMinusSign(value) : `+${value}`;
-}
-
 /** Names what puts a roll at disadvantage, or returns null when nothing does. */
 function getDisadvantageCause(src: any, others: { type: string; src: any }[] = []): string | null {
 	const { value } = RollOverrideManager.resolveRollMode(src, 0, { others });

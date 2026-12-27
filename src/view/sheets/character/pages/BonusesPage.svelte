@@ -15,7 +15,7 @@
     type FilterGroup,
     getComparison,
     narrowList,
-    type SortOrder,
+    getNameSorts,
   } from "../../list/listTools.ts";
   import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
@@ -175,22 +175,7 @@
 
   const view = getListView(`${actor.uuid}|bonuses`);
   const canChange = actor.isOwner && sheet.isEditable;
-  const byName = (a: any, b: any) => a.name.localeCompare(b.name);
-  const sorts: SortOrder[] = [
-    { id: "mine", label: _loc("A5E.listTools.myOrder"), icon: "fa-solid fa-grip-lines" },
-    {
-      id: "name",
-      label: _loc("A5E.listTools.nameAscending"),
-      icon: "fa-solid fa-arrow-down-a-z",
-      compare: byName,
-    },
-    {
-      id: "nameDescending",
-      label: _loc("A5E.listTools.nameDescending"),
-      icon: "fa-solid fa-arrow-up-z-a",
-      compare: (a, b) => byName(b, a),
-    },
-  ];
+  const sorts = getNameSorts();
   const addOptions = Object.keys(CONFIG.A5E.bonusTypes).map((type) => ({
     value: type,
     label: getGroupName(type),
