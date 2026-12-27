@@ -21,7 +21,7 @@
   import { getRowData } from "./getRowData.ts";
   import { getRowFunctions, useItem } from "./getRowFunctions.ts";
   import RowMenu from "./RowMenu.svelte";
-  import Self from "./ItemRow.svelte";
+  import Self from "./SafeItemRow.svelte";
 
   type Props = {
     item: any;
@@ -524,6 +524,8 @@
             {/each}
           </dl>
         {/if}
+      {:catch}
+        <p>{_loc("A5E.boundary.description")}</p>
       {/await}
 
       {#if origin.length}

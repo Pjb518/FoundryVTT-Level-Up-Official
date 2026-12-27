@@ -11,7 +11,7 @@
   import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
   import { revealSource } from "../reveal.ts";
-  import EffectRow from "./EffectRow.svelte";
+  import EffectRow from "./SafeEffectRow.svelte";
   import {
     type EffectGroup,
     getEffectFilters,

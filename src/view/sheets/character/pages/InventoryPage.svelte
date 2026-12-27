@@ -15,7 +15,7 @@
   import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
-  import ItemRow from "../../rows/ItemRow.svelte";
+  import ItemRow from "../../rows/SafeItemRow.svelte";
   import RowStates from "../../rows/RowStates.svelte";
   import RowUses from "../../rows/RowUses.svelte";
   import {

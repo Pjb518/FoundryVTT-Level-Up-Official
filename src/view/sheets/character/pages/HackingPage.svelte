@@ -11,7 +11,7 @@
   import { getListView } from "../../list/listViews.svelte.ts";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
   import { getDiceText } from "../../rows/getDiceText.ts";
-  import ItemRow from "../../rows/ItemRow.svelte";
+  import ItemRow from "../../rows/SafeItemRow.svelte";
   import RowUses from "../../rows/RowUses.svelte";
   import {
     getHackingFilters,

@@ -15,6 +15,7 @@
   import { getFightId } from "../frame/getFightId.svelte.ts";
 
   import LockToggle from "../frame/LockToggle.svelte";
+  import SheetBoundary from "../frame/SheetBoundary.svelte";
   import SheetFrame from "../frame/SheetFrame.svelte";
   import TabBar from "../frame/TabBar.svelte";
   import Sidebar from "../sidebar/Sidebar.svelte";
@@ -70,18 +71,24 @@
 {#snippet nav()}
   <TabBar {tabs} {currentTab} onTabChange={updateCurrentTab} vertical={isCombatLayout || isSideNav}>
     {#snippet end()}
-      <FindAnything />
+      <SheetBoundary name={_loc("A5E.boundary.find")}>
+        <FindAnything />
+      </SheetBoundary>
       <LockToggle {actor} {isLocked} />
     {/snippet}
   </TabBar>
 {/snippet}
 
 {#snippet sidebar()}
-  <Sidebar {actor} {isLocked} {view} onViewChange={changeView} />
+  <SheetBoundary name={_loc("A5E.boundary.sidebar")}>
+    <Sidebar {actor} {isLocked} {view} onViewChange={changeView} />
+  </SheetBoundary>
 {/snippet}
 
 {#snippet header()}
-  <CombatHeader {actor} {isLocked} {view} onViewChange={changeView} />
+  <SheetBoundary name={_loc("A5E.boundary.header")}>
+    <CombatHeader {actor} {isLocked} {view} onViewChange={changeView} />
+  </SheetBoundary>
 {/snippet}
 
 {#snippet pageName()}
@@ -89,11 +96,18 @@
 {/snippet}
 
 {#snippet abilities()}
-  <AbilityCards {actor} {isLocked} compact />
+  <SheetBoundary name={_loc("A5E.boundary.abilities")}>
+    <AbilityCards {actor} {isLocked} compact />
+  </SheetBoundary>
 {/snippet}
 
 {#snippet footer()}
-  <currentTab.footerComponent />
+  <!-- Starts over on another page, so one page's error doesn't stay up on the next. -->
+  {#key currentTab.name}
+    <SheetBoundary name={_loc("A5E.boundary.footer")}>
+      <currentTab.footerComponent />
+    </SheetBoundary>
+  {/key}
 {/snippet}
 
 <SheetFrame
@@ -103,7 +117,11 @@
   footer={isCombatLayout ? abilities : currentTab.footerComponent ? footer : undefined}
   rail={isCombatLayout || isSideNav}
 >
-  <currentTab.component />
+  {#key currentTab.name}
+    <SheetBoundary name={_loc(currentTab.label ?? currentTab.name)}>
+      <currentTab.component />
+    </SheetBoundary>
+  {/key}
 </SheetFrame>
 
 <style>

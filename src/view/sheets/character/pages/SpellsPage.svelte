@@ -25,7 +25,7 @@
   import { getActionCosts } from "../../rows/getActionCosts.ts";
   import { getRowData } from "../../rows/getRowData.ts";
   import { getCostText, getRowSpellCost } from "../../rows/getRowSpellCost.ts";
-  import ItemRow from "../../rows/ItemRow.svelte";
+  import ItemRow from "../../rows/SafeItemRow.svelte";
   import { getUsesActionId } from "../../rows/getUsesActionId.ts";
   import RowUses from "../../rows/RowUses.svelte";
   import { getSpellFilters } from "./getSpellFilters.ts";

@@ -19,7 +19,7 @@
     getExertionSpends,
     getLoweredText,
   } from "../../rows/getManeuverDetails.ts";
-  import ItemRow from "../../rows/ItemRow.svelte";
+  import ItemRow from "../../rows/SafeItemRow.svelte";
   import { getUsesActionId } from "../../rows/getUsesActionId.ts";
   import RowUses from "../../rows/RowUses.svelte";
   import {

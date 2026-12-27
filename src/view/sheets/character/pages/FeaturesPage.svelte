@@ -15,7 +15,7 @@
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
   import { getSpends, isUsableFeature } from "../../rows/getFeatureDetails.ts";
-  import ItemRow from "../../rows/ItemRow.svelte";
+  import ItemRow from "../../rows/SafeItemRow.svelte";
   import { getUsesActionId } from "../../rows/getUsesActionId.ts";
   import RowUses from "../../rows/RowUses.svelte";
   import FeatureHeading from "./FeatureHeading.svelte";

@@ -5,7 +5,7 @@
   Needs the `actor`, `sheet` and `sheetIsLocked` contexts, for the rows.
 -->
 <script lang="ts">
-  import ItemRow from "../rows/ItemRow.svelte";
+  import ItemRow from "../rows/SafeItemRow.svelte";
   import RowUses from "../rows/RowUses.svelte";
   import { getFavoriteRolls } from "./getFavoriteRolls.ts";
 

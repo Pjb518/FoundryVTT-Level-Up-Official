@@ -18,7 +18,7 @@
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActivityCosts } from "../../rows/getInteractionDetails.ts";
-  import ItemRow from "../../rows/ItemRow.svelte";
+  import ItemRow from "../../rows/SafeItemRow.svelte";
   import RowUses from "../../rows/RowUses.svelte";
   import {
     getInteractionFilters,

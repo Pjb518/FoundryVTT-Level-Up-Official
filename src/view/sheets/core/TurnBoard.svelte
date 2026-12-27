@@ -13,7 +13,7 @@
   import { getSpentMarks, setSpentMark, TURN_COSTS } from "#utils/spentMarks.ts";
 
   import { getFightId } from "../frame/getFightId.svelte.ts";
-  import ItemRow from "../rows/ItemRow.svelte";
+  import ItemRow from "../rows/SafeItemRow.svelte";
   import RowUses from "../rows/RowUses.svelte";
   import Favorites from "./Favorites.svelte";
   import { getBoardColumns, getBoardItems } from "./getBoardColumns.ts";
