@@ -8,6 +8,7 @@
 <script lang="ts">
   import { getContext, type Snippet } from "svelte";
   import { isRowOpen, setRowOpen, showRowButtons } from "#stores/rowPreferences.svelte.ts";
+  import { endStance } from "#utils/activeStance.ts";
   import { getSummaryData } from "#utils/summaries/getSummaryData.ts";
   import ItemSummary from "../components/item/ItemSummary.svelte";
   import { getCoins } from "../inventory/getCoins.ts";
@@ -259,7 +260,7 @@
     bind:this={line}
     class="a5e-item-row__line"
     class:a5e-item-row__line--open={open}
-    class:a5e-item-row__line--equipped={data.equipped}
+    class:a5e-item-row__line--equipped={data.equipped || data.stance === "active"}
     class:a5e-item-row__line--low={data.low}
     class:a5e-item-row__line--bloodied={data.bloodied === "active"}
     class:a5e-item-row__line--needs-blood={data.bloodied === "waiting"}
@@ -296,6 +297,34 @@
         <button type="button" class="a5e-item-row__name" data-row-toggle aria-expanded={open}>
           {data.name}
         </button>
+
+        {#if data.stance === "active"}
+          {@const hint = _loc("A5E.stance.end", { name: data.name })}
+          {#if canChange}
+            <button
+              type="button"
+              class="a5e-item-row__active"
+              aria-label={hint}
+              data-tooltip={hint}
+              onclick={() => endStance(actor)}
+            >
+              {_loc("A5E.stance.active")}
+              <i class="fa-solid fa-xmark" inert></i>
+            </button>
+          {:else}
+            <span class="a5e-item-row__active">{_loc("A5E.stance.active")}</span>
+          {/if}
+        {/if}
+
+        {#if data.stance}
+          {@const hint = _loc("A5E.maneuvers.labels.isStance")}
+          <i
+            class="fa-solid fa-street-view a5e-item-row__mark"
+            role="img"
+            aria-label={hint}
+            data-tooltip={hint}
+          ></i>
+        {/if}
 
         {#if data.level}
           <span class="a5e-item-row__level">
@@ -753,6 +782,28 @@
     flex: none;
     color: var(--a5e-color-ink-quiet);
     font-size: 0.75rem;
+  }
+
+  .a5e-item-row .a5e-item-row__active {
+    display: inline-flex;
+    flex: none;
+    gap: 0.25rem;
+    align-items: center;
+    width: auto;
+    height: 1.1rem;
+    padding: 0 0.3rem;
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 3px;
+    background: var(--a5e-color-well);
+    color: var(--a5e-color-ink-strong);
+    font-family: var(--a5e-font-family-primary);
+    font-size: 0.6875rem;
+    font-weight: var(--a5e-text-semibold);
+    line-height: 1.2;
+
+    &:is(button):hover {
+      background: var(--a5e-color-tint);
+    }
   }
 
   .a5e-item-row__tag {

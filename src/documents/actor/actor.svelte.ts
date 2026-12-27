@@ -12,6 +12,7 @@ import { RestManager } from '#managers/RestManager.ts';
 import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
 import { RollPreparationManager } from '#managers/RollPreparationManager.ts';
 import SpellBookManager from '#managers/SpellBookManager.ts';
+import { endStanceAtZeroHp } from '#utils/activeStance.ts';
 import { calculateCarryCapacity } from '#utils/calculateCarryCapacity.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
 import AbilityBonusConfigDialog from '#view/components/bonuses/AbilityBonusConfigDialog.svelte';
@@ -4355,8 +4356,10 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ---------------------------------- */
 	_onUpdateChar(
 		this: Actor.OfType<'character'>,
-		...[_changed, _options, _userId]: Parameters<Actor['_onUpdate']>
-	) {}
+		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
+	) {
+		endStanceAtZeroHp(this, changed, userId);
+	}
 
 	/** ---------------------------------- */
 	// On Update (NPC)
