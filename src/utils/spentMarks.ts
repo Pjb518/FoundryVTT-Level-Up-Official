@@ -43,7 +43,7 @@ function markUsedAction(item: any, { actionId, action }: { actionId?: string; ac
 	const cost = action?.activation?.type;
 	if (!isTurnCost(cost)) return;
 
-	// Without a fight only the combat view shows the marks, so other use leaves none behind.
+	// Skips marking outside a fight and the combat view, so no marks are left behind.
 	if (!getFightId(actor) && getSheetView(actor.uuid) !== 'combat') return;
 
 	void setSpentMark(actor, cost, true);

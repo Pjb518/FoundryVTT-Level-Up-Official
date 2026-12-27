@@ -1,5 +1,5 @@
 /**
- * Opens the page that lists what was found, unfolds it and brings it into view.
+ * Opens the page that lists what was found or gone to, unfolds it and brings it into view.
  *
  * Searches and filters on that page are cleared, so they can't hide it. Nothing is changed on the actor.
  */
@@ -7,18 +7,20 @@ import { tick } from 'svelte';
 
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { setRowOpen } from '#stores/rowPreferences.svelte.ts';
-import { getSheetView, setSheetView } from '#stores/sheetView.svelte.ts';
+import { getSheetView } from '#stores/sheetView.svelte.ts';
 import { groupItemsByType } from '#utils/view/groupItemsByType.ts';
 
-import { getListView } from '../../list/listViews.svelte.ts';
-import { getTabVisibility } from '../getTabVisibility.ts';
-import type { Bonus } from '../pages/getBonusList.ts';
-import { getFeatureGroups } from '../pages/getFeatureList.ts';
-import { getInteractionGroups } from '../pages/getInteractionList.ts';
-import { getBookOfSpell } from '../pages/getSpellList.ts';
-import { getOpenSpellBook, getSpellBooks } from '../pages/spellBooks.ts';
-import { setFolded } from '../settings/foldedSections.svelte.ts';
-import type { SettingSection } from '../settings/settings.ts';
+import { getFoldKey, getGroupFoldKey } from '../list/foldKeys.ts';
+import { getListView } from '../list/listViews.svelte.ts';
+import { getEffectGroups } from './effects/getEffectList.ts';
+import { getTabVisibility } from './getTabVisibility.ts';
+import type { Bonus } from './pages/getBonusList.ts';
+import { getFeatureGroups } from './pages/getFeatureList.ts';
+import { getInteractionGroups } from './pages/getInteractionList.ts';
+import { getBookOfSpell } from './pages/getSpellList.ts';
+import { getOpenSpellBook, getSpellBooks } from './pages/spellBooks.ts';
+import { setFolded } from './settings/foldedSections.svelte.ts';
+import type { SettingSection } from './settings/settings.ts';
 
 const ITEM_PAGES: Record<string, string> = {
 	object: 'inventory',
@@ -37,9 +39,10 @@ async function revealPage(sheet: any, actor: any, page: string) {
 }
 
 async function revealCore(sheet: any, actor: any, selector: string) {
-	// The turn board has no skills, so the regular view takes over.
+	// Unfolds the turn board's skills, which share their place with "Other".
 	if (selector.startsWith('[data-skill') && getSheetView(actor.uuid) === 'combat') {
-		setSheetView(actor.uuid, 'regular');
+		await setRowOpen(getFoldKey(actor.uuid, 'core', 'combatOther'), false);
+		await setRowOpen(getFoldKey(actor.uuid, 'core', 'combatSkills'), true);
 	}
 
 	actorSheetTempSettings[actor.uuid].currentTab = 'core';
@@ -73,13 +76,29 @@ async function revealEffect(sheet: any, actor: any, effect: any, group: string) 
 	const settings = actorSheetTempSettings[actor.uuid];
 
 	clearList(`${actor.uuid}|effects`);
-	await setRowOpen(`${actor.uuid}|effects|group:${group}`, true);
+	await setRowOpen(getGroupFoldKey(actor.uuid, 'effects', group), true);
 	settings.currentTab = 'effects';
 	settings.currentEffectsTab = 'effects';
 	await tick();
 
 	const row = sheet.element.querySelector(`[data-effect-uuid="${effect.uuid}"]`);
-	if (row) openRow(row);
+	if (!row) return effect.sheet?.render(true);
+
+	openRow(row);
+}
+
+/** Shows the row of the item or Active Effect that gives something, or else opens its sheet. */
+async function revealSource(sheet: any, actor: any, source: any) {
+	if (source.documentName === 'ActiveEffect') {
+		const group = getEffectGroups(actor).find(({ effects }) =>
+			effects.some((effect: any) => effect.uuid === source.uuid),
+		);
+		if (group) return revealEffect(sheet, actor, source, group.id);
+	} else if (actor.items.get(source.id)?.uuid === source.uuid) {
+		return revealItem(sheet, actor, source);
+	}
+
+	return source.sheet?.render(true);
 }
 
 async function revealCondition(sheet: any, actor: any, id: string) {
@@ -94,7 +113,7 @@ async function revealCondition(sheet: any, actor: any, id: string) {
 
 async function revealBonus(sheet: any, actor: any, bonus: Bonus) {
 	clearList(`${actor.uuid}|bonuses`);
-	await setRowOpen(`${actor.uuid}|bonuses|group:${bonus.type}`, true);
+	await setRowOpen(getGroupFoldKey(actor.uuid, 'bonuses', bonus.type), true);
 	actorSheetTempSettings[actor.uuid].currentTab = 'bonuses';
 	await tick();
 
@@ -118,7 +137,7 @@ async function revealSetting(
 		await tick();
 	}
 
-	// The row takes the focus itself, so a key pressed next changes nothing.
+	// Focuses the row itself, so a key pressed next changes nothing.
 	mark(sheet.element.querySelector(`[data-setting="${path}"]`));
 }
 
@@ -164,14 +183,15 @@ function clearList(key: string) {
 
 /** Clears the page's list, and opens the group and containers that hold the item. */
 async function unfoldItem(actor: any, item: any, page: string) {
-	const open = (key: string) => setRowOpen(`${actor.uuid}|${page}|${key}`, true);
+	const open = (group: string | number) =>
+		setRowOpen(getGroupFoldKey(actor.uuid, page, group), true);
 
 	if (page === 'spells') {
 		const books = getSpellBooks(actor);
 		const bookIds = books.map((book) => book.id);
 		const book = getBookOfSpell(item, bookIds);
 
-		// "All" already lists the spell, any other book has to be swapped for the spell's own.
+		// Swaps to the spell's own book, unless "All" already lists it.
 		if (getOpenSpellBook(actor, books) !== 'all') {
 			const settings = actorSheetTempSettings[actor.uuid];
 			if (book) settings.currentSpellBook = book;
@@ -179,23 +199,23 @@ async function unfoldItem(actor: any, item: any, page: string) {
 		}
 
 		clearList(`${actor.uuid}|spells|${getOpenSpellBook(actor, books)}`);
-		return open(`group:${item.system.level}`);
+		return open(item.system.level);
 	}
 
 	clearList(`${actor.uuid}|${page}`);
 
-	if (page === 'maneuvers') return open(`group:${item.system.degree}`);
+	if (page === 'maneuvers') return open(item.system.degree);
 
 	if (page === 'features') {
 		const group = getFeatureGroups(actor).find((g) => g.features.includes(item));
-		return group && open(`group:${group.id}`);
+		return group && open(group.id);
 	}
 
 	if (page === 'interactions') {
 		const group = getInteractionGroups(actor).find(
 			(g) => g.interactions.includes(item) || g.rules.includes(item),
 		);
-		return group && open(`group:${group.type}`);
+		return group && open(group.type);
 	}
 
 	if (page !== 'inventory') return undefined;
@@ -208,11 +228,11 @@ async function unfoldItem(actor: any, item: any, page: string) {
 		const container = actor.items.find((other: any) => other.uuid === top.system.containerId);
 		if (!container) break;
 
-		await open(`${container.id}|contents`);
+		await setRowOpen(getFoldKey(actor.uuid, page, container.id, 'contents'), true);
 		top = container;
 	}
 
-	return open(`group:${Object.keys(getInventoryGroup(top))[0]}`);
+	return open(Object.keys(getInventoryGroup(top))[0]);
 }
 
 function getInventoryGroup(item: any) {
@@ -233,4 +253,5 @@ export {
 	revealItem,
 	revealPage,
 	revealSetting,
+	revealSource,
 };

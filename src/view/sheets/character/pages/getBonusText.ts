@@ -36,7 +36,7 @@ function getReach(type: string, data: any): { short: string; full: string } {
 			const pair = ATTACK_PAIRS.find(([, keys]) => hasExactly(chosen, keys));
 			if (pair) return say(pair[0]);
 
-			// The system takes an empty choice for every attack on damage only.
+			// Reads an empty choice as every attack on damage only, as the system does.
 			const none = type === 'damage' ? 'allAttacks' : 'noAttacks';
 			return list(chosen, CONFIG.A5E.attackTypes, 'allAttacks', none);
 		}
@@ -141,7 +141,7 @@ function splitTerms(formula: string): { sign: '+' | '-'; text: string }[] {
 		if (char === ')') depth -= 1;
 
 		const signs = !depth && (char === '+' || char === '-');
-		// A sign after another operator belongs to the number that follows.
+		// Keeps a sign after another operator with the number that follows.
 		if (!signs || /[*/%]\s*$/.test(text)) {
 			text += char;
 			continue;

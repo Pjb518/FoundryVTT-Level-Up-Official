@@ -16,7 +16,7 @@ function foldHeadings(node: HTMLElement, key: string) {
 		return `${key}|heading:${name}:${seen[name]}`;
 	});
 
-	// Kept here too, as saving the setting takes a moment.
+	// Keeps the state here too, as saving the setting takes a moment.
 	const folded = keys.map((headingKey) => !!headingKey && !isRowOpen(headingKey, true));
 
 	const buttons = blocks.map((block, index) => {

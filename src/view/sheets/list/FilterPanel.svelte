@@ -1,9 +1,11 @@
 <!--
   @component
-  The filters of a list, as chips that cycle through "show only", "hide" and off.
+  Shows a list's filters as chips that cycle through "show only", "hide" and off.
+
   It opens under its button and stays inside the sheet.
 -->
 <script lang="ts">
+  import { isPressOutside, showOverSheet } from "../rows/popups.ts";
   import { cycleFilter, type FilterChoices, type FilterGroup } from "./listTools.ts";
 
   type Props = {
@@ -12,8 +14,6 @@
     opener: HTMLElement;
     onClose: () => void;
   };
-
-  let { groups, choices, opener, onClose }: Props = $props();
 
   function close(returnFocus = true) {
     if (returnFocus) opener.focus({ preventScroll: true });
@@ -75,12 +75,7 @@
   }
 
   function onOutside(event: Event) {
-    const target = event.target as Node;
-    if (panel?.contains(target)) return;
-    // The filter button closes the panel itself.
-    if (event.type === "pointerdown" && opener.contains(target)) return;
-
-    close(false);
+    if (isPressOutside(event, panel, opener)) close(false);
   }
 
   function onFocusOut(event: FocusEvent) {
@@ -89,9 +84,7 @@
   }
 
   function place(node: HTMLDivElement) {
-    if (!node.matches(":popover-open")) node.showPopover();
-
-    const box = (opener.closest(".application") ?? document.body).getBoundingClientRect();
+    const box = showOverSheet(node, opener);
     const anchor = opener.getBoundingClientRect();
     const top = anchor.bottom + 4;
     const left = Math.min(anchor.right - node.offsetWidth, box.right - node.offsetWidth - 4);
@@ -102,6 +95,8 @@
 
     node.querySelector("button")?.focus({ preventScroll: true });
   }
+
+  let { groups, choices, opener, onClose }: Props = $props();
 
   let panel: HTMLDivElement | undefined = $state();
   let unfolded: Record<string, boolean> = $state({});

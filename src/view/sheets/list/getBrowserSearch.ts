@@ -1,12 +1,12 @@
-import { getFilterConfig } from '../../dialogs/compendium-browser/utils/getFilterConfig.ts';
 /** Turns a list page's search and filters into those of the compendium browser. */
+import { getFilterConfig } from '../../dialogs/compendium-browser/utils/getFilterConfig.ts';
 import type {
 	CompendiumBrowserFilters,
 	CompendiumBrowserTab,
 } from '../../dialogs/initializers/CompendiumBrowser.svelte.ts';
 import type { FilterChoices, FilterGroup } from './listTools.ts';
 
-/** The browser's name for each of a page's filter groups. */
+/** Maps each of a page's filter groups to the browser's name for it. */
 const GROUP_FILTERS: Record<string, string> = {
 	cost: 'actionCost',
 	time: 'castingTime',
@@ -17,7 +17,7 @@ const GROUP_FILTERS: Record<string, string> = {
 	component: 'components',
 };
 
-/** The page's filters that the browser keeps under another group. */
+/** Maps the page's filters that the browser keeps under another group. */
 const OPTION_FILTERS: Record<string, [string, string]> = {
 	'other:bulky': ['miscellaneous', 'bulky'],
 	'other:needsAttunement': ['miscellaneous', 'requiresAttunement'],
@@ -57,7 +57,7 @@ function getBrowserSearch(
 		select(filterKey, option, choices[key] === 'show' ? 'inclusive' : 'exclusive');
 	}
 
-	// The quick switch narrows the filters further.
+	// Narrows the filters further by the quick switch.
 	if (tab === 'interaction' && quick) select('interactionType', quick, 'inclusive');
 
 	if (tab === 'maneuver' && quick === 'stance') {

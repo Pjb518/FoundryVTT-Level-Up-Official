@@ -1,6 +1,6 @@
 <!--
   @component
-  A creature's Features by where they come from, under the list toolbar and the usable or passive switch.
+  Lists a creature's Features by source, under the toolbar and the usable or passive switch.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -9,6 +9,8 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
@@ -35,7 +37,7 @@
     return groups.flatMap((group) => {
       const items = group.features.filter((item: any) => isOfKind(item.reactive, kind));
       const list = narrowList(items, { getChildren: () => [], matcher, compare });
-      // A group's own item is listed even with no Features, unless the list is narrowed.
+      // Lists a group's own item even with no Features, unless the list is narrowed.
       const headed = group.item && !matcher.narrowed && kind === "all";
 
       return list.items.length || headed ? [{ ...group, items: list.items }] : [];
@@ -47,7 +49,7 @@
   }
 
   function getFoldKey(group: FeatureGroup) {
-    return `${actor.uuid}|features|group:${group.id}`;
+    return getGroupFoldKey(actor.uuid, "features", group.id);
   }
 
   async function addToGroup(group: FeatureGroup) {
@@ -111,7 +113,7 @@
 {/snippet}
 
 {#snippet columns(item: any, actionId: string | null)}
-  <!-- Empty cells stay for passive Features, so their text stops before the columns. -->
+  <!-- Keeps empty cells for passive Features, so their text stops before the columns. -->
   {@const usable = !!actionId || isUsableFeature(item.reactive)}
   {@const costs = usable ? getActionCosts(item.reactive, actionId) : []}
   <span class="a5e-features__cost" data-tooltip={costs.map((cost) => cost.long).join(", ") || undefined}>
@@ -162,6 +164,9 @@
     {#if empty}
       <p class="a5e-features__empty">
         {_loc(canChange ? "A5E.featuresPage.empty" : "A5E.featuresPage.emptyView")}
+        {#if canChange}
+          <BrowseButton tab="feature" {view} {filterGroups} />
+        {/if}
       </p>
     {:else}
       {#each shown as group (group.id)}

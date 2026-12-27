@@ -8,7 +8,7 @@
     sheet: any;
   };
 
-  // Limited viewers must not see secret blocks.
+  // Hides secret blocks from limited viewers.
   function enrich(text: string) {
     return foundry.applications.ux.TextEditor.enrichHTML(text, {
       secrets: false,
@@ -17,7 +17,7 @@
     });
   }
 
-  // The window measured itself before the text arrived, so it may need moving back on screen.
+  // Moves the window back on screen, as it measured itself before the text arrived.
   function refit(_node: HTMLElement) {
     sheet.setPosition();
   }

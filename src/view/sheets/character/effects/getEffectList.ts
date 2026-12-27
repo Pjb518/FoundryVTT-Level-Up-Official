@@ -4,9 +4,9 @@ import { getConcentration } from '#utils/concentration.ts';
 import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
 import { isLooseCondition } from '#utils/view/conditionStates.ts';
 
-import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
 
-/** The groups in their order on the page. */
+/** Lists the groups in their order on the page. */
 const EFFECT_GROUPS = ['onUse', 'passive', 'plain', 'condition', 'inactive'] as const;
 
 const SOURCE_TYPES = ['object', 'feature', 'spell', 'maneuver'];
@@ -89,7 +89,7 @@ function getSourceItem(effect: any): any {
 	const uuid = effect.system.origin?.item ?? effect.origin;
 	if (!uuid?.includes('Item.')) return null;
 
-	// An Action's effect can name its item inside a longer id.
+	// Cuts the item's id out of the longer one an Action's effect can use.
 	return fromUuidSync(uuid.match(/^.*?Item\.[a-zA-Z0-9]+/)[0]);
 }
 
@@ -155,22 +155,8 @@ function getEffectTags(effect: any): string[] {
 
 /** Offers the sort orders, taking how many seconds an effect has left. */
 function getEffectSorts(getSeconds: (effect: any) => number): SortOrder[] {
-	const byName = (a: any, b: any) => a.name.localeCompare(b.name);
-
 	return [
-		{ id: 'mine', label: _loc('A5E.listTools.myOrder'), icon: 'fa-solid fa-grip-lines' },
-		{
-			id: 'name',
-			label: _loc('A5E.listTools.nameAscending'),
-			icon: 'fa-solid fa-arrow-down-a-z',
-			compare: byName,
-		},
-		{
-			id: 'nameDescending',
-			label: _loc('A5E.listTools.nameDescending'),
-			icon: 'fa-solid fa-arrow-up-z-a',
-			compare: (a, b) => byName(b, a),
-		},
+		...getNameSorts(),
 		{
 			id: 'timeLeft',
 			label: _loc('A5E.effectsPage.byTimeLeft'),

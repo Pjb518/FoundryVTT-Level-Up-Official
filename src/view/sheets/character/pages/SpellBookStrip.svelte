@@ -1,6 +1,7 @@
 <!--
   @component
-  The spell books as tabs, with "All" first. Edit mode adds, configures and deletes books here.
+  Shows the spell books as tabs, with "All" first, and edits them in edit mode.
+
   A spell dropped on a book's tab moves to it, which the sheet class handles.
 -->
 <script lang="ts">
@@ -12,18 +13,16 @@
 
   type Props = {
     books: { id: string; name: string; isDefault: boolean }[];
-    /** A book's id or "all". */
+    /** Holds a book's id or "all". */
     open: string;
     /** Shows the add, configure and delete buttons. */
     editing: boolean;
   };
 
-  let { books, open, editing }: Props = $props();
-
   function openBook(id: string) {
     const settings = actorSheetTempSettings[actor.uuid];
     settings.showAllSpellBooks = id === "all";
-    // New and dropped spells go to the default book while every book shows.
+    // Sends new and dropped spells to the default book while every book shows.
     settings.currentSpellBook = (id === "all" ? actor.spellBooks.default?._id : id) ?? "";
   }
 
@@ -62,7 +61,7 @@
     );
     await dialog.render(true);
 
-    // Resolves with null when the window is closed
+    // Treats a closed window, which resolves with null, as no.
     const result: any = await (dialog as any).promise;
     if (!result?.confirmDeletion) return;
 
@@ -73,6 +72,8 @@
     const settings = actorSheetTempSettings[actor.uuid];
     if (wasOpen || settings.currentSpellBook === id) settings.currentSpellBook = next;
   }
+
+  let { books, open, editing }: Props = $props();
 
   let actor: any = getContext("actor");
 

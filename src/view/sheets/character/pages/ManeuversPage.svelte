@@ -1,6 +1,6 @@
 <!--
   @component
-  A creature's Maneuvers by degree, under the list toolbar and the action cost or stance switch.
+  Lists a creature's Maneuvers by degree, under the toolbar and the cost or stance switch.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -9,6 +9,8 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
@@ -53,7 +55,7 @@
   }
 
   function getFoldKey(degree: number) {
-    return `${actor.uuid}|maneuvers|group:${degree}`;
+    return getGroupFoldKey(actor.uuid, "maneuvers", degree);
   }
 
   async function addToDegree(degree: string) {
@@ -151,6 +153,9 @@
     {#if !groups.length}
       <p class="a5e-maneuvers__empty">
         {_loc(canChange ? "A5E.maneuversPage.empty" : "A5E.maneuversPage.emptyView")}
+        {#if canChange}
+          <BrowseButton tab="maneuver" {view} {filterGroups} />
+        {/if}
       </p>
     {:else}
       {#each shown as group (group.degree)}
@@ -205,7 +210,7 @@
     min-height: 0;
   }
 
-  /* The five choices take a line of their own when the sheet is narrow. */
+  /* Gives the five choices a line of their own when the sheet is narrow. */
   @container (max-width: 36rem) {
     .a5e-maneuvers > :global(.a5e-list-toolbar) {
       flex-wrap: wrap;

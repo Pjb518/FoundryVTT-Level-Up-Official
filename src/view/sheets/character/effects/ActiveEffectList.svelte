@@ -1,6 +1,6 @@
 <!--
   @component
-  A Character's Active Effects by type under the list toolbar, with the inactive ones at the bottom.
+  Lists a Character's Active Effects by type under the toolbar, with inactive ones last.
 -->
 <script lang="ts">
   import { getContext, type Snippet } from "svelte";
@@ -8,8 +8,9 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
-  import { goToSource } from "../../rows/goToSource.ts";
+  import { revealSource } from "../reveal.ts";
   import EffectRow from "./EffectRow.svelte";
   import {
     type EffectGroup,
@@ -28,8 +29,6 @@
     switcher?: Snippet;
   };
 
-  let { switcher }: Props = $props();
-
   function getGroups(): EffectGroup[] {
     watchEffects();
     for (const item of actor.reactive.items) item.reactive.system;
@@ -39,7 +38,7 @@
   function getShownGroups() {
     return groups.flatMap((group) => {
       const { items } = narrowList(group.effects, { getChildren: () => [], matcher, compare });
-      // Plain Effects always show for those who can add to them.
+      // Keeps plain Effects shown for those who can add to them.
       const hint = group.id === "plain" && canChange && !matcher.narrowed && !items.length;
 
       return items.length || hint ? [{ id: group.id, effects: items, hint }] : [];
@@ -71,6 +70,8 @@
     ChatMessage.applyMode(chatData, game.settings.get("core", "messageMode") as any);
     await ChatMessage.create(chatData);
   }
+
+  let { switcher }: Props = $props();
 
   const actor: any = getContext("actor");
   const sheet: any = getContext("sheet");
@@ -130,12 +131,12 @@
       <ListSection
         title={getGroupName(group.id)}
         count={group.effects.length}
-        foldKey={`${actor.uuid}|effects|group:${group.id}`}
+        foldKey={getGroupFoldKey(actor.uuid, "effects", group.id)}
         forceOpen={matcher.narrowed}
         columns={headings}
       >
         {#each group.effects as effect (effect.uuid)}
-          <EffectRow {effect} group={group.id} {share} goTo={(item) => goToSource(sheet, actor, item)} />
+          <EffectRow {effect} group={group.id} {share} goTo={(item) => revealSource(sheet, actor, item)} />
         {/each}
 
         {#if group.hint}

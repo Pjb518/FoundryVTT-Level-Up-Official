@@ -74,6 +74,27 @@ function narrowList(
 	return { items: [...items].sort(compare).filter(keeps), contents, opened };
 }
 
+/** Lists the sort orders every list offers: the saved order and both directions by name. */
+function getNameSorts(): SortOrder[] {
+	const byName = (a: any, b: any) => a.name.localeCompare(b.name);
+
+	return [
+		{ id: 'mine', label: _loc('A5E.listTools.myOrder'), icon: 'fa-solid fa-grip-lines' },
+		{
+			id: 'name',
+			label: _loc('A5E.listTools.nameAscending'),
+			icon: 'fa-solid fa-arrow-down-a-z',
+			compare: byName,
+		},
+		{
+			id: 'nameDescending',
+			label: _loc('A5E.listTools.nameDescending'),
+			icon: 'fa-solid fa-arrow-up-z-a',
+			compare: (a, b) => byName(b, a),
+		},
+	];
+}
+
 /** Builds a comparison that falls back to the saved order. */
 function getComparison(order?: SortOrder) {
 	return (a: any, b: any): number => order?.compare?.(a, b) || a.sort - b.sort;
@@ -108,7 +129,7 @@ interface SortOrder {
 	id: string;
 	label: string;
 	icon: string;
-	/** Left out for the saved order. */
+	/** Leaves this out for the saved order. */
 	compare?: (a: any, b: any) => number;
 }
 
@@ -121,7 +142,7 @@ interface MatcherOptions {
 }
 
 interface Matcher {
-	/** A search or filter is at work. */
+	/** Says whether a search or filter is at work. */
 	narrowed: boolean;
 	hits: (item: any) => boolean;
 	hides: (item: any) => boolean;
@@ -150,6 +171,7 @@ export {
 	cycleFilter,
 	getComparison,
 	getKeptOrder,
+	getNameSorts,
 	narrowList,
 	type FilterChoice,
 	type FilterChoices,

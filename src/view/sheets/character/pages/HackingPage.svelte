@@ -1,12 +1,13 @@
 <!--
   @component
-  A creature's hacking Maneuvers in one list, under the list toolbar.
+  Lists a creature's hacking Maneuvers in one list, under the list toolbar.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
   import createItem from "#utils/createItem.ts";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
   import { getDiceText } from "../../rows/getDiceText.ts";
@@ -86,6 +87,9 @@
     {#if !items.length}
       <p class="a5e-hacking__empty">
         {_loc(canChange ? "A5E.hackingPage.empty" : "A5E.hackingPage.emptyView")}
+        {#if canChange}
+          <BrowseButton tab="hacking" {view} {filterGroups} />
+        {/if}
       </p>
     {:else if !shown.length}
       <p class="a5e-hacking__empty">{_loc("A5E.listTools.noMatch")}</p>

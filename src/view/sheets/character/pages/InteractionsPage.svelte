@@ -1,8 +1,9 @@
 <!--
   @component
-  A Character's interactions by type, with the Downtime values under their heading.
+  Lists a Character's interactions by type, with the Downtime values under their heading.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
@@ -12,6 +13,8 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActivityCosts } from "../../rows/getInteractionDetails.ts";
@@ -43,7 +46,7 @@
       const interactions = narrow(group.interactions);
       const rules = narrow(group.rules);
       const count = interactions.length + rules.length;
-      // Filled in values keep Downtime on the page, and edit mode brings them up while empty.
+      // Keeps Downtime on the page for filled in values, and in edit mode while empty.
       const holdsValues =
         group.type === "downtime" &&
         !matcher.narrowed &&
@@ -58,7 +61,7 @@
   }
 
   function getFoldKey(type: InteractionType) {
-    return `${actor.uuid}|interactions|group:${type}`;
+    return getGroupFoldKey(actor.uuid, "interactions", type);
   }
 
   async function addToGroup(type: InteractionType) {
@@ -166,7 +169,7 @@
   <span class="a5e-interactions__star">
     {#if !actionId}
       {@const favorite = item.reactive.system.favorite}
-      {#if actor.isOwner}
+      {#if canModify(actor)}
         {@const hint = _loc(favorite ? "A5E.rows.unfavorite" : "A5E.rows.favorite")}
         <button
           type="button"
@@ -325,6 +328,7 @@
         <p>{_loc(canChange ? "A5E.interactionsPage.empty" : "A5E.interactionsPage.emptyView")}</p>
         {#if canChange}
           {@render restoreButton()}
+          <BrowseButton tab="interaction" {view} {filterGroups} />
         {/if}
       </div>
     {/if}
@@ -359,7 +363,7 @@
 
   }
 
-  /* Once one row has uses, all keep the room, so no text runs under them. */
+  /* Keeps room for uses on all rows once one has them, so no text runs under them. */
   .a5e-interactions:has(:global(.a5e-row-uses)) .a5e-interactions__uses {
     width: 4.5rem;
   }
@@ -407,7 +411,7 @@
     }
   }
 
-  /* Only favorites show their star until the row is pointed at or reached by keyboard. */
+  /* Shows the stars of favorites only, until a row is pointed at or reached by keyboard. */
   .a5e-interactions .a5e-interactions__favorite[aria-pressed="false"] {
     opacity: 0;
   }

@@ -3,7 +3,7 @@ import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
 /** Lists what Core's resources show: Exertion, favor points, then the actor's own. */
 function getResourceRows(actor: any): ResourceRow[] {
 	const rows = getRulesRows(actor);
-	// Hiding leaves the two that belong to the rules.
+	// Leaves the two that belong to the rules when hiding.
 	if (actor.flags?.a5e?.hideGenericResources ?? actor.type === 'npc') return rows;
 
 	for (const [key, resource] of Object.entries<any>(actor.system.resources ?? {})) {
@@ -95,13 +95,13 @@ function getMax(actor: any, formula: string | number | undefined): number | null
 interface ResourceRow {
 	key: string;
 	name: string;
-	/** Where the number is written, or null when the row can't change it. */
+	/** Holds where the number is written, or null when the row can't change it. */
 	path: string | null;
 	value: number | null;
 	max: number | null;
-	/** Set on the actor's own resources, which can be configured. */
+	/** Marks the actor's own resources, which can be configured. */
 	resourceKey?: string;
-	/** The name of what gave the resource. */
+	/** Names what gave the resource. */
 	grantedBy?: string;
 	dice?: string;
 	fromItem?: boolean;

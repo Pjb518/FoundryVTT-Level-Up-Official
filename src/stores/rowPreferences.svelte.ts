@@ -21,4 +21,7 @@ async function setRowOpen(key: string, open: boolean) {
 	await game.settings.set('a5e', 'openRows', { ...stored, [key]: open });
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { isRowOpen, onRowPreferenceChange, setRowOpen, showRowButtons };

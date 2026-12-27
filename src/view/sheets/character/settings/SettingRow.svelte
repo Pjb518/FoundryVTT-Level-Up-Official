@@ -24,7 +24,7 @@
 
     await resetSetting(actor, setting);
 
-    // The button is gone now, so the focus moves to the setting itself.
+    // Moves the focus to the setting itself, as the button is gone now.
     row?.querySelector<HTMLElement>("input, [aria-pressed='true']")?.focus({ preventScroll: true });
   }
 
@@ -212,7 +212,7 @@
       border-color: var(--a5e-color-accent);
       background: var(--a5e-color-accent);
 
-      /* Drawn, as the icon font's name changes between Foundry versions. */
+      /* Draws the mark, as the icon font's name changes between Foundry versions. */
       &::after {
         content: "";
         width: 0.35rem;

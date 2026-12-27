@@ -1,6 +1,6 @@
 <!--
   @component
-  Favor points, the same value as on Core.
+  Shows favor points, the same value as on Core.
 -->
 <script lang="ts">
   import { getContext } from "svelte";

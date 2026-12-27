@@ -1,6 +1,7 @@
 <!--
   @component
   Shows an actor's ability scores as cards, each with its check and saving throw.
+
   Compact cards take one line, except in edit mode which needs the full ones.
 -->
 <script lang="ts">
@@ -24,6 +25,12 @@
 
   function rollSave(abilityKey: string) {
     actor.rollSavingThrow(abilityKey, getKeyPressAsOptions(pressedKeys));
+  }
+
+  /** Puts the saved score back when the field is emptied, which would otherwise save 0. */
+  function updateScore(abilityKey: string, saved: number, field: HTMLInputElement) {
+    if (!field.value.trim()) field.value = String(saved ?? "");
+    else actor.update({ [`system.abilities.${abilityKey}.value`]: Number(field.value) });
   }
 
   function toggleSaveProficiency(abilityKey: string, proficient: boolean) {
@@ -81,9 +88,7 @@
             value={ability.sourceValue}
             placeholder="10"
             onchange={({ currentTarget }) =>
-              actor.update({
-                [`system.abilities.${ability.key}.value`]: Number(currentTarget.value),
-              })}
+              updateScore(ability.key, ability.sourceValue, currentTarget)}
           />
 
           <strong>{ability.check}</strong>

@@ -21,7 +21,7 @@ const baseBonusData = () => ({
 		initial: '',
 	}),
 	default: new fields.BooleanField({ required: true, nullable: false, initial: true }),
-	// 0 stands for never sorted by hand.
+	// Uses 0 for a Bonus never sorted by hand.
 	sort: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
 	formula: new fields.StringField({ required: true, nullable: false, initial: '' }),
 	label: new fields.StringField({ required: true, nullable: false, initial: '' }),

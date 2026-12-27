@@ -1,6 +1,6 @@
 <!--
   @component
-  A number that is changed by typing it, or a change such as +5 or -1.
+  Changes a number by typing it, or a change such as +5 or -1.
 -->
 <script lang="ts">
   import { getTypedAmount } from "#utils/getTypedAmount.ts";
@@ -12,13 +12,13 @@
     disabled?: boolean;
   };
 
-  let { value, label, onChange, disabled = false }: Props = $props();
-
   function onType(input: HTMLInputElement) {
     const typed = getTypedAmount(input.value, value);
     input.value = String(typed ?? value);
     if (typed !== null && typed !== value) onChange(typed);
   }
+
+  let { value, label, onChange, disabled = false }: Props = $props();
 
   let hint = $derived(_loc("A5E.inventoryStrip.typeAmount", { name: label }));
 </script>

@@ -1,5 +1,6 @@
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
+import { canModify } from '#utils/canModify.ts';
 import { endConcentration, isConcentratingOn } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import { setEquippedState } from '#utils/setEquippedState.ts';
@@ -37,12 +38,22 @@ function getRowFunctions(
 		? getActionFunctions(item, actionId, editing)
 		: getItemFunctions(item, { editing, onSplit });
 
-	return groups.filter((group) => group.commands.length);
+	// Keeps only what changes nothing, as a locked compendium refuses every change.
+	const offered = canModify(item.actor)
+		? groups
+		: groups.map((group) => ({
+				...group,
+				commands: group.commands.filter(({ id }) => KEPT_WHEN_LOCKED.includes(id)),
+			}));
+
+	return offered.filter((group) => group.commands.length);
 }
 
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+const KEPT_WHEN_LOCKED = ['use', 'share', 'goTo'];
+
 function getActionFunctions(item: any, actionId: string, editing: boolean): RowGroup[] {
 	const action = item.actions.get(actionId);
 
@@ -174,7 +185,7 @@ function getSpellFunctions(item: any): RowGroup[] {
 		},
 	];
 
-	// A cantrip costs nothing anyway.
+	// Skips At will for a cantrip, which costs nothing anyway.
 	if (!isCantrip) {
 		const { atWill } = item.system;
 
@@ -389,19 +400,19 @@ interface RowCommand {
 	id: string;
 	icon: string;
 	label: string;
-	/** A shorter label for the button in an opened row. */
+	/** Holds a shorter label for the button in an opened row. */
 	brief?: string;
 	/** Marks one choice of a labelled group. */
 	checked?: boolean;
-	/** Also done by clicking the art, so it gets no button. */
+	/** Marks what clicking the art does too, so it gets no button. */
 	isUse?: boolean;
 	run: () => unknown;
 }
 
 interface RowGroup {
-	/** Set when the commands are choices of one thing. */
+	/** Names the thing the commands are choices of. */
 	label?: string;
-	/** Too many choices for buttons, so an opened row gets a list to pick from. */
+	/** Lists the choices to pick from in an opened row, when too many for buttons. */
 	asList?: boolean;
 	commands: RowCommand[];
 }

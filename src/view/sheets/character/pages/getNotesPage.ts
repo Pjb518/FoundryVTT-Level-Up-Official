@@ -1,4 +1,4 @@
-/** The short fields of a Character's details, by key, with their labels. */
+/** Lists the short fields of a Character's details, by key, with their labels. */
 const DETAIL_FIELDS = {
 	age: 'A5E.details.age',
 	eyeColor: 'A5E.details.eyeColor',
@@ -9,7 +9,7 @@ const DETAIL_FIELDS = {
 	gender: 'A5E.details.gender',
 };
 
-/** The page's sections in order, with the texts each holds. */
+/** Lists the page's sections in order, with the texts each holds. */
 const NOTE_SECTIONS: NoteSection[] = [
 	{ id: 'notes', texts: ['notes'] },
 	{ id: 'personality', texts: ['bonds', 'ideals', 'flaws', 'goals'] },

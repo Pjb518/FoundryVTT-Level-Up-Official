@@ -1,6 +1,7 @@
 <!--
   @component
-  The toolbar of a list page: search, an optional quick switch, filter, sort, add and compendiums.
+  Shows a list page's search, quick switch, filter, sort, add and compendium controls.
+
   What it holds is a view setting. Only "Keep this order" writes to the actor.
 -->
 <script lang="ts">
@@ -26,27 +27,16 @@
     quickSwitch?: Snippet;
     /** Saves what is shown as "my order". Left out for those who may not. */
     onKeepOrder?: () => unknown;
-    /** What Add offers. Left out for those who may not add. */
+    /** Holds what Add offers, left out for those who may not add. */
     add?: {
       label: string;
-      /** Left out when there is only one thing to add, which the button then does. */
+      /** Lists the choices, left out when there is only one thing for the button to add. */
       options?: { value: string; label: string; icon: string }[];
       onAdd: (value: string) => unknown;
     };
-    /** The browser section of what the page lists, offered to those who may add. */
+    /** Names the browser section of what the page lists, offered to those who may add. */
     compendium?: CompendiumBrowserTab;
   };
-
-  let {
-    view,
-    searchLabel,
-    filterGroups,
-    sorts,
-    quickSwitch,
-    onKeepOrder,
-    add,
-    compendium,
-  }: Props = $props();
 
   async function keepOrder() {
     await onKeepOrder?.();
@@ -111,6 +101,17 @@
     event.stopPropagation();
     view.search = "";
   }
+
+  let {
+    view,
+    searchLabel,
+    filterGroups,
+    sorts,
+    quickSwitch,
+    onKeepOrder,
+    add,
+    compendium,
+  }: Props = $props();
 
   let menu: { kind: "sort" | "add"; opener: HTMLElement; x: number; y: number } | null =
     $state(null);

@@ -1,6 +1,6 @@
 <!--
   @component
-  The Maneuver DC and Spell DC Bonuses: fields in edit mode, plain text otherwise.
+  Shows the Maneuver DC and Spell DC Bonuses, as fields in edit mode and plain text otherwise.
 
   Needs the `actor` context.
 -->
@@ -13,8 +13,6 @@
   type Props = {
     editing: boolean;
   };
-
-  let { editing }: Props = $props();
 
   function getFields() {
     const doc = actor.reactive;
@@ -32,6 +30,8 @@
       };
     });
   }
+
+  let { editing }: Props = $props();
 
   const actor: any = getContext("actor");
 

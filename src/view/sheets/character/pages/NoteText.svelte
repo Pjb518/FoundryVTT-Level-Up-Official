@@ -1,6 +1,6 @@
 <!--
   @component
-  One of a creature's texts, which Foundry's editor replaces in place while it is being written.
+  Shows one of a creature's texts, which Foundry's editor replaces in place while writing.
 -->
 <script lang="ts">
   import { foldHeadings } from "./foldHeadings.ts";
@@ -11,7 +11,7 @@
     actor: any;
     field: NoteText;
     name: string;
-    /** Said in place of a text with nothing in it. */
+    /** Stands in for a text with nothing in it. */
     hint: string;
     canChange: boolean;
     editing: boolean;

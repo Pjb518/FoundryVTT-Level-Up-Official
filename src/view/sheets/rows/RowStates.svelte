@@ -1,6 +1,6 @@
 <!--
   @component
-  The buttons on an Object's row that attune it, and switch it between equipped and carried.
+  Shows the buttons that attune an Object, and switch it between equipped and carried.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -10,8 +10,6 @@
     item: any;
   };
 
-  let { item }: Props = $props();
-
   function toggleEquipped() {
     const { EQUIPPED, CARRIED } = CONFIG.A5E.EQUIPPED_STATES;
     setEquippedState(item, item.system.equippedState === CARRIED ? EQUIPPED : CARRIED);
@@ -19,7 +17,7 @@
 
   function getEquipped() {
     const { system } = item.reactive;
-    // What is in a container goes wherever the container is.
+    // Skips equipping what is in a container, which goes wherever the container is.
     if (system.containerId) return null;
 
     const { EQUIPPED, CARRIED } = CONFIG.A5E.EQUIPPED_STATES;
@@ -44,6 +42,8 @@
       hint: on ? "A5E.rows.attunedHint" : "A5E.rows.needsAttunementHint",
     };
   }
+
+  let { item }: Props = $props();
 
   let actor: any = getContext("actor");
   let sheet: any = getContext("sheet");
@@ -140,7 +140,7 @@
     }
   }
 
-  /* Bright marks pile up on the dark page. */
+  /* Tones down the marks, as bright ones pile up on the dark page. */
   :global(.theme-dark) .a5e-row-states .a5e-row-states__button {
     border-color: transparent;
     color: var(--a5e-color-ink-quiet);

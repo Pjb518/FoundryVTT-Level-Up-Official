@@ -1,6 +1,7 @@
 <!--
   @component
-  Lays out a framed actor sheet: an optional sidebar beside the tabs, the page and its footer.
+  Lays out a framed actor sheet with an optional sidebar beside the tabs, page and footer.
+
   The tabs can also run down the side, with a header above the page.
 -->
 <script lang="ts">

@@ -1,4 +1,4 @@
-/** The item types that have a row. */
+/** Lists the item types that have a row. */
 const FAVORITE_TYPES = ['feature', 'interaction', 'maneuver', 'object', 'spell'];
 
 /**
@@ -23,7 +23,7 @@ async function addFavorite(
 		await create();
 
 		const matches = actor.items.filter((i: any) => i.type === item.type && i.name === item.name);
-		// An Object can join a stack the actor already has, instead of being new.
+		// Lets an Object join a stack the actor already has, instead of being new.
 		dropped =
 			matches.find((i: any) => !before.has(i.id)) ??
 			matches.find((i: any) => i.system.quantity > before.get(i.id)!);

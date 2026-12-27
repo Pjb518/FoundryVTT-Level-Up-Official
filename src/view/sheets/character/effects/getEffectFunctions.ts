@@ -4,11 +4,11 @@ import { endConcentration } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 
 import type { RowCommand, RowGroup } from '../../rows/getRowFunctions.ts';
+import { canDeleteEffect } from './canDeleteEffect.ts';
 import {
 	getLockReason,
 	getSourceItem,
 	isConcentrationEffect,
-	isLegacyCopy,
 	isStanceRow,
 } from './getEffectList.ts';
 
@@ -69,7 +69,6 @@ function getEffectFunctions(
 // Helpers
 // ----------------------------------------------
 
-/** A Passive Effect lives on its item, so only an old copy on the actor can be deleted here. */
 function getEditCommands(effect: any): RowCommand[] {
 	const passive = effect.type === 'passive';
 	const commands = [
@@ -86,7 +85,7 @@ function getEditCommands(effect: any): RowCommand[] {
 		);
 	}
 
-	if (!passive || isLegacyCopy(effect)) {
+	if (canDeleteEffect(effect)) {
 		commands.push(
 			command('delete', 'fa-trash', 'A5E.buttons.tooltips.delete', () =>
 				deleteWithConfirmation({
@@ -109,9 +108,9 @@ function command(id: string, icon: string, label: string, run: () => unknown): R
 // Types
 // ----------------------------------------------
 interface Options {
-	/** The user owns the actor and the sheet can be edited. */
+	/** Says whether the user owns the actor and the sheet can be edited. */
 	canChange: boolean;
-	/** The sheet is unlocked. */
+	/** Says whether the sheet is unlocked. */
 	editing: boolean;
 	share: (effect: any) => unknown;
 	goTo: (item: any) => unknown;

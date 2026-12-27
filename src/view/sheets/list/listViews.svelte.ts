@@ -3,7 +3,7 @@ import type { FilterChoices } from './listTools.ts';
 
 const views: Record<string, ListView> = {};
 
-/** Each view is state of its own, so that a `$derived` may ask for one not made yet. */
+/** Makes each view its own state, so a `$derived` may ask for one not made yet. */
 function getListView(key: string): ListView {
 	if (!views[key]) {
 		const view: ListView = $state({ search: '', choices: {}, sort: 'mine' });
@@ -20,7 +20,7 @@ interface ListView {
 	search: string;
 	choices: FilterChoices;
 	sort: string;
-	/** The choice of the page's quick switch, where it has one. */
+	/** Holds the choice of the page's quick switch, where it has one. */
 	quick?: string;
 }
 

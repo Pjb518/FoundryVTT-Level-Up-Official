@@ -1,8 +1,8 @@
 <!--
   @component
-  The Core page: abilities across the top, then skills beside resources and favorites.
-  In the combat view the abilities are in the frame and the turn board replaces the columns.
-  Dropping an item anywhere on it makes a favorite.
+  Shows abilities across the top, then skills beside resources and favorites.
+
+  In the combat view the abilities are in the frame and the turn board replaces the columns. Dropping an item anywhere on it makes a favorite.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -15,7 +15,7 @@
 
   function onDrop(event: DragEvent) {
     const data: any = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
-    // Anything else is left to the sheet's own drop handling.
+    // Leaves anything else to the sheet's own drop handling.
     if (data?.type !== "Item") return;
 
     event.preventDefault();
@@ -86,7 +86,7 @@
     }
   }
 
-  /* A wide window has room for two columns of skills. */
+  /* Fits two columns of skills in a wide window. */
   @container core-page (min-width: 60rem) {
     .a5e-core__columns {
       grid-template-columns: minmax(0, 1fr) 22rem;

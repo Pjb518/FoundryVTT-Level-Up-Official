@@ -4,6 +4,7 @@ import { tick } from 'svelte';
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { setRowOpen } from '#stores/rowPreferences.svelte.ts';
 
+import { getFoldKey } from '../../list/foldKeys.ts';
 import { getNoteSections, removeSecrets, type NoteText } from '../pages/getNotesPage.ts';
 import { findExcerpts, type Excerpt } from './matchFind.ts';
 
@@ -49,7 +50,7 @@ function findQuotes(texts: SearchableText[], query: string): Quote[] {
 async function revealQuote(sheet: any, actor: any, quote: Quote) {
 	const { section, field, index, query } = quote;
 
-	await setRowOpen(`${actor.uuid}|notes|${section}`, true);
+	await setRowOpen(getFoldKey(actor.uuid, 'notes', section), true);
 	actorSheetTempSettings[actor.uuid].currentTab = 'notes';
 	await tick();
 
@@ -177,7 +178,7 @@ interface SearchableText {
 interface Quote extends Excerpt {
 	section: string;
 	field: NoteText;
-	/** Which match of its text this is. */
+	/** Counts which match of its text this is. */
 	index: number;
 	query: string;
 }

@@ -1,11 +1,11 @@
-import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
 import {
 	findGrantingItem,
 	getFeatureLevel,
 	isUsableFeature,
 } from '../../rows/getFeatureDetails.ts';
 
-/** The order of the groups after the Classes. */
+/** Orders the groups after the Classes. */
 const FEATURE_GROUPS = [
 	'class',
 	'heritage',
@@ -24,7 +24,7 @@ const FEATURE_GROUPS = [
 	'other',
 ];
 
-/** The groups whose item is their heading. */
+/** Lists the groups whose item is their heading. */
 const HEADED_GROUPS = ['heritage', 'culture', 'background', 'destiny'];
 
 /** Sorts the actor's Features under the item or type they come from. */
@@ -34,7 +34,7 @@ function getFeatureGroups(actor: any): FeatureGroup[] {
 
 	const classes = ofType('class');
 	const slugs = new Set(classes.map((cls: any) => cls.slug));
-	// An Archetype without its Class still needs somewhere to be opened and deleted.
+	// Keeps an Archetype without its Class, so it can still be opened and deleted.
 	const orphans = ofType('archetype').filter((a: any) => !slugs.has(a.system.class));
 
 	const groups: FeatureGroup[] = [...classes, ...orphans].map((item: any) => ({
@@ -118,24 +118,11 @@ function getFeatureTags(item: any): string[] {
 }
 
 function getFeatureSorts(actor: any): SortOrder[] {
-	const byName = (a: any, b: any) => a.name.localeCompare(b.name);
-	// Features without a known level go last.
+	// Sorts Features without a known level last.
 	const level = (item: any) => getFeatureLevel(actor, item) ?? 99;
 
 	return [
-		{ id: 'mine', label: _loc('A5E.listTools.myOrder'), icon: 'fa-solid fa-grip-lines' },
-		{
-			id: 'name',
-			label: _loc('A5E.listTools.nameAscending'),
-			icon: 'fa-solid fa-arrow-down-a-z',
-			compare: byName,
-		},
-		{
-			id: 'nameDescending',
-			label: _loc('A5E.listTools.nameDescending'),
-			icon: 'fa-solid fa-arrow-up-z-a',
-			compare: (a, b) => byName(b, a),
-		},
+		...getNameSorts(),
 		{
 			id: 'level',
 			label: _loc('A5E.featuresPage.byLevel'),
@@ -164,7 +151,7 @@ function getHead(actor: any, feature: any, type: string, classes: any[]): any {
 	return classes.find((cls: any) => cls.slug === slug);
 }
 
-/** A Class takes only its own Features, while other items also take those nothing granted. */
+/** Gives a Class only its own Features, while other items also take those nothing granted. */
 function isClassHead(group: FeatureGroup): boolean {
 	return group.type === 'class' && !!group.item;
 }
@@ -175,7 +162,7 @@ function isClassHead(group: FeatureGroup): boolean {
 interface FeatureGroup {
 	id: string;
 	type: string;
-	/** The item that is the group's heading. */
+	/** Holds the item that is the group's heading. */
 	item: any;
 	features: any[];
 }

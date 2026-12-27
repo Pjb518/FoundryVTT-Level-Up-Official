@@ -38,7 +38,7 @@ interface ResourceUses {
 	document: any;
 	path: string;
 	value: number;
-	/** 0 when there is no maximum. */
+	/** Returns 0 when there is no maximum. */
 	max: number;
 }
 

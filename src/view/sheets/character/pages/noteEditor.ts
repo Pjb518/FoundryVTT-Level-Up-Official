@@ -19,7 +19,7 @@ function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
 		compact: false,
 	} as any) as any;
 
-	/** The text as the editor first wrote it, so opening alone never counts as a change. */
+	/** Keeps the text as the editor first wrote it, so opening alone never counts as a change. */
 	let opened: string | null = null;
 	let done = false;
 	let asking = false;
@@ -104,10 +104,10 @@ function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
 interface NoteEditorOptions {
 	actor: any;
 	field: NoteText;
-	/** What the text is called, to ask about it. */
+	/** Names the text, to ask about it. */
 	name: string;
 	enriched: string;
-	/** Called when the editor is finished with and can be taken away. */
+	/** Runs when the editor is finished with and can be taken away. */
 	onDone: () => void;
 }
 

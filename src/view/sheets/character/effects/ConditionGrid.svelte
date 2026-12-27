@@ -59,7 +59,7 @@
   function toggle(tile: Tile) {
     if (tile.lockReason) return;
 
-    // Matches the large token icon used by HP automation
+    // Matches the large token icon used by HP automation.
     const overlay = ["dead", "unconscious"].includes(tile.id);
     actor.toggleStatusEffect(tile.id, { active: !tile.active, overlay });
   }
@@ -86,8 +86,8 @@
       const lockReason = getLockReason(doc, id, effect, active);
 
       const spell = id === "concentration" && active ? getSpellName(effect) : undefined;
-      // Viewers can't end it, so they only get the spell's name
-      const hintKey = doc.isOwner && !lockReason ? "endConcentration" : "onSpell";
+      // Gives those who can't end it only the spell's name.
+      const hintKey = canModify(doc) && !lockReason ? "endConcentration" : "onSpell";
       const spellHint = spell
         ? _loc(`A5E.effects.conditionsTab.${hintKey}`, { spell })
         : "";
@@ -339,7 +339,7 @@
     }
   }
 
-  /* Viewers get no steppers, so the level needs room from the edge */
+  /* Keeps the level off the edge for viewers, who get no steppers. */
   .a5e-condition__stepper:not(:has(button)) {
     padding-inline-end: 0.5rem;
   }

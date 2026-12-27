@@ -1,9 +1,8 @@
 <!--
   @component
-  The search button beside the lock, and the panel it opens over the sheet to roll, use or jump to
-  whatever is typed. "/" opens it too.
+  Shows the search button beside the lock, and the panel to roll, use or jump to what is typed.
 
-  Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
+  The "/" key opens it too. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
   import { getContext, tick } from "svelte";
@@ -91,7 +90,7 @@
       return false;
     }
 
-    // With nothing focused, the key belongs to the window in front.
+    // Leaves the key to the window in front when nothing is focused.
     if (target === document.body) return (ui as any).activeWindow === sheet;
 
     return !!sheet.element?.contains(target);
@@ -278,7 +277,7 @@
     }
   }
 
-  /* Down the side, it sits at the foot above the lock. */
+  /* Places it at the foot above the lock when the tabs run down the side. */
   :global(.a5e-tab-bar--vertical) .a5e-find__open {
     margin: auto 0 0;
   }

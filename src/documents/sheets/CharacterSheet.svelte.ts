@@ -6,8 +6,8 @@ import { aimDrop, applyDrop } from '#view/sheets/inventory/containers.ts';
 import ActorSheet, { type SheetDropContext } from './ActorSheet.svelte.ts';
 import { addFavorite, FAVORITE_TYPES } from './addFavorite.ts';
 
-/** The reworked Character sheet. It shares drag, drop and header behavior with the old one. */
-export default class CharacterSheet extends ActorSheet {
+/** Runs the reworked Character sheet, which shares drag, drop and header behavior with the old one. */
+class CharacterSheet extends ActorSheet {
 	static override rootComponent = CharacterSheetComponent;
 	static override limitedComponent = LimitedWindow;
 
@@ -25,7 +25,7 @@ export default class CharacterSheet extends ActorSheet {
 		const drop = (dropContext: SheetDropContext) =>
 			super._onDropItem(event, item, data, dropContext);
 
-		// Dropping a spell on a book's tab puts it in that book.
+		// Moves a spell dropped on a book's tab into that book.
 		const spellBook = (event.target as HTMLElement).closest<HTMLElement>('[data-spell-book]')
 			?.dataset.spellBook;
 		if (spellBook && item.type === 'spell') {
@@ -37,7 +37,7 @@ export default class CharacterSheet extends ActorSheet {
 			return item;
 		}
 
-		// Dragging an Action's row moves nothing on the Inventory.
+		// Ignores dragged Action rows on the Inventory.
 		if (data.actionId && (event.target as HTMLElement).closest('.a5e-inventory__list')) {
 			if (item.parent?.uuid === this.actor.uuid) return null;
 		}
@@ -46,7 +46,7 @@ export default class CharacterSheet extends ActorSheet {
 			return drop(context);
 		}
 
-		// A new item never goes into the container it was dropped on.
+		// Keeps a new item out of the container it was dropped on.
 		return addFavorite(this.actor, event, item, () => drop({ ...context, containerId: undefined }));
 	}
 
@@ -81,3 +81,8 @@ export default class CharacterSheet extends ActorSheet {
 		return undefined;
 	}
 }
+
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
+export default CharacterSheet;

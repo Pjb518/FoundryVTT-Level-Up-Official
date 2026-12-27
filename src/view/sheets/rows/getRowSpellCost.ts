@@ -44,7 +44,7 @@ function getActionCost(actor: any, item: any, action: any): SpellCost | null {
 	return getSpellCost(
 		{
 			level: item.system.level,
-			// The activation spends nothing unless a spell consumer is selected to begin with.
+			// Returns here, as the activation spends nothing without a spell consumer selected.
 			consumer: consumers.some((c) => c.default) ? consumers[0] : null,
 		},
 		{
@@ -53,7 +53,7 @@ function getActionCost(actor: any, item: any, action: any): SpellCost | null {
 			slots: spellResources.slots,
 			exertion: classes?.startingClass === 'psyknight' ? attributes.exertion : null,
 		},
-		// Without a book the activation turns nothing off.
+		// Turns nothing off without a book, like the activation.
 		book?.config ?? {
 			disableSpellConsumers: false,
 			showSpellSlots: true,

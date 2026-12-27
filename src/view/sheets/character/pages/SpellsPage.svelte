@@ -1,6 +1,6 @@
 <!--
   @component
-  A creature's spells by level, one book at a time or all of them, with slots in the headings.
+  Lists a creature's spells by level, one book or all of them, with slots in the headings.
 -->
 <script lang="ts">
   import { getContext } from "svelte";
@@ -16,7 +16,10 @@
     getKeptOrder,
     narrowList,
     type SortOrder,
+    getNameSorts,
   } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
@@ -59,7 +62,7 @@
     if (!cost) return "";
 
     const heading = getHeadingCost(level);
-    // A slot goes without saying, unless the heading shows something else.
+    // Leaves a slot unsaid, unless the heading shows something else.
     if (cost.kind === "slot") {
       return heading && heading.kind !== "slot" ? getCostText(cost) : "";
     }
@@ -120,22 +123,8 @@
   }
 
   function getSorts(): SortOrder[] {
-    const byName = (a: any, b: any) => a.name.localeCompare(b.name);
-
     return [
-      { id: "mine", label: _loc("A5E.listTools.myOrder"), icon: "fa-solid fa-grip-lines" },
-      {
-        id: "name",
-        label: _loc("A5E.listTools.nameAscending"),
-        icon: "fa-solid fa-arrow-down-a-z",
-        compare: byName,
-      },
-      {
-        id: "nameDescending",
-        label: _loc("A5E.listTools.nameDescending"),
-        icon: "fa-solid fa-arrow-up-z-a",
-        compare: (a, b) => byName(b, a),
-      },
+      ...getNameSorts(),
       {
         id: "school",
         label: _loc("A5E.spellsPage.sorts.school"),
@@ -158,11 +147,11 @@
   }
 
   function getFoldKey(level: number) {
-    return `${actor.uuid}|spells|level:${level}`;
+    return getGroupFoldKey(actor.uuid, "spells", level);
   }
 
   async function addSpell(level: string) {
-    // A spell can't be made without a book.
+    // Stops here, as a spell can't be made without a book.
     const spellBook =
       (open === "all" ? actor.spellBooks.default?._id : open) ?? (await actor.spellBooks.add({}));
 
@@ -201,7 +190,7 @@
   let books = $derived(getSpellBooks(actor));
   let bookIds = $derived(books.map((book) => book.id));
   let open = $derived(getOpenSpellBook(actor, books));
-  // Every book, and "All", is searched, filtered and sorted on its own.
+  // Keeps search, filters and sorting apart for every book and "All".
   let view = $derived(getListView(`${actor.uuid}|spells|${open}`));
   let quick = $derived(view.quick ?? "all");
   let usesSlots = $derived(
@@ -329,6 +318,9 @@
     {#if !groups.length}
       <p class="a5e-spells__empty">
         {_loc(canChange ? "A5E.spellsPage.empty" : "A5E.spellsPage.emptyView")}
+        {#if canChange}
+          <BrowseButton tab="spell" {view} {filterGroups} />
+        {/if}
       </p>
     {:else}
       {#each shown as group (group.level)}

@@ -1,11 +1,11 @@
-import type { FilterGroup, SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
 import {
 	canPayExertion,
 	getExertionSpends,
 	getTraditionName,
 } from '../../rows/getManeuverDetails.ts';
 
-/** The quick switch's choices, and the action cost each shows. */
+/** Lists the quick switch's choices, and the action cost each shows. */
 const MANEUVER_KINDS = ['all', 'action', 'bonusAction', 'reaction', 'stance'];
 
 /** Groups the actor's Maneuvers by degree, Basic first, leaving out empty degrees. */
@@ -29,7 +29,7 @@ function getManeuverFilters(actor: any): FilterGroup[] {
 			.filter((item: any) => item.type === 'maneuver' && item.system.tradition)
 			.map((item: any) => item.system.tradition),
 	);
-	// The quick switch already offers the common costs.
+	// Leaves out the common costs, which the quick switch offers.
 	const costs = Object.entries(CONFIG.A5E.abilityActivationTypes).filter(
 		([value]) => !MANEUVER_KINDS.includes(value),
 	);
@@ -78,9 +78,8 @@ function getManeuverTags(actor: any, item: any): string[] {
 }
 
 function getManeuverSorts(): SortOrder[] {
-	const byName = (a: any, b: any) => a.name.localeCompare(b.name);
 	const cost = (item: any) => getExertionSpends(item, null)[0] ?? 0;
-	// Maneuvers without a tradition go last.
+	// Sorts Maneuvers without a tradition last.
 	const byTradition = (a: any, b: any) => {
 		const [first, second] = [a, b].map((item) => getTraditionName(item.system.tradition));
 		if (!first || !second) return Number(!first) - Number(!second);
@@ -89,19 +88,7 @@ function getManeuverSorts(): SortOrder[] {
 	};
 
 	return [
-		{ id: 'mine', label: _loc('A5E.listTools.myOrder'), icon: 'fa-solid fa-grip-lines' },
-		{
-			id: 'name',
-			label: _loc('A5E.listTools.nameAscending'),
-			icon: 'fa-solid fa-arrow-down-a-z',
-			compare: byName,
-		},
-		{
-			id: 'nameDescending',
-			label: _loc('A5E.listTools.nameDescending'),
-			icon: 'fa-solid fa-arrow-up-z-a',
-			compare: (a, b) => byName(b, a),
-		},
+		...getNameSorts(),
 		{
 			id: 'tradition',
 			label: _loc('A5E.maneuversPage.byTradition'),

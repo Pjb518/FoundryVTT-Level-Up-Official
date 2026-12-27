@@ -27,4 +27,7 @@ async function reorderEffect(effect: any, target: any, siblings: any[], sortBefo
 	);
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { reorderEffect, saveEffectOrder };

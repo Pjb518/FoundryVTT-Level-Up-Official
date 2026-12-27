@@ -1,6 +1,6 @@
-/** Words for how long an effect has left, in rounds during a fight and normal time outside. */
+/** Words how long an effect has left, in rounds during a fight and normal time outside. */
 
-/** Longer effects keep hours and minutes even in a fight, where rounds would be silly numbers. */
+/** Keeps hours and minutes for longer effects even in a fight, where rounds would be silly numbers. */
 const ROUNDS_UP_TO = 600;
 
 const UNITS = [
@@ -16,7 +16,7 @@ function getSecondsLeft(effect: any): number {
 
 	effect.updateDuration();
 	const { secondsRemaining, remaining } = effect.duration;
-	// Core gives no seconds for rounds and turns when the world sets no length for them.
+	// Handles rounds and turns, which get no seconds when the world sets no length for them.
 	const seconds = secondsRemaining ?? remaining * getRoundTime();
 
 	return Number.isFinite(seconds) ? Math.max(0, seconds) : Number.POSITIVE_INFINITY;

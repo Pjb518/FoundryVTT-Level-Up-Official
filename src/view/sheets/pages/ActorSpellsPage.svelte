@@ -55,7 +55,7 @@
     );
     await dialog.render(true);
 
-    // Resolves with null when the window is closed
+    // Treats a closed window, which resolves with null, as no.
     const dialogData: any = await dialog.promise;
 
     if (!dialogData?.confirmDeletion) return;

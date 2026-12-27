@@ -20,7 +20,7 @@ async function takeStance(item: any, { actionId }: { actionId?: string }) {
 	if (actor?.type !== 'character' || item.type !== 'maneuver' || !item.system.isStance) return;
 	if (!actionId || actionId !== item.actions.keys().next().value) return;
 
-	// The activation has applied the Effect by now, so it has to be taken back.
+	// Takes the Effect back, as the activation has applied it by now.
 	if (isDown(actor)) return deleteStanceEffects(actor, item);
 
 	const current = getActiveStance(actor);

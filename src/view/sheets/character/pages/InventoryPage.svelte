@@ -12,6 +12,8 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
   import RowStates from "../../rows/RowStates.svelte";
@@ -67,7 +69,7 @@
 
   /** Saves the sorting inside each group and container. */
   async function keepOrder() {
-    // A container with an order of its own keeps it.
+    // Keeps the own order of a container that has one.
     const containers = objects.filter(
       (item: any) => item.system.objectType === "container" && !getContainerCompare(item),
     );
@@ -83,7 +85,7 @@
 
   function onDragStart(event: DragEvent) {
     const row = (event.target as HTMLElement).closest<HTMLElement>("[data-item-id]");
-    // An Action's row is not the Object itself.
+    // Skips Action rows, which are not the Object itself.
     dragged = row?.dataset.actionId ? null : (row?.dataset.itemId ?? null);
   }
 
@@ -200,7 +202,7 @@
       <ListSection
         title={getHeading(group.type)}
         count={group.items.length}
-        foldKey="{actor.uuid}|inventory|group:{group.type}"
+        foldKey={getGroupFoldKey(actor.uuid, "inventory", group.type)}
         forceOpen={matcher.narrowed}
         columns={headings}
       >
@@ -210,6 +212,7 @@
             page="inventory"
             {columns}
             hasStateColumn
+            foldsActions
             contents={group.contents.get(item)}
             getContents={(child) => group.contents.get(child) ?? []}
             opensContents={(row) => group.opened.has(row)}
@@ -222,6 +225,9 @@
           {_loc("A5E.listTools.noMatch")}
         {:else}
           {_loc(actor.isOwner ? "A5E.rows.emptyInventory" : "A5E.rows.emptyInventoryView")}
+          {#if canChange}
+            <BrowseButton tab="object" {view} {filterGroups} />
+          {/if}
         {/if}
       </p>
     {/each}
@@ -250,7 +256,7 @@
     }
   }
 
-  /* The drop line, set while something is dragged over the list. */
+  /* Draws the drop line, set while something is dragged over the list. */
   .a5e-inventory__list :global([data-drop]) {
     position: relative;
   }

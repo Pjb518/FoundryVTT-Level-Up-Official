@@ -1,11 +1,13 @@
 <!--
   @component
-  The row of every list: art that uses the item, name and facts, the page's columns and a menu.
-  A click opens it in place. Its Actions are listed under it, as rows of the same kind.
+  Draws the row of every list, with art that uses the item, facts, columns and a menu.
 
-  Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
+  A click opens it in place. Its Actions are listed under it as rows of the same kind. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
+  import { getButtonAnchor, getContextAnchor, type Anchor } from "./popups.ts";
+  import { canModify } from "#utils/canModify.ts";
+  import { getFoldKey } from "../list/foldKeys.ts";
   import { getContext, type Snippet } from "svelte";
   import { isRowOpen, setRowOpen, showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { endStance } from "#utils/activeStance.ts";
@@ -24,11 +26,11 @@
     item: any;
     /** Keeps what is folded apart between pages. */
     page: string;
-    /** The page's cells on the right, given the Action on an Action's row. */
+    /** Draws the page's cells on the right, given the Action on an Action's row. */
     columns?: Snippet<[any, string | null]>;
     /** Sets this row to one of the item's Actions. */
     actionId?: string | null;
-    /** Rows that sit under this one, such as a container's contents. */
+    /** Lists rows that sit under this one, such as a container's contents. */
     contents?: any[];
     getContents?: (item: any) => any[];
     /** Shows a row's contents whatever is remembered, such as while searching. */
@@ -42,20 +44,6 @@
     /** Starts the list of Actions folded, whatever the world setting says. */
     foldsActions?: boolean;
   };
-
-  let {
-    item,
-    page,
-    columns,
-    actionId = null,
-    contents = [],
-    getContents,
-    opensContents,
-    hasStateColumn = false,
-    hasFavoriteMark = page !== "core",
-    getLeadFact,
-    foldsActions = false,
-  }: Props = $props();
 
   function toggle() {
     open = !open;
@@ -81,7 +69,7 @@
   /** Keeps keys from Foundry, which would close the window on Escape. */
   function onSplitKeyDown(event: KeyboardEvent) {
     if (event.key !== "Escape" && event.key !== "Enter") return;
-    // A focused button handles Enter itself.
+    // Leaves Enter to a focused button.
     if (event.key === "Enter" && !(event.target instanceof HTMLInputElement)) return;
 
     event.preventDefault();
@@ -104,26 +92,11 @@
     if (!actor.isOwner) return;
     if ((event.target as HTMLElement).closest("input, select")) return;
 
-    event.preventDefault();
-
-    const row = event.currentTarget as HTMLElement;
-    const opener = row.querySelector<HTMLElement>("[data-row-toggle]") ?? row;
-    // The keyboard's menu key gives no position.
-    const rect = (event.target as HTMLElement).getBoundingClientRect();
-    const byKey = !event.clientX && !event.clientY;
-
-    menu = {
-      x: byKey ? rect.left : event.clientX,
-      y: byKey ? rect.bottom : event.clientY,
-      opener,
-    };
+    menu = getContextAnchor(event, "[data-row-toggle]");
   }
 
   function toggleMenu(event: MouseEvent) {
-    const opener = event.currentTarget as HTMLElement;
-    const rect = opener.getBoundingClientRect();
-
-    menu = menu ? null : { x: rect.right, y: rect.bottom + 2, opener };
+    menu = menu ? null : getButtonAnchor(event);
   }
 
   function onDragStart(event: DragEvent) {
@@ -131,7 +104,7 @@
     sheet._onDragStart(event);
   }
 
-  /** The parts of a spell that its summary leaves out. */
+  /** Gets the parts of a spell that its summary leaves out. */
   function getSpellExtras(system: any): string[] {
     const { rare, prerequisite, materialsConsumed } = system;
 
@@ -163,7 +136,7 @@
       return { main: await enrich(text || _loc("A5E.NoDescription")), action: null, results: [] };
     }
 
-    // A single Action has no row of its own, so its text stands under the item's.
+    // Puts a single Action's text under the item's, as it has no row of its own.
     const only = !data.actionIds.length && doc.actions?.count === 1 ? doc.actions.first : null;
 
     const results = doc.type === "interaction" ? getJourneyResults(system) : [];
@@ -179,6 +152,20 @@
     };
   }
 
+  let {
+    item,
+    page,
+    columns,
+    actionId = null,
+    contents = [],
+    getContents,
+    opensContents,
+    hasStateColumn = false,
+    hasFavoriteMark = page !== "core",
+    getLeadFact,
+    foldsActions = false,
+  }: Props = $props();
+
   let actor: any = getContext("actor");
   let sheet: any = getContext("sheet");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
@@ -186,14 +173,14 @@
   const canChange = actor.isOwner && sheet.isEditable;
 
   let open = $state(false);
-  let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
-  /** What is typed to split off, or null while not splitting. */
+  let menu: Anchor | null = $state(null);
+  /** Holds what is typed to split off, or null while not splitting. */
   let splitAmount: string | null = $state(null);
   let line: HTMLElement | undefined = $state();
 
-  // Core shows damage in its own column.
+  // Leaves out damage on Core, which has a column for it.
   let isCore = $derived(page === "core");
-  // The turn board's columns already say the cost, and have no room for the rarity word.
+  // Leaves out cost and rarity on the turn board, whose columns say the cost.
   let isBoard = $derived(page === "board");
   let data = $derived.by(() =>
     getRowData(actor.reactive, item.reactive, actionId, {
@@ -221,7 +208,7 @@
     const parts: Record<string, any> = {
       ...getSummaryData(doc, action, { hideSpellClasses: true }),
     };
-    // The results get a list of their own, under the description.
+    // Gives the results a list of their own, under the description.
     if (doc.type === "interaction") {
       for (const key of ["criticalFailure", "failure", "success", "criticalSuccess"]) {
         delete parts[key];
@@ -232,14 +219,14 @@
   let leadFact = $derived(actionId ? "" : (getLeadFact?.(item) ?? ""));
   let origin = $derived(data.spell ? getSpellExtras(item.reactive.system) : data.origin);
 
-  let actionsKey = $derived(`${actor.uuid}|${page}|${item.id}|actions`);
+  let actionsKey = $derived(getFoldKey(actor.uuid, page, item.id, "actions"));
   let actionsOpen = $derived(
     isRowOpen(actionsKey, !foldsActions && !game.settings.get("a5e", "collapseActionList")),
   );
-  let contentsKey = $derived(`${actor.uuid}|${page}|${item.id}|contents`);
+  let contentsKey = $derived(getFoldKey(actor.uuid, page, item.id, "contents"));
   let forced = $derived(!!opensContents?.(item));
   let contentsOpen = $derived(forced || isRowOpen(contentsKey, true));
-  /** Whether this page lists what a container holds. */
+  /** Says whether this page lists what a container holds. */
   let listsContents = $derived(!!getContents && (contents.length > 0 || data.isEmpty));
   let coins = $derived(data.isContainer && !data.concealed ? getCoins() : []);
 
@@ -465,7 +452,7 @@
             <select
               class="a5e-item-row__ammo"
               aria-label={_loc("A5E.rows.ammunition", { name: data.name })}
-              disabled={!actor.isOwner}
+              disabled={!canModify(actor)}
               onchange={({ currentTarget }) =>
                 item.update({ [ammo.path]: currentTarget.value })}
             >
@@ -625,6 +612,7 @@
           {columns}
           {hasStateColumn}
           {hasFavoriteMark}
+          {foldsActions}
           {getContents}
           {opensContents}
           contents={getContents?.(child)}
@@ -678,7 +666,7 @@
     }
   }
 
-  /* Faint until the creature is bloodied. */
+  /* Stays faint until the creature is bloodied. */
   .a5e-item-row .a5e-item-row__line--bloodied,
   .a5e-item-row .a5e-item-row__line--needs-blood {
     background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-bloodied-faint) 70%);
@@ -789,7 +777,7 @@
     }
   }
 
-  /* Green whatever the accent, over the hover and stripe colors. */
+  /* Stays green whatever the accent, over the hover and stripe colors. */
   .a5e-item-row .a5e-item-row__line--equipped,
   .a5e-item-row__line--equipped + .a5e-item-row__body {
     --a5e-color-ink-quiet: var(--a5e-color-ink-quiet-tinted);

@@ -11,4 +11,7 @@ function isBoundToConcentration(effect: any, origin: any): boolean {
 	);
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { isBoundToConcentration };

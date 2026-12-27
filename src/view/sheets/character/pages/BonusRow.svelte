@@ -1,10 +1,11 @@
 <!--
   @component
-  One Bonus: art, name, what it applies to and where from, its value and a menu. Rows don't open.
+  Shows one Bonus with what it applies to, where it is from, its value and a menu.
 
-  Needs the `actor` context.
+  Rows don't open. Needs the `actor` context.
 -->
 <script lang="ts">
+  import { getButtonAnchor, getContextAnchor, type Anchor } from "../../rows/popups.ts";
   import { getContext } from "svelte";
   import RowMenu from "../../rows/RowMenu.svelte";
   import type { RowGroup } from "../../rows/getRowFunctions.ts";
@@ -16,13 +17,23 @@
     line: { short: string; full: string };
     functions: RowGroup[];
     draggable: boolean;
-    /** Where the dragged row would land on this one. */
+    /** Says where the dragged row would land on this one. */
     drop?: "before" | "after";
     ondragstart: (event: DragEvent) => void;
     ondragover: (event: DragEvent) => void;
     ondrop: (event: DragEvent) => void;
     ondragend: () => void;
   };
+
+  function openMenu(event: MouseEvent) {
+    if (!functions.length) return;
+
+    menu = getContextAnchor(event, "button");
+  }
+
+  function toggleMenu(event: MouseEvent) {
+    menu = menu ? null : getButtonAnchor(event);
+  }
 
   let {
     bonus,
@@ -36,33 +47,9 @@
     ondragend,
   }: Props = $props();
 
-  function openMenu(event: MouseEvent) {
-    if (!functions.length) return;
-    event.preventDefault();
-
-    const row = event.currentTarget as HTMLElement;
-    const opener = row.querySelector<HTMLElement>("button") ?? row;
-    // The keyboard's menu key gives no position.
-    const rect = (event.target as HTMLElement).getBoundingClientRect();
-    const byKey = !event.clientX && !event.clientY;
-
-    menu = {
-      x: byKey ? rect.left : event.clientX,
-      y: byKey ? rect.bottom : event.clientY,
-      opener,
-    };
-  }
-
-  function toggleMenu(event: MouseEvent) {
-    const opener = event.currentTarget as HTMLElement;
-    const rect = opener.getBoundingClientRect();
-
-    menu = menu ? null : { x: rect.right, y: rect.bottom + 2, opener };
-  }
-
   const actor: any = getContext("actor");
 
-  let menu: { x: number; y: number; opener: HTMLElement } | null = $state(null);
+  let menu: Anchor | null = $state(null);
 
   let value = $derived.by(() => {
     actor.reactive.system;

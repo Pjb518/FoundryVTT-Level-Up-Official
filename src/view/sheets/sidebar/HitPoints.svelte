@@ -1,6 +1,8 @@
 <!--
   @component
-  Hit points as a bar, with temporary ones in blue. At 0 the death saves take over the row below.
+  Shows hit points as a bar, with temporary ones in blue.
+
+  At 0 the death saves take over the row below.
 -->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";

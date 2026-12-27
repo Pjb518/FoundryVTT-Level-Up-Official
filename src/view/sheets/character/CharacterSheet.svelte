@@ -21,8 +21,6 @@
   import CombatHeader from "./CombatHeader.svelte";
   import { getCharacterTabs } from "./getCharacterTabs.ts";
 
-  let { actor, sheet } = $props();
-
   function updateCurrentTab(name: string) {
     actorSheetTempSettings[actor.uuid].currentTab = name;
   }
@@ -30,9 +28,11 @@
   function changeView(next: SheetView) {
     setSheetView(actor.uuid, next);
 
-    // The other pages look the same in both views, so combat shows on Core.
+    // Shows combat on Core, as the other pages look the same in both views.
     if (next === "combat") updateCurrentTab("core");
   }
+
+  let { actor, sheet } = $props();
 
   let tabs = $derived(getCharacterTabs(actor));
   let currentTab = $derived(
@@ -48,7 +48,7 @@
   let fightId = $derived(getFightId(actor));
   let isCombatLayout = $derived(view === "combat" && currentTab.name === "core");
 
-  // The combat view keeps its tabs down the side whatever the player chose.
+  // Follows the player's navigation setting for tabs down the side, in either view.
   let isSideNav = $derived(sheetTheme.navigation === "side");
 
   // Runs before the page is drawn, so a sheet opened during a fight never shows the old view.
@@ -60,7 +60,7 @@
     });
   });
 
-  // The pages and their parts read these.
+  // Shares these with the pages and their parts.
   setContext("actor", actor);
   setContext("sheet", sheet);
   setContext("sheetIsLocked", () => isLocked);

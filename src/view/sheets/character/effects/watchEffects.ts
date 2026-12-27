@@ -22,4 +22,7 @@ const watchEffects = createSubscriber((update) => {
 	};
 });
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { watchEffects };

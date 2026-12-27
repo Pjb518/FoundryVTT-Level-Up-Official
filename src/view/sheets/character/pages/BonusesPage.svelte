@@ -1,6 +1,6 @@
 <!--
   @component
-  A Character's save DC Bonuses, then every other Bonus grouped by type.
+  Lists a Character's save DC Bonuses, then every other Bonus grouped by type.
 
   Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
@@ -15,10 +15,11 @@
     type FilterGroup,
     getComparison,
     narrowList,
-    type SortOrder,
+    getNameSorts,
   } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
-  import { goToSource } from "../../rows/goToSource.ts";
+  import { revealSource } from "../reveal.ts";
   import BonusRow from "./BonusRow.svelte";
   import { getBonusFunctions } from "./getBonusFunctions.ts";
   import {
@@ -110,7 +111,7 @@
     const id = await actor.addBonus(type);
     if (!id) return;
 
-    // The new row mustn't be hidden by what was searched or folded.
+    // Unfolds and clears the list, so the new row isn't hidden.
     view.search = "";
     view.choices = {};
     await setRowOpen(getFoldKey(type), true);
@@ -118,7 +119,7 @@
   }
 
   function getFoldKey(type: string) {
-    return `${actor.uuid}|bonuses|group:${type}`;
+    return getGroupFoldKey(actor.uuid, "bonuses", type);
   }
 
   async function keepOrder() {
@@ -174,22 +175,7 @@
 
   const view = getListView(`${actor.uuid}|bonuses`);
   const canChange = actor.isOwner && sheet.isEditable;
-  const byName = (a: any, b: any) => a.name.localeCompare(b.name);
-  const sorts: SortOrder[] = [
-    { id: "mine", label: _loc("A5E.listTools.myOrder"), icon: "fa-solid fa-grip-lines" },
-    {
-      id: "name",
-      label: _loc("A5E.listTools.nameAscending"),
-      icon: "fa-solid fa-arrow-down-a-z",
-      compare: byName,
-    },
-    {
-      id: "nameDescending",
-      label: _loc("A5E.listTools.nameDescending"),
-      icon: "fa-solid fa-arrow-up-z-a",
-      compare: (a, b) => byName(b, a),
-    },
-  ];
+  const sorts = getNameSorts();
   const addOptions = Object.keys(CONFIG.A5E.bonusTypes).map((type) => ({
     value: type,
     label: getGroupName(type),
@@ -209,7 +195,7 @@
       groups: filterGroups,
       choices: view.choices,
       search: view.search,
-      // Search also looks at what a Bonus applies to.
+      // Searches what a Bonus applies to as well.
       getName: (bonus) => `${bonus.name} ${getReach(bonus.type, bonus.data).full}`,
       getTags,
     }),
@@ -256,7 +242,7 @@
             functions={getBonusFunctions(actor, bonus, {
               canChange,
               editing,
-              goTo: (source) => goToSource(sheet, actor, source),
+              goTo: (source) => revealSource(sheet, actor, source),
             })}
             draggable={canChange && !sorted && !bonus.fromEffect}
             drop={aim?.id === bonus.id ? (aim.after ? "after" : "before") : undefined}

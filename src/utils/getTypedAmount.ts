@@ -16,4 +16,7 @@ function getTypedAmount(text: string, previous: number): number | null {
 	);
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { getTypedAmount };

@@ -25,4 +25,7 @@ async function setEquippedState(item: any, state: number) {
 	await item.update({ 'system.equippedState': state });
 }
 
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
 export { setEquippedState };

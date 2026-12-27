@@ -1,6 +1,7 @@
 <!--
   @component
   Shows a frame's pages as icon tabs, with the name on the active one.
+
   Down the side, the active one is filled instead of named.
 -->
 <script lang="ts">
@@ -180,7 +181,7 @@
       right: 0.2rem;
     }
 
-    /* The rail has room for the lock's icon alone, its name stays on the button. */
+    /* Shows only the lock's icon on the rail, with its name kept on the button. */
     & :global(.a5e-lock-toggle) {
       padding: 0;
     }
