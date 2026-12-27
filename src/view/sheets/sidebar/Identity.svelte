@@ -3,6 +3,7 @@
   The facts under the picture: classes or level, proficiency and XP.
 -->
 <script lang="ts">
+  import { formatModifier } from "#utils/formatModifier.ts";
   import { canModify } from "#utils/canModify.ts";
   import getRequiredExperiencePoints from "#utils/getRequiredExperiencePoints.ts";
 
@@ -51,7 +52,7 @@
 
   <span>
     {_loc("A5E.sidebar.proficiency")}
-    <b>{system.attributes.prof < 0 ? "" : "+"}{system.attributes.prof}</b>
+    <b>{formatModifier(Number(system.attributes.prof))}</b>
   </span>
 
   {#if showXP}

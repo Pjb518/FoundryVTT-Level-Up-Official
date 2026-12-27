@@ -1,5 +1,6 @@
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
+import { canModify } from '#utils/canModify.ts';
 import { endConcentration, isConcentratingOn } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import { setEquippedState } from '#utils/setEquippedState.ts';
@@ -37,12 +38,22 @@ function getRowFunctions(
 		? getActionFunctions(item, actionId, editing)
 		: getItemFunctions(item, { editing, onSplit });
 
-	return groups.filter((group) => group.commands.length);
+	// A locked compendium refuses every change, so only what changes nothing is left.
+	const offered = canModify(item.actor)
+		? groups
+		: groups.map((group) => ({
+				...group,
+				commands: group.commands.filter(({ id }) => KEPT_WHEN_LOCKED.includes(id)),
+			}));
+
+	return offered.filter((group) => group.commands.length);
 }
 
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+const KEPT_WHEN_LOCKED = ['use', 'share', 'goTo'];
+
 function getActionFunctions(item: any, actionId: string, editing: boolean): RowGroup[] {
 	const action = item.actions.get(actionId);
 

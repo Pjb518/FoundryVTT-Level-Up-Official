@@ -1,4 +1,5 @@
 import { computeSaveDC } from '#utils/computeSaveDC.ts';
+import { formatModifier } from '#utils/formatModifier.ts';
 import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
 
 import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
@@ -39,7 +40,7 @@ function getAttack(attack: any, rollData: Record<string, unknown>): string {
 	const modifier = getDeterministicBonus(formula, rollData);
 	if (modifier === null) return '';
 
-	return modifier < 0 ? String(modifier) : `+${modifier}`;
+	return formatModifier(modifier);
 }
 
 function getSave(actor: any, item: any, action: any): string {

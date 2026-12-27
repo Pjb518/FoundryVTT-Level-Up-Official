@@ -43,8 +43,8 @@ function findExcerpts(text: string, query: string): Excerpt[] {
 }
 
 /** Says whether an item can be used from the list, or has to be shown on its page. */
-function canUseRow({ actionCount, spent, short, outOfStock }: RowState): boolean {
-	return actionCount === 1 && !spent && !short && !outOfStock;
+function canUseRow({ actionCount, spent, short, low, outOfStock }: RowState): boolean {
+	return actionCount === 1 && !spent && !short && !low && !outOfStock;
 }
 
 // ----------------------------------------------
@@ -79,6 +79,8 @@ interface RowState {
 	spent: boolean;
 	/** A spell with too little left to pay for it. */
 	short: boolean;
+	/** A Maneuver with too little Exertion left. */
+	low?: boolean;
 	/** The quantity or ammunition it takes is gone. */
 	outOfStock: boolean;
 }

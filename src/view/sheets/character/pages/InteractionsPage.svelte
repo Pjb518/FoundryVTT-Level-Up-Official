@@ -3,6 +3,7 @@
   A Character's interactions by type, with the Downtime values under their heading.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
@@ -12,6 +13,7 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActivityCosts } from "../../rows/getInteractionDetails.ts";
@@ -58,7 +60,7 @@
   }
 
   function getFoldKey(type: InteractionType) {
-    return `${actor.uuid}|interactions|group:${type}`;
+    return getGroupFoldKey(actor.uuid, "interactions", type);
   }
 
   async function addToGroup(type: InteractionType) {
@@ -166,7 +168,7 @@
   <span class="a5e-interactions__star">
     {#if !actionId}
       {@const favorite = item.reactive.system.favorite}
-      {#if actor.isOwner}
+      {#if canModify(actor)}
         {@const hint = _loc(favorite ? "A5E.rows.unfavorite" : "A5E.rows.favorite")}
         <button
           type="button"

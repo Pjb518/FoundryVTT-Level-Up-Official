@@ -17,8 +17,9 @@
     narrowList,
     type SortOrder,
   } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
-  import { goToSource } from "../../rows/goToSource.ts";
+  import { revealSource } from "../reveal.ts";
   import BonusRow from "./BonusRow.svelte";
   import { getBonusFunctions } from "./getBonusFunctions.ts";
   import {
@@ -118,7 +119,7 @@
   }
 
   function getFoldKey(type: string) {
-    return `${actor.uuid}|bonuses|group:${type}`;
+    return getGroupFoldKey(actor.uuid, "bonuses", type);
   }
 
   async function keepOrder() {
@@ -256,7 +257,7 @@
             functions={getBonusFunctions(actor, bonus, {
               canChange,
               editing,
-              goTo: (source) => goToSource(sheet, actor, source),
+              goTo: (source) => revealSource(sheet, actor, source),
             })}
             draggable={canChange && !sorted && !bonus.fromEffect}
             drop={aim?.id === bonus.id ? (aim.after ? "after" : "before") : undefined}

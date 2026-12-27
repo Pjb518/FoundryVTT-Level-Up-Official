@@ -1,6 +1,7 @@
 /** Lists everything "Find anything" can find on a Character, apart from the words in its texts. */
 import { isSkillOpen, toggleSkillOpen } from '#stores/openSkillsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
+import { formatModifier } from '#utils/formatModifier.ts';
 import { getConditionTiles, isConditionActive } from '#utils/view/conditionStates.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
 import { rollInitiative } from '#utils/view/rollInitiative.ts';
@@ -17,14 +18,6 @@ import { getTabVisibility } from '../getTabVisibility.ts';
 import { getBonusGroups } from '../pages/getBonusList.ts';
 import { getBonusValue } from '../pages/getBonusValue.ts';
 import {
-	getCarryingSettings,
-	getSettingSections,
-	getSettingValue,
-	type Setting,
-	type SettingSection,
-} from '../settings/settings.ts';
-import { canUseRow } from './matchFind.ts';
-import {
 	revealBonus,
 	revealCondition,
 	revealCore,
@@ -32,7 +25,15 @@ import {
 	revealItem,
 	revealPage,
 	revealSetting,
-} from './reveal.ts';
+} from '../reveal.ts';
+import {
+	getCarryingSettings,
+	getSettingSections,
+	getSettingValue,
+	type Setting,
+	type SettingSection,
+} from '../settings/settings.ts';
+import { canUseRow } from './matchFind.ts';
 
 const ORIGIN_TYPES = ['class', 'archetype', 'heritage', 'culture', 'background', 'destiny'];
 
@@ -168,6 +169,7 @@ function getItemEntries({ actor, sheet, isLocked }: FindContext): FindEntry[] {
 					actionCount: item.actions?.count ?? 0,
 					spent: data.spent,
 					short: data.short,
+					low: data.low,
 					outOfStock: (data.usesQuantity && !item.system.quantity) || loaded?.quantity === 0,
 				});
 
@@ -283,10 +285,6 @@ function getSettingText(actor: any, setting: Setting): string {
 	}
 
 	return String(value ?? '');
-}
-
-function formatModifier(value: number): string {
-	return value < 0 ? `−${Math.abs(value)}` : `+${value}`;
 }
 
 // ----------------------------------------------

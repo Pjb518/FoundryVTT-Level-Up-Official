@@ -6,6 +6,7 @@
   Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
+  import { getFoldKey } from "../list/foldKeys.ts";
   import { getContext, type Snippet } from "svelte";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { endStance, getActiveStance } from "#utils/activeStance.ts";
@@ -36,11 +37,11 @@
   const sheet: any = getContext("sheet");
   const canMark = actor.isOwner && sheet.isEditable;
 
-  let allKey = $derived(`${actor.uuid}|core|boardAll`);
+  let allKey = $derived(getFoldKey(actor.uuid, "core", "boardAll"));
   let showsAll = $derived(isRowOpen(allKey, false));
-  let skillsKey = $derived(`${actor.uuid}|core|combatSkills`);
+  let skillsKey = $derived(getFoldKey(actor.uuid, "core", "combatSkills"));
   let skillsOpen = $derived(isRowOpen(skillsKey, false));
-  let otherKey = $derived(`${actor.uuid}|core|combatOther`);
+  let otherKey = $derived(getFoldKey(actor.uuid, "core", "combatOther"));
 
   let everything = $derived(
     getBoardItems([...actor.reactive.items], { all: true, isLocked }),
@@ -176,7 +177,7 @@
 
     {#if concentration}
       {@const item = concentration.item?.reactive}
-      {@const name = item?.name ?? _loc("A5E.conditions.concentration")}
+      {@const name = item?.name ?? _loc("A5E.conditions.concentration.name")}
       {@const hint = item ? _loc("A5E.concentration.on", { name }) : name}
       <div class="a5e-board__now a5e-board__now--concentration">
         <span class="a5e-board__sign" role="img" aria-label={_loc("A5E.concentration.now")}>

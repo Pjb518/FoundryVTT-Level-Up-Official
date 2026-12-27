@@ -17,6 +17,7 @@
     narrowList,
     type SortOrder,
   } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
@@ -158,7 +159,7 @@
   }
 
   function getFoldKey(level: number) {
-    return `${actor.uuid}|spells|level:${level}`;
+    return getGroupFoldKey(actor.uuid, "spells", level);
   }
 
   async function addSpell(level: string) {

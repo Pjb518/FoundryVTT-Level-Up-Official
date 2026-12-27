@@ -12,6 +12,7 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
   import RowStates from "../../rows/RowStates.svelte";
@@ -200,7 +201,7 @@
       <ListSection
         title={getHeading(group.type)}
         count={group.items.length}
-        foldKey="{actor.uuid}|inventory|group:{group.type}"
+        foldKey={getGroupFoldKey(actor.uuid, "inventory", group.type)}
         forceOpen={matcher.narrowed}
         columns={headings}
       >

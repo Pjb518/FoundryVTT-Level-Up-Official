@@ -6,6 +6,8 @@
   Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
+  import { getFoldKey } from "../list/foldKeys.ts";
   import { getContext, type Snippet } from "svelte";
   import { isRowOpen, setRowOpen, showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { endStance } from "#utils/activeStance.ts";
@@ -232,11 +234,11 @@
   let leadFact = $derived(actionId ? "" : (getLeadFact?.(item) ?? ""));
   let origin = $derived(data.spell ? getSpellExtras(item.reactive.system) : data.origin);
 
-  let actionsKey = $derived(`${actor.uuid}|${page}|${item.id}|actions`);
+  let actionsKey = $derived(getFoldKey(actor.uuid, page, item.id, "actions"));
   let actionsOpen = $derived(
     isRowOpen(actionsKey, !foldsActions && !game.settings.get("a5e", "collapseActionList")),
   );
-  let contentsKey = $derived(`${actor.uuid}|${page}|${item.id}|contents`);
+  let contentsKey = $derived(getFoldKey(actor.uuid, page, item.id, "contents"));
   let forced = $derived(!!opensContents?.(item));
   let contentsOpen = $derived(forced || isRowOpen(contentsKey, true));
   /** Whether this page lists what a container holds. */
@@ -465,7 +467,7 @@
             <select
               class="a5e-item-row__ammo"
               aria-label={_loc("A5E.rows.ammunition", { name: data.name })}
-              disabled={!actor.isOwner}
+              disabled={!canModify(actor)}
               onchange={({ currentTarget }) =>
                 item.update({ [ammo.path]: currentTarget.value })}
             >

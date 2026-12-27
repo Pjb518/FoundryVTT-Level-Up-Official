@@ -9,6 +9,7 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
@@ -47,7 +48,7 @@
   }
 
   function getFoldKey(group: FeatureGroup) {
-    return `${actor.uuid}|features|group:${group.id}`;
+    return getGroupFoldKey(actor.uuid, "features", group.id);
   }
 
   async function addToGroup(group: FeatureGroup) {

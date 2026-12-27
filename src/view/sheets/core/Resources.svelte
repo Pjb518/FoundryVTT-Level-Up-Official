@@ -6,6 +6,7 @@
   A foldable list closes to its heading with a count, and remembers it.
 -->
 <script lang="ts">
+  import { getFoldKey } from "../list/foldKeys.ts";
   import { canModify } from "#utils/canModify.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { getUnusedResourceSlug } from "#utils/getUnusedResourceSlug.ts";
@@ -59,7 +60,7 @@
   // Viewers have nothing to add, so an empty list is left out for them.
   let isShown = $derived(rows.length || (actor.isOwner && !hideGeneric));
   let canChange = $derived(canModify(actor) && isLocked);
-  let foldKey = $derived(`${actor.uuid}|core|resources`);
+  let foldKey = $derived(getFoldKey(actor.uuid, "core", "resources"));
   let isOpen = $derived(!foldable || isRowOpen(foldKey, true));
 </script>
 

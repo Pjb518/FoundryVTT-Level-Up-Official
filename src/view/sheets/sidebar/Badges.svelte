@@ -3,6 +3,7 @@
   The three badges: AC as a shield, initiative as a d20 and inspiration as a round seal.
 -->
 <script lang="ts">
+  import { formatModifier } from "#utils/formatModifier.ts";
   import { canModify } from "#utils/canModify.ts";
   import { getACComponents } from "#utils/getACComponents.ts";
   import { rollInitiative } from "#utils/view/rollInitiative.ts";
@@ -69,7 +70,7 @@
       onclick={() => actor.configureInitiative()}
     >
       {@render die()}
-      {@render face(initiative < 0 ? initiative : `+${initiative}`, "A5E.sidebar.initiative")}
+      {@render face(formatModifier(initiative), "A5E.sidebar.initiative")}
     </button>
   {:else}
     <div class="a5e-badge" data-tooltip={acTooltip} data-tooltip-direction="UP">
@@ -86,7 +87,7 @@
       onclick={actor.isOwner ? () => rollInitiative(actor) : undefined}
     >
       {@render die()}
-      {@render face(initiative < 0 ? initiative : `+${initiative}`, "A5E.sidebar.initiative")}
+      {@render face(formatModifier(initiative), "A5E.sidebar.initiative")}
     </svelte:element>
   {/if}
 

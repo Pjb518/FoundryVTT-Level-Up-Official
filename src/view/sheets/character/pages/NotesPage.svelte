@@ -4,6 +4,7 @@
 -->
 <script lang="ts">
   import { getContext, tick, untrack } from "svelte";
+  import { getFoldKey as buildFoldKey } from "../../list/foldKeys.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
@@ -19,7 +20,7 @@
   type Id = NoteSection["id"];
 
   function getFoldKey(id: Id) {
-    return `${actor.uuid}|notes|${id}`;
+    return buildFoldKey(actor.uuid, "notes", id);
   }
 
   function isOpen(id: Id) {

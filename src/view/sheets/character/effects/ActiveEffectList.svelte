@@ -8,8 +8,9 @@
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, narrowList } from "../../list/listTools.ts";
+  import { getGroupFoldKey } from "../../list/foldKeys.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
-  import { goToSource } from "../../rows/goToSource.ts";
+  import { revealSource } from "../reveal.ts";
   import EffectRow from "./EffectRow.svelte";
   import {
     type EffectGroup,
@@ -130,12 +131,12 @@
       <ListSection
         title={getGroupName(group.id)}
         count={group.effects.length}
-        foldKey={`${actor.uuid}|effects|group:${group.id}`}
+        foldKey={getGroupFoldKey(actor.uuid, "effects", group.id)}
         forceOpen={matcher.narrowed}
         columns={headings}
       >
         {#each group.effects as effect (effect.uuid)}
-          <EffectRow {effect} group={group.id} {share} goTo={(item) => goToSource(sheet, actor, item)} />
+          <EffectRow {effect} group={group.id} {share} goTo={(item) => revealSource(sheet, actor, item)} />
         {/each}
 
         {#if group.hint}
