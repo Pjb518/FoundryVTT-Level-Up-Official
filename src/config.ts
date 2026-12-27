@@ -187,6 +187,7 @@ const abilityActivationTypes = {
 	objectInteraction: 'A5E.actions.headings.activation.objectInteraction',
 	reaction: 'A5E.actions.headings.activation.reaction',
 	special: 'A5E.actions.headings.activation.special',
+	week: 'A5E.durations.week',
 };
 
 /**
@@ -205,6 +206,7 @@ const abilityActivationTypesPlural = {
 	objectInteraction: 'A5E.actions.headings.activation.objectInteractionPlural',
 	reaction: 'A5E.actions.headings.activation.reaction',
 	special: 'A5E.actions.headings.activation.special',
+	week: 'A5E.durations.weekPlural',
 };
 
 const actionOptions = {
