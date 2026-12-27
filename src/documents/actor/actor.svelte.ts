@@ -3481,9 +3481,10 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		let defaultLabel: string;
 		const bonuses = foundry.utils.duplicate(this._source.system.bonuses[type] ?? {});
 
-		if (foundry.utils.isEmpty(bonuses)) return;
+		const source = this.system.bonuses[type]?.[id];
+		if (!source) return;
 
-		const newBonus = foundry.utils.duplicate(this.system.bonuses[type][id]);
+		const newBonus = foundry.utils.duplicate(source);
 
 		if (type === 'damage') defaultLabel = _loc('A5E.NewDamageBonus');
 		else if (type === 'healing') defaultLabel = _loc('A5E.NewHealingBonus');
