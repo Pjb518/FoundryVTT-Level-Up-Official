@@ -39,6 +39,17 @@
   }
 }
 
+/* Outlines what "Find anything" jumped to, and marks the words it found in a text. */
+.a5e-framed-sheet [data-found] {
+  outline: 2px solid var(--a5e-color-focus);
+  outline-offset: -2px;
+}
+
+::highlight(a5e-found) {
+  background-color: var(--a5e-color-accent);
+  color: var(--a5e-color-on-accent);
+}
+
 /* The limited window has no title bar, so Foundry's header floats over the picture. */
 .application.a5e-framed-sheet.a5e-sheet--actor-limited:not(.minimized) {
   & .window-header {

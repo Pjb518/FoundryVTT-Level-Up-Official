@@ -100,5 +100,12 @@ interface NoteSection {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { canRollHeightAndWeight, DETAIL_FIELDS, getHiddenBlocks, getNoteSections, isBlank };
+export {
+	canRollHeightAndWeight,
+	DETAIL_FIELDS,
+	getHiddenBlocks,
+	getNoteSections,
+	isBlank,
+	removeSecrets,
+};
 export type { NoteSection, NoteText };

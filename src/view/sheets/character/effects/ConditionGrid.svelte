@@ -123,6 +123,7 @@
       class="a5e-condition"
       class:a5e-condition--active={tile.active}
       class:a5e-condition--locked={tile.lockReason}
+      data-condition-id={tile.id}
       data-tooltip={tile.tooltip}
       data-tooltip-direction="UP"
     >

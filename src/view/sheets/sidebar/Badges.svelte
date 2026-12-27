@@ -3,9 +3,8 @@
   The three badges: AC as a shield, initiative as a d20 and inspiration as a round seal.
 -->
 <script lang="ts">
-  import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getACComponents } from "#utils/getACComponents.ts";
-  import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
+  import { rollInitiative } from "#utils/view/rollInitiative.ts";
 
   import getDefaultInitiativeFormula from "../../../combat/getDefaultInitiativeFormula.ts";
   import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
@@ -15,14 +14,6 @@
     actor: any;
     isLocked: boolean;
   };
-
-  function rollInitiative() {
-    const rollOptions = getKeyPressAsOptions(pressedKeys, {
-      reverseAlt: game.settings.get("a5e", "reverseInitiativeAltBehavior") as boolean,
-    });
-
-    actor.rollInitiative({ createCombatants: true, initiativeOptions: { rollOptions } });
-  }
 
   let { actor, isLocked }: Props = $props();
 
@@ -91,7 +82,7 @@
       role={actor.isOwner ? "button" : undefined}
       class="a5e-badge"
       data-tooltip={_loc(actor.isOwner ? "A5E.rollLabels.initiative" : "A5E.initiative.title")}
-      onclick={actor.isOwner ? rollInitiative : undefined}
+      onclick={actor.isOwner ? () => rollInitiative(actor) : undefined}
     >
       {@render die()}
       {@render face(initiative < 0 ? initiative : `+${initiative}`, "A5E.sidebar.initiative")}

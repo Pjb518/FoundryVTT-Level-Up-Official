@@ -42,7 +42,7 @@
   class:a5e-abilities--disadvantage={pressedKeys.Control}
 >
   {#each abilities as ability (ability.key)}
-    <li class="a5e-abilities__card">
+    <li class="a5e-abilities__card" data-ability={ability.key}>
       {#if isLocked}
         <button
           type="button"
