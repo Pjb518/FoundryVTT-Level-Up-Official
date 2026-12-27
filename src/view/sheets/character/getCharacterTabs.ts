@@ -5,13 +5,14 @@ import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte'
 import ActorInteractionFooter from '../components/actor/ActorInteractionFooter.svelte';
 import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
-import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
 import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
 import CorePage from './CorePage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
 import FeaturesPage from './pages/FeaturesPage.svelte';
+import HackingFooter from './pages/HackingFooter.svelte';
+import HackingPage from './pages/HackingPage.svelte';
 import InventoryPage from './pages/InventoryPage.svelte';
 import ManeuversFooter from './pages/ManeuversFooter.svelte';
 import ManeuversPage from './pages/ManeuversPage.svelte';
@@ -41,7 +42,8 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'hacking',
 			label: 'A5E.tabs.hacking',
 			icon: 'fa-solid fa-laptop-code',
-			component: ActorHackingPage,
+			component: HackingPage,
+			footerComponent: HackingFooter,
 			display: visible.hacking,
 		},
 		{

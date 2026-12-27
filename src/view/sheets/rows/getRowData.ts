@@ -4,6 +4,7 @@ import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
 
 import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
+import { getDiceText } from './getDiceText.ts';
 import {
 	getExcerpt,
 	getFeatureLevel,
@@ -22,7 +23,7 @@ function getRowData(
 	actor: any,
 	item: any,
 	actionId: string | null,
-	{ omitDamage = false, omitRarity = false } = {},
+	{ omitDamage = false, omitRarity = false, showDice = false } = {},
 ): RowData {
 	const system = item.system;
 	const isObject = item.type === 'object';
@@ -55,6 +56,7 @@ function getRowData(
 		concealed,
 		listsActions,
 		omitDamage,
+		showDice,
 	});
 
 	return {
@@ -121,7 +123,8 @@ function getRowData(
 // Helpers
 // ----------------------------------------------
 function getFacts(actor: any, item: any, context: FactContext): string[] {
-	const { actionId, action, actions, rarity, concealed, listsActions, omitDamage } = context;
+	const { actionId, action, actions, rarity, concealed, listsActions, omitDamage, showDice } =
+		context;
 	const facts: string[] = [];
 
 	if (rarity) facts.push(_loc(CONFIG.A5E.itemRarity[rarity] ?? rarity));
@@ -142,7 +145,8 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 	}
 
 	if (action) facts.push(omitDamage ? '' : getDamageLabel(action), getRangeLabels(action));
-	if (item.type === 'maneuver') facts.push(getSaveFact(action));
+	if (item.type === 'maneuver' || item.type === 'hacking') facts.push(getSaveFact(action));
+	if (showDice && !actionId) facts.push(getDiceText(item));
 
 	return facts.filter(Boolean);
 }
@@ -229,6 +233,8 @@ interface FactContext {
 	concealed: boolean;
 	listsActions: boolean;
 	omitDamage: boolean;
+	/** Adds a hacking Maneuver's dice cost, for rows with no column for it. */
+	showDice: boolean;
 }
 
 interface RowData {

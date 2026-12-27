@@ -23,7 +23,8 @@
     /** What Add offers. Left out for those who may not add. */
     add?: {
       label: string;
-      options: { value: string; label: string; icon: string }[];
+      /** Left out when there is only one thing to add, which the button then does. */
+      options?: { value: string; label: string; icon: string }[];
       onAdd: (value: string) => unknown;
     };
   };
@@ -65,7 +66,9 @@
     if (!add) return [];
     const { options, onAdd } = add;
 
-    return [{ commands: options.map((o) => ({ ...o, id: o.value, run: () => onAdd(o.value) })) }];
+    const commands = options?.map((o) => ({ ...o, id: o.value, run: () => onAdd(o.value) }));
+
+    return [{ commands: commands ?? [] }];
   }
 
   function toggleMenu(event: MouseEvent, kind: "sort" | "add") {
@@ -147,9 +150,9 @@
       type="button"
       class="a5e-list-toolbar__button"
       aria-label={add.label}
-      aria-haspopup="menu"
-      aria-expanded={menu?.kind === "add"}
-      onclick={(event) => toggleMenu(event, "add")}
+      aria-haspopup={add.options ? "menu" : undefined}
+      aria-expanded={add.options ? menu?.kind === "add" : undefined}
+      onclick={(event) => (add.options ? toggleMenu(event, "add") : add.onAdd(""))}
     >
       <i class="fa-solid fa-plus" inert></i>
       <span class="a5e-list-toolbar__label">{_loc("A5E.listTools.add")}</span>
