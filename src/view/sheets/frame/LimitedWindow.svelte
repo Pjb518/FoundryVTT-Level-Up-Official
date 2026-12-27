@@ -82,6 +82,11 @@
     line-height: 1.45;
     overflow-y: auto;
 
+    /* Removes Foundry's button for hiding a secret, which does nothing here. */
+    & :global(secret-block button.reveal) {
+      display: none;
+    }
+
     /* Restores the spacing that the old sheet styles remove. */
     & :global(:is(p, h1, h2, h3, h4, h5, h6, ul, ol)) {
       margin-block: 0 0.6em;

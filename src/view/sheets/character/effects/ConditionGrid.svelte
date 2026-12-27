@@ -44,7 +44,7 @@
 
   function getSpellName(effect: any): string | undefined {
     const uuid = effect?.system.origin?.item;
-    return uuid ? (fromUuidSync(uuid) as any)?.name : undefined;
+    return uuid ? (fromUuidSync(uuid, { strict: false }) as any)?.name : undefined;
   }
 
   function getTooltip(name: string, lines: string[], rules: string) {
@@ -64,8 +64,13 @@
     actor.toggleStatusEffect(tile.id, { active: !tile.active, overlay });
   }
 
+  function canStep(tile: Tile, delta: number) {
+    const next = tile.level + delta;
+    return !tile.lockReason && next >= 0 && next <= tile.max;
+  }
+
   function step(tile: Tile, delta: number) {
-    if (tile.lockReason) return;
+    if (!canStep(tile, delta)) return;
     actor.changeConditionLevel(tile.id, delta);
   }
 
@@ -154,7 +159,7 @@
               type="button"
               class="a5e-condition__step"
               aria-label={lower}
-              disabled={!!tile.lockReason || tile.level <= 0}
+              aria-disabled={!canStep(tile, -1)}
               onclick={() => step(tile, -1)}
             >
               <i class="fa-solid fa-minus" inert></i>
@@ -170,7 +175,7 @@
               type="button"
               class="a5e-condition__step"
               aria-label={raise}
-              disabled={!!tile.lockReason || tile.level >= tile.max}
+              aria-disabled={!canStep(tile, 1)}
               onclick={() => step(tile, 1)}
             >
               <i class="fa-solid fa-plus" inert></i>
@@ -300,11 +305,11 @@
       outline-offset: -2px;
     }
 
-    &:disabled {
+    &[aria-disabled="true"] {
       opacity: 0.4;
     }
 
-    &:hover:not(:disabled) {
+    &:hover:not([aria-disabled="true"]) {
       background: var(--a5e-color-tint);
       color: inherit;
     }
@@ -317,7 +322,7 @@
     font-weight: var(--a5e-text-semibold);
 
     & .a5e-condition__button:hover,
-    & .a5e-condition__step:hover:not(:disabled) {
+    & .a5e-condition__step:hover:not([aria-disabled="true"]) {
       background: var(--a5e-color-accent-strong);
     }
 

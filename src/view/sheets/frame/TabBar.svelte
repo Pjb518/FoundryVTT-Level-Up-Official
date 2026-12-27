@@ -5,7 +5,7 @@
   Down the side, the active one is filled instead of named.
 -->
 <script lang="ts">
-  import type { Snippet } from "svelte";
+  import { type Snippet, tick } from "svelte";
   import type { Tab } from "#view/navigation/data.ts";
 
   type Props = {
@@ -16,6 +16,16 @@
     end?: Snippet;
     vertical?: boolean;
   };
+
+  /** Puts focus back when changing page moved the tab bar, as between the combat and regular layouts. */
+  async function changeTab(tab: HTMLElement, name: string) {
+    const sheet = tab.closest(".application");
+    onTabChange(name);
+    await tick();
+
+    if (tab.isConnected) return;
+    sheet?.querySelector<HTMLElement>('.a5e-tab-bar [aria-current="page"]')?.focus({ preventScroll: true });
+  }
 
   let { tabs, currentTab, onTabChange, end, vertical = false }: Props = $props();
 </script>
@@ -33,9 +43,9 @@
           class:a5e-tab-bar__tab--current={isCurrent}
           aria-label={count ? `${text} (${count})` : text}
           aria-current={isCurrent ? "page" : undefined}
-          data-tooltip={isCurrent && !vertical ? undefined : text}
+          data-tooltip={text}
           data-tooltip-direction={vertical ? "RIGHT" : "UP"}
-          onclick={() => onTabChange(name)}
+          onclick={({ currentTarget }) => changeTab(currentTarget, name)}
         >
           <i class={icon} inert></i>
 
@@ -65,14 +75,6 @@
     border-bottom: 1px solid var(--a5e-color-frame-border);
   }
 
-  /* Makes room for every tab at 700px wide. */
-  @container (max-width: 34rem) {
-    .a5e-tab-bar__tab {
-      min-width: 2rem;
-      padding: 0 0.35rem;
-    }
-  }
-
   .a5e-tab-bar__tabs {
     display: flex;
     min-width: 0;
@@ -82,12 +84,17 @@
   .a5e-tab-bar__tab {
     position: relative;
     display: inline-flex;
-    flex: none;
+    /* Gives up width long before the open tab does. */
+    flex: 0 100 auto;
+    /* Wraps a name that does not fit out of sight, so it is never cut. */
+    flex-wrap: wrap;
     gap: 0.4rem;
+    align-content: flex-start;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     width: auto;
-    min-width: 2.25rem;
+    min-width: 1.5rem;
     height: 2.5rem;
     min-height: 0;
     margin: 0;
@@ -102,6 +109,7 @@
     & i {
       margin: 0;
       font-size: 1rem;
+      line-height: 2.5rem;
     }
 
     &:hover {
@@ -116,7 +124,8 @@
   }
 
   .a5e-tab-bar__tab--current {
-    flex: 0 1 auto;
+    flex-shrink: 1;
+    min-width: 2.25rem;
     color: var(--a5e-color-frame-ink-strong);
     font-weight: var(--a5e-text-semibold);
 
@@ -141,9 +150,16 @@
   }
 
   .a5e-tab-bar__label {
-    overflow: hidden;
     white-space: nowrap;
-    text-overflow: ellipsis;
+  }
+
+  /* Lifts counts out of the line, to make room for every tab at 700px wide. */
+  @container (max-width: 50rem) {
+    .a5e-tab-bar__count {
+      position: absolute;
+      top: 0.15rem;
+      right: 0;
+    }
   }
 
   .a5e-tab-bar--vertical {

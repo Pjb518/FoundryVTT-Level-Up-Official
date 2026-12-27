@@ -34,6 +34,8 @@
   }
 
   function clearAll() {
+    // Moves focus first, as this button is about to be disabled.
+    panel?.querySelector("button")?.focus({ preventScroll: true });
     for (const key of Object.keys(choices)) choices[key] = undefined;
   }
 

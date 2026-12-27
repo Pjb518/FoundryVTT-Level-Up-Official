@@ -45,6 +45,7 @@ function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
 		const discard = await foundry.applications.api.DialogV2.confirm({
 			window: { title: _loc('A5E.notesPage.discard.title') },
 			content: `<p>${_loc('A5E.notesPage.discard.content', { name })}</p>`,
+			classes: ['a5e-dialog'],
 			rejectClose: false,
 		});
 		asking = false;
@@ -78,7 +79,8 @@ function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
 	});
 	element.addEventListener('close', () => {
 		save();
-		onDone();
+		// Closes while being removed too, when the page's state must not change.
+		if (element.isConnected) onDone();
 	});
 
 	// Keeps the editor's changes away from the sheet's own form.
