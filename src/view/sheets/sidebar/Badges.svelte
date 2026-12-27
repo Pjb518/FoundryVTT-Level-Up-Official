@@ -30,14 +30,21 @@
 
 {#snippet shield()}
   <svg class="a5e-badge__shape" viewBox="0 0 48 54" aria-hidden="true">
-    <path d="M24 2 45 8V28C45 39 36 47 24 52 12 47 3 39 3 28V8Z" />
+    <path d="M24 1.5 46 7v20c0 12-8.5 20-22 25.5C10.5 47 2 39 2 27V7z" />
+    <path
+      class="a5e-badge__facet"
+      d="M24 6 42 10.5V27c0 9.5-6.5 16-18 21C12.5 43 6 36.5 6 27V10.5z"
+    />
   </svg>
 {/snippet}
 
 {#snippet die()}
   <svg class="a5e-badge__shape" viewBox="0 0 48 54" aria-hidden="true">
-    <path d="M24 2 46 15V39L24 52 2 39V15Z" />
-    <path class="a5e-badge__facet" d="M24 2 9 17H39ZM9 17 2 39H46L39 17M9 17 2 15M39 17 46 15M2 39 24 52 46 39" />
+    <path d="M24 1.5 46 14v26L24 52.5 2 40V14z" />
+    <path
+      class="a5e-badge__facet"
+      d="M24 1.5 37 18H11zM11 18l13 22 13-22M2 14l9 4-9 22 22 0 22 0-9-22 9-4M24 40v12.5"
+    />
   </svg>
 {/snippet}
 

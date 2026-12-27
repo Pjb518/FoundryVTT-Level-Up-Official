@@ -35,9 +35,7 @@
     {rolls.formula}
   </span>
   <span class="a5e-favorites__uses">
-    {#if !actionId}
-      <RowUses {item} />
-    {/if}
+    <RowUses {item} {actionId} />
   </span>
 {/snippet}
 

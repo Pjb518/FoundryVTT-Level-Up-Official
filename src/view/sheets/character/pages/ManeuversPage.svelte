@@ -20,6 +20,7 @@
     getLoweredText,
   } from "../../rows/getManeuverDetails.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
+  import { getUsesActionId } from "../../rows/getUsesActionId.ts";
   import RowUses from "../../rows/RowUses.svelte";
   import {
     getManeuverFilters,
@@ -47,8 +48,9 @@
 
   function getExertion(item: any, actionId: string | null) {
     const doc = item.reactive;
-    const spends = getExertionSpends(doc, actionId).join(", ");
-    const lowered = getLoweredText(actor.reactive, doc, actionId);
+    const source = getUsesActionId(doc, actionId);
+    const spends = source ? getExertionSpends(doc, source).join(", ") : "";
+    const lowered = source ? getLoweredText(actor.reactive, doc, source) : "";
     const hint = lowered || (spends ? _loc("A5E.maneuversPage.spends", { value: spends }) : "");
 
     return { spends, hint };
@@ -121,9 +123,7 @@
   </span>
 
   <span class="a5e-maneuvers__exertion">
-    {#if !actionId}
-      <RowUses {item} />
-    {/if}
+    <RowUses {item} {actionId} />
     {#if exertion.spends}
       <span data-tooltip={exertion.hint}>{exertion.spends}</span>
     {/if}

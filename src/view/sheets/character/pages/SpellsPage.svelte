@@ -26,6 +26,7 @@
   import { getRowData } from "../../rows/getRowData.ts";
   import { getCostText, getRowSpellCost } from "../../rows/getRowSpellCost.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
+  import { getUsesActionId } from "../../rows/getUsesActionId.ts";
   import RowUses from "../../rows/RowUses.svelte";
   import { getSpellFilters } from "./getSpellFilters.ts";
   import {
@@ -54,6 +55,12 @@
   }
 
   /** Gets what stands where a row's uses go, when it has none. */
+  function hasRowUses(item: any, actionId: string | null): boolean {
+    const doc = item.reactive;
+    const source = getUsesActionId(doc, actionId);
+    return !!(source ? doc.actions.get(source)?.uses : doc.system.uses)?.max;
+  }
+
   function getRowCostText(item: any, actionId: string | null): string {
     const { level, atWill } = item.reactive.system;
     if (atWill && level > 0) return _loc("A5E.spellsPage.atWill");
@@ -218,7 +225,7 @@
       const ids: string[] = [...(item.reactive.actions?.keys() ?? [])];
 
       return (
-        item.reactive.system.uses?.max ||
+        hasRowUses(item, null) ||
         [null, ...ids].some((id) => getRowCostText(item, id))
       );
     }),
@@ -245,8 +252,8 @@
 
   {#if hasUses}
     <span class="a5e-spells__uses">
-      {#if !actionId && item.reactive.system.uses?.max}
-        <RowUses {item} />
+      {#if hasRowUses(item, actionId)}
+        <RowUses {item} {actionId} />
       {:else}
         {getRowCostText(item, actionId)}
       {/if}

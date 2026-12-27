@@ -1,22 +1,26 @@
 <!--
   @component
   Shows uses as dots up to five and numbers above, with a die when there is something to roll.
+
+  Shows an Action's uses on its own row, and on an item with one Action and no uses of its own.
 -->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";
   import { getContext } from "svelte";
+  import { getUsesActionId } from "./getUsesActionId.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import { getNamedResourceUses } from "#utils/getNamedResourceUses.ts";
   import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
 
   type Props = {
     item: any;
+    actionId?: string | null;
   };
 
   function getUses() {
     const owner = actor.reactive;
     const doc = item.reactive;
-    const uses = doc.system.uses;
+    const uses = source ? doc.actions.get(source)?.uses : doc.system.uses;
     if (!uses?.max) return null;
 
     const formula = String(uses.max);
@@ -24,7 +28,7 @@
       ? getNamedResourceUses(owner, formula)
       : {
           document: doc,
-          path: "system.uses.value",
+          path: source ? `system.actions.${source}.uses.value` : "system.uses.value",
           value: uses.value ?? 0,
           // Skips roll data for an effect, which has uses of its own but none to add.
           max:
@@ -49,10 +53,11 @@
     else set(Math.trunc(value));
   }
 
-  let { item }: Props = $props();
+  let { item, actionId = null }: Props = $props();
 
   let actor: any = getContext("actor");
 
+  let source = $derived(getUsesActionId(item.reactive, actionId));
   let uses = $derived.by(getUses);
   let canRecharge = $derived(uses?.per === "recharge" && uses.value < uses.max);
   let canCountDown = $derived(uses?.per === "countdown" && uses.value > 0);
@@ -71,7 +76,10 @@
         aria-label={hint}
         data-tooltip={hint}
         data-tooltip-direction="UP"
-        onclick={() => (canRecharge ? item.recharge("", false) : item.rollCountdown())}
+        onclick={() =>
+          canRecharge
+            ? item.recharge(source ?? "", false)
+            : item.rollCountdown(source ?? undefined)}
       >
         <i class="fa-solid fa-dice" inert></i>
       </button>

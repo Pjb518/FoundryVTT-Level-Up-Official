@@ -57,9 +57,7 @@
 </script>
 
 {#snippet uses(item: any, actionId: string | null)}
-  {#if !actionId}
-    <RowUses {item} />
-  {/if}
+  <RowUses {item} {actionId} />
 {/snippet}
 
 {#snippet row(item: any)}

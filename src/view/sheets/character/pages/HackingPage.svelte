@@ -65,8 +65,8 @@
   </span>
 
   <span class="a5e-hacking__dice">
+    <RowUses {item} {actionId} />
     {#if !actionId}
-      <RowUses {item} />
       <span>{getDiceText(item.reactive)}</span>
     {/if}
   </span>

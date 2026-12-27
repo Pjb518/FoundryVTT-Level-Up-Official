@@ -137,7 +137,7 @@
     border-radius: 2px;
     background: var(--a5e-color-frame-well);
     color: var(--a5e-color-frame-ink-strong);
-    cursor: help;
+    cursor: default;
 
     &:is(:hover, :focus-visible) {
       border-color: var(--a5e-color-frame-focus);

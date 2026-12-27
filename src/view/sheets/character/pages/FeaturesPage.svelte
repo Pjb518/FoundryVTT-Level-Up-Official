@@ -16,6 +16,7 @@
   import { getActionCosts } from "../../rows/getActionCosts.ts";
   import { getSpends, isUsableFeature } from "../../rows/getFeatureDetails.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
+  import { getUsesActionId } from "../../rows/getUsesActionId.ts";
   import RowUses from "../../rows/RowUses.svelte";
   import FeatureHeading from "./FeatureHeading.svelte";
   import {
@@ -45,7 +46,8 @@
   }
 
   function getSpent(item: any, actionId: string | null) {
-    return getSpends(actor.reactive, item.reactive, actionId);
+    const source = getUsesActionId(item.reactive, actionId);
+    return source ? getSpends(actor.reactive, item.reactive, source) : [];
   }
 
   function getFoldKey(group: FeatureGroup) {
@@ -124,9 +126,7 @@
 
   <span class="a5e-features__uses">
     {#if usable}
-      {#if !actionId}
-        <RowUses {item} />
-      {/if}
+      <RowUses {item} {actionId} />
 
       {#each getSpent(item, actionId) as spent (spent)}
         <span class="a5e-features__spends" data-tooltip={_loc("A5E.featuresPage.spends", { value: spent })}>

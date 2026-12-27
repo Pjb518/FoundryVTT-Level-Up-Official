@@ -155,9 +155,7 @@
     : [...(item.reactive.actions?.values() ?? [])]}
 
   <span class="a5e-interactions__uses">
-    {#if !actionId}
-      <RowUses {item} />
-    {/if}
+    <RowUses {item} {actionId} />
   </span>
 
   <span class="a5e-interactions__cost">

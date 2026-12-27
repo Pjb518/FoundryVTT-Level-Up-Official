@@ -728,6 +728,8 @@
       color: var(--a5e-color-frame-ink-strong);
       font-size: 1.25rem;
       opacity: 0;
+      /* Undoes the set width of an icon, so it centres in the art. */
+      width: auto;
     }
 
     & kbd {

@@ -151,9 +151,7 @@
   </span>
 
   <span class="a5e-inventory__uses">
-    {#if !actionId}
-      <RowUses {item} />
-    {/if}
+    <RowUses {item} {actionId} />
   </span>
 
   {#if showWeight}

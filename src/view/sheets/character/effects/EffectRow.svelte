@@ -360,6 +360,7 @@
       color: var(--a5e-color-frame-ink-strong);
       font-size: 1.25rem;
       opacity: 0;
+      width: auto;
     }
 
     &:not(:disabled):is(:hover, :focus-visible) i {

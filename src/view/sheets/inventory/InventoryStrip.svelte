@@ -80,6 +80,30 @@
   </div>
 
   <div class="a5e-inventory-strip__row">
+    {#if showWeight}
+      <div
+        class="a5e-inventory-strip__item a5e-inventory-strip__item--weight"
+        class:a5e-inventory-strip__item--over={load.encumbered}
+      >
+        <span class="a5e-inventory-strip__name">{_loc("A5E.rows.weight")}</span>
+        <span class="a5e-inventory-strip__value">
+          {_loc("A5E.inventoryStrip.weightValue", {
+            value: String(load.weight),
+            max: String(load.capacity),
+          })}
+        </span>
+        {#if load.encumbered}
+          <span>{_loc("A5E.conditions.encumbered.name")}</span>
+        {/if}
+        <progress
+          class="a5e-inventory-strip__bar"
+          aria-label={_loc("A5E.rows.weight")}
+          value={Math.min(load.weight, load.capacity)}
+          max={load.capacity || 1}
+        ></progress>
+      </div>
+    {/if}
+
     {#if actor.type === "character"}
       <div class="a5e-inventory-strip__item">
         <span
@@ -108,30 +132,6 @@
             {_loc("A5E.inventoryStrip.inObjects", { count: String(load.supplyInObjects) })}
           </span>
         {/if}
-      </div>
-    {/if}
-
-    {#if showWeight}
-      <div
-        class="a5e-inventory-strip__item a5e-inventory-strip__item--weight"
-        class:a5e-inventory-strip__item--over={load.encumbered}
-      >
-        <span class="a5e-inventory-strip__name">{_loc("A5E.rows.weight")}</span>
-        <span class="a5e-inventory-strip__value">
-          {_loc("A5E.inventoryStrip.weightValue", {
-            value: String(load.weight),
-            max: String(load.capacity),
-          })}
-        </span>
-        {#if load.encumbered}
-          <span>{_loc("A5E.conditions.encumbered.name")}</span>
-        {/if}
-        <progress
-          class="a5e-inventory-strip__bar"
-          aria-label={_loc("A5E.rows.weight")}
-          value={Math.min(load.weight, load.capacity)}
-          max={load.capacity || 1}
-        ></progress>
       </div>
     {/if}
 
