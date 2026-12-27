@@ -1179,6 +1179,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			const confirm = await foundry.applications.api.DialogV2.confirm({
 				window: { title: `Confirm Revitalize - ${this.name}` },
 				content: '<p>Confirm updating item from compendium source?</p>',
+				classes: ['a5e-dialog'],
 				modal: true,
 			});
 

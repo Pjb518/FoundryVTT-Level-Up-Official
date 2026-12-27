@@ -7,3 +7,27 @@
 ul li:last-child {
   margin-bottom: 0.25rem;
 }
+
+/* ----------------------------------
+    Our windows: Foundry's orange hover and click focus, in the primary colour
+------------------------------------ */
+.application:is(.a5e-sheet, .a5e-dialog) {
+  --color-warm-2: var(--a5e-color-accent);
+  --color-shadow-primary: var(--a5e-color-accent-ink);
+  --color-shadow-highlight: var(--a5e-color-accent-ink);
+  --color-border-highlight: var(--a5e-color-accent-ink);
+  --color-border-highlight-alt: var(--a5e-color-accent);
+
+  & :is(button, a.button):focus-visible {
+    --button-focus-outline-color: var(--a5e-color-accent-ink);
+  }
+
+  /* Leaves no mark after a mouse click. */
+  & :is(button, a.button):focus:not(:focus-visible, .active) {
+    --button-focus-outline-color: transparent;
+  }
+
+  & select:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
