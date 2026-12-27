@@ -284,6 +284,7 @@
     class:a5e-item-row__line--always={data.spell === "always"}
     class:a5e-item-row__line--innate={data.spell === "innate"}
     class:a5e-item-row__line--low={data.low}
+    class:a5e-item-row__line--short={data.short}
     class:a5e-item-row__line--bloodied={data.bloodied === "active"}
     class:a5e-item-row__line--needs-blood={data.bloodied === "waiting"}
     draggable="true"
@@ -302,7 +303,8 @@
       aria-label={_loc(data.hasActions ? "A5E.rows.use" : "A5E.rows.postToChat", {
         name: data.name,
       })}
-      data-tooltip={data.cost?.tooltip || undefined}
+      data-tooltip={[data.cost?.tooltip, data.costLeft].filter(Boolean).join(" · ") ||
+        undefined}
       data-tooltip-direction="UP"
       disabled={!actor.isOwner}
       onclick={() => useItem(item, actionId)}
@@ -652,7 +654,8 @@
     background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-bloodied) 70%);
   }
 
-  .a5e-item-row__line--low :is(.a5e-item-row__art img, .a5e-item-row__columns) {
+  .a5e-item-row__line--low :is(.a5e-item-row__art img, .a5e-item-row__columns),
+  .a5e-item-row__line--short :is(.a5e-item-row__art img, :global(.a5e-spells__uses)) {
     opacity: 0.5;
   }
 

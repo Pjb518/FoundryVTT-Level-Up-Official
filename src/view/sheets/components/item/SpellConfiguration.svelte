@@ -196,6 +196,18 @@
 
             {#if itemStore.level > 0}
                 <Checkbox
+                    label="A5E.spellsPage.atWill"
+                    checked={itemStore.atWill}
+                    onUpdateSelection={(value) => {
+                        updateDocumentDataFromField(
+                            item,
+                            "system.atWill",
+                            value,
+                        );
+                    }}
+                />
+
+                <Checkbox
                     label="A5E.spells.ritual"
                     checked={itemStore.ritual}
                     onUpdateSelection={(value) => {

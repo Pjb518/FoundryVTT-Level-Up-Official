@@ -7,6 +7,7 @@
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
+  import { getUsualCost, isSameCost, type BookCostConfig } from "#utils/spellCost.ts";
   import ListSection from "../../list/ListSection.svelte";
   import ListToolbar from "../../list/ListToolbar.svelte";
   import {
@@ -18,6 +19,7 @@
   } from "../../list/listTools.ts";
   import { getListView } from "../../list/listViews.svelte.ts";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
+  import { getCostText, getRowSpellCost } from "../../rows/getRowSpellCost.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
   import RowUses from "../../rows/RowUses.svelte";
   import {
@@ -31,6 +33,31 @@
   import SpellBookStrip from "./SpellBookStrip.svelte";
   import SpellSlots from "./SpellSlots.svelte";
   import { getOpenSpellBook, getSpellBooks } from "./spellBooks.ts";
+
+  /** Gets the cost the open book's headings show for a level. "All" leaves it to the rows. */
+  function getHeadingCost(level: number) {
+    const book = books.find((book) => book.id === open);
+    if (open === "all" || !book) return null;
+
+    return getUsualCost(level, book.config as BookCostConfig, CONFIG.A5E.spellLevelCost);
+  }
+
+  /** Gets what stands where a row's uses go, when it has none. */
+  function getRowCostText(item: any, actionId: string | null): string {
+    const { level, atWill } = item.reactive.system;
+    if (atWill && level > 0) return _loc("A5E.spellsPage.atWill");
+
+    const cost = getRowSpellCost(actor.reactive, item.reactive, actionId);
+    if (!cost) return "";
+
+    const heading = getHeadingCost(level);
+    // A slot goes without saying, unless the heading shows something else.
+    if (cost.kind === "slot") {
+      return heading && heading.kind !== "slot" ? getCostText(cost) : "";
+    }
+
+    return heading && isSameCost(cost, heading) ? "" : getCostText(cost);
+  }
 
   function getSpells(): any[] {
     const spells = [...actor.reactive.items].filter((item: any) => item.type === "spell");
@@ -142,11 +169,15 @@
   let groups = $derived.by(getGroups);
   let shown = $derived.by(getShownGroups);
   let hasUses = $derived(
-    listed.some(
-      (item: any) =>
+    listed.some((item: any) => {
+      const ids: string[] = [...(item.reactive.actions?.keys() ?? [])];
+
+      return (
         item.reactive.system.uses?.max ||
-        [...(item.reactive.actions?.values() ?? [])].some((action: any) => action.uses?.max),
-    ),
+        ids.some((id) => item.reactive.actions.get(id).uses?.max) ||
+        [null, ...ids].some((id) => getRowCostText(item, id))
+      );
+    }),
   );
   let leadFact = $derived(open === "all" ? getBookName : undefined);
 </script>
@@ -160,8 +191,15 @@
   </span>
 
   {#if hasUses}
+    {@const source = usesActionId
+      ? item.reactive.actions.get(usesActionId)
+      : item.reactive.system}
     <span class="a5e-spells__uses">
-      <RowUses {item} actionId={usesActionId} />
+      {#if source?.uses?.max}
+        <RowUses {item} actionId={usesActionId} />
+      {:else}
+        {getRowCostText(item, actionId)}
+      {/if}
     </span>
   {/if}
 
@@ -237,6 +275,11 @@
           <h3>{name}</h3>
           {#if group.level && usesSlots}
             <SpellSlots level={group.level} {name} {editing} />
+          {:else}
+            {@const cost = getHeadingCost(group.level)}
+            {#if cost && cost.kind !== "slot"}
+              <span class="a5e-spells__cost">{getCostText(cost)}</span>
+            {/if}
           {/if}
         {/snippet}
 
@@ -321,7 +364,14 @@
   .a5e-spells__uses {
     display: flex;
     justify-content: center;
+    align-items: center;
     width: 4.5rem;
+    font-size: var(--a5e-text-xs);
+  }
+
+  .a5e-spells__cost {
+    color: var(--a5e-color-ink-quiet);
+    font-size: var(--a5e-text-sm);
   }
 
   .a5e-spells__ready {

@@ -150,6 +150,23 @@ function getSpellFunctions(item: any): RowGroup[] {
 		},
 	];
 
+	// A cantrip costs nothing anyway.
+	if (!isCantrip) {
+		const { atWill } = item.system;
+
+		groups.push({
+			commands: [
+				{
+					id: 'atWill',
+					icon: 'fa-solid fa-infinity',
+					label: _loc('A5E.spellsPage.atWill'),
+					checked: atWill,
+					run: () => item.update({ 'system.atWill': !atWill }),
+				},
+			],
+		});
+	}
+
 	const books = [...(item.actor.spellBooks?.values() ?? [])];
 	if (books.length > 1) {
 		groups.push({
