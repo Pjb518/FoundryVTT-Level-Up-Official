@@ -27,6 +27,19 @@ ul li:last-child {
     --button-focus-outline-color: transparent;
   }
 
+  & :is(button, a.button):not(:disabled) {
+    --button-hover-border-color: var(--a5e-color-accent-ink);
+  }
+
+  & input[type="checkbox"] {
+    --checkbox-checked-color: var(--a5e-color-accent-ink);
+    --checkbox-checkmark-color: var(--a5e-color-page);
+  }
+
+  & input[type="range"] {
+    --range-thumb-border-color: var(--a5e-color-accent-ink);
+  }
+
   & select:focus:not(:focus-visible) {
     outline: none;
   }
