@@ -1,5 +1,6 @@
 /** Lists what a user may do with an effect. The menu and an opened row's buttons come from it. */
 import { endStance } from '#utils/activeStance.ts';
+import { endConcentration } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 
 import type { RowCommand, RowGroup } from '../../rows/getRowFunctions.ts';
@@ -40,7 +41,7 @@ function getEffectFunctions(
 		if (isConcentrationEffect(actor, effect)) {
 			first.push(
 				command('endConcentration', 'fa-xmark', 'A5E.effectsPage.endConcentration', () =>
-					actor.toggleStatusEffect('concentration', { active: false }),
+					endConcentration(actor),
 				),
 			);
 		}

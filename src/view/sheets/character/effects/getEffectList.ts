@@ -1,5 +1,6 @@
 /** Groups, sorts and filters the Active Effects of the Character sheet, and says what each row shows. */
 import { getActiveStance, isStanceEffect } from '#utils/activeStance.ts';
+import { getConcentration } from '#utils/concentration.ts';
 import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
 import { isLooseCondition } from '#utils/view/conditionStates.ts';
 
@@ -78,9 +79,7 @@ function isStanceRow(actor: any, effect: any): boolean {
 
 /** Says whether the effect ends with what the actor is concentrating on now. */
 function isConcentrationEffect(actor: any, effect: any): boolean {
-	const concentration = [...actor.effects].find((e: any) => e.statuses.has('concentration'));
-
-	return isBoundToConcentration(effect, (concentration as any)?.system.origin);
+	return isBoundToConcentration(effect, getConcentration(actor)?.effect.system.origin);
 }
 
 /** Gets the item an effect lives on or came from, which may belong to someone else. */
