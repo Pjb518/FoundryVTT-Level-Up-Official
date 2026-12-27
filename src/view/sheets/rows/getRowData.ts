@@ -12,6 +12,7 @@ import {
 	getFeatureOrigin,
 	isUsableFeature,
 } from './getFeatureDetails.ts';
+import { getActivityCosts, getCheckText } from './getInteractionDetails.ts';
 import {
 	canPayExertion,
 	getManeuverOrigin,
@@ -64,12 +65,15 @@ function getRowData(
 		name: actionId ? action.name : item.name,
 		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
 		rarity,
-		facts: isFeature
-			? getFeatureFacts(item, facts)
-			: // Core has no room for the tradition.
-				isManeuver && !actionId && !omitDamage
-				? [getTraditionName(system.tradition), ...facts].filter(Boolean)
-				: facts,
+		facts:
+			item.type === 'interaction'
+				? getInteractionFacts(item, actionId ? action : null, omitDamage)
+				: isFeature
+					? getFeatureFacts(item, facts)
+					: // Core has no room for the tradition.
+						isManeuver && !actionId && !omitDamage
+						? [getTraditionName(system.tradition), ...facts].filter(Boolean)
+						: facts,
 		level: isFeature ? getFeatureLevel(actor, item) : null,
 		origin: isFeature
 			? getFeatureOrigin(actor, item)
@@ -168,6 +172,25 @@ function getAttackFact(action: any): string {
 function getHealingFact(action: any): string {
 	const rolls: any[] = action.getRollsByType().healing ?? [];
 	return rolls.map((roll) => _loc('A5E.spellsPage.healing', { value: roll.formula })).join(', ');
+}
+
+/**
+ * Gets the check to roll, or the start of the text.
+ *
+ * Core has no cost column, so a cost that is not a turn cost goes in front there.
+ */
+function getInteractionFacts(item: any, action: any, onCore: boolean): string[] {
+	if (action) {
+		return [getActivationCostLabel(item, action) ?? '', getCheckText([action])].filter(Boolean);
+	}
+
+	const actions: any[] = [...(item.actions?.values() ?? [])];
+	const long = onCore
+		? actions.filter((a) => ['minute', 'hour', 'day'].includes(a.activation?.type))
+		: [];
+	const text = getCheckText(actions) || getExcerpt(item.system.description);
+
+	return [...getActivityCosts(long), text].filter(Boolean);
 }
 
 /** Puts a follower Feature's type first, and shows the start of a passive Feature's text. */

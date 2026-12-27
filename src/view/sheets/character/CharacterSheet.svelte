@@ -31,20 +31,12 @@
     if (next === "combat") updateCurrentTab("core");
   }
 
-  const interactionTabs = ["basicAction", "downtime", "journey", "other"];
-
   let tabs = $derived(getCharacterTabs(actor));
   let currentTab = $derived(
     tabs.find(
       (tab) =>
         (tab.display ?? true) && tab.name === actorSheetTempSettings[actor.uuid]?.currentTab,
     ) ?? tabs[0],
-  );
-
-  let currentInteractionTab = $derived(
-    interactionTabs.find(
-      (name) => name === actorSheetTempSettings[actor.uuid]?.currentInteractionTab,
-    ) ?? "journey",
   );
 
   let isLocked = $derived(!actor.isOwner || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true));
@@ -66,7 +58,6 @@
   setContext("actor", actor);
   setContext("sheet", sheet);
   setContext("sheetIsLocked", () => isLocked);
-  setContext("interactionCurrentTab", () => currentInteractionTab);
   setContext("isCombatView", () => isCombatLayout);
 </script>
 
