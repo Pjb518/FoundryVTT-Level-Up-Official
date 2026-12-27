@@ -3,6 +3,7 @@
   The facts under the picture: classes or level, proficiency and XP.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import getRequiredExperiencePoints from "#utils/getRequiredExperiencePoints.ts";
 
   type Props = {
@@ -63,7 +64,7 @@
         min="0"
         aria-label={_loc("A5E.sidebar.currentXP")}
         data-tooltip={_loc("A5E.sidebar.currentXP")}
-        readonly={!actor.isOwner}
+        readonly={!canModify(actor)}
         value={system.details.xp}
         onchange={({ currentTarget }) =>
           actor.update({ "system.details.xp": Number(currentTarget.value) })}

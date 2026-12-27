@@ -6,6 +6,7 @@
   A foldable list closes to its heading with a count, and remembers it.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { getUnusedResourceSlug } from "#utils/getUnusedResourceSlug.ts";
   import GenericActorResourceConfigDialog from "#view/dialogs/actor/GenericActorResourceConfigDialog.svelte";
@@ -57,7 +58,7 @@
   );
   // Viewers have nothing to add, so an empty list is left out for them.
   let isShown = $derived(rows.length || (actor.isOwner && !hideGeneric));
-  let canChange = $derived(actor.isOwner && isLocked);
+  let canChange = $derived(canModify(actor) && isLocked);
   let foldKey = $derived(`${actor.uuid}|core|resources`);
   let isOpen = $derived(!foldable || isRowOpen(foldKey, true));
 </script>
@@ -99,7 +100,7 @@
         {/if}
       </h2>
 
-      {#if actor.isOwner && !hideGeneric}
+      {#if canModify(actor) && !hideGeneric}
         {@render button(_loc("A5E.corePage.addResource"), "fa-plus", false, add)}
       {/if}
     </header>
@@ -129,7 +130,7 @@
                   inputmode="numeric"
                   aria-label={row.name}
                   value={row.value}
-                  disabled={!actor.isOwner}
+                  disabled={!canModify(actor)}
                   onchange={({ currentTarget }) => onType(row, currentTarget)}
                 />
               {:else if row.fromItem}

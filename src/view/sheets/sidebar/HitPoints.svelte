@@ -3,6 +3,7 @@
   Hit points as a bar, with temporary ones in blue. At 0 the death saves take over the row below.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import computeTotalAvailableHitDice from "#utils/computeTotalAvailableHitDice.ts";
   import { parseNumberEntry } from "#utils/view/parseNumberEntry.ts";
 
@@ -61,7 +62,7 @@
         data-tooltip={_loc("A5E.sidebar.hpHint")}
         data-tooltip-direction="UP"
         value={hp.value}
-        readonly={!actor.isOwner}
+        readonly={!canModify(actor)}
         disabled={!isLocked}
         autocomplete="off"
         onfocus={({ currentTarget }) => currentTarget.select()}
@@ -88,7 +89,7 @@
             class="a5e-hp__small"
             {min}
             value={hp[key]}
-            readonly={!actor.isOwner}
+            readonly={!canModify(actor)}
             onfocus={({ currentTarget }) => currentTarget.select()}
             onchange={({ currentTarget }) =>
               actor.update({ [`system.attributes.hp.${key}`]: Number(currentTarget.value) })}

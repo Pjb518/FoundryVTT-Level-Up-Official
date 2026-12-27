@@ -3,6 +3,7 @@
   The combat view's header: the sidebar's vitals across the top, with traits behind a button.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
   import ViewSwitch from "../frame/ViewSwitch.svelte";
@@ -51,7 +52,7 @@
       <Badges {actor} {isLocked} />
       <HitPoints {actor} {isLocked} />
 
-      {#if actor.isOwner}
+      {#if canModify(actor)}
         <RestButton {actor} withLabel />
       {/if}
     </div>

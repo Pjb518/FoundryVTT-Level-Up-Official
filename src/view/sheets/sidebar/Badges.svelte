@@ -3,6 +3,7 @@
   The three badges: AC as a shield, initiative as a d20 and inspiration as a round seal.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import { getACComponents } from "#utils/getACComponents.ts";
   import { rollInitiative } from "#utils/view/rollInitiative.ts";
 
@@ -94,7 +95,7 @@
     <InspirationBadge
       value={Number(actor.reactive.system.attributes.inspiration)}
       max={1}
-      onchange={actor.isOwner
+      onchange={canModify(actor)
         ? (value) => actor.update({ "system.attributes.inspiration": value > 0 })
         : undefined}
     />

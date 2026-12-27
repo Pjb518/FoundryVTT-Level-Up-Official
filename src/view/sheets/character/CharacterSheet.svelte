@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import { setContext, untrack } from "svelte";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import {
@@ -41,7 +42,7 @@
     ) ?? tabs[0],
   );
 
-  let isLocked = $derived(!actor.isOwner || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true));
+  let isLocked = $derived(!canModify(actor) || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true));
 
   let view = $derived(getSheetView(actor.uuid));
   let fightId = $derived(getFightId(actor));
@@ -59,7 +60,7 @@
     });
   });
 
-  // The old pages read these.
+  // The pages and their parts read these.
   setContext("actor", actor);
   setContext("sheet", sheet);
   setContext("sheetIsLocked", () => isLocked);
