@@ -1,6 +1,6 @@
 <!--
   @component
-  The uses of an item or Action, as dots up to five and numbers above, with a die when there is something to roll.
+  The uses of an item or effect, as dots up to five and numbers above, with a die when there is something to roll.
 -->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";
@@ -11,15 +11,14 @@
 
   type Props = {
     item: any;
-    actionId?: string | null;
   };
 
-  let { item, actionId = null }: Props = $props();
+  let { item }: Props = $props();
 
   function getUses() {
     const owner = actor.reactive;
     const doc = item.reactive;
-    const uses = actionId ? doc.actions.get(actionId)?.uses : doc.system.uses;
+    const uses = doc.system.uses;
     if (!uses?.max) return null;
 
     const formula = String(uses.max);
@@ -27,7 +26,7 @@
       ? getNamedResourceUses(owner, formula)
       : {
           document: doc,
-          path: actionId ? `system.actions.${actionId}.uses.value` : "system.uses.value",
+          path: "system.uses.value",
           value: uses.value ?? 0,
           // An effect has uses of its own but no roll data to add.
           max:
@@ -72,8 +71,7 @@
         aria-label={hint}
         data-tooltip={hint}
         data-tooltip-direction="UP"
-        onclick={() =>
-          canRecharge ? item.recharge(actionId, false) : item.rollCountdown(actionId ?? undefined)}
+        onclick={() => (canRecharge ? item.recharge("", false) : item.rollCountdown())}
       >
         <i class="fa-solid fa-dice" inert></i>
       </button>

@@ -141,19 +141,21 @@
   let shown = $derived.by(getShownGroups);
 </script>
 
-{#snippet columns(item: any, usesActionId: string | null, isAction: boolean)}
+{#snippet columns(item: any, actionId: string | null)}
   <span class="a5e-inventory__states">
-    {#if !isAction}
+    {#if !actionId}
       <RowStates {item} />
     {/if}
   </span>
 
   <span class="a5e-inventory__uses">
-    <RowUses {item} actionId={usesActionId} />
+    {#if !actionId}
+      <RowUses {item} />
+    {/if}
   </span>
 
   {#if showWeight}
-    <span class="a5e-inventory__weight">{isAction ? "" : getWeight(item) || ""}</span>
+    <span class="a5e-inventory__weight">{actionId ? "" : getWeight(item) || ""}</span>
   {/if}
 {/snippet}
 

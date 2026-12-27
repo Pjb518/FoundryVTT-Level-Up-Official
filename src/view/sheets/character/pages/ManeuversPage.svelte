@@ -109,7 +109,7 @@
   />
 {/snippet}
 
-{#snippet columns(item: any, usesActionId: string | null, _isAction: boolean, actionId: string | null)}
+{#snippet columns(item: any, actionId: string | null)}
   {@const costs = getActionCosts(item.reactive, actionId)}
   {@const exertion = getExertion(item, actionId)}
   <span class="a5e-maneuvers__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
@@ -119,7 +119,9 @@
   </span>
 
   <span class="a5e-maneuvers__exertion">
-    <RowUses {item} actionId={usesActionId} />
+    {#if !actionId}
+      <RowUses {item} />
+    {/if}
     {#if exertion.spends}
       <span data-tooltip={exertion.hint}>{exertion.spends}</span>
     {/if}

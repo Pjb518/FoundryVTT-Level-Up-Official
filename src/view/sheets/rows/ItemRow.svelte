@@ -24,8 +24,8 @@
     item: any;
     /** Keeps what is folded apart between pages. */
     page: string;
-    /** The page's cells on the right, given the Action whose uses it shows and whether this is an Action's row. */
-    columns?: Snippet<[any, string | null, boolean, string | null]>;
+    /** The page's cells on the right, given the Action on an Action's row. */
+    columns?: Snippet<[any, string | null]>;
     /** Sets this row to one of the item's Actions. */
     actionId?: string | null;
     /** Rows that sit under this one, such as a container's contents. */
@@ -494,7 +494,7 @@
     </div>
 
     <div class="a5e-item-row__columns" class:a5e-item-row__columns--spent={data.spent}>
-      {@render columns?.(item, data.usesActionId, !!actionId, actionId)}
+      {@render columns?.(item, actionId)}
     </div>
 
     {#if actor.isOwner}

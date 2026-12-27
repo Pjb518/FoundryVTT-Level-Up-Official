@@ -55,7 +55,7 @@
   let shown = $derived(narrowList(items, { getChildren: () => [], matcher, compare }).items);
 </script>
 
-{#snippet columns(item: any, usesActionId: string | null, isAction: boolean, actionId: string | null)}
+{#snippet columns(item: any, actionId: string | null)}
   {@const costs = getActionCosts(item.reactive, actionId)}
   <span class="a5e-hacking__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
     {#each costs.slice(0, 2) as cost (cost.short)}
@@ -64,8 +64,8 @@
   </span>
 
   <span class="a5e-hacking__dice">
-    <RowUses {item} actionId={usesActionId} />
-    {#if !isAction}
+    {#if !actionId}
+      <RowUses {item} />
       <span>{getDiceText(item.reactive)}</span>
     {/if}
   </span>

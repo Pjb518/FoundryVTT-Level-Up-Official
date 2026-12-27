@@ -37,13 +37,11 @@ function getRowData(
 	const single = actions.length === 1 ? actions[0] : null;
 	const action = actionId ? item.actions.get(actionId) : (single?.[1] ?? null);
 
-	const ownUses = !!system.uses?.max;
 	const isContainer = !actionId && isObject && system.objectType === 'container';
 	const holds = isContainer && !concealed ? getCapacity(item) : null;
-	// A single Action gets its own row only when it has uses beside the item's.
-	const listsActions = !actionId && (actions.length > 1 || (ownUses && !!single?.[1].uses?.max));
+	// A single Action folds into its item's row.
+	const listsActions = !actionId && actions.length > 1;
 	const merged = !actionId && !listsActions ? (single?.[0] ?? null) : null;
-	const usesActionId = actionId ?? (!ownUses && single?.[1].uses?.max ? merged : null);
 
 	const rarity =
 		!actionId && isObject && !concealed && system.rarity && system.rarity !== 'mundane'
@@ -101,8 +99,7 @@ function getRowData(
 			concentrating || !!(action?.requiresConcentration || (!actionId && system.concentration)),
 		concentrating,
 		actionIds: listsActions ? actions.map(([id]) => id) : [],
-		usesActionId,
-		spent: isSpent(actor, item, usesActionId),
+		spent: isSpent(actor, item, actionId) || (!!merged && isSpent(actor, item, merged)),
 		ammo: listsActions ? null : getAmmunition(actor, item, actionId ?? single?.[0] ?? null),
 		isContainer,
 		isEmpty: isContainer && !item.containerItems?.size,
@@ -325,8 +322,6 @@ interface RowData {
 	concentrating: boolean;
 	/** The Actions listed under the row. */
 	actionIds: string[];
-	/** The Action whose uses the row shows, or null for the item's own. */
-	usesActionId: string | null;
 	spent: boolean;
 	ammo: ReturnType<typeof getAmmunition>;
 	isContainer: boolean;

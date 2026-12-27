@@ -146,13 +146,15 @@
   />
 {/snippet}
 
-{#snippet columns(item: any, usesActionId: string | null, isAction: boolean, actionId: string | null)}
+{#snippet columns(item: any, actionId: string | null)}
   {@const actions = actionId
     ? [item.reactive.actions.get(actionId)]
     : [...(item.reactive.actions?.values() ?? [])]}
 
   <span class="a5e-interactions__uses">
-    <RowUses {item} actionId={usesActionId} />
+    {#if !actionId}
+      <RowUses {item} />
+    {/if}
   </span>
 
   <span class="a5e-interactions__cost">
@@ -162,7 +164,7 @@
   </span>
 
   <span class="a5e-interactions__star">
-    {#if !isAction}
+    {#if !actionId}
       {@const favorite = item.reactive.system.favorite}
       {#if actor.isOwner}
         {@const hint = _loc(favorite ? "A5E.rows.unfavorite" : "A5E.rows.favorite")}
@@ -355,9 +357,11 @@
     display: flex;
     justify-content: center;
 
-    &:not(:empty) {
-      min-width: 4.5rem;
-    }
+  }
+
+  /* Once one row has uses, all keep the room, so no text runs under them. */
+  .a5e-interactions:has(:global(.a5e-row-uses)) .a5e-interactions__uses {
+    width: 4.5rem;
   }
 
   .a5e-interactions__cost {

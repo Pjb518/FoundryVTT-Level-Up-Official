@@ -159,16 +159,14 @@ function getItemEntries({ actor, sheet, isLocked }: FindContext): FindEntry[] {
 			}
 
 			const data = getRowData(actor, item, null);
-			// An item with uses of its own lists its only Action below, with uses of its own.
-			const sub = data.actionIds.length === 1 ? getRowData(actor, item, data.actionIds[0]) : null;
-			const ammo = (sub ?? data).ammo;
+			const ammo = data.ammo;
 			const loaded = ammo?.options.find((option) => option.id === ammo.selected);
 
 			const usable =
 				actor.isOwner &&
 				canUseRow({
 					actionCount: item.actions?.count ?? 0,
-					spent: data.spent || !!sub?.spent,
+					spent: data.spent,
 					short: data.short,
 					outOfStock: (data.usesQuantity && !item.system.quantity) || loaded?.quantity === 0,
 				});
