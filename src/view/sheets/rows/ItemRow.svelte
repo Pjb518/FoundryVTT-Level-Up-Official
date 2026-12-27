@@ -7,6 +7,7 @@
 <script lang="ts">
   import { getButtonAnchor, getContextAnchor, type Anchor } from "./popups.ts";
   import { canModify } from "#utils/canModify.ts";
+  import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getFoldKey } from "../list/foldKeys.ts";
   import { getContext, type Snippet } from "svelte";
   import { isRowOpen, setRowOpen, showRowButtons } from "#stores/rowPreferences.svelte.ts";
@@ -305,6 +306,8 @@
       type="button"
       class="a5e-item-row__art a5e-item-row__art--{data.rarity || 'mundane'}"
       class:a5e-item-row__art--spent={data.spent}
+      class:a5e-item-row__art--advantage={data.hasActions && pressedKeys.Shift}
+      class:a5e-item-row__art--disadvantage={data.hasActions && pressedKeys.Control}
       aria-label={_loc(data.hasActions ? "A5E.rows.use" : "A5E.rows.postToChat", {
         name: data.name,
       })}
@@ -751,6 +754,16 @@
 
     &:not(:disabled):is(:hover, :focus-visible) i {
       opacity: 1;
+    }
+
+    &.a5e-item-row__art--advantage i {
+      background: var(--a5e-color-roll-advantage);
+      color: var(--a5e-color-on-accent);
+    }
+
+    &.a5e-item-row__art--disadvantage i {
+      background: var(--a5e-color-roll-disadvantage);
+      color: var(--a5e-color-on-accent);
     }
 
     &.a5e-item-row__art--uncommon {
