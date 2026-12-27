@@ -46,9 +46,7 @@ function getGenericRow(actor: any, key: string, resource: any): ResourceRow {
 		value: null,
 		max: null,
 		resourceKey: key,
-		grantedBy: resource.grantedBy
-			? ((fromUuidSync(resource.grantedBy) as any)?.name ?? resource.grantedBy)
-			: undefined,
+		grantedBy: resource.grantedBy ? getGrantedByName(actor, resource.grantedBy) : undefined,
 	};
 
 	if (resource.type === 'item') {
@@ -81,6 +79,11 @@ function getGenericRow(actor: any, key: string, resource: any): ResourceRow {
 	const max = resource.type === 'uses' ? getMax(actor, resource.max) : null;
 
 	return { ...row, path, value: resource.value ?? 0, max };
+}
+
+/** Reads the actor's own items, as a compendium actor's can't be looked up by uuid. */
+function getGrantedByName(actor: any, uuid: string): string {
+	return actor.items.get(uuid.split('.').at(-1))?.name ?? uuid;
 }
 
 function getMax(actor: any, formula: string | number | undefined): number | null {

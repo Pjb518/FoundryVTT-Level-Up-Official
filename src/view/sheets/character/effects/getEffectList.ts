@@ -90,14 +90,15 @@ function getSourceItem(effect: any): any {
 	if (!uuid?.includes('Item.')) return null;
 
 	// Cuts the item's id out of the longer one an Action's effect can use.
-	return fromUuidSync(uuid.match(/^.*?Item\.[a-zA-Z0-9]+/)[0]);
+	return fromUuidSync(uuid.match(/^.*?Item\.[a-zA-Z0-9]+/)[0], { strict: false });
 }
 
 /** Gets the second line of a row, such as "Spell, from Mirela". */
 function getSource(actor: any, effect: any): string {
 	const item = getSourceItem(effect);
 	const originUuid = effect.system.origin?.actor;
-	const other = originUuid && originUuid !== actor.uuid ? fromUuidSync(originUuid) : null;
+	const other =
+		originUuid && originUuid !== actor.uuid ? fromUuidSync(originUuid, { strict: false }) : null;
 	const name = (other as any)?.name ?? item?.name;
 
 	const type = item?.type ? _loc(`TYPES.Item.${item.type}`) : '';

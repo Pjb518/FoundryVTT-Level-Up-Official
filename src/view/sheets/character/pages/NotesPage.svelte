@@ -443,6 +443,7 @@
     }
 
     & dt {
+      text-shadow: none;
       color: var(--a5e-color-brass);
     }
 

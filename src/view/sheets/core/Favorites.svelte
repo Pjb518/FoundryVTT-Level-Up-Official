@@ -64,6 +64,7 @@
 <style>
   .a5e-favorites {
     flex: none;
+    container: favorites / inline-size;
   }
 
   .a5e-favorites__header {
@@ -104,11 +105,11 @@
   }
 
   .a5e-favorites__roll {
-    width: 2.6rem;
+    width: 3.25rem;
   }
 
   .a5e-favorites__formula {
-    width: 3.5rem;
+    width: 4rem;
   }
 
   .a5e-favorites__uses {
@@ -122,6 +123,13 @@
     font-weight: var(--a5e-text-semibold);
   }
 
+  /* Wraps a long formula rather than cutting it off. */
+  span.a5e-favorites__formula {
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
   .a5e-favorites__header span {
     font-weight: normal;
   }
@@ -130,5 +138,33 @@
     margin: 0;
     padding: 0.75rem 0.5rem;
     color: var(--a5e-color-ink-quiet);
+  }
+
+  /* Puts the cells under the name when narrow, so that names stay readable. */
+  @container favorites (max-width: 22rem) {
+    .a5e-favorites__header span {
+      display: none;
+    }
+
+    .a5e-favorites__list {
+      & :global(.a5e-item-row__art),
+      & :global(.a5e-item-row__more) {
+        grid-row: 1 / span 2;
+      }
+
+      & :global(.a5e-item-row__main) {
+        grid-area: 1 / 2 / 2 / span 2;
+      }
+
+      & :global(.a5e-item-row__columns) {
+        grid-area: 2 / 2 / 3 / span 2;
+        gap: 0.5rem;
+        padding-left: 0.5rem;
+      }
+    }
+
+    .a5e-favorites__list :is(.a5e-favorites__roll, .a5e-favorites__formula, .a5e-favorites__uses) {
+      width: auto;
+    }
   }
 </style>

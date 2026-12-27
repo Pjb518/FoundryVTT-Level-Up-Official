@@ -43,7 +43,7 @@ function getRiderFacts(effect: any): string[] {
 	});
 
 	const documents = [...riders.effects, ...riders.items].map(
-		(uuid: string) => (fromUuidSync(uuid) as any)?.name ?? uuid,
+		(uuid: string) => (fromUuidSync(uuid, { strict: false }) as any)?.name ?? uuid,
 	);
 
 	return [...conditions, ...documents];

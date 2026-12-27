@@ -14,7 +14,8 @@ function getBonusGroups(actor: any): BonusGroup[] {
 
 		const bonuses = Object.entries<any>(actor.system.bonuses[type] ?? {}).map(([id, data]) => {
 			const fromEffect = !(id in stored);
-			const effect = fromEffect && data.sourceEffect ? fromUuidSync(data.sourceEffect) : null;
+			const effect =
+				fromEffect && data.sourceEffect ? fromUuidSync(data.sourceEffect, { strict: false }) : null;
 
 			return {
 				type,

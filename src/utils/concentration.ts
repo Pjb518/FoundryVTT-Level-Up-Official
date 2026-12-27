@@ -6,7 +6,7 @@ function getConcentration(actor: any): Concentration | null {
 	if (!effect) return null;
 
 	const { item: uuid, action } = effect.system.origin ?? {};
-	const item = uuid ? (fromUuidSync(uuid) as any) : null;
+	const item = uuid ? (fromUuidSync(uuid, { strict: false }) as any) : null;
 
 	return { effect, item: item ?? null, actionId: action || null };
 }

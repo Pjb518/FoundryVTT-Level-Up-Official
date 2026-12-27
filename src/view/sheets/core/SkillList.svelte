@@ -456,7 +456,7 @@
   }
 
   /* Hides the passive column when the sheet is too narrow, as in the design. */
-  @container core-page (max-width: 36rem) {
+  @container core-page (max-width: 35rem) {
     .a5e-skills--passive {
       --end-width: 0rem;
     }
