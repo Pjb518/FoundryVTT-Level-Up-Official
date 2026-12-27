@@ -197,14 +197,14 @@ export default function init() {
 	);
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
 		types: ['character'],
-		makeDefault: true,
-		label: 'A5E.sheetClasses.character',
+		makeDefault: false,
+		label: 'A5E.sheetClasses.characterOld',
 	});
 
 	foundry.documents.collections.Actors.registerSheet('a5e', CharacterSheetA5e, {
 		types: ['character'],
-		makeDefault: false,
-		label: 'A5E.sheetClasses.characterNew',
+		makeDefault: true,
+		label: 'A5E.sheetClasses.character',
 	});
 
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
