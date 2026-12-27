@@ -74,6 +74,7 @@
   .a5e-effect-parts {
     display: flex;
     flex: none;
+    flex-wrap: wrap;
     align-self: flex-start;
     min-width: 0;
     margin: 0;

@@ -5,126 +5,170 @@
 
   import type { ThemeSettings } from "../../settings/ThemeSettings.svelte.ts";
 
+  type Theme = ThemeSettings.Config["themes"][string];
+
   type Props = {
     config: ThemeSettings.Config;
-    fields: any[];
-    dialog: ThemeSettings;
+    defaults: Theme;
+    navigations: readonly string[];
+    gradients: readonly string[];
+    backgrounds: Record<string, string>;
+    preview: (theme: any) => void;
   };
 
-  function getColors() {
-    return fields.reduce((acc, data) => {
-      if (data.field instanceof foundry.data.fields.ColorField) {
-        acc.push({ ...data, value: currentTheme[data.key].toString() });
-      }
-
-      return acc;
-    }, []);
+  /** Copies a theme into plain values the form can edit. */
+  function toDraft(theme: any) {
+    const { primaryColor, navigation, gradient, background } = theme;
+    return { primaryColor: String(primaryColor), navigation, gradient, background };
   }
 
-  /** Temporarily updates variables */
-  function updateVariable(key: string, value: string | null) {
-    if (!value) return;
+  /** Changes the draft and shows it, without saving. */
+  function update(changes: Partial<typeof draft>) {
+    Object.assign(draft, changes);
+    preview(draft);
+  }
 
-    const variable = VAR_MAPPINGS[key];
-    if (!variable) return;
-
-    // Sets the root alone, so both color schemes inherit it.
-    document.documentElement.style.setProperty(variable, value);
+  function browse() {
+    new foundry.applications.apps.FilePicker.implementation({
+      type: "image",
+      current: draft.background,
+      callback: (path: string) => update({ background: path }),
+    }).render(true);
   }
 
   async function saveSettings() {
-    const updatedTheme = foundry.utils.deepClone(currentTheme);
-
-    // Update colors
-    colors.forEach((color) => {
-      updatedTheme[color.key] = color.value;
-      updateVariable(color.key, color.value);
-    });
-
-    // Update settings
     await game.settings.set("a5e", "themeSettings", {
       currentTheme: currentThemeId,
       themes: {
         ...config.themes,
-        [currentThemeId]: updatedTheme,
+        [currentThemeId]: { ...draft },
       },
-    });
+    } as any);
 
     console.log("A5E | Updated theme settings");
   }
 
-  function resetColor(color) {
-    color.value = color.field.initial;
-    updateVariable(color.key, color.value);
-  }
+  let { config, defaults, navigations, gradients, backgrounds, preview }: Props = $props();
 
-  function resetTheme() {
-    colors.forEach(resetColor);
-  }
+  let currentThemeId = $derived(config.currentTheme ?? "default");
 
-  let { config, fields, dialog }: Props = $props();
+  let draft = $state(toDraft(config.themes[config.currentTheme ?? "default"]));
 
-  const VAR_MAPPINGS = dialog.VAR_MAPPINGS;
-
-  let currentThemeId = $derived(config.currentTheme);
-  let currentTheme = $derived(config.themes[currentThemeId ?? "default"]);
-
-  let colors = $state(getColors());
+  let isOwnFile = $derived(
+    !!draft.background && !Object.values(backgrounds).includes(draft.background),
+  );
 </script>
 
 <main class="a5e-theme-sheet">
   <header class="a5e-theme-sheet__header">
-    <h3>Current Theme: {currentThemeId.capitalize()}</h3>
+    <h3>
+      {_loc("A5E.themeSettings.currentTheme", { name: currentThemeId.capitalize() })}
+    </h3>
 
     <button
       type="button"
       class="a5e-button a5e-button--transparent"
-      aria-label="Reset to Defaults"
-      data-tooltip="Reset to Defaults"
+      aria-label={_loc("A5E.themeSettings.resetAll")}
+      data-tooltip={_loc("A5E.themeSettings.resetAll")}
       data-tooltip-direction="UP"
-      onclick={() => resetTheme()}
+      onclick={() => update(toDraft(defaults))}
     >
       <i class="fa-solid fa-arrow-rotate-left"></i>
     </button>
   </header>
 
   <div class="a5e-theme-sheet__settings">
-    <Section heading="Color Selection">
-      {#each colors as colorField}
-        <div class="a5e-theme-sheet__colors__color">
-          <ColorPicker
-            label="{colorField.label} [{colorField.value}]"
-            hex={colorField.value}
-            position="fixed"
-            onInput={(event) => {
-              colorField.value = event.hex;
-              updateVariable(colorField.key, event.hex);
-            }}
-          />
+    <Section heading="A5E.themeSettings.color">
+      <div class="a5e-theme-sheet__colors__color">
+        <ColorPicker
+          label="{_loc('A5E.themeSettings.primaryColor')} [{draft.primaryColor}]"
+          hex={draft.primaryColor}
+          position="fixed"
+          onInput={(event) => {
+            if (event.hex) update({ primaryColor: event.hex });
+          }}
+        />
 
+        <button
+          type="button"
+          class="a5e-button a5e-button--transparent"
+          aria-label={_loc("A5E.themeSettings.resetColor")}
+          data-tooltip={_loc("A5E.themeSettings.resetColor")}
+          data-tooltip-direction="UP"
+          onclick={() => update({ primaryColor: String(defaults.primaryColor) })}
+        >
+          <i class="fa-solid fa-arrow-rotate-left"></i>
+        </button>
+      </div>
+    </Section>
+
+    <Section heading="A5E.themeSettings.sheets">
+      <label class="a5e-theme-sheet__field">
+        <span>{_loc("A5E.themeSettings.navigation")}</span>
+        <select
+          value={draft.navigation}
+          onchange={({ currentTarget }) => update({ navigation: currentTarget.value })}
+        >
+          {#each navigations as id (id)}
+            <option value={id}>{_loc(`A5E.themeSettings.navigations.${id}`)}</option>
+          {/each}
+        </select>
+      </label>
+
+      <label class="a5e-theme-sheet__field">
+        <span>{_loc("A5E.themeSettings.gradient")}</span>
+        <select
+          value={draft.gradient}
+          onchange={({ currentTarget }) => update({ gradient: currentTarget.value })}
+        >
+          {#each gradients as id (id)}
+            <option value={id}>{_loc(`A5E.themeSettings.gradients.${id}`)}</option>
+          {/each}
+        </select>
+      </label>
+
+      <label class="a5e-theme-sheet__field">
+        <span>{_loc("A5E.themeSettings.background")}</span>
+        <select
+          value={draft.background}
+          onchange={({ currentTarget }) => update({ background: currentTarget.value })}
+        >
+          <option value="">{_loc("A5E.themeSettings.backgrounds.none")}</option>
+          {#each Object.entries(backgrounds) as [id, path] (id)}
+            <option value={path}>{_loc(`A5E.themeSettings.backgrounds.${id}`)}</option>
+          {/each}
+          {#if isOwnFile}
+            <option value={draft.background}>{_loc("A5E.themeSettings.backgrounds.own")}</option>
+          {/if}
+        </select>
+      </label>
+
+      <div class="a5e-theme-sheet__field">
+        <span>{_loc("A5E.themeSettings.imageFile")}</span>
+        <input
+          type="text"
+          aria-label={_loc("A5E.themeSettings.imageFile")}
+          value={draft.background}
+          onchange={({ currentTarget }) => update({ background: currentTarget.value.trim() })}
+        />
+        {#if game.user?.can("FILES_BROWSE")}
           <button
             type="button"
-            class="a5e-button a5e-button--transparent"
-            aria-label="Reset {colorField.label}"
-            data-tooltip="Reset {colorField.label}"
-            data-tooltip-direction="UP"
-            onclick={() => resetColor(colorField)}
+            class="a5e-button"
+            aria-label={_loc("A5E.themeSettings.browse")}
+            data-tooltip={_loc("A5E.themeSettings.browse")}
+            onclick={browse}
           >
-            <i class="fa-solid fa-arrow-rotate-left"></i>
+            <i class="fa-solid fa-file-image"></i>
           </button>
-        </div>
-      {/each}
+        {/if}
+      </div>
     </Section>
   </div>
 
   <footer class="a5e-theme-sheet__footer">
-    <button
-      class="a5e-button"
-      type="button"
-      aria-label="Save Settings"
-      onclick={() => saveSettings()}
-    >
-      Save Settings
+    <button class="a5e-button" type="button" onclick={() => saveSettings()}>
+      {_loc("A5E.themeSettings.save")}
     </button>
   </footer>
 </main>
@@ -159,6 +203,28 @@
         display: flex;
         gap: var(--a5e-spacing-md);
         align-items: center;
+      }
+    }
+
+    &__field {
+      display: flex;
+      gap: var(--a5e-spacing-md);
+      align-items: center;
+      margin-block-end: var(--a5e-spacing-md);
+
+      > span {
+        flex: 0 0 8rem;
+      }
+
+      input,
+      select {
+        flex: 1;
+        min-width: 0;
+      }
+
+      button {
+        flex: none;
+        width: auto;
       }
     }
 

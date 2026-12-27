@@ -55,3 +55,64 @@
     }
   }
 }
+
+/* ----------------------------------
+    Theme Settings: the gradient
+    Lightness stops at 0.38, so brass text stays readable on any accent.
+    The sidebar's starts under the portrait.
+------------------------------------ */
+.application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(var(--a5e-color-frame-accent) 13rem, var(--a5e-color-frame));
+  --a5e-gradient-bar: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame-accent-deep));
+  --a5e-gradient-rail: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame));
+}
+
+[data-a5e-gradient="full"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(var(--a5e-color-frame-accent) 11rem, var(--a5e-color-frame-accent-deep));
+  --a5e-gradient-bar: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame-accent-mid));
+  --a5e-gradient-rail: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame-accent-deep));
+}
+
+[data-a5e-gradient="rise"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(var(--a5e-color-frame) 14rem, var(--a5e-color-frame-accent));
+  --a5e-gradient-bar: linear-gradient(var(--a5e-color-frame), var(--a5e-color-frame-accent));
+  --a5e-gradient-rail: var(--a5e-gradient-bar);
+}
+
+[data-a5e-gradient="glow"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: radial-gradient(130% 20rem at 50% 14rem, var(--a5e-color-frame-accent), var(--a5e-color-frame));
+  --a5e-gradient-bar: radial-gradient(70% 160% at 50% 0, var(--a5e-color-frame-accent), var(--a5e-color-frame));
+  --a5e-gradient-rail: radial-gradient(300% 60% at 50% 0, var(--a5e-color-frame-accent), var(--a5e-color-frame));
+}
+
+[data-a5e-gradient="side"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(90deg, var(--a5e-color-frame), var(--a5e-color-frame-accent));
+  --a5e-gradient-bar: var(--a5e-gradient-side);
+  --a5e-gradient-rail: var(--a5e-gradient-side);
+}
+
+[data-a5e-gradient="faint"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(var(--a5e-color-frame-accent-faint), var(--a5e-color-frame) 26rem);
+  --a5e-gradient-bar: linear-gradient(var(--a5e-color-frame-accent-faint), var(--a5e-color-frame-accent-deep));
+  --a5e-gradient-rail: linear-gradient(var(--a5e-color-frame-accent-faint), var(--a5e-color-frame));
+}
+
+/* ----------------------------------
+    Theme Settings: the background picture
+    Multiplied in grey into the gradient, so it can only darken it.
+------------------------------------ */
+[data-a5e-background] .application.a5e-framed-sheet :is(.a5e-frame__sidebar, .a5e-combat-header) {
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--a5e-frame-picture) 60% 30% / cover;
+    filter: grayscale(1) brightness(2.4);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+}
