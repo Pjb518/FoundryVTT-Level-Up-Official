@@ -1,11 +1,11 @@
 import { countActiveConditions } from '#utils/view/conditionStates.ts';
 import type { Tab } from '#view/navigation/data.ts';
 
-import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
 import CorePage from './CorePage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
 import BonusesPage from './pages/BonusesPage.svelte';
+import FeaturesFooter from './pages/FeaturesFooter.svelte';
 import FeaturesPage from './pages/FeaturesPage.svelte';
 import HackingFooter from './pages/HackingFooter.svelte';
 import HackingPage from './pages/HackingPage.svelte';
@@ -18,7 +18,7 @@ import SpellsFooter from './pages/SpellsFooter.svelte';
 import SpellsPage from './pages/SpellsPage.svelte';
 import SettingsPage from './settings/SettingsPage.svelte';
 
-/** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
+/** Lists the new Character sheet's tabs. */
 function getCharacterTabs(actor: any): Tab[] {
 	const visible = getTabVisibility(actor.reactive);
 
@@ -35,7 +35,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			label: 'A5E.tabs.features',
 			icon: 'fa-solid fa-table-list',
 			component: FeaturesPage,
-			footerComponent: ActorFeaturesFooter,
+			footerComponent: game.settings.get('a5e', 'showFavorPoints') ? FeaturesFooter : undefined,
 		},
 		{
 			name: 'hacking',
