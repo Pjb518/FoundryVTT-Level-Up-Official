@@ -22,12 +22,12 @@
 
     const { EQUIPPED, CARRIED } = CONFIG.A5E.EQUIPPED_STATES;
     if (system.equippedState === EQUIPPED) {
-      return { on: true, away: false, icon: "fa-shield-halved", hint: "A5E.rows.equippedHint" };
+      return { on: true, away: false, icon: "fa-shield-halved", hint: "A5E.rows.equippedHint", name: "A5E.equippedState.equipped" };
     }
     if (system.equippedState === CARRIED) {
-      return { on: false, away: false, icon: "fa-person-carry-box", hint: "A5E.rows.carriedHint" };
+      return { on: false, away: false, icon: "fa-person-carry-box", hint: "A5E.rows.carriedHint", name: "A5E.equippedState.carried" };
     }
-    return { on: false, away: true, icon: "fa-tents", hint: "A5E.rows.notCarriedHint" };
+    return { on: false, away: true, icon: "fa-tents", hint: "A5E.rows.notCarriedHint", name: "A5E.equippedState.notCarried" };
   }
 
   function getAttunement() {
@@ -40,6 +40,7 @@
       on,
       icon: on ? "fa-link" : "fa-link-slash",
       hint: on ? "A5E.rows.attunedHint" : "A5E.rows.needsAttunementHint",
+      name: on ? "A5E.rows.attuned" : "A5E.rows.needsAttunement",
     };
   }
 
@@ -55,10 +56,11 @@
 </script>
 
 {#snippet button(
-  state: { on: boolean; away?: boolean; icon: string; hint: string },
+  state: { on: boolean; away?: boolean; icon: string; hint: string; name: string },
   run: () => unknown,
 )}
-  {@const hint = _loc(state.hint)}
+  <!-- Names only the state for viewers, who can't click. -->
+  {@const hint = _loc(canChange ? state.hint : state.name)}
   <button
     type="button"
     class="a5e-row-states__button"

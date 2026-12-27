@@ -274,9 +274,9 @@
         ></i>
       {:else if item.reactive.system.level > 0}
         {@const prepared = state === "prepared"}
-        {@const hint = _loc(prepared ? "A5E.spellsPage.unprepare" : "A5E.spellsPage.prepare", {
-          name,
-        })}
+        {@const hint = canChange
+          ? _loc(prepared ? "A5E.spellsPage.unprepare" : "A5E.spellsPage.prepare", { name })
+          : `${name}: ${_loc(`A5E.spellsPage.states.${state}`)}`}
         <button
           type="button"
           class="a5e-spells__book"

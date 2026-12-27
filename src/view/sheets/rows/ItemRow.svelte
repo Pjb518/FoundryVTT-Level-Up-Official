@@ -92,10 +92,9 @@
   }
 
   function onRightClick(event: MouseEvent) {
-    if (!actor.isOwner) return;
-    
+    // Opens the item for viewers, as the Action's own window is for editing.
     openOnRightClick(event, () =>
-      actionId ? item.actions.configure(actionId) : item.configureItem(),
+      actionId && actor.isOwner ? item.actions.configure(actionId) : item.configureItem(),
     );
   }
 
@@ -1020,6 +1019,7 @@
     margin: 0.35rem 0 0;
 
     & dt {
+      text-shadow: none;
       color: var(--a5e-color-brass);
       font-weight: var(--a5e-text-semibold);
     }

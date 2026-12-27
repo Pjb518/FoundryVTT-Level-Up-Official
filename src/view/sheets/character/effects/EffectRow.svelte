@@ -89,8 +89,6 @@
   }
 
   function onRightClick(event: MouseEvent) {
-    if (!actor.isOwner) return;
-    
     openOnRightClick(event, () => effect.sheet?.render(true));
   }
 
@@ -523,6 +521,7 @@
     overflow-wrap: anywhere;
 
     & dt {
+      text-shadow: none;
       color: var(--a5e-color-brass);
       font-weight: var(--a5e-text-semibold);
     }
