@@ -43,6 +43,8 @@
 
   /** Handle Saving */
   function handleSave() {
+    if (!canSave) return;
+
     const codeMirrorElement = codeMirrorContainerEl?.querySelector("code-mirror");
     const currentContent = codeMirrorElement?.value ?? content;
 
@@ -130,6 +132,7 @@
   let poppedOut = $state(false);
 
   const mergedConfig = getConfig();
+  const canSave = document.canUserModify?.(game.user, "update") ?? true;
 </script>
 
 <section class="a5e-code-editor">
@@ -170,7 +173,7 @@
         name={mergedConfig.name}
         language={mergedConfig.language}
         indent={mergedConfig.indent}
-        disabled={poppedOut}
+        disabled={poppedOut || !canSave}
         value={mergedConfig.value}
       >
       </code-mirror>
@@ -179,7 +182,7 @@
 
   <button
     type="button"
-    disabled={poppedOut}
+    disabled={poppedOut || !canSave}
     onclick={(e) => {
       e.preventDefault();
       handleSave();
