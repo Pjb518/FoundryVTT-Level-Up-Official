@@ -34,6 +34,8 @@
         settings.hideActorCompendiumSelectionDialog.value,
     );
     let rightClickConfig = $derived(settings.itemRightClickConfigure.value);
+    let showRowButtons = $derived(settings.showRowButtons.value);
+    let switchViews = $derived(settings.switchViewsAutomatically.value);
     let reverseAlt = $derived(settings.reverseAltBehavior.value);
     let reverseInitAlt = $derived(
         settings.reverseInitiativeAltBehavior.value,
@@ -183,6 +185,28 @@
         heading="A5E.settings.sectionHeader.sheetSettings"
         --a5e-section-body-gap="0.5rem"
     >
+        <FieldWrapper hint="A5E.settings.hints.showRowButtons">
+            <Checkbox
+                label="A5E.settings.showRowButtons"
+                checked={updates.get("showRowButtons") ??
+                    showRowButtons ??
+                    true}
+                onUpdateSelection={(detail) =>
+                    updates.set("showRowButtons", detail)}
+            />
+        </FieldWrapper>
+
+        <FieldWrapper hint="A5E.settings.hints.switchViewsAutomatically">
+            <Checkbox
+                label="A5E.settings.switchViewsAutomatically"
+                checked={updates.get("switchViewsAutomatically") ??
+                    switchViews ??
+                    true}
+                onUpdateSelection={(detail) =>
+                    updates.set("switchViewsAutomatically", detail)}
+            />
+        </FieldWrapper>
+
         <FieldWrapper hint="A5E.settings.hints.collapseActionList">
             <Checkbox
                 label="A5E.settings.collapseActionList"
