@@ -1970,7 +1970,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		if (keys.includes('system.hp.hitDiceUsed')) {
 			const used = foundry.utils.getProperty(data, 'system.hp.hitDiceUsed') as number;
 			const max = this.totalHitDice;
-			data.system.hp.hitDiceUsed = Math.clamp(used, 0, max);
+			foundry.utils.setProperty(data, 'system.hp.hitDiceUsed', Math.clamp(used, 0, max));
 		}
 
 		if (this.parent?.documentName === 'Actor' && keys.includes('system.classLevels')) {
