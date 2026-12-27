@@ -857,6 +857,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (!rollFormula) {
 			const result = await foundry.applications.api.DialogV2.prompt({
 				window: { title: _loc('A5E.vehicle.collision.title', { name: this.name }) },
+				classes: ['a5e-dialog'],
 				content: `
 					<div class="form-group">
 						<label>${_loc('A5E.vehicle.collision.damage')}</label>
@@ -2809,6 +2810,31 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const dialogData = await dialog.promise;
 
 		return dialogData;
+	}
+
+	/**
+	 * Removes the combatants this roll added but left unrolled, as a closed dialog does.
+	 */
+	override async rollInitiative(options: Actor.RollInitiativeOptions = {}) {
+		const existing = new Set(game.combat?.combatants.map((c) => c.id));
+		const combat = await super.rollInitiative(options);
+		if (!combat) return combat;
+
+		const unrolled = combat.combatants.filter(
+			(c) =>
+				!existing.has(c.id) &&
+				c.initiative === null &&
+				(this.isToken ? c.token === this.token : c.actor === this),
+		);
+
+		if (unrolled.length) {
+			await combat.deleteEmbeddedDocuments(
+				'Combatant',
+				unrolled.map((c) => c.id!),
+			);
+		}
+
+		return combat;
 	}
 
 	async rollDeathSavingThrow(this: Creature, options: SavingThrowRollOptions = {}) {

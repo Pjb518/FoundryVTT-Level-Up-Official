@@ -6,7 +6,7 @@ import getDefaultInitiativeFormula from './getDefaultInitiativeFormula.ts';
 /**
  * Override the default Initiative formula to customize special behaviors of the system.
  * See Combat._getInitiativeFormula for more detail.
- * @returns {string}  Final initiative formula for the actor.
+ * @returns {string|null}  Final initiative formula for the actor, null when the dialog is closed.
  */
 export default async function getInitiativeFormula(options) {
 	if (options?.skipRollDialog) {
@@ -32,7 +32,7 @@ export default async function getInitiativeFormula(options) {
 
 	await dialog.render(true);
 
-	const { rollFormula } = await dialog.promise;
+	const result = await dialog.promise;
 
-	return rollFormula;
+	return result?.rollFormula ?? null;
 }
