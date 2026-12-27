@@ -37,7 +37,17 @@ function getCastingTimeSection() {
 	return {
 		filterKey: 'castingTime',
 		heading: _loc('A5E.filterLabels.castingTime'),
-		options: { action, bonusAction, reaction, minute, hour, day, special },
+		// No Action can be set to weeks, but a compendium spell takes one.
+		options: {
+			action,
+			bonusAction,
+			reaction,
+			minute,
+			hour,
+			day,
+			week: _loc('A5E.durations.week'),
+			special,
+		},
 	};
 }
 

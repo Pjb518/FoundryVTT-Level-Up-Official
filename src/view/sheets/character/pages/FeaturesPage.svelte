@@ -10,6 +10,7 @@
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
   import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
@@ -163,6 +164,9 @@
     {#if empty}
       <p class="a5e-features__empty">
         {_loc(canChange ? "A5E.featuresPage.empty" : "A5E.featuresPage.emptyView")}
+        {#if canChange}
+          <BrowseButton tab="feature" {view} {filterGroups} />
+        {/if}
       </p>
     {:else}
       {#each shown as group (group.id)}

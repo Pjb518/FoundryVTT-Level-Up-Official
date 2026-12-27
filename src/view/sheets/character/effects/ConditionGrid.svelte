@@ -87,7 +87,7 @@
 
       const spell = id === "concentration" && active ? getSpellName(effect) : undefined;
       // Viewers can't end it, so they only get the spell's name
-      const hintKey = doc.isOwner && !lockReason ? "endConcentration" : "onSpell";
+      const hintKey = canModify(doc) && !lockReason ? "endConcentration" : "onSpell";
       const spellHint = spell
         ? _loc(`A5E.effects.conditionsTab.${hintKey}`, { spell })
         : "";

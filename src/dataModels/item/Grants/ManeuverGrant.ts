@@ -1,3 +1,4 @@
+import { lowerOtherExertionCosts } from '#utils/lowerOtherExertionCosts.ts';
 import ManeuverGrantConfig from '#view/components/grants/ManeuverGrantConfig.svelte';
 import ManeuverGrantSelectionDialog from '#view/components/grants/ManeuverGrantSelectionDialog.svelte';
 
@@ -193,6 +194,10 @@ class ManeuverGrant extends BaseGrant<ManeuverGrant.Schema> {
 								});
 							}
 						}
+					}
+
+					if (isExertion) {
+						lowerOtherExertionCosts(doc.system.actions, action?.id, consumerData.type, amount);
 					}
 
 					// Add Item Uses

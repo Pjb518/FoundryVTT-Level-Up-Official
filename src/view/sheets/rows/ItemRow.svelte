@@ -627,6 +627,7 @@
           {columns}
           {hasStateColumn}
           {hasFavoriteMark}
+          {foldsActions}
           {getContents}
           {opensContents}
           contents={getContents?.(child)}

@@ -13,6 +13,7 @@
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
   import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import ItemRow from "../../rows/ItemRow.svelte";
   import RowStates from "../../rows/RowStates.svelte";
@@ -211,6 +212,7 @@
             page="inventory"
             {columns}
             hasStateColumn
+            foldsActions
             contents={group.contents.get(item)}
             getContents={(child) => group.contents.get(child) ?? []}
             opensContents={(row) => group.opened.has(row)}
@@ -223,6 +225,9 @@
           {_loc("A5E.listTools.noMatch")}
         {:else}
           {_loc(actor.isOwner ? "A5E.rows.emptyInventory" : "A5E.rows.emptyInventoryView")}
+          {#if canChange}
+            <BrowseButton tab="object" {view} {filterGroups} />
+          {/if}
         {/if}
       </p>
     {/each}

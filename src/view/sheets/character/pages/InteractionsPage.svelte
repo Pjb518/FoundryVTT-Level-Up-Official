@@ -14,6 +14,7 @@
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
   import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActivityCosts } from "../../rows/getInteractionDetails.ts";
@@ -327,6 +328,7 @@
         <p>{_loc(canChange ? "A5E.interactionsPage.empty" : "A5E.interactionsPage.emptyView")}</p>
         {#if canChange}
           {@render restoreButton()}
+          <BrowseButton tab="interaction" {view} {filterGroups} />
         {/if}
       </div>
     {/if}

@@ -10,6 +10,7 @@
   import ListToolbar from "../../list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
   import { getGroupFoldKey } from "../../list/foldKeys.ts";
+  import BrowseButton from "../../list/BrowseButton.svelte";
   import { getListView } from "../../list/listViews.svelte.ts";
   import QuickSwitch from "../../list/QuickSwitch.svelte";
   import { getActionCosts } from "../../rows/getActionCosts.ts";
@@ -152,6 +153,9 @@
     {#if !groups.length}
       <p class="a5e-maneuvers__empty">
         {_loc(canChange ? "A5E.maneuversPage.empty" : "A5E.maneuversPage.emptyView")}
+        {#if canChange}
+          <BrowseButton tab="maneuver" {view} {filterGroups} />
+        {/if}
       </p>
     {:else}
       {#each shown as group (group.degree)}
