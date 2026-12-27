@@ -11,17 +11,23 @@ function isConditionActive(actor: any, { _id, id }: Condition): boolean {
 
 /** Counts the active tiles, plus active condition effects that have no tile. */
 function countActiveConditions(actor: any): number {
-	const manager = game.a5e.ConditionManager;
 	const tiles = getConditionTiles().filter((condition) => isConditionActive(actor, condition));
 
 	const loose = [...actor.effects].filter(
-		(effect: any) =>
-			effect.type === 'condition' &&
-			effect.active &&
-			![...effect.statuses].some((id: string) => manager.conditions.has(id)),
+		(effect: any) => effect.active && isLooseCondition(effect),
 	);
 
 	return tiles.length + loose.length;
+}
+
+/** Says whether an effect is a condition that no tile or token marker stands for. */
+function isLooseCondition(effect: any): boolean {
+	const manager = game.a5e.ConditionManager;
+
+	return (
+		effect.type === 'condition' &&
+		![...effect.statuses].some((id: string) => manager.conditions.has(id))
+	);
 }
 
 // ----------------------------------------------
@@ -34,4 +40,4 @@ import type { Condition } from '#managers/ConditionManager.ts';
 // Exports
 // ----------------------------------------------
 
-export { countActiveConditions, getConditionTiles, isConditionActive };
+export { countActiveConditions, getConditionTiles, isConditionActive, isLooseCondition };

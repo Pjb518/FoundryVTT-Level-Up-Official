@@ -62,6 +62,11 @@ async function endDeletedStance(item: any, userId: string) {
 	await clearStance(actor, item);
 }
 
+/** Says whether an effect on the actor is the one the stance brought. */
+function isStanceEffect(effect: any, stance: any): boolean {
+	return !!stance && effect.type === 'onUse' && effect.system.origin?.item === stance.uuid;
+}
+
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
@@ -77,7 +82,7 @@ async function clearStance(actor: any, item: any) {
 /** Deletes the actor's own copies of the stance's On-Use Effects. */
 async function deleteStanceEffects(actor: any, item: any) {
 	const ids = [...actor.effects.values()]
-		.filter((e: any) => e.type === 'onUse' && e.system.origin?.item === item.uuid)
+		.filter((e: any) => isStanceEffect(e, item))
 		.map((e: any) => e.id);
 
 	if (ids.length) await actor.deleteEmbeddedDocuments('ActiveEffect', ids);
@@ -92,5 +97,6 @@ export {
 	endStanceAtZeroHp,
 	endStanceOnUnconscious,
 	getActiveStance,
+	isStanceEffect,
 	takeStance,
 };

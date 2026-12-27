@@ -28,7 +28,12 @@
           document: doc,
           path: actionId ? `system.actions.${actionId}.uses.value` : "system.uses.value",
           value: uses.value ?? 0,
-          max: getDeterministicBonus(formula, owner.getRollData(item)) ?? 0,
+          // An effect has uses of its own but no roll data to add.
+          max:
+            getDeterministicBonus(
+              formula,
+              owner.getRollData(doc.documentName === "Item" ? item : null),
+            ) ?? 0,
         };
 
     if (!stored) return null;
