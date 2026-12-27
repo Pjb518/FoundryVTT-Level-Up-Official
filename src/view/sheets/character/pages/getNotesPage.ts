@@ -1,0 +1,100 @@
+/** The short fields of a Character's details, by key, with their labels. */
+const DETAIL_FIELDS = {
+	age: 'A5E.details.age',
+	eyeColor: 'A5E.details.eyeColor',
+	hairColor: 'A5E.details.hairColor',
+	skinColor: 'A5E.details.skinColor',
+	height: 'A5E.details.height',
+	weight: 'A5E.details.weight',
+	gender: 'A5E.details.gender',
+};
+
+/** The page's sections in order, with the texts each holds. */
+const NOTE_SECTIONS: NoteSection[] = [
+	{ id: 'notes', texts: ['notes'] },
+	{ id: 'personality', texts: ['bonds', 'ideals', 'flaws', 'goals'] },
+	{ id: 'looks', texts: ['appearance'] },
+	{ id: 'bio', texts: ['bio'] },
+];
+
+/** Tells whether a text shows nothing, as the editor leaves behind empty paragraphs. */
+function isBlank(html: string): boolean {
+	if (/<(img|hr|table|iframe|video|audio)\b/i.test(html)) return false;
+
+	return !html.replace(/<[^>]*>|&nbsp;/g, '').trim();
+}
+
+/**
+ * Lists the sections to show, each with only the texts to show in it.
+ *
+ * Empty Personality boxes only show while editing. Viewers get nothing empty.
+ */
+function getNoteSections(
+	details: Record<string, unknown>,
+	{ editing, viewer }: { editing: boolean; viewer: boolean },
+): NoteSection[] {
+	const isWritten = (key: string) => {
+		const html = String(details[key] ?? '');
+		return !isBlank(viewer ? removeSecrets(html) : html);
+	};
+
+	return NOTE_SECTIONS.flatMap<NoteSection>(({ id, texts }) => {
+		const written = texts.filter(isWritten);
+
+		if (id === 'personality') {
+			const boxes = editing ? texts : written;
+			return boxes.length ? [{ id, texts: boxes }] : [];
+		}
+
+		if (!viewer) return [{ id, texts }];
+
+		const hasFields = id === 'looks' && Object.keys(DETAIL_FIELDS).some((key) => details[key]);
+		return written.length || hasFields ? [{ id, texts: written }] : [];
+	});
+}
+
+/** Marks the blocks of a text that folded headings hide, given each block's heading level or 0. */
+function getHiddenBlocks(levels: number[], folded: boolean[]): boolean[] {
+	let under = 0;
+
+	return levels.map((level, index) => {
+		if (under && (!level || level > under)) return true;
+
+		under = level && folded[index] ? level : 0;
+		return false;
+	});
+}
+
+function canRollHeightAndWeight(
+	details: { height?: string; weight?: string },
+	formulas: { height: string; weight: string },
+	editing: boolean,
+): boolean {
+	return editing && !details.height && !details.weight && !!formulas.height && !!formulas.weight;
+}
+
+// ----------------------------------------------
+// Helpers
+// ----------------------------------------------
+function removeSecrets(html: string): string {
+	return html.replace(
+		/<section\b(?=[^>]*\bsecret\b)(?![^>]*\brevealed\b)[^>]*>[\s\S]*?<\/section>/g,
+		'',
+	);
+}
+
+// ----------------------------------------------
+// Types
+// ----------------------------------------------
+type NoteText = 'notes' | 'bonds' | 'ideals' | 'flaws' | 'goals' | 'appearance' | 'bio';
+
+interface NoteSection {
+	id: 'notes' | 'personality' | 'looks' | 'bio';
+	texts: NoteText[];
+}
+
+// ----------------------------------------------
+// Exports
+// ----------------------------------------------
+export { canRollHeightAndWeight, DETAIL_FIELDS, getHiddenBlocks, getNoteSections, isBlank };
+export type { NoteSection, NoteText };

@@ -7,7 +7,6 @@ import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
 import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
-import ActorNotesPage from '../pages/ActorNotesPage.svelte';
 import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
 import CorePage from './CorePage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
@@ -16,6 +15,7 @@ import FeaturesPage from './pages/FeaturesPage.svelte';
 import InventoryPage from './pages/InventoryPage.svelte';
 import ManeuversFooter from './pages/ManeuversFooter.svelte';
 import ManeuversPage from './pages/ManeuversPage.svelte';
+import NotesPage from './pages/NotesPage.svelte';
 import SettingsPage from './settings/SettingsPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
@@ -71,7 +71,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'notes',
 			label: 'A5E.tabs.notes',
 			icon: 'fa-solid fa-file-lines',
-			component: ActorNotesPage,
+			component: NotesPage,
 		},
 		{
 			name: 'bonuses',
