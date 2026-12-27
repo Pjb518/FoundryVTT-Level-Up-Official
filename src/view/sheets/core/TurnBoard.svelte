@@ -1,13 +1,14 @@
 <!--
   @component
   Core in the combat view: a column each for Action, Bonus action and Reaction with a spent mark,
-  over a bar that folds out Skills or what fits no column. Its children stand above the columns.
+  over a bar that shows the active stance and folds out Skills or what fits no column. Its children stand above the columns.
 
   Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
   import { getContext, type Snippet } from "svelte";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
+  import { endStance, getActiveStance } from "#utils/activeStance.ts";
   import { getSpentMarks, setSpentMark, TURN_COSTS } from "#utils/spentMarks.ts";
 
   import { getFightId } from "../frame/getFightId.svelte.ts";
@@ -48,6 +49,7 @@
       showsAll ? everything : getBoardItems([...actor.reactive.items], { all: false, isLocked }),
     ),
   );
+  let stance = $derived(getActiveStance(actor.reactive));
   let marks = $derived(getSpentMarks(actor.reactive, getFightId(actor)));
   let otherOpen = $derived(!!columns.other.length && isRowOpen(otherKey, false));
 </script>
@@ -147,6 +149,26 @@
         )}
       {/if}
     </div>
+
+    {#if stance}
+      {@const name = stance.reactive.name}
+      <div class="a5e-board__stance">
+        <img src={stance.reactive.img} alt="" />
+        <span class="a5e-board__stance-name" data-tooltip={_loc("A5E.stance.in", { name })}>
+          {name}
+        </span>
+        {#if canMark}
+          <button
+            type="button"
+            class="a5e-board__end"
+            aria-label={_loc("A5E.stance.end", { name })}
+            onclick={() => endStance(actor)}
+          >
+            {_loc("A5E.stance.endShort")}
+          </button>
+        {/if}
+      </div>
+    {/if}
 
     {#if everything.length}
       <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset brings form styling -->
@@ -337,6 +359,47 @@
     font-size: var(--a5e-text-xs);
   }
 
+  .a5e-board__stance {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-width: 0;
+    font-size: var(--a5e-text-sm);
+
+    & img {
+      flex: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 1px solid var(--a5e-color-frame);
+      object-fit: cover;
+    }
+  }
+
+  .a5e-board__stance-name {
+    overflow: hidden;
+    color: var(--a5e-color-ink-strong);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .a5e-board__end {
+    flex: none;
+    width: auto;
+    height: 1.5rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0.5rem;
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 4px;
+    background: var(--a5e-color-well);
+    color: var(--a5e-color-ink);
+    font-size: var(--a5e-text-sm);
+
+    &:hover {
+      background: var(--a5e-color-tint);
+    }
+  }
+
   .a5e-board__views {
     display: flex;
     flex: none;
@@ -366,6 +429,7 @@
 
   .a5e-board__mark:focus-visible,
   .a5e-board__fold-toggle:focus-visible,
+  .a5e-board__end:focus-visible,
   .a5e-board__view:focus-visible {
     outline: 2px solid var(--a5e-color-focus);
     outline-offset: -2px;
