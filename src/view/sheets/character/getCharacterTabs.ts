@@ -2,8 +2,6 @@ import { countActiveConditions } from '#utils/view/conditionStates.ts';
 import type { Tab } from '#view/navigation/data.ts';
 
 import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
-import ActorInteractionFooter from '../components/actor/ActorInteractionFooter.svelte';
-import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
 import CorePage from './CorePage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
@@ -11,6 +9,7 @@ import BonusesPage from './pages/BonusesPage.svelte';
 import FeaturesPage from './pages/FeaturesPage.svelte';
 import HackingFooter from './pages/HackingFooter.svelte';
 import HackingPage from './pages/HackingPage.svelte';
+import InteractionsPage from './pages/InteractionsPage.svelte';
 import InventoryPage from './pages/InventoryPage.svelte';
 import ManeuversFooter from './pages/ManeuversFooter.svelte';
 import ManeuversPage from './pages/ManeuversPage.svelte';
@@ -66,8 +65,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'interactions',
 			label: 'A5E.interactions.tab',
 			icon: 'fa-solid fa-star-of-life',
-			component: ActorInteractionsPage,
-			footerComponent: ActorInteractionFooter,
+			component: InteractionsPage,
 		},
 		{
 			name: 'notes',

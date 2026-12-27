@@ -1,8 +1,10 @@
+import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import { setEquippedState } from '#utils/setEquippedState.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
 
+import { getTabVisibility } from '../character/getTabVisibility.ts';
 import {
 	getSpellState,
 	getStateUpdate,
@@ -11,6 +13,7 @@ import {
 } from '../character/pages/getSpellList.ts';
 import { getContainerOrders, takeOut } from '../inventory/containers.ts';
 import { combineStacks, findTwin } from '../inventory/stacks.ts';
+import { getGoToTab } from './getInteractionDetails.ts';
 
 /** Uses an item or one of its Actions through the system's activation. */
 function useItem(item: any, actionId: string | null = null) {
@@ -77,6 +80,11 @@ function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): 
 			run: () => item.toggleFavorite(),
 		},
 	];
+
+	const tab = getGoToTab(item);
+	if (tab && (tab === 'inventory' || getTabVisibility(item.actor)[tab])) {
+		first.push(goToCommand(item.actor, tab));
+	}
 
 	const groups: RowGroup[] = [{ commands: first }];
 	if (isObject) {
@@ -149,6 +157,23 @@ function getSpellFunctions(item: any): RowGroup[] {
 			})),
 		},
 	];
+
+	// A cantrip costs nothing anyway.
+	if (!isCantrip) {
+		const { atWill } = item.system;
+
+		groups.push({
+			commands: [
+				{
+					id: 'atWill',
+					icon: 'fa-solid fa-infinity',
+					label: _loc('A5E.spellsPage.atWill'),
+					checked: atWill,
+					run: () => item.update({ 'system.atWill': !atWill }),
+				},
+			],
+		});
+	}
 
 	const books = [...(item.actor.spellBooks?.values() ?? [])];
 	if (books.length > 1) {
@@ -308,6 +333,17 @@ function useCommand(name: string, run: () => unknown, hasActions = true): RowCom
 		label: _loc(hasActions ? 'A5E.rows.use' : 'A5E.rows.postToChat', { name }),
 		isUse: true,
 		run,
+	};
+}
+
+function goToCommand(actor: any, tab: string): RowCommand {
+	return {
+		id: 'goTo',
+		icon: 'fa-solid fa-arrow-right',
+		label: _loc('A5E.interactionsPage.goTo', { tab: _loc(`A5E.tabs.${tab}`) }),
+		run: () => {
+			actorSheetTempSettings[actor.uuid].currentTab = tab;
+		},
 	};
 }
 

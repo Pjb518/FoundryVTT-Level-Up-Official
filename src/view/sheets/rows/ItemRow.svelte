@@ -14,6 +14,7 @@
   import { getCoins } from "../inventory/getCoins.ts";
   import { splitStack } from "../inventory/stacks.ts";
   import AmountInput from "../list/AmountInput.svelte";
+  import { getJourneyResults } from "./getInteractionDetails.ts";
   import { getRowData } from "./getRowData.ts";
   import { getRowFunctions, useItem } from "./getRowFunctions.ts";
   import RowMenu from "./RowMenu.svelte";
@@ -38,6 +39,8 @@
     hasFavoriteMark?: boolean;
     /** Starts the second line, such as a spell's book on a page showing several. */
     getLeadFact?: (item: any) => string;
+    /** Starts the list of Actions folded, whatever the world setting says. */
+    foldsActions?: boolean;
   };
 
   let {
@@ -51,6 +54,7 @@
     hasStateColumn = false,
     hasFavoriteMark = page !== "core",
     getLeadFact,
+    foldsActions = false,
   }: Props = $props();
 
   function toggle() {
@@ -151,18 +155,23 @@
 
     if (data.concealed) {
       const text = system.unidentifiedDescription || _loc("A5E.NoUnidentifiedDescription");
-      return { main: await enrich(text), action: null };
+      return { main: await enrich(text), action: null, results: [] };
     }
 
     if (actionId) {
       const text = doc.actions.get(actionId)?.description;
-      return { main: await enrich(text || _loc("A5E.NoDescription")), action: null };
+      return { main: await enrich(text || _loc("A5E.NoDescription")), action: null, results: [] };
     }
 
     // A single Action has no row of its own, so its text stands under the item's.
     const only = !data.actionIds.length && doc.actions?.count === 1 ? doc.actions.first : null;
 
+    const results = doc.type === "interaction" ? getJourneyResults(system) : [];
+
     return {
+      results: await Promise.all(
+        results.map(async (result) => ({ ...result, text: await enrich(result.text) })),
+      ),
       main: await enrich(system.description || _loc("A5E.NoDescription")),
       action: only?.description
         ? { name: only.name, text: await enrich(only.description) }
@@ -209,14 +218,23 @@
     if (!open || data.concealed) return null;
     const doc = item.reactive;
     const action = actionId ? doc.actions.get(actionId) : undefined;
-    return { ...getSummaryData(doc, action, { hideSpellClasses: true }) };
+    const parts: Record<string, any> = {
+      ...getSummaryData(doc, action, { hideSpellClasses: true }),
+    };
+    // The results get a list of their own, under the description.
+    if (doc.type === "interaction") {
+      for (const key of ["criticalFailure", "failure", "success", "criticalSuccess"]) {
+        delete parts[key];
+      }
+    }
+    return parts;
   });
   let leadFact = $derived(actionId ? "" : (getLeadFact?.(item) ?? ""));
   let origin = $derived(data.spell ? getSpellExtras(item.reactive.system) : data.origin);
 
   let actionsKey = $derived(`${actor.uuid}|${page}|${item.id}|actions`);
   let actionsOpen = $derived(
-    isRowOpen(actionsKey, !game.settings.get("a5e", "collapseActionList")),
+    isRowOpen(actionsKey, !foldsActions && !game.settings.get("a5e", "collapseActionList")),
   );
   let contentsKey = $derived(`${actor.uuid}|${page}|${item.id}|contents`);
   let forced = $derived(!!opensContents?.(item));
@@ -284,6 +302,7 @@
     class:a5e-item-row__line--always={data.spell === "always"}
     class:a5e-item-row__line--innate={data.spell === "innate"}
     class:a5e-item-row__line--low={data.low}
+    class:a5e-item-row__line--short={data.short}
     class:a5e-item-row__line--bloodied={data.bloodied === "active"}
     class:a5e-item-row__line--needs-blood={data.bloodied === "waiting"}
     draggable="true"
@@ -302,7 +321,8 @@
       aria-label={_loc(data.hasActions ? "A5E.rows.use" : "A5E.rows.postToChat", {
         name: data.name,
       })}
-      data-tooltip={data.cost?.tooltip || undefined}
+      data-tooltip={[data.cost?.tooltip, data.costLeft].filter(Boolean).join(" · ") ||
+        undefined}
       data-tooltip-direction="UP"
       disabled={!actor.isOwner}
       onclick={() => useItem(item, actionId)}
@@ -496,6 +516,16 @@
           <h4>{description.action.name}</h4>
           <div>{@html description.action.text}</div>
         {/if}
+        {#if description.results.length}
+          <dl class="a5e-item-row__results">
+            {#each description.results as result (result.key)}
+              <div>
+                <dt>{result.label}</dt>
+                <dd>{@html result.text}</dd>
+              </div>
+            {/each}
+          </dl>
+        {/if}
       {/await}
 
       {#if origin.length}
@@ -652,7 +682,8 @@
     background-image: linear-gradient(90deg, transparent, var(--a5e-color-row-bloodied) 70%);
   }
 
-  .a5e-item-row__line--low :is(.a5e-item-row__art img, .a5e-item-row__columns) {
+  .a5e-item-row__line--low :is(.a5e-item-row__art img, .a5e-item-row__columns),
+  .a5e-item-row__line--short :is(.a5e-item-row__art img, :global(.a5e-spells__uses)) {
     opacity: 0.5;
   }
 
@@ -951,6 +982,22 @@
 
     & :global(p) {
       margin-block: 0.25rem;
+    }
+  }
+
+  .a5e-item-row__results {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0.35rem 0 0;
+
+    & dt {
+      color: var(--a5e-color-brass);
+      font-weight: var(--a5e-text-semibold);
+    }
+
+    & dd {
+      margin: 0;
     }
   }
 

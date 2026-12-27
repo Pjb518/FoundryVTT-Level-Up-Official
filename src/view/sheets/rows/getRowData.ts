@@ -12,12 +12,14 @@ import {
 	getFeatureOrigin,
 	isUsableFeature,
 } from './getFeatureDetails.ts';
+import { getActivityCosts, getCheckText } from './getInteractionDetails.ts';
 import {
 	canPayExertion,
 	getManeuverOrigin,
 	getSaveFact,
 	getTraditionName,
 } from './getManeuverDetails.ts';
+import { getCostLeftText, getRowSpellCost } from './getRowSpellCost.ts';
 
 /** Gathers what a row shows of an item, or of one of its Actions. */
 function getRowData(
@@ -48,6 +50,7 @@ function getRowData(
 			: '';
 
 	const isFeature = !actionId && item.type === 'feature';
+	const spellCost = item.type === 'spell' ? getSpellDisplay(actor, item, actionId) : null;
 	const isManeuver = item.type === 'maneuver';
 	const facts = getFacts(actor, item, {
 		actionId,
@@ -64,12 +67,15 @@ function getRowData(
 		name: actionId ? action.name : item.name,
 		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
 		rarity,
-		facts: isFeature
-			? getFeatureFacts(item, facts)
-			: // Core has no room for the tradition.
-				isManeuver && !actionId && !omitDamage
-				? [getTraditionName(system.tradition), ...facts].filter(Boolean)
-				: facts,
+		facts:
+			item.type === 'interaction'
+				? getInteractionFacts(item, actionId ? action : null, omitDamage)
+				: isFeature
+					? getFeatureFacts(item, facts)
+					: // Core has no room for the tradition.
+						isManeuver && !actionId && !omitDamage
+						? [getTraditionName(system.tradition), ...facts].filter(Boolean)
+						: facts,
 		level: isFeature ? getFeatureLevel(actor, item) : null,
 		origin: isFeature
 			? getFeatureOrigin(actor, item)
@@ -85,6 +91,8 @@ function getRowData(
 		low: isManeuver && !canPayExertion(actor, item, actionId),
 		bloodied: getBloodied(actor, item),
 		cost: getCost(item, listsActions ? null : action),
+		costLeft: spellCost?.left ?? '',
+		short: !!spellCost?.short,
 		concentration: !!(action?.requiresConcentration || (!actionId && system.concentration)),
 		actionIds: listsActions ? actions.map(([id]) => id) : [],
 		usesActionId,
@@ -170,6 +178,25 @@ function getHealingFact(action: any): string {
 	return rolls.map((roll) => _loc('A5E.spellsPage.healing', { value: roll.formula })).join(', ');
 }
 
+/**
+ * Gets the check to roll, or the start of the text.
+ *
+ * Core has no cost column, so a cost that is not a turn cost goes in front there.
+ */
+function getInteractionFacts(item: any, action: any, onCore: boolean): string[] {
+	if (action) {
+		return [getActivationCostLabel(item, action) ?? '', getCheckText([action])].filter(Boolean);
+	}
+
+	const actions: any[] = [...(item.actions?.values() ?? [])];
+	const long = onCore
+		? actions.filter((a) => ['minute', 'hour', 'day'].includes(a.activation?.type))
+		: [];
+	const text = getCheckText(actions) || getExcerpt(item.system.description);
+
+	return [...getActivityCosts(long), text].filter(Boolean);
+}
+
 /** Puts a follower Feature's type first, and shows the start of a passive Feature's text. */
 function getFeatureFacts(item: any, facts: string[]): string[] {
 	const { followerType, featureType, description } = item.system;
@@ -180,6 +207,18 @@ function getFeatureFacts(item: any, facts: string[]): string[] {
 	const rest = isUsableFeature(item) ? facts : [getExcerpt(description)];
 
 	return [follower, ...rest].filter(Boolean);
+}
+
+/** Gets the art's words about a spell's cost, and whether too little is left for it. */
+function getSpellDisplay(actor: any, item: any, actionId: string | null) {
+	const { level, ritual, atWill } = item.system;
+	// Cantrips never say "At will", and neither dim nor are said to.
+	if (atWill && level > 0) return { left: _loc('A5E.spellsPage.atWill'), short: false };
+
+	const cost = getRowSpellCost(actor, item, actionId);
+	if (!cost) return null;
+
+	return { left: getCostLeftText(cost), short: cost.low && level > 0 && !ritual };
 }
 
 /** Says whether a row needs its creature bloodied, and whether it is. Spells show nothing. */
@@ -271,6 +310,10 @@ interface RowData {
 	low: boolean;
 	bloodied: '' | 'waiting' | 'active';
 	cost: { letter: string; tooltip: string } | null;
+	/** What a spell's cost leaves to pay it with. */
+	costLeft: string;
+	/** A spell with too little left to pay for it, which dims its art and cost. */
+	short: boolean;
 	concentration: boolean;
 	/** The Actions listed under the row. */
 	actionIds: string[];
