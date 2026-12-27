@@ -179,7 +179,7 @@ export class SpellBook extends foundry.abstract.DataModel<
 	}
 
 	/** Add Spell consumers to all spells on this book */
-	async addSpellConsumers(spells: Item.OfType<'spell'>[]) {
+	async addSpellConsumers(spells: Item.OfType<'spell'>[] = []) {
 		const actor = this.parent;
 		if (!actor) return;
 

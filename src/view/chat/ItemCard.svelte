@@ -93,7 +93,7 @@
   }
 
   function getRegionTemplateLabel() {
-    const action = item.actions.get(message.system.actionId);
+    const action = item?.actions?.get(message.system.actionId);
     if (!action) return "Place Region";
     const shape = action.area.shape;
 
@@ -222,7 +222,7 @@
     const item = fromUuidSync(message.system.itemId);
     const actionId = message.system.actionId ?? null;
 
-    item.activate(actionId);
+    item?.activate(actionId);
   }
 
   function toggleDescription() {
@@ -247,11 +247,12 @@
   const hasPrompts = Object.values(prompts).flat().length;
   const rolls = prepareRolls(message);
   const hasRolls = rolls.length;
-  const effects = system.effects.map((uuid) => fromUuidSync(uuid));
+  // Drops the effects deleted since the card was made.
+  const effects = system.effects.map((uuid) => fromUuidSync(uuid)).filter(Boolean);
   const hasEffects = !!effects.length;
   const hasRegionData = !!message.system?.shapeData.value;
 
-  const itemName = item.name ?? "";
+  const itemName = item?.name ?? "";
   let subtitle = getSubtitle(itemName, actionName);
 
   const isDescriptionRestricted =
@@ -405,7 +406,7 @@
   {/if}
 </article>
 
-{#if item.type === "spell"}
+{#if item?.type === "spell"}
   <hr class="a5e-rule a5e-rule--card" style="margin-block: 0.5rem;" />
 
   {@const spellComponents = getSpellComponents(item)}

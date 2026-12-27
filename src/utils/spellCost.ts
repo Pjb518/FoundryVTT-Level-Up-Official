@@ -85,7 +85,9 @@ function getKind(
 	if (!variable || !payment.level) return null;
 	if (book.showArtifactCharges) return 'charges';
 	// Leaves out Exertion, which the activation never picks by itself.
-	if (book.showSpellPoints && !pools.exertion) return 'points';
+	// Passes over a missing point pool when the book has slots to show instead.
+	const hasPoints = pools.points.max > 0 || !book.showSpellSlots;
+	if (book.showSpellPoints && !pools.exertion && hasPoints) return 'points';
 	return book.showSpellSlots ? 'slot' : null;
 }
 
