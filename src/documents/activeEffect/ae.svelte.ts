@@ -1,6 +1,7 @@
 import { createSubscriber } from 'svelte/reactivity';
 
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
+import { endStanceOnUnconscious } from '#utils/activeStance.ts';
 import getActionDuration from '#utils/getActionDuration.ts';
 
 import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
@@ -464,6 +465,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	override _onCreate(data, options, userId) {
 		super._onCreate(data, options, userId);
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('apply', this);
+		endStanceOnUnconscious(this, userId);
 	}
 
 	override _onDelete(options, userId) {
