@@ -5,6 +5,8 @@ import { actions, uses } from './common.ts';
 import fields = foundry.data.fields;
 
 const schema = {
+	/** Says the spell costs nothing, for display and filters only. */
+	atWill: new fields.BooleanField({ required: true, initial: false }),
 	classes: new fields.ArrayField(new fields.StringField({ required: true, initial: '' }), {
 		required: true,
 		initial: [],

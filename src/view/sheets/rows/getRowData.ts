@@ -17,6 +17,7 @@ import {
 	getSaveFact,
 	getTraditionName,
 } from './getManeuverDetails.ts';
+import { getCostLeftText, getRowSpellCost } from './getRowSpellCost.ts';
 
 /** Gathers what a row shows of an item, or of one of its Actions. */
 function getRowData(
@@ -47,6 +48,7 @@ function getRowData(
 			: '';
 
 	const isFeature = !actionId && item.type === 'feature';
+	const spellCost = item.type === 'spell' ? getSpellDisplay(actor, item, actionId) : null;
 	const isManeuver = item.type === 'maneuver';
 	const facts = getFacts(actor, item, {
 		actionId,
@@ -83,6 +85,8 @@ function getRowData(
 		low: isManeuver && !canPayExertion(actor, item, actionId),
 		bloodied: getBloodied(actor, item),
 		cost: getCost(item, listsActions ? null : action),
+		costLeft: spellCost?.left ?? '',
+		short: !!spellCost?.short,
 		concentration: !!(action?.requiresConcentration || (!actionId && system.concentration)),
 		actionIds: listsActions ? actions.map(([id]) => id) : [],
 		usesActionId,
@@ -178,6 +182,18 @@ function getFeatureFacts(item: any, facts: string[]): string[] {
 	return [follower, ...rest].filter(Boolean);
 }
 
+/** Gets the art's words about a spell's cost, and whether too little is left for it. */
+function getSpellDisplay(actor: any, item: any, actionId: string | null) {
+	const { level, ritual, atWill } = item.system;
+	// Cantrips never say "At will", and neither dim nor are said to.
+	if (atWill && level > 0) return { left: _loc('A5E.spellsPage.atWill'), short: false };
+
+	const cost = getRowSpellCost(actor, item, actionId);
+	if (!cost) return null;
+
+	return { left: getCostLeftText(cost), short: cost.low && level > 0 && !ritual };
+}
+
 /** Says whether a row needs its creature bloodied, and whether it is. Spells show nothing. */
 function getBloodied(actor: any, item: any): RowData['bloodied'] {
 	if (item.type === 'spell' || !item.system.requiresBloodied) return '';
@@ -265,6 +281,10 @@ interface RowData {
 	low: boolean;
 	bloodied: '' | 'waiting' | 'active';
 	cost: { letter: string; tooltip: string } | null;
+	/** What a spell's cost leaves to pay it with. */
+	costLeft: string;
+	/** A spell with too little left to pay for it, which dims its art and cost. */
+	short: boolean;
 	concentration: boolean;
 	/** The Actions listed under the row. */
 	actionIds: string[];

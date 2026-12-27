@@ -142,6 +142,10 @@ class SpellGrant extends BaseGrant<SpellGrant.Schema> {
 						foundry.utils.setProperty(doc, 'system.prepared', 2);
 					}
 
+					if (this.config.consumerData.type === 'atWill') {
+						foundry.utils.setProperty(doc, 'system.atWill', true);
+					}
+
 					// Update SpellBook Data
 					foundry.utils.setProperty(doc, 'system.spellBook', selectedBook);
 
