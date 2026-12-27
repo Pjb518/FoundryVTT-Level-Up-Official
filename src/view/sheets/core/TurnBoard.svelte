@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows Core in the combat view as columns for Action, Bonus action and Reaction.
-
-  A bar under them shows the active stance and concentration, and folds out Skills or what fits no column. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
--->
 <script lang="ts">
   import { getFoldKey } from "../list/foldKeys.ts";
   import { getContext, type Snippet } from "svelte";

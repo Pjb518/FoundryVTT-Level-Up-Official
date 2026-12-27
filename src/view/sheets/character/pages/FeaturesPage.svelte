@@ -1,7 +1,3 @@
-<!--
-  @component
-  Lists a creature's Features by source, under the toolbar and the usable or passive switch.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";

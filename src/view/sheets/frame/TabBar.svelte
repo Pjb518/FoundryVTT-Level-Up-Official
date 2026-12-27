@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows a frame's pages as icon tabs, with the name on the active one.
-
-  Down the side, the active one is filled instead of named.
--->
 <script lang="ts">
   import { type Snippet, tick } from "svelte";
   import type { Tab } from "#view/navigation/data.ts";

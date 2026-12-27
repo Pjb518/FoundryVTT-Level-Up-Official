@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the buttons that attune an Object, and switch it between equipped and carried.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import { setEquippedState } from "#utils/setEquippedState.ts";

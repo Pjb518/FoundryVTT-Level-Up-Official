@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the hacking countdown, changed only by hand and read only for viewers.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";

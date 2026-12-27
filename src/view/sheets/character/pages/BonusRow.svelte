@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows one Bonus with what it applies to, where it is from, its value and a menu.
-
-  Rows don't open. Needs the `actor` context.
--->
 <script lang="ts">
   import { openOnRightClick } from "../../rows/openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "../../rows/popups.ts";

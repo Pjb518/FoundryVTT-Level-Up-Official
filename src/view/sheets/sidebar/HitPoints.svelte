@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows hit points as a bar, with temporary ones in blue.
-
-  At 0 the death saves take over the row below.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { canModify } from "#utils/canModify.ts";

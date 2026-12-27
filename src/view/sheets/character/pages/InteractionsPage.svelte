@@ -1,7 +1,3 @@
-<!--
-  @component
-  Lists a Character's interactions by type, with the Downtime values under their heading.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { canModify } from "#utils/canModify.ts";

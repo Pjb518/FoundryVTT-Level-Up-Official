@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows a round seal with a number, with minus and plus when it can be changed.
--->
 <script lang="ts">
   type Props = {
     value: number;

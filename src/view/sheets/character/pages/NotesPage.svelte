@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows a Character's texts and details on one page, in folding sections with quick switches.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getContext, tick, untrack } from "svelte";

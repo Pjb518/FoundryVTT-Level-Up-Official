@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows abilities across the top, then skills beside resources and favorites.
-
-  In the combat view the abilities are in the frame and the turn board replaces the columns. Dropping an item anywhere on it makes a favorite.
--->
 <script lang="ts">
   import { getContext } from "svelte";
 

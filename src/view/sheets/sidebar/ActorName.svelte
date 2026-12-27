@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows an actor's name in the frame, as a field in edit mode.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   type Props = {

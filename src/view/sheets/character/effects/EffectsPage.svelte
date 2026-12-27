@@ -1,7 +1,3 @@
-<!--
-  @component
-  Splits an actor's effects into Active Effects and Conditions, each with a count.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";

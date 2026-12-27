@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the three badges: AC as a shield, initiative as a d20 and inspiration as a seal.
--->
 <script lang="ts">
   import { formatModifier } from "#utils/formatModifier.ts";
   import { canModify } from "#utils/canModify.ts";

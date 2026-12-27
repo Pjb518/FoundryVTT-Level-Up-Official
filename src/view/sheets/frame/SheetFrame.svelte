@@ -1,9 +1,3 @@
-<!--
-  @component
-  Lays out a framed actor sheet with an optional sidebar beside the tabs, page and footer.
-
-  The tabs can also run down the side, with a header above the page.
--->
 <script lang="ts">
   import type { Snippet } from "svelte";
 

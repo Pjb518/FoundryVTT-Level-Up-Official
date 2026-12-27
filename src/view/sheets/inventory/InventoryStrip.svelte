@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows a creature's coins and load above its Objects, warning about each limit it is over.
-
-  Takes the actor, so NPCs can use it too. Attunement and Supply show only where the actor has them.
--->
 <script lang="ts">
   import AmountInput from "../list/AmountInput.svelte";
   import { getCoins } from "./getCoins.ts";

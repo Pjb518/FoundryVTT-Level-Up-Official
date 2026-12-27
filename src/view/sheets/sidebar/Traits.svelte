@@ -1,8 +1,4 @@
 <!-- biome-ignore-all lint/a11y/noNoninteractiveTabindex: The tooltip needs focus -->
-<!--
-  @component
-  Shows the actor's traits as pills, where pointing at or focusing one names what gave it.
--->
 <script lang="ts">
   import { determineIfPropertyModifiedByEffect } from "#utils/determineIfPropertyModifiedByEffect.ts";
 

@@ -1,7 +1,3 @@
-<!--
-  @component
-  Lists a creature's hacking Maneuvers in one list, under the list toolbar.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import createItem from "#utils/createItem.ts";

@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows the search button beside the lock, and the panel to roll, use or jump to what is typed.
-
-  The "/" key opens it too. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
--->
 <script lang="ts">
   import { getContext, tick } from "svelte";
 

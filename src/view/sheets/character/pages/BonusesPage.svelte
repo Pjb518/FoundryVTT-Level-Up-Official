@@ -1,9 +1,3 @@
-<!--
-  @component
-  Lists a Character's save DC Bonuses, then every other Bonus grouped by type.
-
-  Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";

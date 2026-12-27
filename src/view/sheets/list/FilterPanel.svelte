@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows a list's filters as chips that cycle through "show only", "hide" and off.
-
-  It opens under its button and stays inside the sheet.
--->
 <script lang="ts">
   import { isPressOutside, showOverSheet } from "../rows/popups.ts";
   import { cycleFilter, type FilterChoices, type FilterGroup } from "./listTools.ts";

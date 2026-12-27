@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the Character's settings on one page, in sections that fold, with quick switches to reach them.
--->
 <script lang="ts">
   import { getContext, tick } from "svelte";
 

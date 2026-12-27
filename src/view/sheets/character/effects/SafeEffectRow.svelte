@@ -1,7 +1,3 @@
-<!--
-  @component
-  Draws an EffectRow that fails on its own, so one bad effect can't take down its list.
--->
 <script lang="ts">
   import type { ComponentProps } from "svelte";
   import SheetBoundary from "../../frame/SheetBoundary.svelte";

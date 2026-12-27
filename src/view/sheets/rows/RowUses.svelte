@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows uses as dots up to five and numbers above, with a die when there is something to roll.
-
-  Shows an Action's uses on its own row, and on an item with one Action and no uses of its own.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { canModify } from "#utils/canModify.ts";

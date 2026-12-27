@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows one spell level's slots as pips, or what is left and the maximum in edit mode.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import AmountInput from "../../list/AmountInput.svelte";

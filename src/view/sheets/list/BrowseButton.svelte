@@ -1,7 +1,3 @@
-<!--
-  @component
-  Opens the compendium browser from an empty page, with the page's search and filters.
--->
 <script lang="ts">
   import {
     CompendiumBrowser,

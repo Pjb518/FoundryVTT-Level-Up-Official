@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the sidebar's vitals across the top in the combat view, with traits behind a button.
--->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";
   import type { SheetView } from "#stores/sheetView.svelte.ts";

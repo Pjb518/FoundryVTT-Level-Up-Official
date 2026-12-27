@@ -1,7 +1,3 @@
-<!--
-  @component
-  Changes a number by typing it, or a change such as +5 or -1.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getTypedAmount } from "#utils/getTypedAmount.ts";

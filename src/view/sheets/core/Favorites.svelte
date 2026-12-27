@@ -1,9 +1,3 @@
-<!--
-  @component
-  Lists an actor's favorite items, in the order of the items.
-
-  Needs the `actor`, `sheet` and `sheetIsLocked` contexts, for the rows.
--->
 <script lang="ts">
   import ItemRow from "../rows/SafeItemRow.svelte";
   import RowUses from "../rows/RowUses.svelte";

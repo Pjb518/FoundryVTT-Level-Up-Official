@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows one of a creature's texts, which Foundry's editor replaces in place while writing.
--->
 <script lang="ts">
   import { foldHeadings } from "./foldHeadings.ts";
   import { isBlank, type NoteText } from "./getNotesPage.ts";

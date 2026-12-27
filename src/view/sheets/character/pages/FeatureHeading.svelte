@@ -1,9 +1,3 @@
-<!--
-  @component
-  Heads a group of Features with its Class, Heritage or other item and what can be done to it.
-
-  A Class shows its Archetype, whose functions are in the same menu.
--->
 <script lang="ts">
   import { openOnRightClick } from "../../rows/openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "../../rows/popups.ts";

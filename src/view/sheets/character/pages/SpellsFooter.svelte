@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the prepared count, the open book's pools, and the spell attack and DC.
--->
 <script lang="ts">
   import { formatModifier } from "#utils/formatModifier.ts";
   import { getContext } from "svelte";

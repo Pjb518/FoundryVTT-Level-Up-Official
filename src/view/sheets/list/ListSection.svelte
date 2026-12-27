@@ -1,9 +1,3 @@
-<!--
-  @component
-  Groups rows under a heading that folds, remembered per player.
-
-  A folded group shows how many it holds.
--->
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";

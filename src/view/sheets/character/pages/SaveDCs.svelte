@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows the Maneuver DC and Spell DC Bonuses, as fields in edit mode and plain text otherwise.
-
-  Needs the `actor` context.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";

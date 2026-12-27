@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the menu of a row or toolbar button at a point of the window, inside its sheet.
--->
 <script lang="ts">
   import { isPressOutside, showOverSheet } from "./popups.ts";
   import type { RowCommand, RowGroup } from "./getRowFunctions.ts";

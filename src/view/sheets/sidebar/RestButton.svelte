@@ -1,7 +1,3 @@
-<!--
-  @component
-  Starts a rest, as an icon alone or with its word.
--->
 <script lang="ts">
   type Props = {
     actor: any;

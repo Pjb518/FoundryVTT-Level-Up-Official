@@ -1,9 +1,3 @@
-<!--
-  @component
-  Draws the row of every list, with art that uses the item, facts, columns and a menu.
-
-  A click opens it in place. Its Actions are listed under it as rows of the same kind. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { openOnRightClick } from "./openOnRightClick.ts";

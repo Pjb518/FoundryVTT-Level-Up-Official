@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the joined buttons of a list page's quick switch, one of them chosen.
--->
 <script lang="ts">
   type Props = {
     label: string;

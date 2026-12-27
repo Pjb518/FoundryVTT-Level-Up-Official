@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows one setting: its box or field before the name, the explanation below and a reset button once changed.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import {

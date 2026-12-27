@@ -1,7 +1,3 @@
-<!--
-  @component
-  Switches a sheet between its regular and combat view.
--->
 <script lang="ts">
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 

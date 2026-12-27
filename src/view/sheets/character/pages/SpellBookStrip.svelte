@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows the spell books as tabs, with "All" first, and edits them in edit mode.
-
-  A spell dropped on a book's tab moves to it, which the sheet class handles.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";

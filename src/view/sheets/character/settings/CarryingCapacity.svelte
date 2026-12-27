@@ -1,7 +1,3 @@
-<!--
-  @component
-  Folds the Carrying Capacity fields under their result, which follows while typing.
--->
 <script lang="ts">
   import { calculateCarryCapacity } from "#utils/calculateCarryCapacity.ts";
 

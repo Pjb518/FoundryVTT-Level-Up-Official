@@ -1,7 +1,3 @@
-<!--
-  @component
-  Lists a creature's Objects by type under its coins and load, with their states, uses and weight.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import createItem from "#utils/createItem.ts";

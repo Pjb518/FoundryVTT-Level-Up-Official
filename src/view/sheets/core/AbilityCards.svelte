@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows an actor's ability scores as cards, each with its check and saving throw.
-
-  Compact cards take one line, except in edit mode which needs the full ones.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";

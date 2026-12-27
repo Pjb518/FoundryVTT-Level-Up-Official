@@ -1,7 +1,3 @@
-<!--
-  @component
-  Lists a creature's Maneuvers by degree, under the toolbar and the cost or stance switch.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";

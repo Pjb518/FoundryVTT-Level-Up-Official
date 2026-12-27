@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows an actor's conditions as tiles that turn them on and off.
--->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";
   import { getConditionTiles, isConditionActive } from "#utils/view/conditionStates.ts";

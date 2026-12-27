@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the facts under the picture: classes or level, proficiency and XP.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { formatModifier } from "#utils/formatModifier.ts";

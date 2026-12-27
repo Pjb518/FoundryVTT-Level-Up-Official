@@ -1,7 +1,3 @@
-<!--
-  @component
-  Draws an ItemRow that fails on its own, so one bad item can't take down its list.
--->
 <script lang="ts">
   import type { ComponentProps } from "svelte";
   import SheetBoundary from "../frame/SheetBoundary.svelte";

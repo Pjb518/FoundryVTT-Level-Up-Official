@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows one Active Effect with its source, time left, uses, switch and menu.
-
-  Clicking the art posts it to chat, and clicking the row opens it in place. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
--->
 <script lang="ts">
   import { openOnRightClick } from "../../rows/openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "../../rows/popups.ts";

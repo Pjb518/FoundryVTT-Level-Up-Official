@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows a list page's search, quick switch, filter, sort, add and compendium controls.
-
-  What it holds is a view setting. Only "Keep this order" writes to the actor.
--->
 <script lang="ts">
   import type { Snippet } from "svelte";
 

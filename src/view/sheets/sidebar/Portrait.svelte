@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows an actor's picture with only the name on it, if anything.
--->
 <script lang="ts">
   import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
 

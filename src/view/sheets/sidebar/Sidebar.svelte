@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows who the actor is and how they are doing, in the regular view.
--->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";
   import type { SheetView } from "#stores/sheetView.svelte.ts";

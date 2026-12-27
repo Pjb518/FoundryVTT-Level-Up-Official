@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows those with limited permission an actor's picture, name and, if the world allows it, its text.
--->
 <script lang="ts">
   type Props = {
     actor: any;

@@ -1,10 +1,3 @@
-<!--
-  @component
-  Lists an actor's resources in aligned columns: less, value, maximum, then more or use.
-
-  Takes one column, or more where it is given the width.
-  A foldable list closes to its heading with a count, and remembers it.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getFoldKey } from "../list/foldKeys.ts";

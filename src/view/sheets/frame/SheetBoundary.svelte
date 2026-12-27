@@ -1,9 +1,3 @@
-<!--
-  @component
-  Keeps an error in its contents from taking down the sheet, and says what couldn't be shown.
-
-  Leaves out errors from event handlers and other async code, which Svelte doesn't catch.
--->
 <script lang="ts">
   import type { Snippet } from "svelte";
 

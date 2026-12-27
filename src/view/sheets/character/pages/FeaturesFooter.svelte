@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows favor points, the same value as on Core.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";

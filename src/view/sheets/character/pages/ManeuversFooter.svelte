@@ -1,7 +1,3 @@
-<!--
-  @component
-  Shows the Exertion pool with Regain and the Maneuver DC, or only the DC without a pool.
--->
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";

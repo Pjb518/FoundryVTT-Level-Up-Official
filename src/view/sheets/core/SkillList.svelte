@@ -1,9 +1,3 @@
-<!--
-  @component
-  Lists an actor's skills, with each one's specialties opening under it.
-
-  It takes one column, or more where it is given the width.
--->
 <script lang="ts">
   import { isSkillOpen, toggleSkillOpen } from "#stores/openSkillsStore.svelte.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";

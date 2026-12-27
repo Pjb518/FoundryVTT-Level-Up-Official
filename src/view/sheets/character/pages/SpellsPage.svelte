@@ -1,7 +1,3 @@
-<!--
-  @component
-  Lists a creature's spells by level, one book or all of them, with slots in the headings.
--->
 <script lang="ts">
   import { getContext } from "svelte";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";

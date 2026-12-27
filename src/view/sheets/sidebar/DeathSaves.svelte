@@ -1,9 +1,3 @@
-<!--
-  @component
-  Shows three death save marks each way and the roll.
-
-  Blind death saves hide the marks and the outcome from players.
--->
 <script lang="ts">
   import { canModify } from "#utils/canModify.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";

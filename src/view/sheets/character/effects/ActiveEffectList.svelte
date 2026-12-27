@@ -1,7 +1,3 @@
-<!--
-  @component
-  Lists a Character's Active Effects by type under the toolbar, with inactive ones last.
--->
 <script lang="ts">
   import { getContext, type Snippet } from "svelte";
   import { createEffect } from "#utils/createActiveEffect.ts";
