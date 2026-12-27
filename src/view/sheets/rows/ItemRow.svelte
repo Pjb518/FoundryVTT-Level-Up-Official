@@ -190,6 +190,7 @@
     getRowData(actor.reactive, item.reactive, actionId, {
       omitDamage: isCore,
       omitRarity: isBoard,
+      showDice: isCore || isBoard,
     }),
   );
   let functions = $derived.by(() => {

@@ -3,6 +3,7 @@ import { createSubscriber } from 'svelte/reactivity';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import { endStanceOnUnconscious } from '#utils/activeStance.ts';
 import getActionDuration from '#utils/getActionDuration.ts';
+import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
 
 import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import evaluateConditional from './utils/evaluateConditional.ts';
@@ -293,7 +294,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		// Custom Handling for sets
 		if (
 			field instanceof fields.SetField &&
-			currentType === 'Set' && ['Array, Set'.includes(changeType)]
+			currentType === 'Set' && ['Array', 'Set'].includes(changeType)
 		) {
 			const newValues = [...change.value] as any[];
 			if (change.type === 'override' && changeType === 'Array') return new Set(newValues);
@@ -479,19 +480,12 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 
 	/** Deletes effects bound to this concentration effect's cast */
 	#endConcentrationEffects() {
-		const { actor, item, action, message } = this.system.origin ?? {};
-		if (!actor) return;
+		const concentration = this.system.origin;
+		if (!concentration?.actor) return;
 
 		const deleteBound = (target: any, effects: any[]) => {
 			const ids = effects
-				.filter((effect) => {
-					if (effect.type !== 'onUse' || !effect.system.endsWithConcentration) return false;
-
-					const origin = effect.system.origin;
-					if (message) return origin.message === message;
-
-					return origin.actor === actor && origin.item === item && origin.action === action;
-				})
+				.filter((effect) => isBoundToConcentration(effect, concentration))
 				.map((effect) => effect.id);
 
 			if (ids.length) target.deleteEmbeddedDocuments('ActiveEffect', ids);

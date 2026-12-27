@@ -1,4 +1,5 @@
 import CharacterSheetComponent from '#view/sheets/character/CharacterSheet.svelte';
+import { reorderEffect } from '#view/sheets/character/effects/sortEffects.ts';
 import LimitedWindow from '#view/sheets/frame/LimitedWindow.svelte';
 import { aimDrop, applyDrop } from '#view/sheets/inventory/containers.ts';
 
@@ -47,6 +48,26 @@ export default class CharacterSheet extends ActorSheet {
 
 		// A new item never goes into the container it was dropped on.
 		return addFavorite(this.actor, event, item, () => drop({ ...context, containerId: undefined }));
+	}
+
+	/** Reorders an effect dropped on a row of its own group, while the list shows its own order. */
+	override async _onDropActiveEffect(event: DragEvent, effect: any) {
+		const own = [effect.parent, effect.parent?.parent].includes(this.actor);
+		const row = (event.target as HTMLElement).closest<HTMLElement>('[data-effect-uuid]');
+		if (!own || !row || !this.isEditable) return super._onDropActiveEffect(event, effect);
+		if (row.closest('[data-sorted]')) return null;
+
+		const rows = [
+			...row.parentElement!.querySelectorAll<HTMLElement>(':scope > [data-effect-uuid]'),
+		];
+		const uuids = rows.map((r) => r.dataset.effectUuid!);
+		const from = uuids.indexOf(effect.uuid);
+		const to = uuids.indexOf(row.dataset.effectUuid!);
+		if (from < 0) return null;
+
+		const siblings = uuids.map((uuid) => fromUuidSync(uuid));
+		await reorderEffect(effect, siblings[to], siblings, from > to);
+		return null;
 	}
 
 	/** Moves Objects in and out of containers on the Inventory, by where they are dropped. */

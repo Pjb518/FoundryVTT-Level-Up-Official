@@ -9,6 +9,7 @@
 
   import ActiveEffectList from "./ActiveEffectList.svelte";
   import ConditionGrid from "./ConditionGrid.svelte";
+  import { getEffectGroups } from "./getEffectList.ts";
 
   function updateCurrentPart(name: string) {
     actorSheetTempSettings[actor.uuid].currentEffectsTab = name;
@@ -30,9 +31,9 @@
       {
         name: "effects",
         label: "A5E.effects.conditionsTab.activeEffects",
-        count: [...doc.allApplicableEffects()].filter(
-          (effect: any) => effect.type !== "condition" && effect.active,
-        ).length,
+        count: getEffectGroups(doc)
+          .filter((group) => group.id !== "inactive")
+          .flatMap((group) => group.effects).length,
       },
       {
         name: "conditions",
@@ -43,27 +44,30 @@
   });
 </script>
 
-<fieldset class="a5e-effect-parts" aria-label={_loc("A5E.effects.conditionsTab.parts")}>
-  {#each parts as { name, label, count } (name)}
-    <button
-      type="button"
-      class="a5e-effect-parts__button"
-      aria-pressed={name === currentPart}
-      onclick={() => updateCurrentPart(name)}
-    >
-      {_loc(label)}
+{#snippet switcher()}
+  <fieldset class="a5e-effect-parts" aria-label={_loc("A5E.effects.conditionsTab.parts")}>
+    {#each parts as { name, label, count } (name)}
+      <button
+        type="button"
+        class="a5e-effect-parts__button"
+        aria-pressed={name === currentPart}
+        onclick={() => updateCurrentPart(name)}
+      >
+        {_loc(label)}
 
-      {#if count}
-        <span class="a5e-effect-parts__count">{count}</span>
-      {/if}
-    </button>
-  {/each}
-</fieldset>
+        {#if count}
+          <span class="a5e-effect-parts__count">{count}</span>
+        {/if}
+      </button>
+    {/each}
+  </fieldset>
+{/snippet}
 
 {#if currentPart === "conditions"}
+  {@render switcher()}
   <ConditionGrid {actor} />
 {:else}
-  <ActiveEffectList />
+  <ActiveEffectList {switcher} />
 {/if}
 
 <style>
@@ -72,12 +76,17 @@
     flex: none;
     align-self: flex-start;
     min-width: 0;
-    margin: 0 0 0.4rem;
+    margin: 0;
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--a5e-color-edge);
     border-radius: 4px;
     background: var(--a5e-color-well);
+  }
+
+  :global(.a5e-list-toolbar) .a5e-effect-parts {
+    align-self: center;
+    margin: 0;
   }
 
   .a5e-effect-parts__button {
