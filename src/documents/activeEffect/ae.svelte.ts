@@ -294,7 +294,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		// Custom Handling for sets
 		if (
 			field instanceof fields.SetField &&
-			currentType === 'Set' && ['Array, Set'.includes(changeType)]
+			currentType === 'Set' && ['Array', 'Set'].includes(changeType)
 		) {
 			const newValues = [...change.value] as any[];
 			if (change.type === 'override' && changeType === 'Array') return new Set(newValues);
