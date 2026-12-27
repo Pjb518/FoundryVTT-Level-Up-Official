@@ -86,6 +86,11 @@
     margin: 0;
     padding: 0;
     list-style: none;
+
+    /* Moves a row's marks under a name they would squeeze out. */
+    & :global(.a5e-item-row__title) {
+      flex-wrap: wrap;
+    }
   }
 
   .a5e-favorites__roll,
@@ -135,7 +140,7 @@
   }
 
   /* Puts the cells under the name when narrow, so that names stay readable. */
-  @container favorites (max-width: 22rem) {
+  @container favorites (max-width: 23rem) {
     .a5e-favorites__header span {
       display: none;
     }
@@ -159,6 +164,16 @@
 
     .a5e-favorites__list :is(.a5e-favorites__roll, .a5e-favorites__formula, .a5e-favorites__uses) {
       width: auto;
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .a5e-favorites__list .a5e-favorites__formula {
+      flex: 0 1 auto;
+      min-width: 0;
+      text-align: left;
     }
   }
 </style>

@@ -74,7 +74,7 @@
     overflow-y: auto;
   }
 
-  @container core-page (max-width: 35rem) {
+  @container core-page (max-width: 32rem) {
     .a5e-core__columns {
       grid-template-columns: minmax(0, 1fr) 10.25rem;
     }

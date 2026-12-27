@@ -308,6 +308,11 @@
     margin: 0;
     padding: 0;
     list-style: none;
+
+    /* Moves a row's marks under a name they would squeeze out. */
+    & :global(.a5e-item-row__title) {
+      flex-wrap: wrap;
+    }
   }
 
   .a5e-board__empty {
