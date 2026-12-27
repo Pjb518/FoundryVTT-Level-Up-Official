@@ -99,7 +99,9 @@ interface FilterGroup {
 	id: string;
 	label: string;
 	/** Keys are unique across all groups of a page. */
-	options: { key: string; label: string }[];
+	options: { key: string; label: string; count?: number }[];
+	/** Starts closed under its heading and has a search box, for a long group. */
+	folded?: boolean;
 }
 
 interface SortOrder {
