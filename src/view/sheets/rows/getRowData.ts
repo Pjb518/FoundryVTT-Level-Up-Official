@@ -4,6 +4,7 @@ import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
 
 import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
+import { getSpellState, type SpellState } from '../character/pages/getSpellList.ts';
 import { getDiceText } from './getDiceText.ts';
 import {
 	getExcerpt,
@@ -116,6 +117,8 @@ function getRowData(
 		hidden: !actionId && !!system.hidden,
 		hasActions: !!actions.length,
 		concealed,
+		spell: item.type === 'spell' && !actionId ? getSpellState(item) : '',
+		ritual: item.type === 'spell' && !actionId && !!system.ritual,
 	};
 }
 
@@ -144,11 +147,27 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 		if (ac) facts.push(_loc('A5E.rows.armorClass', { value: ac }));
 	}
 
+	if (action && item.type === 'spell') {
+		// Range, then save or attack, then what it does.
+		facts.push(getRangeLabels(action), getSaveFact(action) || getAttackFact(action));
+		facts.push(omitDamage ? '' : getDamageLabel(action) || getHealingFact(action));
+		return facts.filter(Boolean);
+	}
+
 	if (action) facts.push(omitDamage ? '' : getDamageLabel(action), getRangeLabels(action));
 	if (item.type === 'maneuver' || item.type === 'hacking') facts.push(getSaveFact(action));
 	if (showDice && !actionId) facts.push(getDiceText(item));
 
 	return facts.filter(Boolean);
+}
+
+function getAttackFact(action: any): string {
+	return action.getRollsByType().attack?.length ? _loc('A5E.spellsPage.spellAttack') : '';
+}
+
+function getHealingFact(action: any): string {
+	const rolls: any[] = action.getRollsByType().healing ?? [];
+	return rolls.map((roll) => _loc('A5E.spellsPage.healing', { value: roll.formula })).join(', ');
 }
 
 /** Puts a follower Feature's type first, and shows the start of a passive Feature's text. */
@@ -274,6 +293,9 @@ interface RowData {
 	hidden: boolean;
 	hasActions: boolean;
 	concealed: boolean;
+	/** Empty for anything but a spell's own row. */
+	spell: SpellState | '';
+	ritual: boolean;
 }
 
 // ----------------------------------------------

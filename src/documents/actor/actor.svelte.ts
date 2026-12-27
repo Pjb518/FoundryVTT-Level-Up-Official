@@ -4358,7 +4358,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		this: Actor.OfType<'character'>,
 		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
 	) {
-		endStanceAtZeroHp(this, changed, userId);
+		void endStanceAtZeroHp(this, changed, userId);
 	}
 
 	/** ---------------------------------- */

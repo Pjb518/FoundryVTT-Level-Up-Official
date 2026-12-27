@@ -115,22 +115,24 @@
     />
   </label>
 
-  <button
-    type="button"
-    class="a5e-list-toolbar__button"
-    aria-label={filterCount
-      ? `${_loc("A5E.listTools.filter")} (${filterCount})`
-      : _loc("A5E.listTools.filter")}
-    aria-haspopup="dialog"
-    aria-expanded={!!filterOpener}
-    onclick={toggleFilters}
-  >
-    <i class="fa-solid fa-filter" inert></i>
-    <span class="a5e-list-toolbar__label">{_loc("A5E.listTools.filter")}</span>
-    {#if filterCount}
-      <span class="a5e-list-toolbar__count">{filterCount}</span>
-    {/if}
-  </button>
+  {#if filterGroups.length}
+    <button
+      type="button"
+      class="a5e-list-toolbar__button"
+      aria-label={filterCount
+        ? `${_loc("A5E.listTools.filter")} (${filterCount})`
+        : _loc("A5E.listTools.filter")}
+      aria-haspopup="dialog"
+      aria-expanded={!!filterOpener}
+      onclick={toggleFilters}
+    >
+      <i class="fa-solid fa-filter" inert></i>
+      <span class="a5e-list-toolbar__label">{_loc("A5E.listTools.filter")}</span>
+      {#if filterCount}
+        <span class="a5e-list-toolbar__count">{filterCount}</span>
+      {/if}
+    </button>
+  {/if}
 
   <button
     type="button"

@@ -465,7 +465,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	override _onCreate(data, options, userId) {
 		super._onCreate(data, options, userId);
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('apply', this);
-		endStanceOnUnconscious(this, userId);
+		void endStanceOnUnconscious(this, userId);
 	}
 
 	override _onDelete(options, userId) {
