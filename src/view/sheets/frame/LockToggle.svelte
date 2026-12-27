@@ -1,8 +1,10 @@
 <!--
   @component
-  Switches an actor's sheet between play and edit mode. Those who don't own it only see "View only".
+  Switches an actor's sheet between play and edit mode. Those who don't own it only see "View only",
+  and a locked compendium leaves nothing to switch.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import { toggleSheetLockedState } from "#utils/view/toggleSheetLockedState.ts";
 
   type Props = {
@@ -13,7 +15,7 @@
   let { actor, isLocked }: Props = $props();
 </script>
 
-{#if actor.isOwner}
+{#if canModify(actor)}
   {@const hint = _loc(isLocked ? "A5E.sheet.unlock" : "A5E.sheet.lock")}
 
   <button
@@ -32,7 +34,7 @@
       <span class="a5e-lock-toggle__label">{_loc("A5E.sheet.editing")}</span>
     {/if}
   </button>
-{:else}
+{:else if !actor.isOwner}
   <span class="a5e-lock-toggle a5e-lock-toggle--view" data-tooltip={_loc("A5E.sheet.viewOnlyHint")}>
     <i class="fa-solid fa-eye" inert></i>
     <span class="a5e-lock-toggle__label">{_loc("A5E.sheet.viewOnly")}</span>

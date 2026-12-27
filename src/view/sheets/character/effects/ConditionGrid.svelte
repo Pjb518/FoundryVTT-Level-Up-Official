@@ -3,6 +3,7 @@
   Shows an actor's conditions as tiles that turn them on and off.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import { getConditionTiles, isConditionActive } from "#utils/view/conditionStates.ts";
 
   import type { Condition } from "#managers/ConditionManager.ts";
@@ -105,7 +106,7 @@
     });
   });
 
-  let isOwner = $derived(actor.reactive.isOwner);
+  let isOwner = $derived(canModify(actor.reactive));
 </script>
 
 {#snippet label(tile: Tile)}

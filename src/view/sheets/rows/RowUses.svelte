@@ -3,6 +3,7 @@
   The uses of an item or effect, as dots up to five and numbers above, with a die when there is something to roll.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import { getContext } from "svelte";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import { getNamedResourceUses } from "#utils/getNamedResourceUses.ts";
@@ -59,7 +60,7 @@
 
 {#if uses}
   <span class="a5e-row-uses">
-    {#if actor.isOwner && (canRecharge || canCountDown)}
+    {#if canModify(actor) && (canRecharge || canCountDown)}
       {@const hint = _loc(
         canRecharge ? "A5E.buttons.tooltips.recharge" : "A5E.buttons.tooltips.countdown",
       )}
@@ -84,7 +85,7 @@
             class="a5e-row-uses__dot"
             aria-label={_loc("A5E.rows.usesLeft", { value: index + 1, max: uses.max })}
             aria-pressed={index < uses.value}
-            disabled={!actor.isOwner}
+            disabled={!canModify(actor)}
             onclick={() => set(uses.value === index + 1 ? index : index + 1)}
           ></button>
         {/each}
@@ -96,7 +97,7 @@
         inputmode="numeric"
         aria-label={_loc("A5E.rows.currentUses")}
         value={uses.value}
-        disabled={!actor.isOwner}
+        disabled={!canModify(actor)}
         onchange={({ currentTarget }) => onType(currentTarget)}
       />
       {#if uses.max > 0}

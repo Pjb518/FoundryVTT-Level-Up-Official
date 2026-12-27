@@ -209,39 +209,37 @@
     {:else if !matches.length}
       <p class="a5e-find__none">{_loc("A5E.find.none")}</p>
     {:else}
-      <ul class="a5e-find__list" id="{id}-matches" role="listbox" aria-label={_loc("A5E.find.matches")}>
+      <div class="a5e-find__list" id="{id}-matches" role="listbox" aria-label={_loc("A5E.find.matches")}>
         {#each matches as match, index (index)}
-          <li role="presentation">
-            <button
-              type="button"
-              class="a5e-find__match"
-              class:a5e-find__match--marked={index === at}
-              id="{id}-{index}"
-              role="option"
-              aria-selected={index === at}
-              tabindex="-1"
-              onclick={() => run(match)}
-            >
-              {#if match.img}
-                <img src={match.img} alt="" />
+          <button
+            type="button"
+            class="a5e-find__match"
+            class:a5e-find__match--marked={index === at}
+            id="{id}-{index}"
+            role="option"
+            aria-selected={index === at}
+            tabindex="-1"
+            onclick={() => run(match)}
+          >
+            {#if match.img}
+              <img src={match.img} alt="" />
+            {:else}
+              <i class={match.icon} inert></i>
+            {/if}
+
+            <span class="a5e-find__name">
+              {#if match.quote}
+                {match.quote.before}<mark>{match.quote.found}</mark>{match.quote.after}
               {:else}
-                <i class={match.icon} inert></i>
+                {match.name}
               {/if}
+            </span>
 
-              <span class="a5e-find__name">
-                {#if match.quote}
-                  {match.quote.before}<mark>{match.quote.found}</mark>{match.quote.after}
-                {:else}
-                  {match.name}
-                {/if}
-              </span>
-
-              <span class="a5e-find__side">{match.side}</span>
-              <em class="a5e-find__kind">{match.kind}</em>
-            </button>
-          </li>
+            <span class="a5e-find__side">{match.side}</span>
+            <em class="a5e-find__kind">{match.kind}</em>
+          </button>
         {/each}
-      </ul>
+      </div>
     {/if}
   </div>
 {/if}
@@ -322,11 +320,6 @@
     margin: 0;
     padding: 0;
     overflow-y: auto;
-    list-style: none;
-
-    & li {
-      margin: 0;
-    }
   }
 
   .a5e-find__match {

@@ -3,6 +3,7 @@
   The regular view's sidebar: who the actor is and how they are doing.
 -->
 <script lang="ts">
+  import { canModify } from "#utils/canModify.ts";
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
   import ViewSwitch from "../frame/ViewSwitch.svelte";
@@ -34,7 +35,7 @@
   <div class="a5e-sidebar__actions">
     <ViewSwitch {view} {onViewChange} />
 
-    {#if actor.isOwner}
+    {#if canModify(actor)}
       <RestButton {actor} />
     {/if}
   </div>
