@@ -15,6 +15,7 @@ const NOTE_SECTIONS: NoteSection[] = [
 	{ id: 'personality', texts: ['bonds', 'ideals', 'flaws', 'goals'] },
 	{ id: 'looks', texts: ['appearance'] },
 	{ id: 'bio', texts: ['bio'] },
+	{ id: 'gm', texts: ['gmNotes'] },
 ];
 
 /** Tells whether a text shows nothing, as the editor leaves behind empty paragraphs. */
@@ -28,10 +29,11 @@ function isBlank(html: string): boolean {
  * Lists the sections to show, each with only the texts to show in it.
  *
  * Empty Personality boxes only show while editing. Viewers get nothing empty.
+ * GM notes are listed for GMs only, which includes assistant GMs.
  */
 function getNoteSections(
 	details: Record<string, unknown>,
-	{ editing, viewer }: { editing: boolean; viewer: boolean },
+	{ editing, viewer, gm }: { editing: boolean; viewer: boolean; gm: boolean },
 ): NoteSection[] {
 	const isWritten = (key: string) => {
 		const html = String(details[key] ?? '');
@@ -39,6 +41,8 @@ function getNoteSections(
 	};
 
 	return NOTE_SECTIONS.flatMap<NoteSection>(({ id, texts }) => {
+		if (id === 'gm' && !gm) return [];
+
 		const written = texts.filter(isWritten);
 
 		if (id === 'personality') {
@@ -86,10 +90,10 @@ function removeSecrets(html: string): string {
 // ----------------------------------------------
 // Types
 // ----------------------------------------------
-type NoteText = 'notes' | 'bonds' | 'ideals' | 'flaws' | 'goals' | 'appearance' | 'bio';
+type NoteText = 'notes' | 'bonds' | 'ideals' | 'flaws' | 'goals' | 'appearance' | 'bio' | 'gmNotes';
 
 interface NoteSection {
-	id: 'notes' | 'personality' | 'looks' | 'bio';
+	id: 'notes' | 'personality' | 'looks' | 'bio' | 'gm';
 	texts: NoteText[];
 }
 
