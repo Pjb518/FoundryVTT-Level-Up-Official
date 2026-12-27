@@ -17,6 +17,10 @@ const browser: EnricherDefinition<Record<string, string>> = {
 	name: 'browser',
 	parse: parseBrowser,
 
+	getText({ label }) {
+		return label ?? _loc('A5E.enrichers.browserLabel');
+	},
+
 	async render({
 		tab,
 		label = _loc('A5E.enrichers.browserLabel'),

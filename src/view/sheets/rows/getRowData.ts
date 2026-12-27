@@ -1,7 +1,6 @@
 import { getActiveStance } from '#utils/activeStance.ts';
 import { isConcentratingOn } from '#utils/concentration.ts';
 import getActivationCostLabel from '#utils/summaries/getActivationCostLabel.ts';
-import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
 
 import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
@@ -20,6 +19,7 @@ import {
 	getSaveFact,
 	getTraditionName,
 } from './getManeuverDetails.ts';
+import { getDamageText, getHealingText } from './getRollText.ts';
 import { getCostLeftText, getRowSpellCost } from './getRowSpellCost.ts';
 
 /** Gathers what a row shows of an item, or of one of its Actions. */
@@ -161,11 +161,17 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 	if (action && item.type === 'spell') {
 		// Lists range, then save or attack, then what it does.
 		facts.push(getRangeLabels(action), getSaveFact(action) || getAttackFact(action));
-		facts.push(omitDamage ? '' : getDamageLabel(action) || getHealingFact(action));
+		const rollData = actor.getRollData(item);
+		facts.push(
+			omitDamage ? '' : getDamageText(action, rollData) || getHealingText(action, rollData),
+		);
 		return facts.filter(Boolean);
 	}
 
-	if (action) facts.push(omitDamage ? '' : getDamageLabel(action), getRangeLabels(action));
+	if (action) {
+		const damage = omitDamage ? '' : getDamageText(action, actor.getRollData(item));
+		facts.push(damage, getRangeLabels(action));
+	}
 	if (item.type === 'maneuver' || item.type === 'hacking') facts.push(getSaveFact(action));
 	if (showDice && !actionId) facts.push(getDiceText(item));
 
@@ -174,11 +180,6 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 
 function getAttackFact(action: any): string {
 	return action.getRollsByType().attack?.length ? _loc('A5E.spellsPage.spellAttack') : '';
-}
-
-function getHealingFact(action: any): string {
-	const rolls: any[] = action.getRollsByType().healing ?? [];
-	return rolls.map((roll) => _loc('A5E.spellsPage.healing', { value: roll.formula })).join(', ');
 }
 
 /**
@@ -195,7 +196,7 @@ function getInteractionFacts(item: any, action: any, onCore: boolean): string[] 
 	const long = onCore
 		? actions.filter((a) => ['minute', 'hour', 'day'].includes(a.activation?.type))
 		: [];
-	const text = getCheckText(actions) || getExcerpt(item.system.description);
+	const text = getCheckText(actions) || getExcerpt(item.system.description, item);
 
 	return [...getActivityCosts(long), text].filter(Boolean);
 }
@@ -207,7 +208,7 @@ function getFeatureFacts(item: any, facts: string[]): string[] {
 		featureType === 'followerFeature' && followerType
 			? _loc((CONFIG.A5E.followerTypes as Record<string, string>)[followerType] ?? followerType)
 			: '';
-	const rest = isUsableFeature(item) ? facts : [getExcerpt(description)];
+	const rest = isUsableFeature(item) ? facts : [getExcerpt(description, item)];
 
 	return [follower, ...rest].filter(Boolean);
 }

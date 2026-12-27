@@ -20,6 +20,10 @@ const damage: EnricherDefinition<DamageArguments> = {
 
 	parse: parseDamage,
 
+	getText(args, options) {
+		return args.label || getDefaultLabel(args.rolls, getOwner(options));
+	},
+
 	async render(args, options) {
 		const { rolls } = args;
 		const invalid = rolls.find(({ formula }) => !Roll.validate(formula));

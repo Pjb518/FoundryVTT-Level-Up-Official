@@ -9,9 +9,11 @@ const area: EnricherDefinition<Record<string, string>> = {
 	name: 'area',
 	parse: parseArea,
 
+	getText: getLabel,
+
 	async render(args) {
 		const span = createEnricherElement('area', args);
-		const label = args.label || getAreaLabel({ area: getArea(args) } as any);
+		const label = getLabel(args);
 
 		span.dataset.tooltip = _loc('A5E.enrichers.placeArea');
 		span.innerHTML = `${(CONFIG.A5E.areaIcons as Record<string, string>)[args.shape]}${foundry.utils.escapeHTML(label)}`;
@@ -76,6 +78,11 @@ function parseArea({ parts, label }: EnricherText): ParseResult<Record<string, s
 	if (label) args.label = label;
 
 	return { args };
+}
+
+/** Names the link as written, or after its area. */
+function getLabel(args: Record<string, string>): string {
+	return args.label || getAreaLabel({ area: getArea(args) } as any);
 }
 
 // Mirrors the area types that Actions support

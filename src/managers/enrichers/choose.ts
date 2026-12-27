@@ -6,6 +6,10 @@ const choose: EnricherDefinition<ChooseArguments> = {
 	name: 'choose',
 	parse: parseChoose,
 
+	getText({ label }) {
+		return label ?? _loc('A5E.enrichers.chooseLabel');
+	},
+
 	async render({ options, label }) {
 		const text = label ?? _loc('A5E.enrichers.chooseLabel');
 		const span = createEnricherElement('choose', { options: JSON.stringify(options), label: text });

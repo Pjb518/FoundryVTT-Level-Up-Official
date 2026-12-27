@@ -1,4 +1,5 @@
 /** Works out what a Feature's row and group say about it: where it came from, what it gives and spends. */
+import { getEnricherText } from '../../../managers/A5eEnricherManager.ts';
 
 /** Gets the item that granted a Feature, and at which level, where the actor's grants know. */
 function getGrantSource(actor: any, item: any): { source: any; level: number } | null {
@@ -62,17 +63,24 @@ function isUsableFeature(item: any): boolean {
 	return !!(item.actions?.count || item.system.uses?.max);
 }
 
-/** Gets the start of a description as plain text. */
-function getExcerpt(html: string): string {
-	const spaced = (html ?? '')
+/**
+ * Gets the start of a description as plain text.
+ *
+ * Leaves unrevealed secrets out for everyone, as a row is not the place to read them.
+ */
+function getExcerpt(html: string, relativeTo?: any): string {
+	const spaced = getEnricherText(html ?? '', { relativeTo })
 		.replace(/<\/(p|div|li|h\d|tr|td)>|<br\s*\/?>/g, ' $&')
-		// Enrichers show their label, or what they would roll.
+		// Core's links and rolls show their label, or what they would roll.
 		.replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, '$1')
 		.replace(/@\w+\[[^\]]*\]/g, '')
 		.replace(/\[\[[^\]]*\]\]\{([^}]*)\}/g, '$1')
 		.replace(/\[\[(?:\/\w+\s*)?([^\]]*)\]\]/g, '$1');
 
-	const text = new DOMParser().parseFromString(spaced, 'text/html').body.textContent ?? '';
+	const { body } = new DOMParser().parseFromString(spaced, 'text/html');
+	for (const secret of body.querySelectorAll('section.secret:not(.revealed)')) secret.remove();
+
+	const text = body.textContent ?? '';
 	return text.replace(/\s+/g, ' ').trim().slice(0, 200);
 }
 
@@ -88,10 +96,13 @@ function getSpends(actor: any, item: any, actionId: string | null): string[] {
 			if (type !== 'resource' || !resource) return [];
 
 			const config = (CONFIG.A5E.resourceConsumerConfig as Record<string, any>)[resource];
-			const name =
-				resource === 'namedResource' ? actor.system.resources?.[resourceSlug]?.name : null;
+			// Older consumers name one of the four old resources, or inspiration.
+			const isNamed = resource === 'namedResource' || resource in OLD_RESOURCE_LABELS;
+			const name = isNamed ? actor.system.resources?.[resourceSlug]?.name : null;
+			const label =
+				config?.label ?? OLD_RESOURCE_LABELS[resource] ?? 'A5E.consumers.resources.title';
 
-			return [`${quantity} ${name || _loc(config?.label ?? resource)}`];
+			return [`${quantity} ${name || _loc(label)}`];
 		}),
 	);
 
@@ -101,6 +112,14 @@ function getSpends(actor: any, item: any, actionId: string | null): string[] {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+const OLD_RESOURCE_LABELS: Record<string, string> = {
+	inspiration: 'A5E.consumers.inspiration',
+	primaryResource: 'A5E.consumers.resources.titlePluralPrimary',
+	secondaryResource: 'A5E.consumers.resources.titlePluralSecondary',
+	tertiaryResource: 'A5E.consumers.resources.titlePluralTertiary',
+	quaternaryResource: 'A5E.consumers.resources.titlePluralQuaternary',
+};
+
 /** Names what a Feature's applied grants added, skipping grants nobody named. */
 function getGiven(actor: any, item: any): string[] {
 	const grants = [...(actor.grants?.values() ?? [])].filter(

@@ -1,8 +1,8 @@
 import { computeSaveDC } from '#utils/computeSaveDC.ts';
 import { formatModifier } from '#utils/formatModifier.ts';
-import getDamageLabel from '#utils/summaries/getDamageLabel.ts';
 
 import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
+import { getDamageText, resolveFormula } from '../rows/getRollText.ts';
 
 /**
  * Gets the Roll and Formula cells of a favorite: the attack modifier or save DC, and the damage or healing.
@@ -26,7 +26,7 @@ function getFavoriteRolls(actor: any, item: any, actionId: string | null): Favor
 	return {
 		roll: getAttack(rolls.attack?.[0], rollData) || getSave(actor, item, action),
 		formula: formulas.join(', '),
-		damage: getDamageLabel(action),
+		damage: getDamageText(action, rollData),
 	};
 }
 
@@ -51,13 +51,6 @@ function getSave(actor: any, item: any, action: any): string {
 	const dc = computeSaveDC(actor, item, prompt.saveDC);
 
 	return [abbreviations[prompt.ability], dc].filter(Boolean).join(' ');
-}
-
-function resolveFormula(formula: string, rollData: Record<string, unknown>): string {
-	return Roll.replaceFormulaData(formula, rollData, { missing: '0' })
-		.replace(/\s*\+\s*-\s*/g, '-')
-		.replace(/\s*([+-])\s*/g, '$1')
-		.replace(/\+0(?![\dd])/g, '');
 }
 
 // ----------------------------------------------
