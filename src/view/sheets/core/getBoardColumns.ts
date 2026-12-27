@@ -1,9 +1,12 @@
 import { isTurnCost, type TurnCost } from '#utils/spentMarks.ts';
 
+import { isReadySpell } from '../character/pages/getSpellList.ts';
+
 /**
  * Lists what the turn board holds, favorites first.
  *
- * With `all` it also holds everything else that has an Action, apart from interactions.
+ * With `all` it also holds everything else that has an Action, apart from interactions and
+ * spells that are not on hand.
  * Journey and downtime activities never show, and neither do hidden items on a locked sheet.
  */
 function getBoardItems(items: any[], { all, isLocked }: { all: boolean; isLocked: boolean }) {
@@ -19,6 +22,7 @@ function getBoardItems(items: any[], { all, isLocked }: { all: boolean; isLocked
 		(item) =>
 			item.reactive.system.favorite !== true &&
 			item.type !== 'interaction' &&
+			(item.type !== 'spell' || isSpellOnHand(item.reactive)) &&
 			item.reactive.actions?.count,
 	);
 
@@ -43,6 +47,11 @@ function getBoardColumns(items: any[]): BoardColumns {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+/** Says whether a spell is prepared, innate, a ritual, at will or a cantrip. */
+function isSpellOnHand(spell: any): boolean {
+	return isReadySpell(spell) || spell.system.ritual || spell.system.atWill;
+}
+
 function isLongActivity(item: any): boolean {
 	return (
 		item.type === 'interaction' && ['journey', 'downtime'].includes(item.system.interactionType)
