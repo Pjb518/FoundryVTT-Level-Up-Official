@@ -3,11 +3,9 @@ import type { Tab } from '#view/navigation/data.ts';
 
 import ActorFeaturesFooter from '../components/actor/ActorFeaturesFooter.svelte';
 import ActorInteractionFooter from '../components/actor/ActorInteractionFooter.svelte';
-import ActorSpellsFooter from '../components/actor/ActorSpellsFooter.svelte';
 import ActorBonusesPage from '../pages/ActorBonusesPage.svelte';
 import ActorHackingPage from '../pages/ActorHackingPage.svelte';
 import ActorInteractionsPage from '../pages/ActorInteractionsPage.svelte';
-import ActorSpellsPage from '../pages/ActorSpellsPage.svelte';
 import CorePage from './CorePage.svelte';
 import EffectsPage from './effects/EffectsPage.svelte';
 import { getTabVisibility } from './getTabVisibility.ts';
@@ -16,6 +14,8 @@ import InventoryPage from './pages/InventoryPage.svelte';
 import ManeuversFooter from './pages/ManeuversFooter.svelte';
 import ManeuversPage from './pages/ManeuversPage.svelte';
 import NotesPage from './pages/NotesPage.svelte';
+import SpellsFooter from './pages/SpellsFooter.svelte';
+import SpellsPage from './pages/SpellsPage.svelte';
 import SettingsPage from './settings/SettingsPage.svelte';
 
 /** Lists the new Character sheet's tabs, with the old pages until each is rebuilt. */
@@ -56,8 +56,8 @@ function getCharacterTabs(actor: any): Tab[] {
 			name: 'spells',
 			label: 'A5E.tabs.spells',
 			icon: 'fa-solid fa-wand-sparkles',
-			component: ActorSpellsPage,
-			footerComponent: ActorSpellsFooter,
+			component: SpellsPage,
+			footerComponent: SpellsFooter,
 			display: visible.spells,
 		},
 		{

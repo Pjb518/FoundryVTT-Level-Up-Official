@@ -164,7 +164,7 @@
                 label="A5E.ItemPrepared"
                 checked={itemStore.prepared}
                 onUpdateSelection={(value) => {
-                    updateDocumentDataFromField(item, "system.prepared", value);
+                    item.update({ "system.prepared": value, "system.innate": false });
                 }}
             />
 
@@ -174,14 +174,25 @@
                     checked={Number(itemStore.prepared ?? 0) ===
                         PREPARED_STATES.ALWAYS_PREPARED}
                     onUpdateSelection={(checked) => {
-                        updateDocumentDataFromField(
-                            item,
-                            "system.prepared",
-                            checked ? 2 : 1,
-                        );
+                        item.update({
+                            "system.prepared": checked ? 2 : 1,
+                            "system.innate": false,
+                        });
                     }}
                 />
             {/if}
+
+            <Checkbox
+                label="A5E.spellsPage.states.innate"
+                checked={!!itemStore.innate &&
+                    Number(itemStore.prepared) === PREPARED_STATES.ALWAYS_PREPARED}
+                onUpdateSelection={(checked) => {
+                    item.update({
+                        "system.innate": checked,
+                        "system.prepared": PREPARED_STATES.ALWAYS_PREPARED,
+                    });
+                }}
+            />
 
             {#if itemStore.level > 0}
                 <Checkbox
