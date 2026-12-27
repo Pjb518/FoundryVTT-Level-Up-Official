@@ -5,7 +5,8 @@
   Clicking the art posts it to chat, and clicking the row opens it in place. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
-  import { getButtonAnchor, getContextAnchor, type Anchor } from "../../rows/popups.ts";
+  import { openOnRightClick } from "../../rows/openOnRightClick.ts";
+  import { getButtonAnchor, type Anchor } from "../../rows/popups.ts";
   import { getContext } from "svelte";
   import { showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { endStance } from "#utils/activeStance.ts";
@@ -87,11 +88,10 @@
     if (!control || control.hasAttribute("data-row-toggle")) open = !open;
   }
 
-  function openMenu(event: MouseEvent) {
+  function onRightClick(event: MouseEvent) {
     if (!actor.isOwner) return;
-    if ((event.target as HTMLElement).closest("input")) return;
-
-    menu = getContextAnchor(event, "[data-row-toggle]");
+    
+    openOnRightClick(event, () => effect.sheet?.render(true));
   }
 
   function toggleMenu(event: MouseEvent) {
@@ -147,7 +147,7 @@
     draggable={canChange}
     ondragstart={onDragStart}
     onclick={onClick}
-    oncontextmenu={openMenu}
+    oncontextmenu={onRightClick}
   >
     <button
       type="button"
@@ -254,7 +254,7 @@
 
   {#if open}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div class="a5e-effect-row__body" oncontextmenu={openMenu}>
+    <div class="a5e-effect-row__body" oncontextmenu={onRightClick}>
       {#await getDescription(description || _loc("A5E.NoDescription")) then html}
         <div>{@html html}</div>
       {/await}

@@ -5,7 +5,8 @@
   A click opens it in place. Its Actions are listed under it as rows of the same kind. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
-  import { getButtonAnchor, getContextAnchor, type Anchor } from "./popups.ts";
+  import { openOnRightClick } from "./openOnRightClick.ts";
+  import { getButtonAnchor, type Anchor } from "./popups.ts";
   import { canModify } from "#utils/canModify.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getFoldKey } from "../list/foldKeys.ts";
@@ -89,11 +90,12 @@
     if (!control || control.hasAttribute("data-row-toggle")) toggle();
   }
 
-  function openMenu(event: MouseEvent) {
+  function onRightClick(event: MouseEvent) {
     if (!actor.isOwner) return;
-    if ((event.target as HTMLElement).closest("input, select")) return;
-
-    menu = getContextAnchor(event, "[data-row-toggle]");
+    
+    openOnRightClick(event, () =>
+      actionId ? item.actions.configure(actionId) : item.configureItem(),
+    );
   }
 
   function toggleMenu(event: MouseEvent) {
@@ -300,7 +302,7 @@
     data-container-id={data.isContainer ? item.uuid : item.system.containerId || ""}
     ondragstart={onDragStart}
     onclick={onClick}
-    oncontextmenu={openMenu}
+    oncontextmenu={onRightClick}
   >
     <button
       type="button"
@@ -503,7 +505,7 @@
 
   {#if open}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div class="a5e-item-row__body" oncontextmenu={openMenu}>
+    <div class="a5e-item-row__body" oncontextmenu={onRightClick}>
       {#if summary && Object.values(summary).some(Boolean)}
         <ItemSummary summaryData={summary} />
       {/if}

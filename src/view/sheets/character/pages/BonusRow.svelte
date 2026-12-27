@@ -5,7 +5,8 @@
   Rows don't open. Needs the `actor` context.
 -->
 <script lang="ts">
-  import { getButtonAnchor, getContextAnchor, type Anchor } from "../../rows/popups.ts";
+  import { openOnRightClick } from "../../rows/openOnRightClick.ts";
+  import { getButtonAnchor, type Anchor } from "../../rows/popups.ts";
   import { getContext } from "svelte";
   import RowMenu from "../../rows/RowMenu.svelte";
   import type { RowGroup } from "../../rows/getRowFunctions.ts";
@@ -25,10 +26,10 @@
     ondragend: () => void;
   };
 
-  function openMenu(event: MouseEvent) {
-    if (!functions.length) return;
-
-    menu = getContextAnchor(event, "button");
+  function onRightClick(event: MouseEvent) {
+    // Holds no configure command for a Bonus that an Effect decides, or on a locked sheet.
+    const configure = functions[0]?.commands.find((command) => command.id === "configure");
+    if (configure) openOnRightClick(event, configure.run);
   }
 
   function toggleMenu(event: MouseEvent) {
@@ -68,7 +69,7 @@
   {ondragover}
   {ondrop}
   {ondragend}
-  oncontextmenu={openMenu}
+  oncontextmenu={onRightClick}
 >
   <img src={bonus.img} alt="" draggable="false" />
 

@@ -5,7 +5,8 @@
   A Class shows its Archetype, whose functions are in the same menu.
 -->
 <script lang="ts">
-  import { getButtonAnchor, getContextAnchor, type Anchor } from "../../rows/popups.ts";
+  import { openOnRightClick } from "../../rows/openOnRightClick.ts";
+  import { getButtonAnchor, type Anchor } from "../../rows/popups.ts";
   import { getContext } from "svelte";
   import { deleteWithConfirmation } from "#utils/deleteWithConfirmation.ts";
   import type { RowGroup } from "../../rows/getRowFunctions.ts";
@@ -73,10 +74,10 @@
     return groups;
   }
 
-  function openMenu(event: MouseEvent) {
+  function onRightClick(event: MouseEvent) {
     if (!actor.isOwner) return;
-
-    menu = getContextAnchor(event, "button", event.currentTarget as HTMLElement);
+    
+    openOnRightClick(event, () => item.configureItem());
   }
 
   function toggleMenu(event: MouseEvent) {
@@ -96,7 +97,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="a5e-feature-heading" oncontextmenu={openMenu}>
+<div class="a5e-feature-heading" oncontextmenu={onRightClick}>
   <h3>
     <button
       type="button"
