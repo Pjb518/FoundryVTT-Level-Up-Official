@@ -326,6 +326,7 @@
     add={canChange
       ? { label: _loc("A5E.spellsPage.add"), options: addOptions, onAdd: addSpell }
       : undefined}
+    compendium="spell"
   />
 
   <div class="a5e-spells__list" data-sorted={sorted ? "" : undefined}>

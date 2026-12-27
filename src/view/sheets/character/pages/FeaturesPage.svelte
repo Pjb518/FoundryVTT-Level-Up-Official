@@ -151,6 +151,7 @@
           onAdd: (type) => createItem(actor, "feature", type),
         }
       : undefined}
+    compendium="feature"
   />
 
   <div class="a5e-features__list" data-sorted={sorted ? "" : undefined}>

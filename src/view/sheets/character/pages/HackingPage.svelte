@@ -79,6 +79,7 @@
     {sorts}
     onKeepOrder={canChange ? keepOrder : undefined}
     add={canChange ? { label: _loc("A5E.hackingPage.add"), onAdd: addItem } : undefined}
+    compendium="hacking"
   />
 
   <div class="a5e-hacking__list" data-sorted={sorted ? "" : undefined}>
