@@ -3,12 +3,21 @@
   Shows the Exertion pool with Regain and the Maneuver DC, or only the DC without a pool.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";
 
   function onType(key: "current" | "max", input: HTMLInputElement) {
-    const value = Number(input.value);
-    if (input.value.trim() === "" || !Number.isFinite(value)) input.value = String(exertion[key] ?? 0);
-    else actor.update({ [`system.attributes.exertion.${key}`]: Math.max(0, Math.trunc(value)) });
+    const typed = input.value.trim();
+    const number = Number(typed);
+    const valid = typed !== "" && Number.isFinite(number);
+    const value = Math.max(0, Math.trunc(number));
+
+    saveInput(
+      input,
+      valid ? value : typed,
+      () => valid && actor.update({ [`system.attributes.exertion.${key}`]: value }),
+      () => actor.system.attributes.exertion[key],
+    );
   }
 
   let actor: any = getContext("actor");

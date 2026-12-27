@@ -79,19 +79,20 @@
   }
 
   function update(path: string, value: number) {
-    actor.update({ [path]: Math.max(0, Math.trunc(value)) });
+    return actor.update({ [path]: Math.max(0, Math.trunc(value)) });
   }
 
   // Keeps a book's own maximum, while the rest share the actor's.
   function setMaxPrepared(value: number) {
+    return update(getMaxPreparedPath(), value);
+  }
+
+  function getMaxPreparedPath(): string {
     const [book] = openBooks;
 
-    update(
-      book?.maxPrepared
-        ? `system.spellBooks.${book.id}.config.maxPrepared`
-        : "system.spellResources.maxPrepared",
-      value,
-    );
+    return book?.maxPrepared
+      ? `system.spellBooks.${book.id}.config.maxPrepared`
+      : "system.spellResources.maxPrepared";
   }
 
   let actor: any = getContext("actor");
@@ -134,6 +135,7 @@
         label={_loc("A5E.spellsPage.maximumPrepared")}
         value={tally.max}
         onChange={setMaxPrepared}
+        getSaved={() => foundry.utils.getProperty(actor, getMaxPreparedPath())}
       />
     {:else}
       <span>{tally.max || "–"}</span>
@@ -160,6 +162,7 @@
         label={_loc("A5E.spellsPage.maximum", { name: pool.label })}
         value={pool.max}
         onChange={(value) => update(pool.maxPath, value)}
+        getSaved={() => foundry.utils.getProperty(actor, pool.maxPath)}
       />
     {:else}
       <span>{pool.max}</span>

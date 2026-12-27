@@ -3,6 +3,7 @@
   Shows a Character's texts and details on one page, in folding sections with quick switches.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { getContext, tick, untrack } from "svelte";
   import { getFoldKey as buildFoldKey } from "../../list/foldKeys.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
@@ -143,7 +144,12 @@
             value={details[key]}
             autocomplete="off"
             onchange={({ currentTarget }) =>
-              updateDocumentDataFromField(actor, `system.details.${key}`, currentTarget.value)}
+              saveInput(
+                currentTarget,
+                currentTarget.value.trim(),
+                () => updateDocumentDataFromField(actor, `system.details.${key}`, currentTarget.value),
+                () => foundry.utils.getProperty(actor, `system.details.${key}`),
+              )}
           />
         </label>
       {/each}

@@ -5,6 +5,7 @@
   Needs the `actor` context.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";
   import { determineIfPropertyModifiedByEffect } from "#utils/determineIfPropertyModifiedByEffect.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
@@ -61,7 +62,12 @@
             spellcheck="false"
             disabled={field.fromEffect}
             onchange={({ currentTarget }) =>
-              updateDocumentDataFromField(actor, field.path, currentTarget.value)}
+              saveInput(
+                currentTarget,
+                currentTarget.value.trim(),
+                () => updateDocumentDataFromField(actor, field.path, currentTarget.value),
+                () => foundry.utils.getProperty(actor, field.path),
+              )}
           />
           {#if warning}
             <i class="fa-solid fa-triangle-exclamation" role="img" aria-label={warning}></i>

@@ -5,6 +5,7 @@
   At 0 the death saves take over the row below.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { canModify } from "#utils/canModify.ts";
   import computeTotalAvailableHitDice from "#utils/computeTotalAvailableHitDice.ts";
   import { parseNumberEntry } from "#utils/view/parseNumberEntry.ts";
@@ -18,14 +19,27 @@
 
   function updateCurrent(input: HTMLInputElement) {
     const entry = parseNumberEntry(input.value);
+    const read = () => actor.system.attributes.hp.value;
 
-    // Shows the stored value again, in case the entry changes nothing.
-    input.value = String(hp.value);
-    if (!entry) return;
+    if (!entry) saveInput(input, input.value, () => {}, read);
+    else if (!entry.isDelta) {
+      const save = () => actor.update({ "system.attributes.hp.value": entry.value });
+      saveInput(input, entry.value, save, read);
+    } else applyChange(input, entry.value);
+  }
 
-    if (!entry.isDelta) actor.update({ "system.attributes.hp.value": entry.value });
-    else if (entry.value < 0) actor.applyDamage(-entry.value);
-    else if (entry.value > 0) actor.applyHealing(entry.value);
+  /** Counts temporary hit points too, as damage takes those first. */
+  function applyChange(input: HTMLInputElement, amount: number) {
+    const total = () => `${actor.system.attributes.hp.value}/${actor.system.attributes.hp.temp}`;
+    const before = total();
+
+    saveInput(
+      input,
+      true,
+      () => (amount < 0 ? actor.applyDamage(-amount) : amount > 0 && actor.applyHealing(amount)),
+      () => actor.system.attributes.hp.value,
+      () => !amount || total() !== before,
+    );
   }
 
   let { actor, isLocked }: Props = $props();
@@ -94,7 +108,12 @@
             readonly={!canModify(actor)}
             onfocus={({ currentTarget }) => currentTarget.select()}
             onchange={({ currentTarget }) =>
-              actor.update({ [`system.attributes.hp.${key}`]: Number(currentTarget.value) })}
+              saveInput(
+                currentTarget,
+                Number(currentTarget.value),
+                () => actor.update({ [`system.attributes.hp.${key}`]: Number(currentTarget.value) }),
+                () => actor.system.attributes.hp[key],
+              )}
           />
         </label>
       {/each}

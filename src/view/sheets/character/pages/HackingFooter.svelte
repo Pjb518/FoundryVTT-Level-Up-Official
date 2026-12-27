@@ -3,19 +3,25 @@
   Shows the hacking countdown, changed only by hand and read only for viewers.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";
 
   function set(value: number) {
-    actor.update({ "system.attributes.hackingCountdown": Math.max(0, Math.trunc(value)) });
+    return actor.update({ "system.attributes.hackingCountdown": Math.max(0, Math.trunc(value)) });
   }
 
   function onType(input: HTMLInputElement) {
-    const value = Number(input.value);
-    if (input.value.trim() === "" || !Number.isFinite(value)) input.value = String(count);
-    else {
-      input.value = String(Math.max(0, Math.trunc(value)));
-      set(value);
-    }
+    const typed = input.value.trim();
+    const number = Number(typed);
+    const valid = typed !== "" && Number.isFinite(number);
+    const value = Math.max(0, Math.trunc(number));
+
+    saveInput(
+      input,
+      valid ? value : typed,
+      () => valid && set(value),
+      () => actor.system.attributes.hackingCountdown,
+    );
   }
 
   let actor: any = getContext("actor");

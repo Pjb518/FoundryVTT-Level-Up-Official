@@ -5,6 +5,7 @@
   Compact cards take one line, except in edit mode which needs the full ones.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
   import { getAbilityRows } from "./getCoreRows.ts";
@@ -28,9 +29,15 @@
   }
 
   /** Puts the saved score back when the field is emptied, which would otherwise save 0. */
-  function updateScore(abilityKey: string, saved: number, field: HTMLInputElement) {
-    if (!field.value.trim()) field.value = String(saved ?? "");
-    else actor.update({ [`system.abilities.${abilityKey}.value`]: Number(field.value) });
+  function updateScore(abilityKey: string, field: HTMLInputElement) {
+    const typed = field.value.trim();
+
+    saveInput(
+      field,
+      typed ? Number(typed) : typed,
+      () => typed && actor.update({ [`system.abilities.${abilityKey}.value`]: Number(typed) }),
+      () => actor._source.system.abilities[abilityKey].value,
+    );
   }
 
   function toggleSaveProficiency(abilityKey: string, proficient: boolean) {
@@ -88,7 +95,7 @@
             value={ability.sourceValue}
             placeholder="10"
             onchange={({ currentTarget }) =>
-              updateScore(ability.key, ability.sourceValue, currentTarget)}
+              updateScore(ability.key, currentTarget)}
           />
 
           <strong>{ability.check}</strong>

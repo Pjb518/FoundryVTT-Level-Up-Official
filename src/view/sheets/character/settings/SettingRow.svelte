@@ -3,6 +3,7 @@
   Shows one setting: its box or field before the name, the explanation below and a reset button once changed.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import {
     getSettingValue,
     isSettingChanged,
@@ -30,11 +31,16 @@
 
   async function saveNumber(input: HTMLInputElement) {
     const number = parseNumber(setting, input.value);
+    const read = () => getSettingValue(actor, setting);
 
-    if (number === null) await resetSetting(actor, setting);
-    else await writeSetting(actor, setting, number);
-
-    input.value = String(getSettingValue(actor, setting) ?? "");
+    await saveInput(
+      input,
+      // Expects nothing of an emptied field, which goes back to the default.
+      number === null ? true : Number(input.value),
+      () => (number === null ? resetSetting(actor, setting) : writeSetting(actor, setting, number)),
+      () => read() ?? "",
+      number === null ? () => true : read,
+    );
     onDraft?.(undefined);
   }
 
@@ -108,7 +114,13 @@
         type="checkbox"
         checked={Boolean(value)}
         aria-describedby={hintId}
-        onchange={({ currentTarget }) => writeSetting(actor, setting, currentTarget.checked)}
+        onchange={({ currentTarget }) =>
+          saveInput(
+            currentTarget,
+            currentTarget.checked,
+            () => writeSetting(actor, setting, currentTarget.checked),
+            () => Boolean(getSettingValue(actor, setting)),
+          )}
       />
     {:else}
       <input

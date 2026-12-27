@@ -6,6 +6,7 @@
   A foldable list closes to its heading with a count, and remembers it.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { getFoldKey } from "../list/foldKeys.ts";
   import { canModify } from "#utils/canModify.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
@@ -38,13 +39,21 @@
   }
 
   function set(row: ResourceRow, value: number) {
-    if (row.path) actor.update({ [row.path]: value });
+    if (row.path) return actor.update({ [row.path]: value });
   }
 
   function onType(row: ResourceRow, input: HTMLInputElement) {
-    const value = Number(input.value);
-    if (input.value.trim() === "" || !Number.isFinite(value)) input.value = String(row.value);
-    else set(row, Math.trunc(value));
+    const typed = input.value.trim();
+    const number = Number(typed);
+    const valid = typed !== "" && Number.isFinite(number);
+    const value = Math.trunc(number);
+
+    saveInput(
+      input,
+      valid ? value : typed,
+      () => valid && set(row, value),
+      () => foundry.utils.getProperty(actor, row.path as string),
+    );
   }
 
   function use(row: ResourceRow) {

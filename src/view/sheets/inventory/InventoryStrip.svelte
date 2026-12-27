@@ -16,7 +16,7 @@
   };
 
   function update(path: string, value: number) {
-    actor.update({ [path]: value });
+    return actor.update({ [path]: value });
   }
 
   let { actor, isLocked, canChange }: Props = $props();

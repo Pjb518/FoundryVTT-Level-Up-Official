@@ -3,6 +3,7 @@
   Shows an actor's name in the frame, as a field in edit mode.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   type Props = {
     actor: any;
     isLocked: boolean;
@@ -12,8 +13,12 @@
     const value = input.value.trim();
 
     // Skips an empty name, which Foundry rejects.
-    if (!value) input.value = actor.name;
-    else actor.update({ name: value });
+    saveInput(
+      input,
+      value,
+      () => value && actor.update({ name: value }),
+      () => actor.name,
+    );
   }
 
   let { actor, isLocked }: Props = $props();

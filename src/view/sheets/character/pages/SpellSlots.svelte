@@ -14,12 +14,12 @@
   };
 
   function setCurrent(value: number) {
-    actor.update({ [`system.spellResources.slots.${level}.current`]: Math.max(0, value) });
+    return actor.update({ [`system.spellResources.slots.${level}.current`]: Math.max(0, value) });
   }
 
   // Overrides what the Classes give with a typed maximum, where 0 goes back to theirs.
   function setMaximum(value: number) {
-    actor.update({ [`system.spellResources.slots.${level}.override`]: Math.max(0, value) });
+    return actor.update({ [`system.spellResources.slots.${level}.override`]: Math.max(0, value) });
   }
 
   let { level, name, editing }: Props = $props();
@@ -47,6 +47,7 @@
       label={_loc("A5E.spellsPage.maximum", { name })}
       value={slot.max}
       onChange={setMaximum}
+      getSaved={() => actor.system.spellResources.slots[level].override}
     />
   </span>
 {:else if slot.max}

@@ -3,13 +3,22 @@
   Shows favor points, the same value as on Core.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";
   import { canModify } from "#utils/canModify.ts";
 
   function onType(input: HTMLInputElement) {
-    const value = Number(input.value);
-    if (input.value.trim() === "" || !Number.isFinite(value)) input.value = String(favorPoints.current ?? 0);
-    else actor.update({ "system.attributes.favorPoints.current": Math.max(0, Math.trunc(value)) });
+    const typed = input.value.trim();
+    const number = Number(typed);
+    const valid = typed !== "" && Number.isFinite(number);
+    const value = Math.max(0, Math.trunc(number));
+
+    saveInput(
+      input,
+      valid ? value : typed,
+      () => valid && actor.update({ "system.attributes.favorPoints.current": value }),
+      () => actor.system.attributes.favorPoints.current,
+    );
   }
 
   let actor: any = getContext("actor");
@@ -24,6 +33,7 @@
     class="a5e-features-footer__input"
     type="text"
     inputmode="numeric"
+    aria-label={_loc("A5E.consumers.favorPoints")}
     value={favorPoints.current}
     disabled={!canModify(actor)}
     onchange={({ currentTarget }) => onType(currentTarget)}

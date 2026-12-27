@@ -3,6 +3,7 @@
   Lists a Character's interactions by type, with the Downtime values under their heading.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { canModify } from "#utils/canModify.ts";
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
@@ -90,7 +91,7 @@
   }
 
   function setValue(name: string, value: number | string) {
-    updateDocumentDataFromField(actor, `system.attributes.${name}`, value);
+    return updateDocumentDataFromField(actor, `system.attributes.${name}`, value);
   }
 
   let actor: any = getContext("actor");
@@ -233,7 +234,13 @@
         type="text"
         value={attributes.projectName}
         disabled={!canChange}
-        onchange={({ currentTarget }) => setValue("projectName", currentTarget.value)}
+        onchange={({ currentTarget }) =>
+          saveInput(
+            currentTarget,
+            currentTarget.value.trim(),
+            () => setValue("projectName", currentTarget.value),
+            () => actor.system.attributes.projectName,
+          )}
       />
     </label>
   </li>

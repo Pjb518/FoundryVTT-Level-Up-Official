@@ -5,6 +5,7 @@
   Shows an Action's uses on its own row, and on an item with one Action and no uses of its own.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { canModify } from "#utils/canModify.ts";
   import { getContext } from "svelte";
   import { getUsesActionId } from "./getUsesActionId.ts";
@@ -44,13 +45,21 @@
   }
 
   function set(value: number) {
-    uses?.document.update({ [uses.path]: Math.max(0, value) });
+    return uses?.document.update({ [uses.path]: Math.max(0, value) });
   }
 
   function onType(input: HTMLInputElement) {
-    const value = Number(input.value);
-    if (input.value.trim() === "" || !Number.isFinite(value)) input.value = String(uses?.value);
-    else set(Math.trunc(value));
+    const typed = input.value.trim();
+    const number = Number(typed);
+    const valid = typed !== "" && Number.isFinite(number);
+    const value = Math.max(0, Math.trunc(number));
+
+    saveInput(
+      input,
+      valid ? value : typed,
+      () => valid && set(value),
+      () => uses && foundry.utils.getProperty(uses.document, uses.path),
+    );
   }
 
   let { item, actionId = null }: Props = $props();

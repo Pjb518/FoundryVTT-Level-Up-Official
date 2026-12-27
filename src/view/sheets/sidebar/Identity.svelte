@@ -3,6 +3,7 @@
   Shows the facts under the picture: classes or level, proficiency and XP.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { formatModifier } from "#utils/formatModifier.ts";
   import { canModify } from "#utils/canModify.ts";
   import getRequiredExperiencePoints from "#utils/getRequiredExperiencePoints.ts";
@@ -43,7 +44,12 @@
             aria-label={_loc("A5E.sidebar.level")}
             value={level}
             onchange={({ currentTarget }) =>
-              actor.update({ "system.details.level": Number(currentTarget.value) })}
+              saveInput(
+                currentTarget,
+                Number(currentTarget.value),
+                () => actor.update({ "system.details.level": Number(currentTarget.value) }),
+                () => actor.system.details.level,
+              )}
           />
         {/if}
       </span>
@@ -68,7 +74,12 @@
         readonly={!canModify(actor)}
         value={system.details.xp}
         onchange={({ currentTarget }) =>
-          actor.update({ "system.details.xp": Number(currentTarget.value) })}
+          saveInput(
+            currentTarget,
+            Number(currentTarget.value),
+            () => actor.update({ "system.details.xp": Number(currentTarget.value) }),
+            () => actor.system.details.xp,
+          )}
       />
 
       <span data-tooltip={_loc("A5E.sidebar.requiredXP")}>

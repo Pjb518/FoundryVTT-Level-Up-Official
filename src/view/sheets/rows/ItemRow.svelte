@@ -5,6 +5,7 @@
   A click opens it in place. Its Actions are listed under it as rows of the same kind. Needs the `actor`, `sheet` and `sheetIsLocked` contexts.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { openOnRightClick } from "./openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "./popups.ts";
   import { canModify } from "#utils/canModify.ts";
@@ -459,7 +460,12 @@
               aria-label={_loc("A5E.rows.ammunition", { name: data.name })}
               disabled={!canModify(actor)}
               onchange={({ currentTarget }) =>
-                item.update({ [ammo.path]: currentTarget.value })}
+                saveInput(
+                  currentTarget,
+                  currentTarget.value,
+                  () => item.update({ [ammo.path]: currentTarget.value }),
+                  () => foundry.utils.getProperty(item, ammo.path),
+                )}
             >
               <option value="" selected={!ammo.selected}>{_loc("A5E.rows.noAmmunition")}</option>
               {#each ammo.options as option (option.id)}

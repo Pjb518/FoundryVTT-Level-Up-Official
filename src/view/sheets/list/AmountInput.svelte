@@ -3,22 +3,32 @@
   Changes a number by typing it, or a change such as +5 or -1.
 -->
 <script lang="ts">
+  import { saveInput } from "#utils/saveInput.ts";
   import { getTypedAmount } from "#utils/getTypedAmount.ts";
 
   type Props = {
     value: number;
     label: string;
-    onChange: (value: number) => void;
+    /** Returns the update, so the field can tell whether it went through. */
+    onChange: (value: number) => unknown;
+    /** Gets what was stored, where `value` is worked out from it. */
+    getSaved?: () => unknown;
     disabled?: boolean;
   };
 
   function onType(input: HTMLInputElement) {
     const typed = getTypedAmount(input.value, value);
-    input.value = String(typed ?? value);
-    if (typed !== null && typed !== value) onChange(typed);
+    saveInput(
+      input,
+      typed ?? input.value,
+      () => typed !== null && typed !== value && onChange(typed),
+      () => value,
+      // Skips the stored value where nothing was saved, as it can differ from what is shown.
+      typed !== null && typed !== value ? getSaved : undefined,
+    );
   }
 
-  let { value, label, onChange, disabled = false }: Props = $props();
+  let { value, label, onChange, getSaved, disabled = false }: Props = $props();
 
   let hint = $derived(_loc("A5E.inventoryStrip.typeAmount", { name: label }));
 </script>
