@@ -4,7 +4,7 @@
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
-  import { addStandardInteractions } from "#utils/standardInteractions.ts";
+  import { restoreInteractions } from "#utils/defaultItems.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import AmountInput from "#view/sheets/list/AmountInput.svelte";
   import ListSection from "#view/sheets/list/ListSection.svelte";
@@ -67,7 +67,7 @@
   }
 
   async function restore() {
-    const count = await addStandardInteractions(actor);
+    const count = await restoreInteractions(actor);
 
     ui.notifications.info(
       count

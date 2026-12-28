@@ -211,9 +211,6 @@ src/encounter/Combatant.ts: error TS2353: Object literal may only specify known 
 src/encounter/Encounter.ts: error TS2345: Argument of type 'ActorA5E<"base" | "character" | "follower" | "npc" | "party" | "vehicle" | ModuleSubType>' is not assignable to parameter of type 'Creature'.
 src/hooks/canvasInit.ts: error TS2322: Type 'TokenHUDA5e' is not assignable to type 'TokenHUD<RenderContext, Configuration, RenderOptions>'.
 src/hooks/canvasReady.ts: error TS2322: Type '{}' is not assignable to type 'null'.
-src/hooks/createActor.ts: error TS18047: 'doc' is possibly 'null'.
-src/hooks/createActor.ts: error TS18048: 'doc._stats' is possibly 'undefined'.
-src/hooks/createActor.ts: error TS2345: Argument of type '(InvalidUuid | null)[]' is not assignable to parameter of type 'CreateData<"archetype" | "background" | "base" | "class" | "culture" | "destiny" | "feature" | "hacking" | "heritage" | "interaction" | "maneuver" | "object" | "spell" | ModuleSubType>[]'.
 src/hooks/createToken.ts: error TS2322: Type '"gm"' is not assignable to type 'PassableRollMode | null | undefined'.
 src/hooks/init.ts: error TS2322: Type 'typeof ChatMessageA5e' is not assignable to type 'typeof ChatMessage'.
 src/hooks/init.ts: error TS2322: Type 'typeof CombatantA5e' is not assignable to type 'typeof Combatant'.
@@ -239,11 +236,9 @@ src/interfaces/A5eGame.interface.ts: error TS2613: Module '"./src/managers/ItemG
 src/interfaces/A5eGame.interface.ts: error TS2613: Module '"./src/managers/RestManager"' has no default export. Did you mean to use 'import { RestManager } from "./src/managers/RestManager"' instead?
 src/interfaces/A5eGame.interface.ts: error TS2834: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Consider adding an extension to the import path.
 src/interfaces/A5eGame.interface.ts: error TS2834: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Consider adding an extension to the import path.
-src/interfaces/A5eGame.interface.ts: error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean '../dice/d20Roll.js'?
 src/interfaces/A5eGame.interface.ts: error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean '../macros/activateActionMacro.js'?
 src/interfaces/A5eGame.interface.ts: error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean '../macros/activateItemMacro.js'?
 src/interfaces/A5eGame.interface.ts: error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean '../macros/createMacro.js'?
-src/interfaces/A5eGame.interface.ts: error TS2835: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did you mean '../managers/TemplatePreparationManager.js'?
 src/keybindings.ts: error TS2769: No overload matches this call.
 src/keybindings.ts: error TS2769: No overload matches this call.
 src/managers/ActionsManager.ts: error TS18046: 'a' is of type 'unknown'.
@@ -372,7 +367,7 @@ src/utils/db/indexCompendiaFields.ts: error TS18048: 'pack' is possibly 'undefin
 src/utils/db/indexCompendiaFields.ts: error TS18048: 'pack' is possibly 'undefined'.
 src/utils/db/indexCompendiaFields.ts: error TS18048: 'pack' is possibly 'undefined'.
 src/utils/db/indexCompendiaFields.ts: error TS18048: 'pack' is possibly 'undefined'.
-src/utils/db/indexCompendiaFields.ts: error TS2339: Property 'synergies' does not exist on type '{ moduleIncompatibilities: Record<string, { reason: string; priority: "high" | "low" | "medium"; }>; productLines: Record<string, string>; products: Record<string, ProductEntry>; ... 202 more ...; PRELOCALIZED_KEYS: ...; }'.
+src/utils/db/indexCompendiaFields.ts: error TS2339: Property 'synergies' does not exist on type '{ moduleIncompatibilities: Record<string, { reason: string; priority: "high" | "low" | "medium"; }>; productLines: Record<string, string>; products: Record<string, ProductEntry>; ... 203 more ...; PRELOCALIZED_KEYS: ...; }'.
 src/utils/db/indexCompendiaFields.ts: error TS2339: Property 'type' does not exist on type 'IndexEntry<"ActiveEffect" | "Actor" | "Adventure" | "Cards" | "Item" | "JournalEntry" | "Macro" | "Playlist" | "RollTable" | "Scene">'.
 src/utils/db/indexCompendiaFields.ts: error TS2345: Argument of type 'string | never[]' is not assignable to parameter of type 'string[]'.
 src/utils/db/indexCompendiaFields.ts: error TS2345: Argument of type 'string | never[]' is not assignable to parameter of type 'string[]'.
@@ -489,9 +484,9 @@ src/view/dialogs/compendium-browser/utils/getDetailsLabel.ts: error TS2538: Type
 src/view/dialogs/compendium-browser/utils/getDetailsLabel.ts: error TS2538: Type 'undefined' cannot be used as an index type.
 src/view/dialogs/compendium-browser/utils/getDetailsLabel.ts: error TS2538: Type 'undefined' cannot be used as an index type.
 src/view/dialogs/compendium-browser/utils/getDetailsLabel.ts: error TS2538: Type 'undefined' cannot be used as an index type.
-src/view/dialogs/compendium-browser/utils/getFilterConfig.ts: error TS2339: Property 'synergies' does not exist on type '{ moduleIncompatibilities: Record<string, { reason: string; priority: "high" | "low" | "medium"; }>; productLines: Record<string, string>; products: Record<string, ProductEntry>; ... 202 more ...; PRELOCALIZED_KEYS: ...; }'.
-src/view/dialogs/compendium-browser/utils/getFilterConfig.ts: error TS2339: Property 'synergies' does not exist on type '{ moduleIncompatibilities: Record<string, { reason: string; priority: "high" | "low" | "medium"; }>; productLines: Record<string, string>; products: Record<string, ProductEntry>; ... 202 more ...; PRELOCALIZED_KEYS: ...; }'.
-src/view/dialogs/compendium-browser/utils/getFilterConfig.ts: error TS2339: Property 'synergies' does not exist on type '{ moduleIncompatibilities: Record<string, { reason: string; priority: "high" | "low" | "medium"; }>; productLines: Record<string, string>; products: Record<string, ProductEntry>; ... 202 more ...; PRELOCALIZED_KEYS: ...; }'.
+src/view/dialogs/compendium-browser/utils/getFilterConfig.ts: error TS2339: Property 'synergies' does not exist on type '{ moduleIncompatibilities: Record<string, { reason: string; priority: "high" | "low" | "medium"; }>; productLines: Record<string, string>; products: Record<string, ProductEntry>; ... 203 more ...; PRELOCALIZED_KEYS: ...; }'.
+src/view/dialogs/compendium-browser/utils/getFilterConfig.ts: error TS2339: Property 'synergies' does not exist on type '{ moduleIncompatibilities: Record<string, { reason: string; priority: "high" | "low" | "medium"; }>; productLines: Record<string, string>; products: Record<string, ProductEntry>; ... 203 more ...; PRELOCALIZED_KEYS: ...; }'.
+src/view/dialogs/compendium-browser/utils/getFilterConfig.ts: error TS2339: Property 'synergies' does not exist on type '{ moduleIncompatibilities: Record<string, { reason: string; priority: "high" | "low" | "medium"; }>; productLines: Record<string, string>; products: Record<string, ProductEntry>; ... 203 more ...; PRELOCALIZED_KEYS: ...; }'.
 src/view/dialogs/initializers/ActionActivationDialog.svelte.ts: error TS2339: Property 'promise' does not exist on type 'ActionActivationDialog'.
 src/view/dialogs/initializers/ActionActivationDialog.svelte.ts: error TS2339: Property 'resolve' does not exist on type 'ActionActivationDialog'.
 src/view/dialogs/initializers/ActionActivationDialog.svelte.ts: error TS2339: Property 'resolve' does not exist on type 'ActionActivationDialog'.

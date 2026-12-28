@@ -15,6 +15,7 @@ import { RollPreparationManager } from '#managers/RollPreparationManager.ts';
 import SpellBookManager from '#managers/SpellBookManager.ts';
 import { endStanceAtZeroHp } from '#utils/activeStance.ts';
 import { calculateCarryCapacity } from '#utils/calculateCarryCapacity.ts';
+import { getDefaultItems } from '#utils/defaultItems.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
 import { isSameOrBaseActor } from '#utils/isSameOrBaseActor.ts';
 import { subscribeToHooks } from '#utils/subscribeToHooks.ts';
@@ -3978,9 +3979,15 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		}
 
 		// Call Sub Methods
-		if (this.isCreature()) this._preCreateCreature(data, options, user);
-		if (this.isParty()) this._preCreateParty(data, options, user);
-		if (this.isVehicle()) this._preCreateVehicle(data, options, user);
+		if (this.isCreature()) await this._preCreateCreature(data, options, user);
+		if (this.isParty()) await this._preCreateParty(data, options, user);
+		if (this.isVehicle()) await this._preCreateVehicle(data, options, user);
+
+		// @ts-expect-error
+		if (!options.fromCompendium) {
+			const items = await getDefaultItems(this);
+			if (items.length) this.updateSource({ items });
+		}
 	}
 
 	/** ---------------------------------- */
@@ -4043,8 +4050,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (!['character', 'npc'].includes(this.type)) return;
 
 		// Call Sub Methods
-		if (this.isChar()) this._preCreateChar(data, options, user);
-		if (this.isNPC()) this._preCreateNPC(data, options, user);
+		if (this.isChar()) await this._preCreateChar(data, options, user);
+		if (this.isNPC()) await this._preCreateNPC(data, options, user);
 	}
 
 	/** ---------------------------------- */

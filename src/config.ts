@@ -9,6 +9,7 @@ import registerCharacterClassesConfig from './config/registerCharacterClassesCon
 import registerClassesConfig from './config/registerClassesConfig.ts';
 import registerConditionsConfig from './config/registerConditionsConfig.ts';
 import registerContextsConfig from './config/registerContextsConfig.ts';
+import registerDefaultItemsConfig from './config/registerDefaultItemsConfig.ts';
 import registerEffectGroupConfig from './config/registerEffectGroupConfig.ts';
 import registerEffectLocalizationConfig from './config/registerEffectLocalizationConfig.ts';
 import registerEncounterElements from './config/registerEncounterElements.ts';
@@ -2382,6 +2383,7 @@ const activeEffectConfig = registerActiveEffectConfig();
 const bonusesConfig = registerBonusesConfig();
 const characterClassesConfig = registerCharacterClassesConfig();
 const encounterElementsConfig = registerEncounterElements();
+const defaultItemsConfig = registerDefaultItemsConfig();
 const effectGroupConfig = registerEffectGroupConfig();
 const effectLocalizationConfig = registerEffectLocalizationConfig();
 const moduleIncompatibilitiesConfig = registerModuleIncompatibilities();
@@ -2540,6 +2542,7 @@ const A5E = {
 	// These are purposefully done first
 	...classesConfig,
 	...contextsConfig,
+	...defaultItemsConfig,
 	...conditionsConfig,
 	...grantsConfig,
 

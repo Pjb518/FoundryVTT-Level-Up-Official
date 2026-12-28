@@ -66,5 +66,5 @@ type SpentMarks = Record<TurnCost, boolean>;
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { clearSpentMarks, getSpentMarks, isTurnCost, markUsedAction, setSpentMark, TURN_COSTS };
 export type { SpentMarks, TurnCost };
+export { clearSpentMarks, getSpentMarks, isTurnCost, markUsedAction, setSpentMark, TURN_COSTS };

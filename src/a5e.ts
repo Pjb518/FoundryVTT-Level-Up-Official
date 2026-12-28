@@ -1,7 +1,6 @@
 import './scss/main.scss';
 import canvasInit from './hooks/canvasInit.ts';
 import canvasReady from './hooks/canvasReady.ts';
-import createActor from './hooks/createActor.ts';
 import createToken from './hooks/createToken.ts';
 import getDocumentDirectoryContext from './hooks/getDocumentDirectoryContext.ts';
 import init from './hooks/init.ts';
@@ -36,7 +35,6 @@ Hooks.on('getCompendiumContextOptions', (app, options) =>
 	getDocumentDirectoryContext(app, options, 'Pack'),
 );
 
-Hooks.on('createActor', createActor);
 Hooks.on('createToken', createToken);
 
 Hooks.on('updateActor', updateActor);
