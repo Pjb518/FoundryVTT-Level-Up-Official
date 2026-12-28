@@ -1,6 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
-  import { getContext } from "svelte";
+  import { getSheetActor } from "#view/sheets/sheetContext.ts";
 
   function onType(input: HTMLInputElement) {
     const typed = input.value.trim();
@@ -16,7 +16,7 @@
     );
   }
 
-  let actor: any = getContext("actor");
+  let actor: any = getSheetActor();
 
   let favorPoints = $derived(actor.reactive.system.attributes.favorPoints);
 </script>

@@ -34,7 +34,7 @@
 {/snippet}
 
 <section class="a5e-favorites">
-  <header class="a5e-favorites__header" class:a5e-favorites__header--owner={actor.isOwner}>
+  <header class={["a5e-favorites__header", { "a5e-favorites__header--owner": actor.isOwner }]}>
     <h2 class="a5e-favorites__heading">{_loc("A5E.corePage.favorites")}</h2>
 
     {#if favorites.length}

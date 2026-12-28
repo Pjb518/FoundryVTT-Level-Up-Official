@@ -1,6 +1,10 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
-  import { getContext } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
 
   function onType(key: "current" | "max", input: HTMLInputElement) {
     const typed = input.value.trim();
@@ -16,9 +20,9 @@
     );
   }
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
+  let sheetIsLocked = getSheetIsLocked();
 
   const canChange = actor.isOwner && sheet.isEditable;
 

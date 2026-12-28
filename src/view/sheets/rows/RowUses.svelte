@@ -1,6 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
-  import { getContext } from "svelte";
+  import { getSheetActor } from "#view/sheets/sheetContext.ts";
   import { getUsesActionId } from "./getUsesActionId.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import { getNamedResourceUses } from "#utils/getNamedResourceUses.ts";
@@ -57,7 +57,7 @@
 
   let { item, actionId = null }: Props = $props();
 
-  let actor: any = getContext("actor");
+  let actor: any = getSheetActor();
 
   let source = $derived(getUsesActionId(item.reactive, actionId));
   let uses = $derived.by(getUses);

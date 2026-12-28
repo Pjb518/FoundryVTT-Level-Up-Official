@@ -33,7 +33,7 @@
 
   {#if text}
     {#await enrich(text) then html}
-      <div class="a5e-limited__text" use:refit>{@html html}</div>
+      <div class="a5e-limited__text" {@attach refit}>{@html html}</div>
     {/await}
   {/if}
 </div>

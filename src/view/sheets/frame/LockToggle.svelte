@@ -14,8 +14,7 @@
 
   <button
     type="button"
-    class="a5e-lock-toggle"
-    class:a5e-lock-toggle--open={!isLocked}
+    class={["a5e-lock-toggle", { "a5e-lock-toggle--open": !isLocked }]}
     aria-label={hint}
     aria-pressed={!isLocked}
     data-tooltip={hint}

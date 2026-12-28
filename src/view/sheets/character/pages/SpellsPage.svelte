@@ -1,5 +1,9 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
@@ -168,9 +172,9 @@
     await actor.updateEmbeddedDocuments("Item", getKeptOrder(lists, compare));
   }
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
+  let sheetIsLocked = getSheetIsLocked();
 
   const canChange = actor.isOwner && sheet.isEditable;
   const comparisons = getSpellComparisons((school) => {
@@ -275,8 +279,7 @@
           : `${name}: ${_loc(`A5E.spellsPage.states.${state}`)}`}
         <button
           type="button"
-          class="a5e-spells__book"
-          class:a5e-spells__book--prepared={prepared}
+          class={["a5e-spells__book", { "a5e-spells__book--prepared": prepared }]}
           aria-label={hint}
           aria-pressed={prepared}
           data-tooltip={hint}

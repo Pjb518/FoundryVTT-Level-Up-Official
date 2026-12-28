@@ -57,11 +57,15 @@
 </script>
 
 <section
-  class="a5e-skills"
-  class:a5e-skills--edit={!isLocked}
-  class:a5e-skills--passive={showPassive}
-  class:a5e-skills--advantage={pressedKeys.Shift}
-  class:a5e-skills--disadvantage={pressedKeys.Control}
+  class={[
+    "a5e-skills",
+    {
+      "a5e-skills--edit": !isLocked,
+      "a5e-skills--passive": showPassive,
+      "a5e-skills--advantage": pressedKeys.Shift,
+      "a5e-skills--disadvantage": pressedKeys.Control,
+    },
+  ]}
 >
   <header class="a5e-skills__header">
     <h2 class="a5e-skills__heading">{_loc("A5E.skillLabels.titlePlural")}</h2>
@@ -77,12 +81,15 @@
 
   <!-- Columns in a box of fixed height would spill sideways, so the box around the list scrolls. -->
   <div class="a5e-skills__scroll">
-  <ul class="a5e-skills__list" class:a5e-skills__list--down={flowsDownColumns}>
+  <ul class={["a5e-skills__list", { "a5e-skills__list--down": flowsDownColumns }]}>
     {#each skills as skill (skill.key)}
       {@const isOpen = skill.specialties.length > 0 && isSkillOpen(actor.uuid, skill.key)}
 
       <li class="a5e-skills__item" data-skill={skill.key}>
-        <div class="a5e-skills__line" class:a5e-skills__line--specialties={skill.specialties.length}>
+        <div class={[
+          "a5e-skills__line",
+          { "a5e-skills__line--specialties": skill.specialties.length },
+        ]}>
           {#if isLocked}
             <button
               type="button"
@@ -190,9 +197,13 @@
 
 {#snippet name(skill: SkillRow)}
   <span
-    class="a5e-skills__name"
-    class:a5e-skills__name--proficient={skill.proficiency === "proficient" ||
-      skill.proficiency === "expertise"}
+    class={[
+      "a5e-skills__name",
+      {
+        "a5e-skills__name--proficient": skill.proficiency === "proficient" ||
+          skill.proficiency === "expertise",
+      },
+    ]}
   >
     {skill.name}
 

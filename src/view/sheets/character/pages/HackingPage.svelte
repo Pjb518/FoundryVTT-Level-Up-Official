@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import { getSheetActor, getSheetApp } from "#view/sheets/sheetContext.ts";
   import createItem from "#utils/createItem.ts";
   import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "#view/sheets/list/listTools.ts";
@@ -29,8 +29,8 @@
     await actor.updateEmbeddedDocuments("Item", getKeptOrder([items], compare));
   }
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
 
   const view = getListView(`${actor.uuid}|hacking`);
   const canChange = actor.isOwner && sheet.isEditable;

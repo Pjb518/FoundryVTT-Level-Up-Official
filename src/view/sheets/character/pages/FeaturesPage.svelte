@@ -1,5 +1,9 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
   import ListSection from "#view/sheets/list/ListSection.svelte";
@@ -64,9 +68,9 @@
     await actor.updateEmbeddedDocuments("Item", getKeptOrder(lists, compare));
   }
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
+  let sheetIsLocked = getSheetIsLocked();
 
   const view = getListView(`${actor.uuid}|features`);
   const canChange = actor.isOwner && sheet.isEditable;

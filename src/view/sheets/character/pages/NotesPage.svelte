@@ -1,6 +1,11 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
-  import { getContext, tick, untrack } from "svelte";
+  import { tick, untrack } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { getFoldKey as buildFoldKey } from "#view/sheets/list/foldKeys.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
@@ -66,9 +71,9 @@
     if (editing === field) editing = null;
   }
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
+  let sheetIsLocked = getSheetIsLocked();
 
   const canChange = actor.isOwner && sheet.isEditable;
   const elements: Partial<Record<Id, HTMLElement>> = $state({});

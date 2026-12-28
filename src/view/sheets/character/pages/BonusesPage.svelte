@@ -1,5 +1,9 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { watchEffects } from "#view/sheets/character/effects/watchEffects.ts";
   import ListSection from "#view/sheets/list/ListSection.svelte";
@@ -163,9 +167,9 @@
     aim = null;
   }
 
-  const actor: any = getContext("actor");
-  const sheet: any = getContext("sheet");
-  const sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  const actor: any = getSheetActor();
+  const sheet: any = getSheetApp();
+  const sheetIsLocked = getSheetIsLocked();
 
   const view = getListView(`${actor.uuid}|bonuses`);
   const canChange = actor.isOwner && sheet.isEditable;

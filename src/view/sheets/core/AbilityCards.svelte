@@ -44,10 +44,14 @@
 </script>
 
 <ul
-  class="a5e-abilities"
-  class:a5e-abilities--compact={compact && isLocked}
-  class:a5e-abilities--advantage={pressedKeys.Shift}
-  class:a5e-abilities--disadvantage={pressedKeys.Control}
+  class={[
+    "a5e-abilities",
+    {
+      "a5e-abilities--compact": compact && isLocked,
+      "a5e-abilities--advantage": pressedKeys.Shift,
+      "a5e-abilities--disadvantage": pressedKeys.Control,
+    },
+  ]}
 >
   {#each abilities as ability (ability.key)}
     <li class="a5e-abilities__card" data-ability={ability.key}>
@@ -99,8 +103,10 @@
       {#if isLocked}
         <button
           type="button"
-          class="a5e-abilities__save a5e-abilities__roll"
-          class:a5e-abilities__save--proficient={ability.saveProficient}
+          class={[
+            "a5e-abilities__save a5e-abilities__roll",
+            { "a5e-abilities__save--proficient": ability.saveProficient },
+          ]}
           aria-label={`${ability.name}: ${_loc("A5E.rollLabels.savingThrow")} ${ability.save}`}
           data-tooltip={getTooltip("A5E.rollLabels.savingThrow", ability.saveCause)}
           data-tooltip-direction="DOWN"
@@ -116,8 +122,10 @@
 
         <button
           type="button"
-          class="a5e-abilities__save"
-          class:a5e-abilities__save--proficient={ability.saveProficient}
+          class={[
+            "a5e-abilities__save",
+            { "a5e-abilities__save--proficient": ability.saveProficient },
+          ]}
           aria-label={toggle}
           aria-pressed={ability.saveProficient}
           data-tooltip={toggle}

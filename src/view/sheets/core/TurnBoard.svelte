@@ -1,6 +1,7 @@
 <script lang="ts">
   import { getFoldKey } from "#view/sheets/list/foldKeys.ts";
-  import { getContext, type Snippet } from "svelte";
+  import { type Snippet } from "svelte";
+  import { getSheetApp } from "#view/sheets/sheetContext.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { endStance, getActiveStance } from "#utils/activeStance.ts";
   import { endConcentration, getConcentration } from "#utils/concentration.ts";
@@ -27,7 +28,7 @@
 
   let { actor, isLocked, children }: Props = $props();
 
-  const sheet: any = getContext("sheet");
+  const sheet: any = getSheetApp();
   const canMark = actor.isOwner && sheet.isEditable;
 
   let allKey = $derived(getFoldKey(actor.uuid, "core", "boardAll"));
@@ -92,7 +93,7 @@
       {#each TURN_COSTS as cost (cost)}
         {@const name = _loc(CONFIG.A5E.abilityActivationTypes[cost])}
         {@const spent = marks[cost]}
-        <section class="a5e-board__column" class:a5e-board__column--spent={spent}>
+        <section class={["a5e-board__column", { "a5e-board__column--spent": spent }]}>
           <header class="a5e-board__header">
             <h2 class="a5e-board__heading">{name}</h2>
 

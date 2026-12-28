@@ -1,5 +1,10 @@
 <script lang="ts">
-  import { getContext, tick } from "svelte";
+  import { tick } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
 
   import { getCombatId } from "#view/sheets/frame/getCombatId.svelte.ts";
   import { watchEffects } from "#view/sheets/character/effects/watchEffects.ts";
@@ -132,9 +137,9 @@
     input.focus({ preventScroll: true });
   }
 
-  const actor: any = getContext("actor");
-  const sheet: any = getContext("sheet");
-  const sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  const actor: any = getSheetActor();
+  const sheet: any = getSheetApp();
+  const sheetIsLocked = getSheetIsLocked();
   const id = $props.id();
 
   let button: HTMLElement | undefined = $state();
@@ -206,8 +211,7 @@
         {#each matches as match, index (index)}
           <button
             type="button"
-            class="a5e-find__match"
-            class:a5e-find__match--marked={index === at}
+            class={["a5e-find__match", { "a5e-find__match--marked": index === at }]}
             id="{id}-{index}"
             role="option"
             aria-selected={index === at}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
-  import { getContext } from "svelte";
+  import { getSheetActor, getSheetApp } from "#view/sheets/sheetContext.ts";
 
   function set(value: number) {
     return actor.update({ "system.attributes.hackingCountdown": Math.max(0, Math.trunc(value)) });
@@ -20,8 +20,8 @@
     );
   }
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
 
   const canChange = actor.isOwner && sheet.isEditable;
 

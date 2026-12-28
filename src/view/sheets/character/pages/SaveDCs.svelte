@@ -1,6 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
-  import { getContext } from "svelte";
+  import { getSheetActor } from "#view/sheets/sheetContext.ts";
   import { determineIfPropertyModifiedByEffect } from "#utils/determineIfPropertyModifiedByEffect.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { getBonusValue } from "./getBonusValue.ts";
@@ -28,7 +28,7 @@
 
   let { editing }: Props = $props();
 
-  const actor: any = getContext("actor");
+  const actor: any = getSheetActor();
 
   let fields = $derived.by(getFields);
   let shown = $derived(fields.filter((field) => editing || field.formula));

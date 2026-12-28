@@ -1,6 +1,10 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
-  import { getContext } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
   import { restoreInteractions } from "#utils/defaultItems.ts";
@@ -89,9 +93,9 @@
     return updateDocumentDataFromField(actor, `system.attributes.${name}`, value);
   }
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
+  let sheetIsLocked = getSheetIsLocked();
 
   const view = getListView(`${actor.uuid}|interactions`);
   const canChange = actor.isOwner && sheet.isEditable;

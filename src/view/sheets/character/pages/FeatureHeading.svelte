@@ -1,7 +1,7 @@
 <script lang="ts">
   import { openOnRightClick } from "#view/sheets/rows/openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "#view/sheets/rows/popups.ts";
-  import { getContext } from "svelte";
+  import { getSheetActor, getSheetIsLocked } from "#view/sheets/sheetContext.ts";
   import { deleteWithConfirmation } from "#utils/deleteWithConfirmation.ts";
   import type { RowGroup } from "#view/sheets/rows/getRowFunctions.ts";
   import RowMenu from "#view/sheets/rows/RowMenu.svelte";
@@ -80,8 +80,8 @@
 
   let { item, typeLabel, onAdd }: Props = $props();
 
-  let actor: any = getContext("actor");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let actor: any = getSheetActor();
+  let sheetIsLocked = getSheetIsLocked();
 
   let menu: Anchor | null = $state(null);
 

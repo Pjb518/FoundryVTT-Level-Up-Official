@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import { getSheetActor, getSheetApp } from "#view/sheets/sheetContext.ts";
   import { setEquippedState } from "#utils/setEquippedState.ts";
 
   type Props = {
@@ -42,8 +42,8 @@
 
   let { item }: Props = $props();
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
 
   const canChange = actor.isOwner && sheet.isEditable;
 
@@ -59,8 +59,7 @@
   {@const hint = _loc(canChange ? state.hint : state.name)}
   <button
     type="button"
-    class="a5e-row-states__button"
-    class:a5e-row-states__button--away={state.away}
+    class={["a5e-row-states__button", { "a5e-row-states__button--away": state.away }]}
     aria-label="{item.reactive.name}: {hint}"
     aria-pressed={state.on}
     data-tooltip={hint}

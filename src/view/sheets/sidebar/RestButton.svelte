@@ -9,8 +9,7 @@
 
 <button
   type="button"
-  class="a5e-rest"
-  class:a5e-rest--labelled={withLabel}
+  class={["a5e-rest", { "a5e-rest--labelled": withLabel }]}
   aria-label={withLabel ? undefined : _loc("A5E.rest.title")}
   data-tooltip={_loc("A5E.rest.title")}
   onclick={() => actor.triggerRest()}

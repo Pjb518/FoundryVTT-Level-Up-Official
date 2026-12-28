@@ -24,14 +24,13 @@
 </script>
 
 {#if isLocked}
-  <h2 class="a5e-actor-name" class:a5e-actor-name--long={isLong} title={name}>
+  <h2 class={["a5e-actor-name", { "a5e-actor-name--long": isLong }]} title={name}>
     {name}
   </h2>
 {:else}
   <input
     type="text"
-    class="a5e-actor-name a5e-actor-name--input"
-    class:a5e-actor-name--long={isLong}
+    class={["a5e-actor-name a5e-actor-name--input", { "a5e-actor-name--long": isLong }]}
     aria-label={_loc("A5E.sidebar.name")}
     value={name}
     spellcheck="false"

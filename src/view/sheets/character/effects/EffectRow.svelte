@@ -1,7 +1,11 @@
 <script lang="ts">
   import { openOnRightClick } from "#view/sheets/rows/openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "#view/sheets/rows/popups.ts";
-  import { getContext } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { endStance } from "#utils/activeStance.ts";
   import { getCombatId } from "#view/sheets/frame/getCombatId.svelte.ts";
@@ -99,9 +103,9 @@
 
   let { effect, group, share, goTo }: Props = $props();
 
-  const actor: any = getContext("actor");
-  const sheet: any = getContext("sheet");
-  const sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  const actor: any = getSheetActor();
+  const sheet: any = getSheetApp();
+  const sheetIsLocked = getSheetIsLocked();
 
   const canChange = actor.isOwner && sheet.isEditable;
 
@@ -127,15 +131,13 @@
 </script>
 
 <li
-  class="a5e-effect-row"
-  class:a5e-effect-row--inactive={row.inactive}
+  class={["a5e-effect-row", { "a5e-effect-row--inactive": row.inactive }]}
   data-effect-uuid={effect.uuid}
   data-effect-group={group}
 >
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   <div
-    class="a5e-effect-row__line"
-    class:a5e-effect-row__line--open={open}
+    class={["a5e-effect-row__line", { "a5e-effect-row__line--open": open }]}
     draggable={canChange}
     ondragstart={onDragStart}
     onclick={onClick}

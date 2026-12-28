@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import { getSheetActor } from "#view/sheets/sheetContext.ts";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { getConditionTiles, isConditionActive } from "#utils/view/conditionStates.ts";
 
@@ -11,7 +11,7 @@
     actorSheetTempSettings[actor.uuid].currentEffectsTab = name;
   }
 
-  const actor: any = getContext("actor");
+  const actor: any = getSheetActor();
   const tiles = getConditionTiles();
 
   let currentPart = $derived(

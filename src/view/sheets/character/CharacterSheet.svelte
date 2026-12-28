@@ -1,24 +1,29 @@
 <script lang="ts">
-  import { setContext, untrack } from "svelte";
+  import { untrack } from "svelte";
+  import {
+    setIsCombatView,
+    setSheetActor,
+    setSheetApp,
+    setSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
+  import { sheetTheme } from "#stores/sheetTheme.svelte.ts";
   import {
     followCombat,
     getSheetView,
-    setSheetView,
     type SheetView,
+    setSheetView,
   } from "#stores/sheetView.svelte.ts";
-  import { sheetTheme } from "#stores/sheetTheme.svelte.ts";
 
   import AbilityCards from "#view/sheets/core/AbilityCards.svelte";
-  import FindAnything from "./find/FindAnything.svelte";
   import { getCombatId } from "#view/sheets/frame/getCombatId.svelte.ts";
-
   import LockToggle from "#view/sheets/frame/LockToggle.svelte";
   import SheetBoundary from "#view/sheets/frame/SheetBoundary.svelte";
   import SheetFrame from "#view/sheets/frame/SheetFrame.svelte";
   import TabBar from "#view/sheets/frame/TabBar.svelte";
   import Sidebar from "#view/sheets/sidebar/Sidebar.svelte";
   import CombatHeader from "./CombatHeader.svelte";
+  import FindAnything from "./find/FindAnything.svelte";
   import { getCharacterTabs } from "./getCharacterTabs.ts";
 
   function updateCurrentTab(name: string) {
@@ -38,11 +43,14 @@
   let currentTab = $derived(
     tabs.find(
       (tab) =>
-        (tab.display ?? true) && tab.name === actorSheetTempSettings[actor.uuid]?.currentTab,
+        (tab.display ?? true) &&
+        tab.name === actorSheetTempSettings[actor.uuid]?.currentTab,
     ) ?? tabs[0],
   );
 
-  let isLocked = $derived(!actor.isEditable || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true));
+  let isLocked = $derived(
+    !actor.isEditable || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true),
+  );
 
   let view = $derived(getSheetView(actor.uuid));
   let combatId = $derived(getCombatId(actor));
@@ -61,14 +69,19 @@
   });
 
   // Shares these with the pages and their parts.
-  setContext("actor", actor);
-  setContext("sheet", sheet);
-  setContext("sheetIsLocked", () => isLocked);
-  setContext("isCombatView", () => isCombatLayout);
+  setSheetActor(actor);
+  setSheetApp(sheet);
+  setSheetIsLocked(() => isLocked);
+  setIsCombatView(() => isCombatLayout);
 </script>
 
 {#snippet nav()}
-  <TabBar {tabs} {currentTab} onTabChange={updateCurrentTab} vertical={isCombatLayout || isSideNav}>
+  <TabBar
+    {tabs}
+    {currentTab}
+    onTabChange={updateCurrentTab}
+    vertical={isCombatLayout || isSideNav}
+  >
     {#snippet end()}
       <SheetBoundary name={_loc("A5E.boundary.find")}>
         <FindAnything />

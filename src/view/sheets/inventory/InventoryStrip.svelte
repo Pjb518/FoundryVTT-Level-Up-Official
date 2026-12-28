@@ -76,8 +76,10 @@
   <div class="a5e-inventory-strip__row">
     {#if showWeight}
       <div
-        class="a5e-inventory-strip__item a5e-inventory-strip__item--weight"
-        class:a5e-inventory-strip__item--over={load.encumbered}
+        class={[
+          "a5e-inventory-strip__item a5e-inventory-strip__item--weight",
+          { "a5e-inventory-strip__item--over": load.encumbered },
+        ]}
       >
         <span class="a5e-inventory-strip__name">{_loc("A5E.rows.weight")}</span>
         <span class="a5e-inventory-strip__value">
@@ -131,7 +133,7 @@
 
     {#if load.attunement}
       {@const over = load.attunement.current > load.attunement.max}
-      <div class="a5e-inventory-strip__item" class:a5e-inventory-strip__item--over={over}>
+      <div class={["a5e-inventory-strip__item", { "a5e-inventory-strip__item--over": over }]}>
         <span class="a5e-inventory-strip__name">{_loc("A5E.rows.attuned")}</span>
         <span class="a5e-inventory-strip__value">{load.attunement.current} /</span>
         {#if !isLocked && canChange}
@@ -150,8 +152,10 @@
     {/if}
 
     <div
-      class="a5e-inventory-strip__item"
-      class:a5e-inventory-strip__item--over={load.bulky > load.bulkyLimit}
+      class={[
+        "a5e-inventory-strip__item",
+        { "a5e-inventory-strip__item--over": load.bulky > load.bulkyLimit },
+      ]}
     >
       <span
         class="a5e-inventory-strip__name"
@@ -168,8 +172,10 @@
 
     {#if showImplants}
       <div
-        class="a5e-inventory-strip__item"
-        class:a5e-inventory-strip__item--over={load.implants > load.implantLimit}
+        class={[
+          "a5e-inventory-strip__item",
+          { "a5e-inventory-strip__item--over": load.implants > load.implantLimit },
+        ]}
       >
         <span class="a5e-inventory-strip__name">{_loc("A5E.objects.implant")}</span>
         <span class="a5e-inventory-strip__value">{load.implants} / {load.implantLimit}</span>

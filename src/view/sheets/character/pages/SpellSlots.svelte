@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import { getSheetActor, getSheetApp } from "#view/sheets/sheetContext.ts";
   import AmountInput from "#view/sheets/list/AmountInput.svelte";
 
   type Props = {
@@ -20,8 +20,8 @@
 
   let { level, name, editing }: Props = $props();
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
 
   const canChange = actor.isOwner && sheet.isEditable;
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import { getSheetActor } from "#view/sheets/sheetContext.ts";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { DeletionConfirmationDialog } from "#view/dialogs/initializers/DeletionConfirmationDialog.svelte.ts";
   import { GenericConfigDialog } from "#view/dialogs/initializers/GenericConfigDialog.svelte.ts";
@@ -69,7 +69,7 @@
 
   let { books, open, editing }: Props = $props();
 
-  let actor: any = getContext("actor");
+  let actor: any = getSheetActor();
 
   let tabs = $derived([
     ...(books.length > 1
@@ -82,8 +82,10 @@
 <nav class="a5e-spell-books" aria-label={_loc("A5E.spellsPage.books")}>
   {#each tabs as book (book.id)}
     <span
-      class="a5e-spell-books__tab"
-      class:a5e-spell-books__tab--open={open === book.id}
+      class={[
+        "a5e-spell-books__tab",
+        { "a5e-spell-books__tab--open": open === book.id },
+      ]}
       data-spell-book={book.id === "all" ? undefined : book.id}
     >
       <button

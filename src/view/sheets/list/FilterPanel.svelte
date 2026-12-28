@@ -157,9 +157,13 @@
             {@const count = option.count === undefined ? "" : ` (${option.count})`}
             <button
               type="button"
-              class="a5e-filter-panel__chip"
-              class:a5e-filter-panel__chip--show={choice === "show"}
-              class:a5e-filter-panel__chip--hide={choice === "hide"}
+              class={[
+                "a5e-filter-panel__chip",
+                {
+                  "a5e-filter-panel__chip--show": choice === "show",
+                  "a5e-filter-panel__chip--hide": choice === "hide",
+                },
+              ]}
               aria-label={getChipLabel(`${option.label}${count}`, option.key)}
               onclick={() => cycle(option.key)}
             >

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import { foldHeadings } from "./foldHeadings.ts";
   import { isBlank, type NoteText } from "./getNotesPage.ts";
   import { noteEditor } from "./noteEditor.ts";
@@ -57,7 +58,13 @@
   {#if editing}
     <div
       class="a5e-note__editor"
-      use:noteEditor={{ actor, field, name, enriched, onDone }}
+      {@attach fromAction(noteEditor, () => ({
+        actor,
+        field,
+        name,
+        enriched: enriched!,
+        onDone,
+      }))}
     ></div>
   {:else if isBlank(enriched)}
     <p class="a5e-note__hint">{hint}</p>
@@ -66,8 +73,8 @@
       <div
         class="a5e-note__text"
         data-note={field}
-        use:foldHeadings={`${actor.uuid}|notes|${field}`}
-        use:setRevealable
+        {@attach fromAction(foldHeadings, () => `${actor.uuid}|notes|${field}`)}
+        {@attach setRevealable}
         onchange={revealSecret}
       >
         {@html enriched}

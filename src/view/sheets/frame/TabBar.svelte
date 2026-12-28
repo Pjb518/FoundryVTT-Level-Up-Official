@@ -47,7 +47,7 @@
   });
 </script>
 
-<div class="a5e-tab-bar" class:a5e-tab-bar--vertical={vertical}>
+<div class={["a5e-tab-bar", { "a5e-tab-bar--vertical": vertical }]}>
   <nav bind:this={nav} class="a5e-tab-bar__tabs" aria-label={_loc("A5E.sheet.pages")}>
     {#each tabs as { name, label, icon, display, count } (name)}
       {#if display ?? true}
@@ -56,8 +56,7 @@
 
         <button
           type="button"
-          class="a5e-tab-bar__tab"
-          class:a5e-tab-bar__tab--current={isCurrent}
+          class={["a5e-tab-bar__tab", { "a5e-tab-bar__tab--current": isCurrent }]}
           aria-label={count ? `${text} (${count})` : text}
           aria-current={isCurrent ? "page" : undefined}
           data-tooltip={text}

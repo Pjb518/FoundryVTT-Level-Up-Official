@@ -1,5 +1,10 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import {
+    getIsCombatView,
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
 
   import AbilityCards from "#view/sheets/core/AbilityCards.svelte";
   import Favorites from "#view/sheets/core/Favorites.svelte";
@@ -17,10 +22,10 @@
     sheet.handleDrop(data, event, { favorite: true });
   }
 
-  const actor: any = getContext("actor");
-  const sheet: any = getContext("sheet");
-  const sheetIsLocked: () => boolean = getContext("sheetIsLocked");
-  const isCombatView: () => boolean = getContext("isCombatView");
+  const actor: any = getSheetActor();
+  const sheet: any = getSheetApp();
+  const sheetIsLocked = getSheetIsLocked();
+  const isCombatView = getIsCombatView();
 
   let isLocked = $derived(sheetIsLocked());
   let isCombat = $derived(isCombatView());

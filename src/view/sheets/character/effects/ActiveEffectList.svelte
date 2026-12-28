@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { getContext, type Snippet } from "svelte";
+  import { type Snippet } from "svelte";
+  import { getSheetActor, getSheetApp } from "#view/sheets/sheetContext.ts";
   import { createEffect } from "#utils/createActiveEffect.ts";
   import ListSection from "#view/sheets/list/ListSection.svelte";
   import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
@@ -69,8 +70,8 @@
 
   let { switcher }: Props = $props();
 
-  const actor: any = getContext("actor");
-  const sheet: any = getContext("sheet");
+  const actor: any = getSheetActor();
+  const sheet: any = getSheetApp();
 
   const view = getListView(`${actor.uuid}|effects`);
   const canChange = actor.isOwner && sheet.isEditable;

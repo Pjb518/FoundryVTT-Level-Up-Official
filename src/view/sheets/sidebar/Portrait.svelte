@@ -22,7 +22,7 @@
   let name = $derived(actor.reactive.name);
 </script>
 
-<div class="a5e-portrait" class:a5e-portrait--unnamed={!showName}>
+<div class={["a5e-portrait", { "a5e-portrait--unnamed": !showName }]}>
   <img class="a5e-portrait__image" src={actor.reactive.img} alt={name} />
 
   <div class="a5e-portrait__buttons">

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { openOnRightClick } from "#view/sheets/rows/openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "#view/sheets/rows/popups.ts";
-  import { getContext } from "svelte";
+  import { getSheetActor } from "#view/sheets/sheetContext.ts";
   import RowMenu from "#view/sheets/rows/RowMenu.svelte";
   import type { RowGroup } from "#view/sheets/rows/getRowFunctions.ts";
   import type { Bonus } from "./getBonusList.ts";
@@ -42,7 +42,7 @@
     ondragend,
   }: Props = $props();
 
-  const actor: any = getContext("actor");
+  const actor: any = getSheetActor();
 
   let menu: Anchor | null = $state(null);
 
@@ -82,8 +82,7 @@
   </div>
 
   <span
-    class="a5e-bonus-row__value"
-    class:a5e-bonus-row__value--missing={value.missing}
+    class={["a5e-bonus-row__value", { "a5e-bonus-row__value--missing": value.missing }]}
     data-tooltip={value.hint || undefined}
   >
     {value.text}

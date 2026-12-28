@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { getContext, tick } from "svelte";
+  import { tick } from "svelte";
+  import { getSheetActor } from "#view/sheets/sheetContext.ts";
 
   import CarryingCapacity from "./CarryingCapacity.svelte";
   import { folded, setFolded } from "./foldedSections.svelte.ts";
@@ -28,7 +29,7 @@
     current = sections.findLast(({ id }) => (elements[id]?.offsetTop ?? 0) <= top)?.id ?? "sheet";
   }
 
-  const actor: any = getContext("actor");
+  const actor: any = getSheetActor();
   const sections = getSettingSections();
   const elements: Partial<Record<Id, HTMLElement>> = $state({});
 

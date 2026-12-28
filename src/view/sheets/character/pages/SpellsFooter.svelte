@@ -1,6 +1,10 @@
 <script lang="ts">
   import { formatModifier } from "#utils/formatModifier.ts";
-  import { getContext } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { getMaxPreparedSpells } from "#utils/getMaxPreparedSpells.ts";
   import { replaceHyphenWithMinusSign } from "#utils/replaceHyphenWithMinusSign.ts";
   import AmountInput from "#view/sheets/list/AmountInput.svelte";
@@ -91,9 +95,9 @@
       : "system.spellResources.maxPrepared";
   }
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
+  let sheetIsLocked = getSheetIsLocked();
 
   const canChange = actor.isOwner && sheet.isEditable;
 
@@ -118,8 +122,10 @@
 
 {#if tally.count || tally.max || typesMaxPrepared}
   <span
-    class="a5e-spells-footer__group"
-    class:a5e-spells-footer__group--over={tally.over}
+    class={[
+      "a5e-spells-footer__group",
+      { "a5e-spells-footer__group--over": tally.over },
+    ]}
     data-tooltip={_loc(tally.over ? "A5E.spellsPage.over" : "A5E.spellsPage.notCounted")}
     data-tooltip-direction="UP"
   >

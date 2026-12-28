@@ -113,7 +113,10 @@
           <li class="a5e-resources__row">
             <span class="a5e-resources__name">{row.name}</span>
 
-            <span class="a5e-resources__slots" class:a5e-resources__slots--edit={!isLocked}>
+            <span class={[
+              "a5e-resources__slots",
+              { "a5e-resources__slots--edit": !isLocked },
+            ]}>
               <span>
                 {#if canChange && row.path && !row.dice}
                   {@render button(
@@ -142,7 +145,10 @@
               {/if}
 
               {#if row.dice}
-                <strong class="a5e-resources__dice" class:a5e-resources__dice--wide={!row.path}>
+                <strong class={[
+                  "a5e-resources__dice",
+                  { "a5e-resources__dice--wide": !row.path },
+                ]}>
                   {row.dice}
                 </strong>
               {:else}

@@ -4,7 +4,12 @@
   import { getButtonAnchor, type Anchor } from "./popups.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getFoldKey } from "#view/sheets/list/foldKeys.ts";
-  import { getContext, type Snippet } from "svelte";
+  import { type Snippet } from "svelte";
+  import {
+    getSheetActor,
+    getSheetApp,
+    getSheetIsLocked,
+  } from "#view/sheets/sheetContext.ts";
   import { isRowOpen, setRowOpen, showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { endStance } from "#utils/activeStance.ts";
   import { getSummaryData } from "#utils/summaries/getSummaryData.ts";
@@ -162,9 +167,9 @@
     foldsActions = false,
   }: Props = $props();
 
-  let actor: any = getContext("actor");
-  let sheet: any = getContext("sheet");
-  let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
+  let sheetIsLocked = getSheetIsLocked();
 
   const canChange = actor.isOwner && sheet.isEditable;
 
@@ -277,17 +282,21 @@
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   <div
     bind:this={line}
-    class="a5e-item-row__line"
-    class:a5e-item-row__line--open={open}
-    class:a5e-item-row__line--equipped={data.equipped ||
-      data.stance === "active" ||
-      data.spell === "prepared"}
-    class:a5e-item-row__line--always={data.spell === "always"}
-    class:a5e-item-row__line--innate={data.spell === "innate"}
-    class:a5e-item-row__line--low={data.low}
-    class:a5e-item-row__line--short={data.short}
-    class:a5e-item-row__line--bloodied={data.bloodied === "active"}
-    class:a5e-item-row__line--needs-blood={data.bloodied === "waiting"}
+    class={[
+      "a5e-item-row__line",
+      {
+        "a5e-item-row__line--open": open,
+        "a5e-item-row__line--equipped": data.equipped ||
+          data.stance === "active" ||
+          data.spell === "prepared",
+        "a5e-item-row__line--always": data.spell === "always",
+        "a5e-item-row__line--innate": data.spell === "innate",
+        "a5e-item-row__line--low": data.low,
+        "a5e-item-row__line--short": data.short,
+        "a5e-item-row__line--bloodied": data.bloodied === "active",
+        "a5e-item-row__line--needs-blood": data.bloodied === "waiting",
+      },
+    ]}
     draggable="true"
     data-item-id={item.id}
     data-action-id={actionId ?? undefined}
@@ -299,10 +308,14 @@
   >
     <button
       type="button"
-      class="a5e-item-row__art a5e-item-row__art--{data.rarity || 'mundane'}"
-      class:a5e-item-row__art--spent={data.spent}
-      class:a5e-item-row__art--advantage={data.hasActions && pressedKeys.Shift}
-      class:a5e-item-row__art--disadvantage={data.hasActions && pressedKeys.Control}
+      class={[
+        `a5e-item-row__art a5e-item-row__art--${data.rarity || 'mundane'}`,
+        {
+          "a5e-item-row__art--spent": data.spent,
+          "a5e-item-row__art--advantage": data.hasActions && pressedKeys.Shift,
+          "a5e-item-row__art--disadvantage": data.hasActions && pressedKeys.Control,
+        },
+      ]}
       aria-label={_loc(data.hasActions ? "A5E.rows.use" : "A5E.rows.postToChat", {
         name: data.name,
       })}
@@ -392,8 +405,10 @@
             data.concentrating ? "A5E.concentration.now" : "A5E.SpellConcentration",
           )}
           <span
-            class="a5e-item-row__tag"
-            class:a5e-item-row__tag--lit={data.concentrating}
+            class={[
+              "a5e-item-row__tag",
+              { "a5e-item-row__tag--lit": data.concentrating },
+            ]}
             role="img"
             aria-label={hint}
             data-tooltip={hint}
@@ -483,7 +498,7 @@
       {/if}
     </div>
 
-    <div class="a5e-item-row__columns" class:a5e-item-row__columns--spent={data.spent}>
+    <div class={["a5e-item-row__columns", { "a5e-item-row__columns--spent": data.spent }]}>
       {@render columns?.(item, actionId)}
     </div>
 
@@ -557,8 +572,10 @@
           {#each buttons as group (group.commands[0].id)}
             <!-- biome-ignore lint/a11y/useSemanticElements: A fieldset brings its own box and legend -->
             <div
-              class="a5e-item-row__group"
-              class:a5e-item-row__group--choice={group.label}
+              class={[
+                "a5e-item-row__group",
+                { "a5e-item-row__group--choice": group.label },
+              ]}
               role="group"
               aria-label={group.label}
             >
