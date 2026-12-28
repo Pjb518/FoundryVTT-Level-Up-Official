@@ -1,5 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
+  import { getTypedAmount } from "#utils/getTypedAmount.ts";
   import { getSheetActor } from "#utils/sheets/sheetContext.ts";
   import { getUsesActionId } from "#utils/sheets/rows/getUsesActionId.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
@@ -42,15 +43,12 @@
   }
 
   function onType(input: HTMLInputElement) {
-    const typed = input.value.trim();
-    const number = Number(typed);
-    const valid = typed !== "" && Number.isFinite(number);
-    const value = Math.max(0, Math.trunc(number));
+    const value = getTypedAmount(input.value, uses?.value ?? 0);
 
     saveInput(
       input,
-      valid ? value : typed,
-      () => valid && set(value),
+      value ?? input.value,
+      () => value !== null && set(value),
       () => uses && foundry.utils.getProperty(uses.document, uses.path),
     );
   }

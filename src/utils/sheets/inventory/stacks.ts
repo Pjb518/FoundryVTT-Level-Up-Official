@@ -22,8 +22,9 @@ async function splitStack(item: any, amount: number) {
 	copy.system.quantity = taken;
 	copy.system.favorite = false;
 
-	await item.update({ 'system.quantity': quantity - taken });
-	await actor.createEmbeddedDocuments('Item', [copy]);
+	// Creates the new stack first, so nothing is lost when that fails or is refused.
+	const [created] = await actor.createEmbeddedDocuments('Item', [copy]);
+	if (created) await item.update({ 'system.quantity': quantity - taken });
 }
 
 /** Adds another stack to this one, and points weapons that fired it here. */

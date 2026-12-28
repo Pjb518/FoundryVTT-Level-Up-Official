@@ -81,10 +81,10 @@ function canRollHeightAndWeight(
 // Helpers
 // ----------------------------------------------
 function removeSecrets(html: string): string {
-	return html.replace(
-		/<section\b(?=[^>]*\bsecret\b)(?![^>]*\brevealed\b)[^>]*>[\s\S]*?<\/section>/g,
-		'',
-	);
+	const { body } = new DOMParser().parseFromString(html, 'text/html');
+	for (const secret of body.querySelectorAll('section.secret:not(.revealed)')) secret.remove();
+
+	return body.innerHTML;
 }
 
 // ----------------------------------------------
@@ -100,12 +100,5 @@ interface NoteSection {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export {
-	canRollHeightAndWeight,
-	DETAIL_FIELDS,
-	getHiddenBlocks,
-	getNoteSections,
-	isBlank,
-	removeSecrets,
-};
+export { canRollHeightAndWeight, DETAIL_FIELDS, getHiddenBlocks, getNoteSections, isBlank };
 export type { NoteSection, NoteText };

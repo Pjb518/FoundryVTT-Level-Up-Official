@@ -31,9 +31,13 @@ async function addFavorite(
 
 	if (!dropped) return null;
 
+	const sorts = getSortUpdates(actor, dropped, row?.dataset.itemId);
+	const own = sorts.find((update: any) => update._id === dropped.id);
+
+	// Lists the item once, as Foundry keeps only the last update of each.
 	await actor.updateEmbeddedDocuments('Item', [
-		{ _id: dropped.id, 'system.favorite': true },
-		...getSortUpdates(actor, dropped, row?.dataset.itemId),
+		{ ...own, _id: dropped.id, 'system.favorite': true },
+		...sorts.filter((update: any) => update !== own),
 	]);
 
 	return dropped;

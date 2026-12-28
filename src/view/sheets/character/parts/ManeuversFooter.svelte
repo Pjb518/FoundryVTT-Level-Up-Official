@@ -1,23 +1,13 @@
 <script lang="ts">
-  import { saveInput } from "#utils/view/saveInput.ts";
   import {
     getSheetActor,
     getSheetApp,
     getSheetIsLocked,
   } from "#utils/sheets/sheetContext.ts";
+  import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
 
-  function onType(key: "current" | "max", input: HTMLInputElement) {
-    const typed = input.value.trim();
-    const number = Number(typed);
-    const valid = typed !== "" && Number.isFinite(number);
-    const value = Math.max(0, Math.trunc(number));
-
-    saveInput(
-      input,
-      valid ? value : typed,
-      () => valid && actor.update({ [`system.attributes.exertion.${key}`]: value }),
-      () => actor.system.attributes.exertion[key],
-    );
+  function set(key: "current" | "max", value: number) {
+    return actor.update({ [`system.attributes.exertion.${key}`]: value });
   }
 
   let actor: any = getSheetActor();
@@ -45,24 +35,18 @@
   <div class="a5e-maneuvers-footer__pool">
     <span>{_loc("A5E.exertion.title")}</span>
 
-    <input
-      class="a5e-maneuvers-footer__input"
-      type="text"
-      inputmode="numeric"
-      aria-label={_loc("A5E.exertion.title")}
+    <AmountInput
+      label={_loc("A5E.exertion.title")}
       value={exertion.current}
       disabled={!canChange}
-      onchange={({ currentTarget }) => onType("current", currentTarget)}
+      onChange={(value) => set("current", value)}
     />
     <span>/</span>
     {#if typesMax}
-      <input
-        class="a5e-maneuvers-footer__input"
-        type="text"
-        inputmode="numeric"
-        aria-label={_loc("A5E.maneuversPage.maximum")}
+      <AmountInput
+        label={_loc("A5E.maneuversPage.maximum")}
         value={exertion.max}
-        onchange={({ currentTarget }) => onType("max", currentTarget)}
+        onChange={(value) => set("max", value)}
       />
     {:else}
       <span>{exertion.max}</span>
@@ -94,18 +78,6 @@
     display: flex;
     gap: 0.35rem;
     align-items: center;
-  }
-
-  .a5e-maneuvers-footer__input {
-    width: 2.5rem;
-    height: 1.5rem;
-    padding: 0 0.2rem;
-    border: 1px solid var(--a5e-color-edge);
-    border-radius: 3px;
-    background: var(--a5e-color-well);
-    color: var(--a5e-color-ink-strong);
-    font-size: var(--a5e-text-sm);
-    text-align: center;
   }
 
   .a5e-maneuvers-footer__pool .a5e-maneuvers-footer__regain {

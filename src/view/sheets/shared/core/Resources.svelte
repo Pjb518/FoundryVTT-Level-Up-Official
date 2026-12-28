@@ -1,5 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
+  import { getTypedAmount } from "#utils/getTypedAmount.ts";
   import { getFoldKey } from "#utils/sheets/lists/foldKeys.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { getUnusedResourceSlug } from "#utils/getUnusedResourceSlug.ts";
@@ -35,15 +36,12 @@
   }
 
   function onType(row: ResourceRow, input: HTMLInputElement) {
-    const typed = input.value.trim();
-    const number = Number(typed);
-    const valid = typed !== "" && Number.isFinite(number);
-    const value = Math.trunc(number);
+    const value = getTypedAmount(input.value, row.value ?? 0);
 
     saveInput(
       input,
-      valid ? value : typed,
-      () => valid && set(row, value),
+      value ?? input.value,
+      () => value !== null && set(row, value),
       () => foundry.utils.getProperty(actor, row.path as string),
     );
   }

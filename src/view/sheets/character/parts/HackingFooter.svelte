@@ -1,23 +1,9 @@
 <script lang="ts">
-  import { saveInput } from "#utils/view/saveInput.ts";
   import { getSheetActor, getSheetApp } from "#utils/sheets/sheetContext.ts";
+  import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
 
   function set(value: number) {
-    return actor.update({ "system.attributes.hackingCountdown": Math.max(0, Math.trunc(value)) });
-  }
-
-  function onType(input: HTMLInputElement) {
-    const typed = input.value.trim();
-    const number = Number(typed);
-    const valid = typed !== "" && Number.isFinite(number);
-    const value = Math.max(0, Math.trunc(number));
-
-    saveInput(
-      input,
-      valid ? value : typed,
-      () => valid && set(value),
-      () => actor.system.attributes.hackingCountdown,
-    );
+    return actor.update({ "system.attributes.hackingCountdown": value });
   }
 
   let actor: any = getSheetActor();
@@ -43,14 +29,7 @@
     >
       <i class="fa-solid fa-minus" inert></i>
     </button>
-    <input
-      class="a5e-hacking-footer__input"
-      type="text"
-      inputmode="numeric"
-      aria-label={_loc("A5E.hackingPage.countdown")}
-      value={count}
-      onchange={({ currentTarget }) => onType(currentTarget)}
-    />
+    <AmountInput label={_loc("A5E.hackingPage.countdown")} value={count} onChange={set} />
   {:else}
     <strong>{count}</strong>
   {/if}
@@ -76,18 +55,6 @@
     display: flex;
     gap: 0.35rem;
     align-items: center;
-  }
-
-  .a5e-hacking-footer__input {
-    width: 2.5rem;
-    height: 1.5rem;
-    padding: 0 0.2rem;
-    border: 1px solid var(--a5e-color-edge);
-    border-radius: 3px;
-    background: var(--a5e-color-well);
-    color: var(--a5e-color-ink-strong);
-    font-size: var(--a5e-text-sm);
-    text-align: center;
   }
 
   .a5e-hacking-footer .a5e-hacking-footer__step {

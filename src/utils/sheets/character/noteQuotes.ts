@@ -4,7 +4,7 @@ import { tick } from 'svelte';
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { setRowOpen } from '#stores/rowPreferences.svelte.ts';
 import { getFoldKey } from '#utils/sheets/lists/foldKeys.ts';
-import { getNoteSections, type NoteText, removeSecrets } from '#utils/sheets/notes/getNotesPage.ts';
+import { getNoteSections, type NoteText } from '#utils/sheets/notes/getNotesPage.ts';
 
 import { type Excerpt, findExcerpts } from './matchFind.ts';
 
@@ -26,10 +26,11 @@ async function getSearchableTexts(actor: any): Promise<SearchableText[]> {
 	const texts = sections.flatMap((section) =>
 		section.texts.map(async (field) => {
 			const source = String(details[field] ?? '');
-			const html = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-				viewer ? removeSecrets(source) : source,
-				{ secrets: !viewer, rollData: actor.getRollData(), relativeTo: actor },
-			);
+			const html = await foundry.applications.ux.TextEditor.implementation.enrichHTML(source, {
+				secrets: !viewer,
+				rollData: actor.getRollData(),
+				relativeTo: actor,
+			});
 
 			const root = new DOMParser().parseFromString(html, 'text/html').body;
 

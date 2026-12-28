@@ -8,6 +8,18 @@
     isLocked: boolean;
   };
 
+  /** Puts the saved number back when the field is emptied, which would otherwise save 0. */
+  function updateNumber(key: "level" | "xp", input: HTMLInputElement) {
+    const typed = input.value;
+
+    saveInput(
+      input,
+      typed && Number(typed),
+      () => typed && actor.update({ [`system.details.${key}`]: Number(typed) }),
+      () => actor.system.details[key],
+    );
+  }
+
   let { actor, isLocked }: Props = $props();
 
   let isCharacter = $derived(actor.type === "character");
@@ -38,13 +50,7 @@
             min="0"
             aria-label={_loc("A5E.sidebar.level")}
             value={level}
-            onchange={({ currentTarget }) =>
-              saveInput(
-                currentTarget,
-                Number(currentTarget.value),
-                () => actor.update({ "system.details.level": Number(currentTarget.value) }),
-                () => actor.system.details.level,
-              )}
+            onchange={({ currentTarget }) => updateNumber("level", currentTarget)}
           />
         {/if}
       </span>
@@ -68,13 +74,7 @@
         data-tooltip={_loc("A5E.sidebar.currentXP")}
         readonly={!actor.isEditable}
         value={system.details.xp}
-        onchange={({ currentTarget }) =>
-          saveInput(
-            currentTarget,
-            Number(currentTarget.value),
-            () => actor.update({ "system.details.xp": Number(currentTarget.value) }),
-            () => actor.system.details.xp,
-          )}
+        onchange={({ currentTarget }) => updateNumber("xp", currentTarget)}
       />
 
       <span data-tooltip={_loc("A5E.sidebar.requiredXP")}>
