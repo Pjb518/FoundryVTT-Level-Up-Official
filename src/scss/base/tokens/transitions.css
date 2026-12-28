@@ -39,3 +39,13 @@
     box-shadow var(--a5e-duration-fast) var(--a5e-easing-standard),
     opacity var(--a5e-duration-fast) var(--a5e-easing-standard);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --a5e-duration-fast: 0ms;
+    --a5e-duration-normal: 0ms;
+    --a5e-duration-moderate: 0ms;
+    --a5e-duration-slow: 0ms;
+    --a5e-duration-slower: 0ms;
+  }
+}
