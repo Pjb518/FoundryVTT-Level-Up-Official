@@ -5,7 +5,7 @@
   import { getUsesActionId } from "./getUsesActionId.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import { getNamedResourceUses } from "#utils/getNamedResourceUses.ts";
-  import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
+  import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
 
   type Props = {
     item: any;

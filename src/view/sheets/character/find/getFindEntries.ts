@@ -1,3 +1,4 @@
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 /** Lists everything "Find anything" can find on a Character, apart from the words in its texts. */
 import { isSkillOpen, toggleSkillOpen } from '#stores/openSkillsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
@@ -5,18 +6,12 @@ import { formatModifier } from '#utils/formatModifier.ts';
 import { getConditionTiles, isConditionActive } from '#utils/view/conditionStates.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
 import { rollInitiative } from '#utils/view/rollInitiative.ts';
-
-import getDefaultInitiativeFormula from '../../../../combat/getDefaultInitiativeFormula.ts';
-import { getDeterministicBonus } from '../../../../dice/getDeterministicBonus.ts';
-import { getAbilityRows, getSkillRows } from '../../core/getCoreRows.ts';
-import { getRowData } from '../../rows/getRowData.ts';
-import { useItem } from '../../rows/getRowFunctions.ts';
-import { getEffectGroups } from '../effects/getEffectList.ts';
-import { getTimeLeft } from '../effects/getTimeLeft.ts';
-import { getCharacterTabs } from '../getCharacterTabs.ts';
-import { getTabVisibility } from '../getTabVisibility.ts';
-import { getBonusGroups } from '../pages/getBonusList.ts';
-import { getBonusValue } from '../pages/getBonusValue.ts';
+import { getEffectGroups } from '#view/sheets/character/effects/getEffectList.ts';
+import { getTimeLeft } from '#view/sheets/character/effects/getTimeLeft.ts';
+import { getCharacterTabs } from '#view/sheets/character/getCharacterTabs.ts';
+import { getTabVisibility } from '#view/sheets/character/getTabVisibility.ts';
+import { getBonusGroups } from '#view/sheets/character/pages/getBonusList.ts';
+import { getBonusValue } from '#view/sheets/character/pages/getBonusValue.ts';
 import {
 	revealBonus,
 	revealCondition,
@@ -25,14 +20,19 @@ import {
 	revealItem,
 	revealPage,
 	revealSetting,
-} from '../reveal.ts';
+} from '#view/sheets/character/reveal.ts';
 import {
 	getCarryingSettings,
 	getSettingSections,
 	getSettingValue,
 	type Setting,
 	type SettingSection,
-} from '../settings/settings.ts';
+} from '#view/sheets/character/settings/settings.ts';
+import { getAbilityRows, getSkillRows } from '#view/sheets/core/getCoreRows.ts';
+import { getRowData } from '#view/sheets/rows/getRowData.ts';
+import { useItem } from '#view/sheets/rows/getRowFunctions.ts';
+
+import getDefaultInitiativeFormula from '../../../../combat/getDefaultInitiativeFormula.ts';
 import { canUseRow } from './matchFind.ts';
 
 const ORIGIN_TYPES = ['class', 'archetype', 'heritage', 'culture', 'background', 'destiny'];

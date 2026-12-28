@@ -1,4 +1,4 @@
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 
 export function getMaxUses(item: any): number | string {
 	const max = item?.system?.uses?.max;

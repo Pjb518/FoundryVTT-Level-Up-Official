@@ -1,11 +1,11 @@
 <script lang="ts">
   import { getContext } from "svelte";
 
-  import AbilityCards from "../core/AbilityCards.svelte";
-  import Favorites from "../core/Favorites.svelte";
-  import Resources from "../core/Resources.svelte";
-  import SkillList from "../core/SkillList.svelte";
-  import TurnBoard from "../core/TurnBoard.svelte";
+  import AbilityCards from "#view/sheets/core/AbilityCards.svelte";
+  import Favorites from "#view/sheets/core/Favorites.svelte";
+  import Resources from "#view/sheets/core/Resources.svelte";
+  import SkillList from "#view/sheets/core/SkillList.svelte";
+  import TurnBoard from "#view/sheets/core/TurnBoard.svelte";
 
   function onDrop(event: DragEvent) {
     const data: any = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { getContext, tick } from "svelte";
 
-  import { getFightId } from "../../frame/getFightId.svelte.ts";
-  import { watchEffects } from "../effects/watchEffects.ts";
+  import { getFightId } from "#view/sheets/frame/getFightId.svelte.ts";
+  import { watchEffects } from "#view/sheets/character/effects/watchEffects.ts";
   import { getFindEntries, type FindEntry } from "./getFindEntries.ts";
   import { findMatches } from "./matchFind.ts";
   import {

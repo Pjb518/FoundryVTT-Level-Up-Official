@@ -1,19 +1,19 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
-  import { watchEffects } from "../effects/watchEffects.ts";
-  import ListSection from "../../list/ListSection.svelte";
-  import ListToolbar from "../../list/ListToolbar.svelte";
+  import { watchEffects } from "#view/sheets/character/effects/watchEffects.ts";
+  import ListSection from "#view/sheets/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
   import {
     createMatcher,
     type FilterGroup,
     getComparison,
     narrowList,
     getNameSorts,
-  } from "../../list/listTools.ts";
-  import { getGroupFoldKey } from "../../list/foldKeys.ts";
-  import { getListView } from "../../list/listViews.svelte.ts";
-  import { revealSource } from "../reveal.ts";
+  } from "#view/sheets/list/listTools.ts";
+  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
+  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
+  import { revealSource } from "#view/sheets/character/reveal.ts";
   import BonusRow from "./BonusRow.svelte";
   import { getBonusFunctions } from "./getBonusFunctions.ts";
   import {

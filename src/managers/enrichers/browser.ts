@@ -1,8 +1,13 @@
 import type {
+	EnricherDefinition,
+	EnricherText,
+	ParseResult,
+} from '#managers/A5eEnricherManager.ts';
+import type {
 	CompendiumBrowserFilters,
 	CompendiumBrowserTab,
-} from '../../view/dialogs/initializers/CompendiumBrowser.svelte.ts';
-import type { EnricherDefinition, EnricherText, ParseResult } from '../A5eEnricherManager.ts';
+} from '#view/dialogs/initializers/CompendiumBrowser.svelte.ts';
+
 import {
 	type BrowserFilters,
 	formatBrowserParameters,
@@ -59,7 +64,7 @@ const browser: EnricherDefinition<Record<string, string>> = {
 		}
 
 		const { CompendiumBrowser } =
-			await import('../../view/dialogs/initializers/CompendiumBrowser.svelte.ts');
+			await import('#view/dialogs/initializers/CompendiumBrowser.svelte.ts');
 		CompendiumBrowser.openWithFilters(tab as CompendiumBrowserTab, filters);
 	},
 };

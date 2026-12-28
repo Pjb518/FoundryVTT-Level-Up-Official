@@ -4,6 +4,9 @@ import { createSubscriber } from 'svelte/reactivity';
 
 import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
 import type { RollModeData } from '#data/fields/RollModeField.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import type { D20Roll } from '#dice/rolls/D20Roll.ts';
+import { automateHpConditions } from '#documents/activeEffect/utils/automateHpConditions.ts';
 import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
@@ -42,13 +45,10 @@ import SkillConfigDialog from '#view/dialogs/actor/SkillConfigDialog.svelte';
 import VehicleCollisionConfigDialog from '#view/dialogs/actor/VehicleCollisionConfigDialog.svelte';
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
 
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
-import type { D20Roll } from '../../dice/rolls/D20Roll.ts';
 import { handleDocumentImportMigration } from '../../migration/handlers/handleDocumentMigration.ts';
 import { MigrationRunnerBase } from '../../migration/runner/base.ts';
 import displayCascadingNumbers from '../../utils/displayCascadingNumbers.js';
 import { ActiveEffectA5E } from '../activeEffect/ae.svelte.ts';
-import { automateHpConditions } from '../activeEffect/utils/automateHpConditions.ts';
 import { generateExpandedChanges } from '../activeEffect/utils/generateExpandedChanges.ts';
 import { ActorInventory } from './ActorInventory.ts';
 import type {

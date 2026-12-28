@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { openOnRightClick } from "../../rows/openOnRightClick.ts";
-  import { getButtonAnchor, type Anchor } from "../../rows/popups.ts";
+  import { openOnRightClick } from "#view/sheets/rows/openOnRightClick.ts";
+  import { getButtonAnchor, type Anchor } from "#view/sheets/rows/popups.ts";
   import { getContext } from "svelte";
   import { deleteWithConfirmation } from "#utils/deleteWithConfirmation.ts";
-  import type { RowGroup } from "../../rows/getRowFunctions.ts";
-  import RowMenu from "../../rows/RowMenu.svelte";
+  import type { RowGroup } from "#view/sheets/rows/getRowFunctions.ts";
+  import RowMenu from "#view/sheets/rows/RowMenu.svelte";
 
   type Props = {
     item: any;

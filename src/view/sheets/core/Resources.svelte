@@ -1,6 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
-  import { getFoldKey } from "../list/foldKeys.ts";
+  import { getFoldKey } from "#view/sheets/list/foldKeys.ts";
   import { canModify } from "#utils/canModify.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { getUnusedResourceSlug } from "#utils/getUnusedResourceSlug.ts";

@@ -1,5 +1,5 @@
-import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
-import { getCheckText } from '../../rows/getInteractionDetails.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '#view/sheets/list/listTools.ts';
+import { getCheckText } from '#view/sheets/rows/getInteractionDetails.ts';
 
 /** Lists the groups of the page in order. */
 const INTERACTION_TYPES = ['basicAction', 'journey', 'downtime', 'other'] as const;

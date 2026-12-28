@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { openOnRightClick } from "../../rows/openOnRightClick.ts";
-  import { getButtonAnchor, type Anchor } from "../../rows/popups.ts";
+  import { openOnRightClick } from "#view/sheets/rows/openOnRightClick.ts";
+  import { getButtonAnchor, type Anchor } from "#view/sheets/rows/popups.ts";
   import { getContext } from "svelte";
   import { showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { endStance } from "#utils/activeStance.ts";
-  import { getFightId } from "../../frame/getFightId.svelte.ts";
-  import RowMenu from "../../rows/RowMenu.svelte";
-  import RowUses from "../../rows/RowUses.svelte";
+  import { getFightId } from "#view/sheets/frame/getFightId.svelte.ts";
+  import RowMenu from "#view/sheets/rows/RowMenu.svelte";
+  import RowUses from "#view/sheets/rows/RowUses.svelte";
   import { getChangeFacts, getRiderFacts, getTriggerFacts } from "./getEffectFacts.ts";
   import { getEffectFunctions } from "./getEffectFunctions.ts";
   import {

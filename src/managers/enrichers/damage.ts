@@ -4,7 +4,8 @@ import type {
 	KnownValues,
 	Owner,
 	ParseResult,
-} from '../A5eEnricherManager.ts';
+} from '#managers/A5eEnricherManager.ts';
+
 import { isFormula, readParameters } from './syntax.ts';
 import {
 	createInvalidEnricher,

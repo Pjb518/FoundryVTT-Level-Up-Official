@@ -5,7 +5,7 @@
   import { rollInitiative } from "#utils/view/rollInitiative.ts";
 
   import getDefaultInitiativeFormula from "../../../combat/getDefaultInitiativeFormula.ts";
-  import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
+  import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
   import InspirationBadge from "./InspirationBadge.svelte";
 
   type Props = {

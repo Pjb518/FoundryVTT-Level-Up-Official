@@ -1,6 +1,7 @@
 import * as R from 'remeda';
 import { createSubscriber } from 'svelte/reactivity';
 
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { ActionsManager } from '#managers/ActionsManager.ts';
 import { ContainerManager } from '#managers/ContainerManager.ts';
 import { ItemGrantsManager } from '#managers/ItemGrantsManager.ts';
@@ -14,7 +15,6 @@ import { ActionActivationDialog } from '#view/dialogs/initializers/ActionActivat
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
 
 import type { AttackRollData } from '../../dataModels/item/actions/ActionRollsDataModel.ts';
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import { handleDocumentImportMigration } from '../../migration/handlers/handleDocumentMigration.ts';
 import { MigrationRunnerBase } from '../../migration/runner/base.ts';
 import type { ActionActivationOptions, ClassCastingData } from './data.ts';

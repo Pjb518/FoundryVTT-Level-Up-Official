@@ -1,4 +1,4 @@
-import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '#view/sheets/list/listTools.ts';
 
 function getHackingItems(actor: any): any[] {
 	return [...actor.items]

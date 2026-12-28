@@ -3,9 +3,13 @@ import { tick } from 'svelte';
 
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { setRowOpen } from '#stores/rowPreferences.svelte.ts';
+import {
+	getNoteSections,
+	removeSecrets,
+	type NoteText,
+} from '#view/sheets/character/pages/getNotesPage.ts';
+import { getFoldKey } from '#view/sheets/list/foldKeys.ts';
 
-import { getFoldKey } from '../../list/foldKeys.ts';
-import { getNoteSections, removeSecrets, type NoteText } from '../pages/getNotesPage.ts';
 import { findExcerpts, type Excerpt } from './matchFind.ts';
 
 /**

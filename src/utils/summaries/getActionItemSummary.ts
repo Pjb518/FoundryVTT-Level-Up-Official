@@ -1,4 +1,4 @@
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 
 export function getActionItemSummary(item: ActionItem, _options: Record<string, any>) {
 	return {

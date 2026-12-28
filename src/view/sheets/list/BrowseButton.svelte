@@ -2,7 +2,7 @@
   import {
     CompendiumBrowser,
     type CompendiumBrowserTab,
-  } from "../../dialogs/initializers/CompendiumBrowser.svelte.ts";
+  } from "#view/dialogs/initializers/CompendiumBrowser.svelte.ts";
   import { getBrowserSearch } from "./getBrowserSearch.ts";
   import type { FilterGroup } from "./listTools.ts";
   import type { ListView } from "./listViews.svelte.ts";

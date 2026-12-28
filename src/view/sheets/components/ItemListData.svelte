@@ -5,7 +5,7 @@
   import { getNamedResourceUses } from "#utils/getNamedResourceUses.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { weightRequired } from "#utils/view/weightRequired.ts";
-  import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
+  import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
 
   type Props = {
     item: Item.OfType<"base">;

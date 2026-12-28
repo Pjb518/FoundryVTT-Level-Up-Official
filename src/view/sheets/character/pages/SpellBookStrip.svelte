@@ -3,7 +3,7 @@
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { DeletionConfirmationDialog } from "#view/dialogs/initializers/DeletionConfirmationDialog.svelte.ts";
   import { GenericConfigDialog } from "#view/dialogs/initializers/GenericConfigDialog.svelte.ts";
-  import SpellBookConfig from "../../components/actor/SpellBookConfig.svelte";
+  import SpellBookConfig from "#view/sheets/components/actor/SpellBookConfig.svelte";
 
   type Props = {
     books: { id: string; name: string; isDefault: boolean }[];

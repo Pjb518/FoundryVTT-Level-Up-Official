@@ -1,6 +1,5 @@
 import { isTurnCost, type TurnCost } from '#utils/spentMarks.ts';
-
-import { isReadySpell } from '../character/pages/getSpellList.ts';
+import { isReadySpell } from '#view/sheets/character/pages/getSpellList.ts';
 
 /**
  * Lists what the turn board holds, favorites first.

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AmountInput from "../list/AmountInput.svelte";
+  import AmountInput from "#view/sheets/list/AmountInput.svelte";
   import { getCoins } from "./getCoins.ts";
   import { getLoad } from "./getLoad.ts";
 

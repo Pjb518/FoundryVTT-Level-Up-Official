@@ -5,16 +5,16 @@ import { endConcentration, isConcentratingOn } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import { setEquippedState } from '#utils/setEquippedState.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
-
-import { getTabVisibility } from '../character/getTabVisibility.ts';
+import { getTabVisibility } from '#view/sheets/character/getTabVisibility.ts';
 import {
 	getSpellState,
 	getStateUpdate,
 	SPELL_STATES,
 	type SpellState,
-} from '../character/pages/getSpellList.ts';
-import { getContainerOrders, takeOut } from '../inventory/containers.ts';
-import { combineStacks, findTwin } from '../inventory/stacks.ts';
+} from '#view/sheets/character/pages/getSpellList.ts';
+import { getContainerOrders, takeOut } from '#view/sheets/inventory/containers.ts';
+import { combineStacks, findTwin } from '#view/sheets/inventory/stacks.ts';
+
 import { getGoToTab } from './getInteractionDetails.ts';
 
 /** Uses an item or one of its Actions through the system's activation. */

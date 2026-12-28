@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 	import { DeletionConfirmationDialog } from '#view/dialogs/initializers/DeletionConfirmationDialog.svelte.ts';
-	import { itemControls } from '../../../../stores/itemControlsStore.svelte.ts';
+	import { itemControls } from '#stores/itemControlsStore.svelte.ts';
 
 	type Props = {
 		effect: ActiveEffect;

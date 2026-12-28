@@ -6,7 +6,7 @@
 
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import Section from "#view/snippets/Section.svelte";
-  import { getDeterministicBonus } from "../../../../dice/getDeterministicBonus.ts";
+  import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
 
   function prepareUsesSummary() {
     const { uses } = itemStore;

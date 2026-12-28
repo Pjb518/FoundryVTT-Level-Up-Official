@@ -1,4 +1,4 @@
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 
 /**
  * Finds the uses behind a formula such as `@resource.ki`, and where to write them.

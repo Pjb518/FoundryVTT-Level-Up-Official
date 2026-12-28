@@ -9,9 +9,9 @@ import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svel
 import { setRowOpen } from '#stores/rowPreferences.svelte.ts';
 import { getSheetView } from '#stores/sheetView.svelte.ts';
 import { groupItemsByType } from '#utils/view/groupItemsByType.ts';
+import { getFoldKey, getGroupFoldKey } from '#view/sheets/list/foldKeys.ts';
+import { getListView } from '#view/sheets/list/listViews.svelte.ts';
 
-import { getFoldKey, getGroupFoldKey } from '../list/foldKeys.ts';
-import { getListView } from '../list/listViews.svelte.ts';
 import { getEffectGroups } from './effects/getEffectList.ts';
 import { getTabVisibility } from './getTabVisibility.ts';
 import type { Bonus } from './pages/getBonusList.ts';

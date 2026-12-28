@@ -1,7 +1,12 @@
-import { getAreaRegionData } from '../../utils/getAreaRegionData.ts';
-import getAreaLabel from '../../utils/summaries/getAreaLabel.ts';
-import type { EnricherDefinition, EnricherText, ParseResult } from '../A5eEnricherManager.ts';
-import { EffectAreaManager } from '../EffectAreaManager.ts';
+import type {
+	EnricherDefinition,
+	EnricherText,
+	ParseResult,
+} from '#managers/A5eEnricherManager.ts';
+import { EffectAreaManager } from '#managers/EffectAreaManager.ts';
+import { getAreaRegionData } from '#utils/getAreaRegionData.ts';
+import getAreaLabel from '#utils/summaries/getAreaLabel.ts';
+
 import { readParameters, unescapeValue } from './syntax.ts';
 import { createEnricherElement, getEnricherOwner, getRollers } from './utils.ts';
 

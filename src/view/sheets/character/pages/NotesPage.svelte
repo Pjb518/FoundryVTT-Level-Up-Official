@@ -1,10 +1,10 @@
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getContext, tick, untrack } from "svelte";
-  import { getFoldKey as buildFoldKey } from "../../list/foldKeys.ts";
+  import { getFoldKey as buildFoldKey } from "#view/sheets/list/foldKeys.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
-  import QuickSwitch from "../../list/QuickSwitch.svelte";
+  import QuickSwitch from "#view/sheets/list/QuickSwitch.svelte";
   import {
     canRollHeightAndWeight,
     DETAIL_FIELDS,

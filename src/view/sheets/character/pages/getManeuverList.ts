@@ -1,9 +1,9 @@
-import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '#view/sheets/list/listTools.ts';
 import {
 	canPayExertion,
 	getExertionSpends,
 	getTraditionName,
-} from '../../rows/getManeuverDetails.ts';
+} from '#view/sheets/rows/getManeuverDetails.ts';
 
 /** Lists the quick switch's choices, and the action cost each shows. */
 const MANEUVER_KINDS = ['all', 'action', 'bonusAction', 'reaction', 'stance'];

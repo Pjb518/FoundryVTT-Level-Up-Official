@@ -1,5 +1,8 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { cubicOut } from "svelte/easing";
+  import { prefersReducedMotion } from "svelte/motion";
+  import { slide } from "svelte/transition";
   import type { Tab } from "#view/navigation/data.ts";
   import { keepFocus } from "./keepFocus.ts";
 
@@ -12,15 +15,44 @@
     vertical?: boolean;
   };
 
+  /** Slides the marker over from the last open tab. */
+  function glide(node: HTMLElement) {
+    const to = node.getBoundingClientRect();
+    if (!from || !to.width || !to.height) return { duration: 0 };
+
+    const x = from.left - to.left;
+    const y = from.top - to.top;
+    const stretch = from.width / to.width - 1;
+
+    return {
+      duration,
+      easing: cubicOut,
+      css: (_t: number, u: number) =>
+        `transform: translate(${u * x}px, ${u * y}px) scaleX(${1 + u * stretch})`,
+    };
+  }
+
   let { tabs, currentTab, onTabChange, end, vertical = false }: Props = $props();
+
+  let nav: HTMLElement;
+  let from: DOMRect | undefined;
+
+  let currentName = $derived(currentTab.name);
+  let duration = $derived(prefersReducedMotion.current ? 0 : 250);
+
+  // Measures the marker before the change removes it from the last tab.
+  $effect.pre(() => {
+    void currentName;
+    from = nav?.querySelector(".a5e-tab-bar__marker")?.getBoundingClientRect();
+  });
 </script>
 
 <div class="a5e-tab-bar" class:a5e-tab-bar--vertical={vertical}>
-  <nav class="a5e-tab-bar__tabs" aria-label={_loc("A5E.sheet.pages")}>
+  <nav bind:this={nav} class="a5e-tab-bar__tabs" aria-label={_loc("A5E.sheet.pages")}>
     {#each tabs as { name, label, icon, display, count } (name)}
       {#if display ?? true}
         {@const text = _loc(label ?? name)}
-        {@const isCurrent = name === currentTab.name}
+        {@const isCurrent = name === currentName}
 
         <button
           type="button"
@@ -33,10 +65,19 @@
           onclick={({ currentTarget }) =>
             keepFocus(currentTarget, '.a5e-tab-bar [aria-current="page"]', () => onTabChange(name))}
         >
+          {#if isCurrent}
+            <span class="a5e-tab-bar__marker" in:glide></span>
+          {/if}
+
           <i class={icon} inert></i>
 
           {#if isCurrent && !vertical}
-            <span class="a5e-tab-bar__label">{text}</span>
+            <span
+              class="a5e-tab-bar__label"
+              transition:slide={{ axis: "x", duration, easing: cubicOut }}
+            >
+              {text}
+            </span>
           {/if}
 
           {#if count}
@@ -65,6 +106,8 @@
     display: flex;
     min-width: 0;
     padding-inline-start: 0.25rem;
+    /* Keeps the marker behind the icons but above the bar. */
+    isolation: isolate;
   }
 
   .a5e-tab-bar__tab {
@@ -74,11 +117,11 @@
     flex: 0 100 auto;
     /* Wraps a name that does not fit out of sight, so it is never cut. */
     flex-wrap: wrap;
-    gap: 0.4rem;
     align-content: flex-start;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    /* Clips the wrapped name only, so the marker can cross from another tab. */
+    overflow: visible clip;
     width: auto;
     min-width: 1.5rem;
     height: 2.5rem;
@@ -91,6 +134,7 @@
     color: var(--a5e-color-frame-brass);
     font-family: var(--a5e-font-family-primary);
     font-size: 0.9rem;
+    transition: var(--a5e-transition-colors);
 
     & i {
       margin: 0;
@@ -114,18 +158,21 @@
     min-width: 2.25rem;
     color: var(--a5e-color-frame-ink-strong);
     font-weight: var(--a5e-text-semibold);
+  }
 
-    &::after {
-      content: "";
-      position: absolute;
-      inset: auto 0.3rem 0;
-      height: 3px;
-      background: var(--a5e-color-frame-accent-ink);
-    }
+  .a5e-tab-bar__marker {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0.3rem 0;
+    height: 3px;
+    background: var(--a5e-color-frame-accent-ink);
+    transform-origin: 0 0;
+    pointer-events: none;
   }
 
   .a5e-tab-bar__count {
     min-width: 1rem;
+    margin-inline-start: 0.4rem;
     padding: 0 0.2rem;
     border-radius: 0.5rem;
     background: var(--a5e-color-frame-ink-strong);
@@ -136,6 +183,7 @@
   }
 
   .a5e-tab-bar__label {
+    padding-inline-start: 0.4rem;
     white-space: nowrap;
   }
 
@@ -166,15 +214,18 @@
 
     & .a5e-tab-bar__tab {
       flex: none;
+      overflow: visible;
     }
 
     & .a5e-tab-bar__tab--current {
-      background: var(--a5e-color-accent);
+      background: transparent;
       color: var(--a5e-color-on-accent);
+    }
 
-      &::after {
-        content: none;
-      }
+    & .a5e-tab-bar__marker {
+      inset: 0;
+      height: auto;
+      background: var(--a5e-color-accent);
     }
 
     & .a5e-tab-bar__count {

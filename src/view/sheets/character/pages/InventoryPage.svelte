@@ -2,18 +2,18 @@
   import { getContext } from "svelte";
   import createItem from "#utils/createItem.ts";
   import { groupItemsByType } from "#utils/view/groupItemsByType.ts";
-  import { aimDrop, getContainerCompare, type DropAim } from "../../inventory/containers.ts";
-  import { getStackWeight } from "../../inventory/getStackWeight.ts";
-  import InventoryStrip from "../../inventory/InventoryStrip.svelte";
-  import ListSection from "../../list/ListSection.svelte";
-  import ListToolbar from "../../list/ListToolbar.svelte";
-  import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
-  import { getGroupFoldKey } from "../../list/foldKeys.ts";
-  import BrowseButton from "../../list/BrowseButton.svelte";
-  import { getListView } from "../../list/listViews.svelte.ts";
-  import ItemRow from "../../rows/SafeItemRow.svelte";
-  import RowStates from "../../rows/RowStates.svelte";
-  import RowUses from "../../rows/RowUses.svelte";
+  import { aimDrop, getContainerCompare, type DropAim } from "#view/sheets/inventory/containers.ts";
+  import { getStackWeight } from "#view/sheets/inventory/getStackWeight.ts";
+  import InventoryStrip from "#view/sheets/inventory/InventoryStrip.svelte";
+  import ListSection from "#view/sheets/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
+  import { createMatcher, getComparison, getKeptOrder, narrowList } from "#view/sheets/list/listTools.ts";
+  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
+  import BrowseButton from "#view/sheets/list/BrowseButton.svelte";
+  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
+  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
+  import RowStates from "#view/sheets/rows/RowStates.svelte";
+  import RowUses from "#view/sheets/rows/RowUses.svelte";
   import {
     getInventoryFilters,
     getInventorySorts,

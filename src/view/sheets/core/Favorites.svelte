@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ItemRow from "../rows/SafeItemRow.svelte";
-  import RowUses from "../rows/RowUses.svelte";
+  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
+  import RowUses from "#view/sheets/rows/RowUses.svelte";
   import { getFavoriteRolls } from "./getFavoriteRolls.ts";
 
   type Props = {

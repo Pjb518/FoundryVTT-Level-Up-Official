@@ -1,7 +1,7 @@
 /** Lists what a user may do with a Bonus, as the groups of its menu. */
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
+import type { RowCommand, RowGroup } from '#view/sheets/rows/getRowFunctions.ts';
 
-import type { RowCommand, RowGroup } from '../../rows/getRowFunctions.ts';
 import type { Bonus } from './getBonusList.ts';
 
 function getBonusFunctions(

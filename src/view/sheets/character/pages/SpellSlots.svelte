@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import AmountInput from "../../list/AmountInput.svelte";
+  import AmountInput from "#view/sheets/list/AmountInput.svelte";
 
   type Props = {
     level: number;

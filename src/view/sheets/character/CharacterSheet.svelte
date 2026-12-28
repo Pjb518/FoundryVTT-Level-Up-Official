@@ -10,15 +10,15 @@
   } from "#stores/sheetView.svelte.ts";
   import { sheetTheme } from "#stores/sheetTheme.svelte.ts";
 
-  import AbilityCards from "../core/AbilityCards.svelte";
+  import AbilityCards from "#view/sheets/core/AbilityCards.svelte";
   import FindAnything from "./find/FindAnything.svelte";
-  import { getFightId } from "../frame/getFightId.svelte.ts";
+  import { getFightId } from "#view/sheets/frame/getFightId.svelte.ts";
 
-  import LockToggle from "../frame/LockToggle.svelte";
-  import SheetBoundary from "../frame/SheetBoundary.svelte";
-  import SheetFrame from "../frame/SheetFrame.svelte";
-  import TabBar from "../frame/TabBar.svelte";
-  import Sidebar from "../sidebar/Sidebar.svelte";
+  import LockToggle from "#view/sheets/frame/LockToggle.svelte";
+  import SheetBoundary from "#view/sheets/frame/SheetBoundary.svelte";
+  import SheetFrame from "#view/sheets/frame/SheetFrame.svelte";
+  import TabBar from "#view/sheets/frame/TabBar.svelte";
+  import Sidebar from "#view/sheets/sidebar/Sidebar.svelte";
   import CombatHeader from "./CombatHeader.svelte";
   import { getCharacterTabs } from "./getCharacterTabs.ts";
 

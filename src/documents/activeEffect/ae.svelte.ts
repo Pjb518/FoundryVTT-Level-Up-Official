@@ -1,11 +1,11 @@
 import { createSubscriber } from 'svelte/reactivity';
 
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import { endStanceOnUnconscious } from '#utils/activeStance.ts';
 import getActionDuration from '#utils/getActionDuration.ts';
 import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
 
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import evaluateConditional from './utils/evaluateConditional.ts';
 
 import fields = foundry.data.fields;

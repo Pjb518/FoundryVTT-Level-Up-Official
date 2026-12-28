@@ -1,6 +1,6 @@
 // import ItemMeasuredTemplate from "../pixi/ItemMeasuredTemplate";
 
-import { getDeterministicBonus } from '../dice/getDeterministicBonus';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 
 export default class TemplatePreparationManager {
 	#action;

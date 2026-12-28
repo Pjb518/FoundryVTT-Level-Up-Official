@@ -3,7 +3,7 @@
   import { getContext } from "svelte";
   import { getMaxPreparedSpells } from "#utils/getMaxPreparedSpells.ts";
   import { replaceHyphenWithMinusSign } from "#utils/replaceHyphenWithMinusSign.ts";
-  import AmountInput from "../../list/AmountInput.svelte";
+  import AmountInput from "#view/sheets/list/AmountInput.svelte";
   import { getPreparedTally } from "./getSpellList.ts";
   import { getOpenSpellBook, getSpellBooks } from "./spellBooks.ts";
 

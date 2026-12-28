@@ -1,9 +1,10 @@
 /** Turns a list page's search and filters into those of the compendium browser. */
-import { getFilterConfig } from '../../dialogs/compendium-browser/utils/getFilterConfig.ts';
+import { getFilterConfig } from '#view/dialogs/compendium-browser/utils/getFilterConfig.ts';
 import type {
 	CompendiumBrowserFilters,
 	CompendiumBrowserTab,
-} from '../../dialogs/initializers/CompendiumBrowser.svelte.ts';
+} from '#view/dialogs/initializers/CompendiumBrowser.svelte.ts';
+
 import type { FilterChoices, FilterGroup } from './listTools.ts';
 
 /** Maps each of a page's filter groups to the browser's name for it. */

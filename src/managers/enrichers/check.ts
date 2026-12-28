@@ -3,7 +3,8 @@ import type {
 	EnricherText,
 	KnownValues,
 	ParseResult,
-} from '../A5eEnricherManager.ts';
+} from '#managers/A5eEnricherManager.ts';
+
 import {
 	ABILITY_NAMES,
 	ROLL_FLAGS,

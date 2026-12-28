@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { getFoldKey } from "../list/foldKeys.ts";
+  import { getFoldKey } from "#view/sheets/list/foldKeys.ts";
   import { getContext, type Snippet } from "svelte";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { endStance, getActiveStance } from "#utils/activeStance.ts";
   import { endConcentration, getConcentration } from "#utils/concentration.ts";
   import { getSpentMarks, setSpentMark, TURN_COSTS } from "#utils/spentMarks.ts";
 
-  import { getFightId } from "../frame/getFightId.svelte.ts";
-  import ItemRow from "../rows/SafeItemRow.svelte";
-  import RowUses from "../rows/RowUses.svelte";
+  import { getFightId } from "#view/sheets/frame/getFightId.svelte.ts";
+  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
+  import RowUses from "#view/sheets/rows/RowUses.svelte";
   import Favorites from "./Favorites.svelte";
   import { getBoardColumns, getBoardItems } from "./getBoardColumns.ts";
   import SkillList from "./SkillList.svelte";

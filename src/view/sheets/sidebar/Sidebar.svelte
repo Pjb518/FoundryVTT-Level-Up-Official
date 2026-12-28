@@ -2,7 +2,7 @@
   import { canModify } from "#utils/canModify.ts";
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
-  import ViewSwitch from "../frame/ViewSwitch.svelte";
+  import ViewSwitch from "#view/sheets/frame/ViewSwitch.svelte";
   import Badges from "./Badges.svelte";
   import Defenses from "./Defenses.svelte";
   import HitPoints from "./HitPoints.svelte";

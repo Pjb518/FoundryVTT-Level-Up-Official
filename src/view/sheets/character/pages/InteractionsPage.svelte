@@ -6,17 +6,17 @@
   import createItem from "#utils/createItem.ts";
   import { addStandardInteractions } from "#utils/standardInteractions.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
-  import AmountInput from "../../list/AmountInput.svelte";
-  import ListSection from "../../list/ListSection.svelte";
-  import ListToolbar from "../../list/ListToolbar.svelte";
-  import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
-  import { getGroupFoldKey } from "../../list/foldKeys.ts";
-  import BrowseButton from "../../list/BrowseButton.svelte";
-  import { getListView } from "../../list/listViews.svelte.ts";
-  import QuickSwitch from "../../list/QuickSwitch.svelte";
-  import { getActivityCosts } from "../../rows/getInteractionDetails.ts";
-  import ItemRow from "../../rows/SafeItemRow.svelte";
-  import RowUses from "../../rows/RowUses.svelte";
+  import AmountInput from "#view/sheets/list/AmountInput.svelte";
+  import ListSection from "#view/sheets/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
+  import { createMatcher, getComparison, getKeptOrder, narrowList } from "#view/sheets/list/listTools.ts";
+  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
+  import BrowseButton from "#view/sheets/list/BrowseButton.svelte";
+  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
+  import QuickSwitch from "#view/sheets/list/QuickSwitch.svelte";
+  import { getActivityCosts } from "#view/sheets/rows/getInteractionDetails.ts";
+  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
+  import RowUses from "#view/sheets/rows/RowUses.svelte";
   import {
     getInteractionFilters,
     getInteractionGroups,

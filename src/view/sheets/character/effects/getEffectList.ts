@@ -3,8 +3,7 @@ import { getActiveStance, isStanceEffect } from '#utils/activeStance.ts';
 import { getConcentration } from '#utils/concentration.ts';
 import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
 import { isLooseCondition } from '#utils/view/conditionStates.ts';
-
-import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '#view/sheets/list/listTools.ts';
 
 /** Lists the groups in their order on the page. */
 const EFFECT_GROUPS = ['onUse', 'passive', 'plain', 'condition', 'inactive'] as const;

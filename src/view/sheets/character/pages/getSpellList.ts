@@ -4,7 +4,7 @@
  * Imports only types, so these can run outside Foundry.
  */
 
-import type { FilterChoices, FilterGroup } from '../../list/listTools.ts';
+import type { FilterChoices, FilterGroup } from '#view/sheets/list/listTools.ts';
 
 /** Orders the action costs from the quickest, with what takes a turn first. */
 const CASTING_TIMES = [

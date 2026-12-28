@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { isPressOutside, showOverSheet } from "../rows/popups.ts";
+  import { isPressOutside, showOverSheet } from "#view/sheets/rows/popups.ts";
   import { cycleFilter, type FilterChoices, type FilterGroup } from "./listTools.ts";
 
   type Props = {

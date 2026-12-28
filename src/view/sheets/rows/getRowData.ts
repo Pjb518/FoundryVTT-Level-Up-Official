@@ -1,10 +1,10 @@
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { getActiveStance } from '#utils/activeStance.ts';
 import { isConcentratingOn } from '#utils/concentration.ts';
 import getActivationCostLabel from '#utils/summaries/getActivationCostLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
+import { getSpellState, type SpellState } from '#view/sheets/character/pages/getSpellList.ts';
 
-import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
-import { getSpellState, type SpellState } from '../character/pages/getSpellList.ts';
 import { getDiceText } from './getDiceText.ts';
 import {
 	getExcerpt,

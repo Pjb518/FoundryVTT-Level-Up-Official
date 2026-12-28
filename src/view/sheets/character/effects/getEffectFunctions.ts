@@ -2,8 +2,8 @@
 import { endStance } from '#utils/activeStance.ts';
 import { endConcentration } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
+import type { RowCommand, RowGroup } from '#view/sheets/rows/getRowFunctions.ts';
 
-import type { RowCommand, RowGroup } from '../../rows/getRowFunctions.ts';
 import { canDeleteEffect } from './canDeleteEffect.ts';
 import {
 	getLockReason,

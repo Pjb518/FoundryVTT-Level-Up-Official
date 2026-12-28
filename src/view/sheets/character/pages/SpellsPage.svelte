@@ -4,8 +4,8 @@
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
   import { getUsualCost, isSameCost, type BookCostConfig } from "#utils/spellCost.ts";
-  import ListSection from "../../list/ListSection.svelte";
-  import ListToolbar from "../../list/ListToolbar.svelte";
+  import ListSection from "#view/sheets/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
   import {
     createMatcher,
     getComparison,
@@ -13,17 +13,17 @@
     narrowList,
     type SortOrder,
     getNameSorts,
-  } from "../../list/listTools.ts";
-  import { getGroupFoldKey } from "../../list/foldKeys.ts";
-  import BrowseButton from "../../list/BrowseButton.svelte";
-  import { getListView } from "../../list/listViews.svelte.ts";
-  import QuickSwitch from "../../list/QuickSwitch.svelte";
-  import { getActionCosts } from "../../rows/getActionCosts.ts";
-  import { getRowData } from "../../rows/getRowData.ts";
-  import { getCostText, getRowSpellCost } from "../../rows/getRowSpellCost.ts";
-  import ItemRow from "../../rows/SafeItemRow.svelte";
-  import { getUsesActionId } from "../../rows/getUsesActionId.ts";
-  import RowUses from "../../rows/RowUses.svelte";
+  } from "#view/sheets/list/listTools.ts";
+  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
+  import BrowseButton from "#view/sheets/list/BrowseButton.svelte";
+  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
+  import QuickSwitch from "#view/sheets/list/QuickSwitch.svelte";
+  import { getActionCosts } from "#view/sheets/rows/getActionCosts.ts";
+  import { getRowData } from "#view/sheets/rows/getRowData.ts";
+  import { getCostText, getRowSpellCost } from "#view/sheets/rows/getRowSpellCost.ts";
+  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
+  import { getUsesActionId } from "#view/sheets/rows/getUsesActionId.ts";
+  import RowUses from "#view/sheets/rows/RowUses.svelte";
   import { getSpellFilters } from "./getSpellFilters.ts";
   import {
     getBookOfSpell,

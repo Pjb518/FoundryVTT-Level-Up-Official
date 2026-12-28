@@ -1,12 +1,12 @@
 <script lang="ts">
   import { getContext, type Snippet } from "svelte";
   import { createEffect } from "#utils/createActiveEffect.ts";
-  import ListSection from "../../list/ListSection.svelte";
-  import ListToolbar from "../../list/ListToolbar.svelte";
-  import { createMatcher, getComparison, narrowList } from "../../list/listTools.ts";
-  import { getGroupFoldKey } from "../../list/foldKeys.ts";
-  import { getListView } from "../../list/listViews.svelte.ts";
-  import { revealSource } from "../reveal.ts";
+  import ListSection from "#view/sheets/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
+  import { createMatcher, getComparison, narrowList } from "#view/sheets/list/listTools.ts";
+  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
+  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
+  import { revealSource } from "#view/sheets/character/reveal.ts";
   import EffectRow from "./SafeEffectRow.svelte";
   import {
     type EffectGroup,

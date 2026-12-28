@@ -1,5 +1,5 @@
-import { getStackWeight } from '../../inventory/getStackWeight.ts';
-import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
+import { getStackWeight } from '#view/sheets/inventory/getStackWeight.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '#view/sheets/list/listTools.ts';
 
 /** Gets the filters the Inventory offers, where only an unlocked sheet lists hidden Objects. */
 function getInventoryFilters({ editing }: { editing: boolean }): FilterGroup[] {

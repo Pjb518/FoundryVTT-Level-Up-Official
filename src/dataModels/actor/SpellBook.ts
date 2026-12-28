@@ -1,4 +1,5 @@
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+
 import { ActionsManager } from '../../managers/ActionsManager.ts';
 
 const { fields } = foundry.data;

@@ -1,14 +1,14 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import createItem from "#utils/createItem.ts";
-  import ListToolbar from "../../list/ListToolbar.svelte";
-  import { createMatcher, getComparison, getKeptOrder, narrowList } from "../../list/listTools.ts";
-  import BrowseButton from "../../list/BrowseButton.svelte";
-  import { getListView } from "../../list/listViews.svelte.ts";
-  import { getActionCosts } from "../../rows/getActionCosts.ts";
-  import { getDiceText } from "../../rows/getDiceText.ts";
-  import ItemRow from "../../rows/SafeItemRow.svelte";
-  import RowUses from "../../rows/RowUses.svelte";
+  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
+  import { createMatcher, getComparison, getKeptOrder, narrowList } from "#view/sheets/list/listTools.ts";
+  import BrowseButton from "#view/sheets/list/BrowseButton.svelte";
+  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
+  import { getActionCosts } from "#view/sheets/rows/getActionCosts.ts";
+  import { getDiceText } from "#view/sheets/rows/getDiceText.ts";
+  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
+  import RowUses from "#view/sheets/rows/RowUses.svelte";
   import {
     getHackingFilters,
     getHackingItems,

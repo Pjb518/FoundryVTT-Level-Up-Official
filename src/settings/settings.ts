@@ -1,6 +1,7 @@
+import { onRowPreferenceChange } from '#stores/rowPreferences.svelte.ts';
+
 import { A5E as CONFIG } from '../config.ts';
 import { MigrationRunnerFoundry } from '../migration/runner/foundryRunner.ts';
-import { onRowPreferenceChange } from '../stores/rowPreferences.svelte.ts';
 import { schema as themeSettingsSchema } from './ThemeSettings.svelte.ts';
 
 const namespace = 'a5e';

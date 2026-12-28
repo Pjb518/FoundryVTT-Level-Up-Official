@@ -1,9 +1,9 @@
-import { getNameSorts, type FilterGroup, type SortOrder } from '../../list/listTools.ts';
+import { getNameSorts, type FilterGroup, type SortOrder } from '#view/sheets/list/listTools.ts';
 import {
 	findGrantingItem,
 	getFeatureLevel,
 	isUsableFeature,
-} from '../../rows/getFeatureDetails.ts';
+} from '#view/sheets/rows/getFeatureDetails.ts';
 
 /** Orders the groups after the Classes. */
 const FEATURE_GROUPS = [

@@ -1,4 +1,4 @@
-import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 
 /** Lists what Core's resources show: Exertion, favor points, then the actor's own. */
 function getResourceRows(actor: any): ResourceRow[] {

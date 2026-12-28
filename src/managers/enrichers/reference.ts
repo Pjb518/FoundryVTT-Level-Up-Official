@@ -1,4 +1,9 @@
-import type { EnricherDefinition, EnricherText, ParseResult } from '../A5eEnricherManager.ts';
+import type {
+	EnricherDefinition,
+	EnricherText,
+	ParseResult,
+} from '#managers/A5eEnricherManager.ts';
+
 import { unescapeValue } from './syntax.ts';
 import { getOwner } from './utils.ts';
 

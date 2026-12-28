@@ -1,7 +1,5 @@
 /**
  * Decides what casting a spell spends, for both the activation and the sheet.
- *
- * Imports nothing, so these can run outside Foundry.
  */
 
 /** Gets what a spell consumer spends unless the player picks something else. */

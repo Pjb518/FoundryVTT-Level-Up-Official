@@ -3,8 +3,9 @@ import type {
 	EnricherText,
 	KnownValues,
 	ParseResult,
-} from '../A5eEnricherManager.ts';
-import type { Condition } from '../ConditionManager.ts';
+} from '#managers/A5eEnricherManager.ts';
+import type { Condition } from '#managers/ConditionManager.ts';
+
 import { readParameters, resolveName } from './syntax.ts';
 import { createEnricherElement, getRollers } from './utils.ts';
 

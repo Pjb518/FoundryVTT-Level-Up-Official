@@ -1,4 +1,5 @@
-import EffectOption from '../EffectOption.ts';
+import EffectOption from '#documents/activeEffect/EffectOption.ts';
+
 import MODES from './effectModes.ts';
 import modifyBaseOptions from './modifyBaseOptions.ts';
 import modifyDerivedOptions from './modifyDerivedOptions.ts';

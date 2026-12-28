@@ -1,5 +1,5 @@
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
-import { simplifyOperatorTerms } from '../dice/simplifyOperatorTerms.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import { simplifyOperatorTerms } from '#dice/simplifyOperatorTerms.ts';
 
 /**
  * Returns the AC components of an actor

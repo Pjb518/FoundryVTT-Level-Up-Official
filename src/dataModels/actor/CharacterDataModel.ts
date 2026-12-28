@@ -110,7 +110,6 @@ const characterSchema = () => ({
 		flaws: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		ideals: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		goals: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
-		// Hides the text on the sheet only, as it still reaches players.
 		gmNotes: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		notes: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		party: new fields.StringField({ required: true, nullable: false, initial: '' }),

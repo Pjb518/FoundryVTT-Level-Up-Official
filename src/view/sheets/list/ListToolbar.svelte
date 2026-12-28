@@ -4,10 +4,10 @@
   import {
     CompendiumBrowser,
     type CompendiumBrowserTab,
-  } from "../../dialogs/initializers/CompendiumBrowser.svelte.ts";
+  } from "#view/dialogs/initializers/CompendiumBrowser.svelte.ts";
 
-  import type { RowGroup } from "../rows/getRowFunctions.ts";
-  import RowMenu from "../rows/RowMenu.svelte";
+  import type { RowGroup } from "#view/sheets/rows/getRowFunctions.ts";
+  import RowMenu from "#view/sheets/rows/RowMenu.svelte";
   import FilterPanel from "./FilterPanel.svelte";
   import { getBrowserSearch } from "./getBrowserSearch.ts";
   import { countFilters, type FilterGroup, type SortOrder } from "./listTools.ts";

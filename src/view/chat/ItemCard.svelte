@@ -13,7 +13,7 @@
   import { prepareSelectedTokenActors } from "#utils/view/helpers/prepareSelectedTokenActors.ts";
   import zip from "#utils/zip.ts";
   import ItemSummary from "#view/sheets/components/item/ItemSummary.svelte";
-  import { constructRollFormula } from "../../dice/constructRollFormula.ts";
+  import { constructRollFormula } from "#dice/constructRollFormula.ts";
   import PromptButton from "./components/PromptButton.svelte";
   import RollSummary from "./components/RollSummary.svelte";
   import ItemCardHeader from "./ItemCardHeader.svelte";

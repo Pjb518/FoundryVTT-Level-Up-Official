@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ComponentProps } from "svelte";
-  import SheetBoundary from "../frame/SheetBoundary.svelte";
+  import SheetBoundary from "#view/sheets/frame/SheetBoundary.svelte";
   import ItemRow from "./ItemRow.svelte";
 
   let props: ComponentProps<typeof ItemRow> = $props();

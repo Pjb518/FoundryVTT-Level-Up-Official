@@ -1,8 +1,7 @@
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { computeSaveDC } from '#utils/computeSaveDC.ts';
 import { formatModifier } from '#utils/formatModifier.ts';
-
-import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
-import { getDamageText, resolveFormula } from '../rows/getRollText.ts';
+import { getDamageText, resolveFormula } from '#view/sheets/rows/getRollText.ts';
 
 /**
  * Gets the Roll and Formula cells of a favorite: the attack modifier or save DC, and the damage or healing.

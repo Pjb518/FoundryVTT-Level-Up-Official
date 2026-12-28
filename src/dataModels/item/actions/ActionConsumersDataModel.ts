@@ -1,8 +1,8 @@
 import fields = foundry.data.fields;
 import DataModel = foundry.abstract.DataModel;
 
-import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
-import { getSpellPayment } from '../../../utils/spellPayment.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import { getSpellPayment } from '#utils/spellPayment.ts';
 
 // ======================================================
 //                        Schemas

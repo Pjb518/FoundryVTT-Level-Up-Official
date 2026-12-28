@@ -15,6 +15,10 @@ Apply these to the lines a change adds or edits. Older code that differs is not 
 - Put a blank ` *` line between the summary sentence and any further detail.
 - Join ideas with a comma or split them, without semicolons.
 
+## Imports
+
+Import through the `#` aliases in `package.json` (`#view/*`, `#dice/*`) in place of `../` paths. Same-folder `./` imports are fine.
+
 ## TypeScript file layout
 
 In new or restructured files, order: implementation, helper functions, types, exports. Put a divider above the last two:

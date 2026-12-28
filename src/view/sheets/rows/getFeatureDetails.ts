@@ -1,5 +1,5 @@
 /** Works out what a Feature's row and group say about it: where it came from, what it gives and spends. */
-import { getEnricherText } from '../../../managers/A5eEnricherManager.ts';
+import { getEnricherText } from '#managers/A5eEnricherManager.ts';
 
 /** Gets the item that granted a Feature, and at which level, where the actor's grants know. */
 function getGrantSource(actor: any, item: any): { source: any; level: number } | null {
