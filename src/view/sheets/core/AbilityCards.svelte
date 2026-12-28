@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { saveInput } from "#utils/saveInput.ts";
+  import { saveInput } from "#utils/view/saveInput.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
   import { getAbilityRows } from "./getCoreRows.ts";

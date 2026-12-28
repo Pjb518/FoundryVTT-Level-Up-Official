@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { saveInput } from "#utils/saveInput.ts";
+  import { saveInput } from "#utils/view/saveInput.ts";
   import { getContext, tick, untrack } from "svelte";
   import { getFoldKey as buildFoldKey } from "#view/sheets/list/foldKeys.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";

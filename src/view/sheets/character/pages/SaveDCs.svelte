@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { saveInput } from "#utils/saveInput.ts";
+  import { saveInput } from "#utils/view/saveInput.ts";
   import { getContext } from "svelte";
   import { determineIfPropertyModifiedByEffect } from "#utils/determineIfPropertyModifiedByEffect.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";

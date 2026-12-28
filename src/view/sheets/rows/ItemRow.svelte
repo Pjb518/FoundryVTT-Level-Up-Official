@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { saveInput } from "#utils/saveInput.ts";
+  import { saveInput } from "#utils/view/saveInput.ts";
   import { openOnRightClick } from "./openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "./popups.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";

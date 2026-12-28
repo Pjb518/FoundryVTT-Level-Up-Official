@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { saveInput } from "#utils/saveInput.ts";
+  import { saveInput } from "#utils/view/saveInput.ts";
   import computeTotalAvailableHitDice from "#utils/computeTotalAvailableHitDice.ts";
   import { parseNumberEntry } from "#utils/view/parseNumberEntry.ts";
 
