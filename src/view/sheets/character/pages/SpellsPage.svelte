@@ -415,6 +415,11 @@
     }
   }
 
+  .a5e-spells :global(.a5e-spells__add) {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
   .a5e-spells .a5e-spells__book {
     display: grid;
     place-items: center;
