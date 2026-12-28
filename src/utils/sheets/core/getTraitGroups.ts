@@ -66,19 +66,35 @@ function getTraitGroups(actor: any): TraitGroup[] {
 			.sort(compareLabels);
 	}
 
-	function traitPills(type: string, keys: string[], prepare: (data: any) => string[]) {
-		return listPills(`system.traits.${type}`, keys, prepare, (grant, key) =>
-			isTraitGrant(grant, type, key),
+	/** Builds a group for the trait the id names. */
+	function traitGroup(
+		id: string,
+		heading: string,
+		dialogMethod: string,
+		prepare: (data: any) => string[],
+	): TraitGroup {
+		const propertyKey = `system.traits.${id}`;
+		const pills = listPills(propertyKey, system.traits[id] ?? [], prepare, (grant, key) =>
+			isTraitGrant(grant, id, key),
 		);
+
+		return { id, heading, dialogMethod, propertyKey, pills };
 	}
 
-	function proficiencyPills(
+	/** Builds a group for a proficiency, whose grants name it by `type`. */
+	function proficiencyGroup(
+		id: string,
 		type: string,
-		path: string,
-		keys: string[],
+		heading: string,
+		dialogMethod: string,
 		prepare: (data: any) => string[],
-	) {
-		return listPills(path, keys, prepare, (grant, key) => isProficiencyGrant(grant, type, key));
+	): TraitGroup {
+		const propertyKey = `system.proficiencies.${id}`;
+		const pills = listPills(propertyKey, system.proficiencies[id] ?? [], prepare, (grant, key) =>
+			isProficiencyGrant(grant, type, key),
+		);
+
+		return { id, heading, dialogMethod, propertyKey, pills };
 	}
 
 	function weaponPills(): TraitPill[] {
@@ -223,29 +239,19 @@ function getTraitGroups(actor: any): TraitGroup[] {
 			propertyKey: 'system.attributes.senses',
 			pills: distancePills('senses', prepareSenses),
 		},
-		{
-			id: 'languages',
-			heading: 'A5E.details.languages',
-			dialogMethod: 'configureLanguages',
-			propertyKey: 'system.proficiencies.languages',
-			pills: proficiencyPills(
-				'languages',
-				'system.proficiencies.languages',
-				system.proficiencies.languages,
-				prepareLanguageProficiencies,
-			),
-		},
-		{
-			id: 'conditionImmunities',
-			heading: 'A5E.traits.headings.conditions.immunities',
-			dialogMethod: 'configureConditionImmunities',
-			propertyKey: 'system.traits.conditionImmunities',
-			pills: traitPills(
-				'conditionImmunities',
-				system.traits.conditionImmunities,
-				prepareConditionImmunities,
-			),
-		},
+		proficiencyGroup(
+			'languages',
+			'languages',
+			'A5E.details.languages',
+			'configureLanguages',
+			prepareLanguageProficiencies,
+		),
+		traitGroup(
+			'conditionImmunities',
+			'A5E.traits.headings.conditions.immunities',
+			'configureConditionImmunities',
+			prepareConditionImmunities,
+		),
 		{
 			id: 'conditionResistances',
 			heading: 'A5E.traits.headings.conditions.resistances',
@@ -253,51 +259,32 @@ function getTraitGroups(actor: any): TraitGroup[] {
 			propertyKey: 'system.traits.conditionResistances',
 			pills: conditionResistancePills(),
 		},
-		{
-			id: 'damageImmunities',
-			heading: 'A5E.traits.headings.damage.immunities',
-			dialogMethod: 'configureDamageImmunities',
-			propertyKey: 'system.traits.damageImmunities',
-			pills: traitPills(
-				'damageImmunities',
-				system.traits.damageImmunities,
-				prepareDamageImmunities,
-			),
-		},
-		{
-			id: 'damageResistances',
-			heading: 'A5E.traits.headings.damage.resistances',
-			dialogMethod: 'configureDamageResistances',
-			propertyKey: 'system.traits.damageResistances',
-			pills: traitPills(
-				'damageResistances',
-				system.traits.damageResistances,
-				prepareDamageResistances,
-			),
-		},
-		{
-			id: 'damageVulnerabilities',
-			heading: 'A5E.traits.headings.damage.vulnerabilities',
-			dialogMethod: 'configureDamageVulnerabilities',
-			propertyKey: 'system.traits.damageVulnerabilities',
-			pills: traitPills(
-				'damageVulnerabilities',
-				system.traits.damageVulnerabilities,
-				prepareDamageVulnerabilities,
-			),
-		},
-		actor.type === 'character' && {
-			id: 'traditions',
-			heading: 'A5E.maneuvers.headings.traditionPlural',
-			dialogMethod: 'configureManeuverTraditions',
-			propertyKey: 'system.proficiencies.traditions',
-			pills: proficiencyPills(
+		traitGroup(
+			'damageImmunities',
+			'A5E.traits.headings.damage.immunities',
+			'configureDamageImmunities',
+			prepareDamageImmunities,
+		),
+		traitGroup(
+			'damageResistances',
+			'A5E.traits.headings.damage.resistances',
+			'configureDamageResistances',
+			prepareDamageResistances,
+		),
+		traitGroup(
+			'damageVulnerabilities',
+			'A5E.traits.headings.damage.vulnerabilities',
+			'configureDamageVulnerabilities',
+			prepareDamageVulnerabilities,
+		),
+		actor.type === 'character' &&
+			proficiencyGroup(
+				'traditions',
 				'tradition',
-				'system.proficiencies.traditions',
-				system.proficiencies.traditions ?? [],
+				'A5E.maneuvers.headings.traditionPlural',
+				'configureManeuverTraditions',
 				prepareManeuverTraditions,
 			),
-		},
 		{
 			id: 'weapons',
 			heading: 'A5E.weapons.proficiencies',
@@ -305,30 +292,20 @@ function getTraitGroups(actor: any): TraitGroup[] {
 			propertyKey: 'system.proficiencies.weapons',
 			pills: weaponPills(),
 		},
-		{
-			id: 'armor',
-			heading: 'A5E.armorClass.headings.proficiencies',
-			dialogMethod: 'configureArmorProficiencies',
-			propertyKey: 'system.proficiencies.armor',
-			pills: proficiencyPills(
-				'armor',
-				'system.proficiencies.armor',
-				system.proficiencies.armor,
-				prepareArmorProficiencies,
-			),
-		},
-		{
-			id: 'tools',
-			heading: 'A5E.tools.proficiencies',
-			dialogMethod: 'configureToolProficiencies',
-			propertyKey: 'system.proficiencies.tools',
-			pills: proficiencyPills(
-				'tool',
-				'system.proficiencies.tools',
-				system.proficiencies.tools,
-				prepareToolProficiencies,
-			),
-		},
+		proficiencyGroup(
+			'armor',
+			'armor',
+			'A5E.armorClass.headings.proficiencies',
+			'configureArmorProficiencies',
+			prepareArmorProficiencies,
+		),
+		proficiencyGroup(
+			'tools',
+			'tool',
+			'A5E.tools.proficiencies',
+			'configureToolProficiencies',
+			prepareToolProficiencies,
+		),
 		{
 			id: 'size',
 			heading: 'A5E.traits.size.title',
@@ -349,13 +326,12 @@ function getTraitGroups(actor: any): TraitGroup[] {
 			propertyKey: 'system.details.creatureTypes',
 			pills: creatureTypePills(),
 		},
-		{
-			id: 'alignment',
-			heading: 'A5E.traits.headings.alignments',
-			dialogMethod: 'configureAlignment',
-			propertyKey: 'system.traits.alignment',
-			pills: traitPills('alignment', system.traits.alignment ?? [], prepareAlignment),
-		},
+		traitGroup(
+			'alignment',
+			'A5E.traits.headings.alignments',
+			'configureAlignment',
+			prepareAlignment,
+		),
 	];
 
 	return groups.filter((group) => !!group);

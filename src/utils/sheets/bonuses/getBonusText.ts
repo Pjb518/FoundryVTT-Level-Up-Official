@@ -22,9 +22,6 @@ function getFormulaResult(formula: string, evaluate: (part: string) => number | 
 /** Says what a Bonus applies to, shortened for the row and in full for its tooltip. */
 function getReach(type: string, data: any): { short: string; full: string } {
 	const context = data.context ?? {};
-	const same = (text: string) => ({ short: text, full: text });
-	const say = (key: string) => same(_loc(`A5E.bonusesPage.reach.${key}`));
-
 	switch (type) {
 		case 'exertion':
 			return say('exertion');
@@ -63,7 +60,7 @@ function getReach(type: string, data: any): { short: string; full: string } {
 		case 'skills':
 			return list(context.skills, CONFIG.A5E.skills, 'allSkills', 'noSkills');
 		default:
-			return same('');
+			return { short: '', full: '' };
 	}
 }
 
@@ -164,6 +161,12 @@ function hasExactly(chosen: string[], keys: string[]): boolean {
 	return chosen.length === keys.length && keys.every((key) => chosen.includes(key));
 }
 
+/** Says the same in the row and in its tooltip. */
+function say(key: string): { short: string; full: string } {
+	const text = _loc(`A5E.bonusesPage.reach.${key}`);
+	return { short: text, full: text };
+}
+
 /** Shortens four or more names to two and a number. */
 function list(
 	chosen: string[] | undefined,
@@ -172,13 +175,9 @@ function list(
 	none: string,
 ): { short: string; full: string } {
 	const keys = Object.keys(options).filter((key) => chosen?.includes(key));
-	const whole = (key: string) => {
-		const text = _loc(`A5E.bonusesPage.reach.${key}`);
-		return { short: text, full: text };
-	};
 
-	if (!keys.length) return whole(none);
-	if (keys.length === Object.keys(options).length && keys.length > 1) return whole(all);
+	if (!keys.length) return say(none);
+	if (keys.length === Object.keys(options).length && keys.length > 1) return say(all);
 
 	const names = keys.map((key) => _loc(options[key]));
 	const full = names.join(', ');
