@@ -2,7 +2,6 @@
   import { saveInput } from "#utils/saveInput.ts";
   import { openOnRightClick } from "./openOnRightClick.ts";
   import { getButtonAnchor, type Anchor } from "./popups.ts";
-  import { canModify } from "#utils/canModify.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getFoldKey } from "#view/sheets/list/foldKeys.ts";
   import { getContext, type Snippet } from "svelte";
@@ -451,7 +450,7 @@
             <select
               class="a5e-item-row__ammo"
               aria-label={_loc("A5E.rows.ammunition", { name: data.name })}
-              disabled={!canModify(actor)}
+              disabled={!actor.isEditable}
               onchange={({ currentTarget }) =>
                 saveInput(
                   currentTarget,

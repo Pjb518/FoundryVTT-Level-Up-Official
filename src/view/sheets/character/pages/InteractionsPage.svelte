@@ -1,6 +1,5 @@
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
-  import { canModify } from "#utils/canModify.ts";
   import { getContext } from "svelte";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
@@ -164,7 +163,7 @@
   <span class="a5e-interactions__star">
     {#if !actionId}
       {@const favorite = item.reactive.system.favorite}
-      {#if canModify(actor)}
+      {#if actor.isEditable}
         {@const hint = _loc(favorite ? "A5E.rows.unfavorite" : "A5E.rows.favorite")}
         <button
           type="button"

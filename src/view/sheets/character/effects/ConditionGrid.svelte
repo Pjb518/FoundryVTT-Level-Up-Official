@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { canModify } from "#utils/canModify.ts";
   import { getConditionTiles, isConditionActive } from "#utils/view/conditionStates.ts";
 
   import type { Condition } from "#managers/ConditionManager.ts";
@@ -88,7 +87,7 @@
 
       const spell = id === "concentration" && active ? getSpellName(effect) : undefined;
       // Gives those who can't end it only the spell's name.
-      const hintKey = canModify(doc) && !lockReason ? "endConcentration" : "onSpell";
+      const hintKey = doc.isEditable && !lockReason ? "endConcentration" : "onSpell";
       const spellHint = spell
         ? _loc(`A5E.effects.conditionsTab.${hintKey}`, { spell })
         : "";
@@ -107,7 +106,7 @@
     });
   });
 
-  let isOwner = $derived(canModify(actor.reactive));
+  let isOwner = $derived(actor.reactive.isEditable);
 </script>
 
 {#snippet label(tile: Tile)}

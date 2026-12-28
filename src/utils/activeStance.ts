@@ -1,6 +1,6 @@
 /** Tracks the one stance a Character is in, kept on the actor as the stance's item id. */
 
-/** Calls in flight, since reaching 0 HP and falling unconscious both end the stance. */
+/** Calls in combat, since reaching 0 HP and falling unconscious both end the stance. */
 const ending = new Map<string, Promise<void>>();
 
 function getActiveStance(actor: any): any {

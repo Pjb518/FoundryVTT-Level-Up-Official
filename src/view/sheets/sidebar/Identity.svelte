@@ -1,7 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { formatModifier } from "#utils/formatModifier.ts";
-  import { canModify } from "#utils/canModify.ts";
   import getRequiredExperiencePoints from "#utils/getRequiredExperiencePoints.ts";
 
   type Props = {
@@ -67,7 +66,7 @@
         min="0"
         aria-label={_loc("A5E.sidebar.currentXP")}
         data-tooltip={_loc("A5E.sidebar.currentXP")}
-        readonly={!canModify(actor)}
+        readonly={!actor.isEditable}
         value={system.details.xp}
         onchange={({ currentTarget }) =>
           saveInput(

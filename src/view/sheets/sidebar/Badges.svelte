@@ -1,6 +1,5 @@
 <script lang="ts">
   import { formatModifier } from "#utils/formatModifier.ts";
-  import { canModify } from "#utils/canModify.ts";
   import { getACComponents } from "#utils/getACComponents.ts";
   import { rollInitiative } from "#utils/view/rollInitiative.ts";
 
@@ -99,7 +98,7 @@
     <InspirationBadge
       value={Number(actor.reactive.system.attributes.inspiration)}
       max={1}
-      onchange={canModify(actor)
+      onchange={actor.isEditable
         ? (value) => actor.update({ "system.attributes.inspiration": value > 0 })
         : undefined}
     />

@@ -1,6 +1,5 @@
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
-import { canModify } from '#utils/canModify.ts';
 import { endConcentration, isConcentratingOn } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import { setEquippedState } from '#utils/setEquippedState.ts';
@@ -39,7 +38,7 @@ function getRowFunctions(
 		: getItemFunctions(item, { editing, onSplit });
 
 	// Keeps only what changes nothing, as a locked compendium refuses every change.
-	const offered = canModify(item.actor)
+	const offered = item.actor.isEditable
 		? groups
 		: groups.map((group) => ({
 				...group,

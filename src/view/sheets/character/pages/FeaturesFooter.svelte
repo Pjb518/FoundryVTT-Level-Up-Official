@@ -1,7 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getContext } from "svelte";
-  import { canModify } from "#utils/canModify.ts";
 
   function onType(input: HTMLInputElement) {
     const typed = input.value.trim();
@@ -31,7 +30,7 @@
     inputmode="numeric"
     aria-label={_loc("A5E.consumers.favorPoints")}
     value={favorPoints.current}
-    disabled={!canModify(actor)}
+    disabled={!actor.isEditable}
     onchange={({ currentTarget }) => onType(currentTarget)}
   />
   <span>/ {favorPoints.max}</span>

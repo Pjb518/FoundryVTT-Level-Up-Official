@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { canModify } from "#utils/canModify.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
 
@@ -44,12 +43,12 @@
               class="a5e-death__mark"
               aria-label="{_loc(label)} {count}"
               aria-pressed={count <= death[key]}
-              disabled={!canModify(actor)}
+              disabled={!actor.isEditable}
               onclick={() => setCount(key, death[key] === count ? count - 1 : count)}
             ></button>
           {/each}
         </fieldset>
-      {:else if canModify(actor)}
+      {:else if actor.isEditable}
         <!-- Lets a player add a mark by hand without seeing the count. -->
         <button
           type="button"
@@ -66,7 +65,7 @@
 
   {#if outcome}
     <strong class="a5e-death__outcome">{_loc(outcome)}</strong>
-  {:else if canModify(actor)}
+  {:else if actor.isEditable}
     <button
       type="button"
       class="a5e-death__roll"

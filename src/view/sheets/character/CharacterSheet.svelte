@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { canModify } from "#utils/canModify.ts";
   import { setContext, untrack } from "svelte";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import {
@@ -43,7 +42,7 @@
     ) ?? tabs[0],
   );
 
-  let isLocked = $derived(!canModify(actor) || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true));
+  let isLocked = $derived(!actor.isEditable || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true));
 
   let view = $derived(getSheetView(actor.uuid));
   let combatId = $derived(getCombatId(actor));

@@ -1,6 +1,5 @@
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
-  import { canModify } from "#utils/canModify.ts";
   import { getContext } from "svelte";
   import { getUsesActionId } from "./getUsesActionId.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
@@ -68,7 +67,7 @@
 
 {#if uses}
   <span class="a5e-row-uses">
-    {#if canModify(actor) && (canRecharge || canCountDown)}
+    {#if actor.isEditable && (canRecharge || canCountDown)}
       {@const hint = _loc(
         canRecharge ? "A5E.buttons.tooltips.recharge" : "A5E.buttons.tooltips.countdown",
       )}
@@ -96,7 +95,7 @@
             class="a5e-row-uses__dot"
             aria-label={_loc("A5E.rows.usesLeft", { value: index + 1, max: uses.max })}
             aria-pressed={index < uses.value}
-            disabled={!canModify(actor)}
+            disabled={!actor.isEditable}
             onclick={() => set(uses.value === index + 1 ? index : index + 1)}
           ></button>
         {/each}
@@ -108,7 +107,7 @@
         inputmode="numeric"
         aria-label={_loc("A5E.rows.currentUses")}
         value={uses.value}
-        disabled={!canModify(actor)}
+        disabled={!actor.isEditable}
         onchange={({ currentTarget }) => onType(currentTarget)}
       />
       {#if uses.max > 0}

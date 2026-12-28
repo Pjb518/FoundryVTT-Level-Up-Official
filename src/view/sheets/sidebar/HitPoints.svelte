@@ -1,6 +1,5 @@
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
-  import { canModify } from "#utils/canModify.ts";
   import computeTotalAvailableHitDice from "#utils/computeTotalAvailableHitDice.ts";
   import { parseNumberEntry } from "#utils/view/parseNumberEntry.ts";
 
@@ -72,7 +71,7 @@
         data-tooltip={_loc("A5E.sidebar.hpHint")}
         data-tooltip-direction="UP"
         value={hp.value}
-        readonly={!canModify(actor)}
+        readonly={!actor.isEditable}
         disabled={!isLocked}
         autocomplete="off"
         onfocus={({ currentTarget }) => currentTarget.select()}
@@ -99,7 +98,7 @@
             class="a5e-hp__small"
             {min}
             value={hp[key]}
-            readonly={!canModify(actor)}
+            readonly={!actor.isEditable}
             onfocus={({ currentTarget }) => currentTarget.select()}
             onchange={({ currentTarget }) =>
               saveInput(

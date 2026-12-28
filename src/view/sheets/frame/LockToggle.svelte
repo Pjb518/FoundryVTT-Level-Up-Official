@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { canModify } from "#utils/canModify.ts";
   import { toggleSheetLockedState } from "#utils/view/toggleSheetLockedState.ts";
 
   type Props = {
@@ -10,7 +9,7 @@
   let { actor, isLocked }: Props = $props();
 </script>
 
-{#if canModify(actor)}
+{#if actor.isEditable}
   {@const hint = _loc(isLocked ? "A5E.sheet.unlock" : "A5E.sheet.lock")}
 
   <button

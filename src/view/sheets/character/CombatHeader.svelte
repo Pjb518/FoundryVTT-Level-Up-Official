@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { canModify } from "#utils/canModify.ts";
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
   import ViewSwitch from "#view/sheets/frame/ViewSwitch.svelte";
@@ -48,7 +47,7 @@
       <Badges {actor} {isLocked} />
       <HitPoints {actor} {isLocked} />
 
-      {#if canModify(actor)}
+      {#if actor.isEditable}
         <RestButton {actor} withLabel />
       {/if}
     </div>

@@ -1,7 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/saveInput.ts";
   import { getFoldKey } from "#view/sheets/list/foldKeys.ts";
-  import { canModify } from "#utils/canModify.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { getUnusedResourceSlug } from "#utils/getUnusedResourceSlug.ts";
   import GenericActorResourceConfigDialog from "#view/dialogs/actor/GenericActorResourceConfigDialog.svelte";
@@ -61,7 +60,7 @@
   );
   // Leaves an empty list out for viewers, who have nothing to add.
   let isShown = $derived(rows.length || (actor.isOwner && !hideGeneric));
-  let canChange = $derived(canModify(actor) && isLocked);
+  let canChange = $derived(actor.isEditable && isLocked);
   let foldKey = $derived(getFoldKey(actor.uuid, "core", "resources"));
   let isOpen = $derived(!foldable || isRowOpen(foldKey, true));
 </script>
@@ -103,7 +102,7 @@
         {/if}
       </h2>
 
-      {#if canModify(actor) && !hideGeneric}
+      {#if actor.isEditable && !hideGeneric}
         {@render button(_loc("A5E.corePage.addResource"), "fa-plus", false, add)}
       {/if}
     </header>
@@ -133,7 +132,7 @@
                   inputmode="numeric"
                   aria-label={row.name}
                   value={row.value}
-                  disabled={!canModify(actor)}
+                  disabled={!actor.isEditable}
                   onchange={({ currentTarget }) => onType(row, currentTarget)}
                 />
               {:else if row.fromItem}

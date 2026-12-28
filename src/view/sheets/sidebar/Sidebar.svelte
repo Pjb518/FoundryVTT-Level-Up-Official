@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { canModify } from "#utils/canModify.ts";
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
   import ViewSwitch from "#view/sheets/frame/ViewSwitch.svelte";
@@ -31,7 +30,7 @@
   <div class="a5e-sidebar__actions">
     <ViewSwitch {view} {onViewChange} />
 
-    {#if canModify(actor)}
+    {#if actor.isEditable}
       <RestButton {actor} />
     {/if}
   </div>

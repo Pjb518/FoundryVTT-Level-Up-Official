@@ -1,4 +1,3 @@
-import { canModify } from '#utils/canModify.ts';
 import { isBasicManeuver } from '#utils/isBasicManeuver.ts';
 
 /** Decides which optional tabs show, from what the actor has and the "always show" settings. */
@@ -7,7 +6,7 @@ function getTabVisibility(actor: any) {
 	const items = [...actor.items];
 	const { attributes, bonuses, spellResources } = actor.system;
 
-	const editing = canModify(actor) && !(flags.sheetIsLocked ?? true);
+	const editing = actor.isEditable && !(flags.sheetIsLocked ?? true);
 	const hasBonus =
 		Boolean(bonuses?.maneuverDC || bonuses?.spellDC) ||
 		Object.keys(CONFIG.A5E.bonusTypes).some(
