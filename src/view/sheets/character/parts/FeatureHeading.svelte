@@ -90,6 +90,18 @@
   let level: number = $derived(item.type === "class" ? item.reactive.system.classLevels : 0);
 </script>
 
+{#snippet tool(label: string, icon: string, onclick: () => unknown)}
+  <button
+    type="button"
+    class="a5e-feature-heading__tool"
+    aria-label={label}
+    data-tooltip={label}
+    {onclick}
+  >
+    <i class="fa-solid {icon}" inert></i>
+  </button>
+{/snippet}
+
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="a5e-feature-heading" oncontextmenu={onRightClick}>
   <h3>
@@ -126,33 +138,9 @@
   {#if actor.isOwner}
     <span class="a5e-feature-heading__tools">
       {#if onAdd}
-        <button
-          type="button"
-          class="a5e-feature-heading__tool"
-          aria-label={_loc("A5E.featuresPage.addTo", { name })}
-          data-tooltip={_loc("A5E.featuresPage.addTo", { name })}
-          onclick={onAdd}
-        >
-          <i class="fa-solid fa-plus" inert></i>
-        </button>
-        <button
-          type="button"
-          class="a5e-feature-heading__tool"
-          aria-label={_loc("A5E.featuresPage.configure", { name })}
-          data-tooltip={_loc("A5E.featuresPage.configure", { name })}
-          onclick={() => item.configureItem()}
-        >
-          <i class="fa-solid fa-gear" inert></i>
-        </button>
-        <button
-          type="button"
-          class="a5e-feature-heading__tool"
-          aria-label={_loc("A5E.featuresPage.delete", { name })}
-          data-tooltip={_loc("A5E.featuresPage.delete", { name })}
-          onclick={() => deleteWithConfirmation(item)}
-        >
-          <i class="fa-solid fa-trash" inert></i>
-        </button>
+        {@render tool(_loc("A5E.featuresPage.addTo", { name }), "fa-plus", onAdd)}
+        {@render tool(_loc("A5E.featuresPage.configure", { name }), "fa-gear", () => item.configureItem())}
+        {@render tool(_loc("A5E.featuresPage.delete", { name }), "fa-trash", () => deleteWithConfirmation(item))}
       {/if}
 
       <button

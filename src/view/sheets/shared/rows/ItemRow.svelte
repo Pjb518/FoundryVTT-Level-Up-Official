@@ -261,6 +261,10 @@
   </span>
 {/snippet}
 
+{#snippet mark(icon: string, className: string, hint: string)}
+  <i class="fa-solid {icon} {className}" role="img" aria-label={hint} data-tooltip={hint}></i>
+{/snippet}
+
 {#snippet fold(label: string, isOpen: boolean, key: string)}
   <button
     type="button"
@@ -358,12 +362,7 @@
 
         {#if data.stance}
           {@const hint = _loc("A5E.maneuvers.labels.isStance")}
-          <i
-            class="fa-solid fa-street-view a5e-item-row__mark"
-            role="img"
-            aria-label={hint}
-            data-tooltip={hint}
-          ></i>
+          {@render mark("fa-street-view", "a5e-item-row__mark", hint)}
         {/if}
 
         {#if data.level}
@@ -374,12 +373,7 @@
 
         {#if data.bloodied}
           {@const hint = _loc("A5E.items.requiresBloodied")}
-          <i
-            class="fa-solid fa-droplet a5e-item-row__droplet"
-            role="img"
-            aria-label={hint}
-            data-tooltip={hint}
-          ></i>
+          {@render mark("fa-droplet", "a5e-item-row__droplet", hint)}
         {/if}
 
         {#if showQuantity}
@@ -427,12 +421,7 @@
         {#if data.attunement && !hasStateColumn}
           {@const attuned = data.attunement === "attuned"}
           {@const hint = _loc(attuned ? "A5E.rows.attuned" : "A5E.rows.needsAttunement")}
-          <i
-            class="fa-solid {attuned ? 'fa-link' : 'fa-link-slash'} a5e-item-row__status"
-            role="img"
-            aria-label={hint}
-            data-tooltip={hint}
-          ></i>
+          {@render mark(attuned ? 'fa-link' : 'fa-link-slash', "a5e-item-row__status", hint)}
         {/if}
 
         {#if data.damaged}
@@ -485,12 +474,7 @@
 
           {#if data.overfull}
             {@const hint = _loc("A5E.rows.overfull")}
-            <i
-              class="fa-solid fa-triangle-exclamation a5e-item-row__overfull"
-              role="img"
-              aria-label={hint}
-              data-tooltip={hint}
-            ></i>
+            {@render mark("fa-triangle-exclamation", "a5e-item-row__overfull", hint)}
           {/if}
 
           <span>{[leadFact, data.capacity, ...data.facts].filter(Boolean).join(" · ")}</span>
@@ -652,14 +636,6 @@
 
 <style>
   .a5e-item-row {
-    margin: 0;
-    border-bottom: 1px solid var(--a5e-color-line);
-    list-style: none;
-
-    &:nth-child(even) {
-      background: var(--a5e-color-stripe);
-    }
-
     & button {
       min-height: 0;
       margin: 0;
@@ -723,37 +699,6 @@
   }
 
   .a5e-item-row .a5e-item-row__art {
-    position: relative;
-    display: block;
-    width: 2.375rem;
-    height: 2.375rem;
-    padding: 0;
-    overflow: hidden;
-    border: 1px solid var(--a5e-color-frame);
-    border-radius: 0;
-    background: var(--a5e-color-frame);
-
-    & img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      object-fit: cover;
-    }
-
-    & i {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: var(--a5e-color-frame-well);
-      color: var(--a5e-color-frame-ink-strong);
-      font-size: 1.25rem;
-      opacity: 0;
-      /* Undoes the set width of an icon, so it centres in the art. */
-      width: auto;
-    }
-
     & kbd {
       position: absolute;
       top: 0;
@@ -769,10 +714,6 @@
       font-weight: var(--a5e-text-semibold);
       line-height: 0.95rem;
       text-align: center;
-    }
-
-    &:not(:disabled):is(:hover, :focus-visible) i {
-      opacity: 1;
     }
 
     &.a5e-item-row__art--advantage i {
@@ -834,39 +775,7 @@
   }
 
   .a5e-item-row__main {
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    min-width: 0;
-    padding-left: 0.5rem;
-    line-height: 1.2;
-  }
-
-  .a5e-item-row__title {
-    display: flex;
-    gap: 0.35rem;
-    align-items: center;
-    min-width: 0;
-  }
-
-  .a5e-item-row .a5e-item-row__name {
-    display: block;
-    flex: 0 1 auto;
-    width: auto;
-    min-width: 0;
-    height: auto;
-    padding: 0;
-    overflow: hidden;
-    border: 0;
-    background: transparent;
-    color: var(--a5e-color-ink-strong);
-    font-family: var(--a5e-font-family-primary);
-    font-size: 0.9rem;
-    font-weight: var(--a5e-text-semibold);
-    line-height: 1.2;
-    text-align: left;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .a5e-item-row__quantity {
@@ -911,25 +820,11 @@
   }
 
   .a5e-item-row__tag {
-    flex: none;
-    padding: 0 0.2rem;
-    border: 1px solid var(--a5e-color-edge);
-    border-radius: 2px;
-    color: var(--a5e-color-brass);
-    font-size: 0.6875rem;
-    line-height: 1.2;
-    white-space: nowrap;
-
     &.a5e-item-row__tag--lit {
       border-color: var(--a5e-color-accent);
       background: var(--a5e-color-accent);
       color: var(--a5e-color-on-accent);
       font-weight: var(--a5e-text-semibold);
-    }
-
-    &.a5e-item-row__tag--warn {
-      border-color: var(--a5e-color-warn);
-      color: var(--a5e-color-warn);
     }
   }
 
@@ -991,34 +886,15 @@
 
   .a5e-item-row .a5e-item-row__more {
     grid-column: 4;
-    width: 1.3rem;
     height: auto;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--a5e-color-ink-quiet);
-
-    &:hover {
-      background: var(--a5e-color-tint);
-      color: var(--a5e-color-ink-strong);
-    }
   }
 
   .a5e-item-row__body {
-    padding: 0.35rem 0.5rem 0.5rem 2.875rem;
-    background: var(--a5e-color-row-hover);
-    font-size: var(--a5e-text-sm);
-
     & h4 {
       margin: 0.35rem 0 0;
       border: 0;
       color: var(--a5e-color-brass);
       font-size: var(--a5e-text-sm);
-    }
-
-    & :global(p) {
-      margin-block: 0.25rem;
     }
   }
 
@@ -1057,23 +933,6 @@
   }
 
   .a5e-item-row .a5e-item-row__button {
-    display: inline-flex;
-    gap: 0.3rem;
-    align-items: center;
-    width: auto;
-    height: 1.375rem;
-    padding: 0 0.4rem;
-    border: 1px solid var(--a5e-color-edge);
-    border-radius: 4px;
-    background: var(--a5e-color-well);
-    color: var(--a5e-color-ink);
-    font-family: var(--a5e-font-family-primary);
-    font-size: 0.75rem;
-
-    &:hover {
-      background: var(--a5e-color-tint);
-    }
-
     &[aria-pressed="true"] {
       border-color: var(--a5e-color-accent);
       background: var(--a5e-color-accent);
