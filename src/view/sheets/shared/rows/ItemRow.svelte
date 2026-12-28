@@ -554,7 +554,7 @@
             <span>
               <AmountInput
                 label={_loc("A5E.rows.coinsIn", {
-                  coin: _loc(`A5E.currency.${name}`),
+                  coin: name,
                   name: data.name,
                 })}
                 value={item.reactive.system.currency?.[key] ?? 0}

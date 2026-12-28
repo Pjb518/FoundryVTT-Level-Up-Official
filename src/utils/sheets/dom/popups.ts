@@ -35,4 +35,4 @@ interface Anchor {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { getButtonAnchor, isPressOutside, showOverSheet, type Anchor };
+export { type Anchor, getButtonAnchor, isPressOutside, showOverSheet };

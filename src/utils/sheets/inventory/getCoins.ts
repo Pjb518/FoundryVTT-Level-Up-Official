@@ -1,14 +1,9 @@
-/** Gets the coins this world counts, each as its key and name. */
+/** Gets the coins this world counts, each as its key and name, highest first. */
 function getCoins(): [string, string][] {
-	if (game.settings.get('a5e', 'useCredits')) return [['cr', 'credits']];
+	const useCredits = game.settings.get('a5e', 'useCredits');
+	const keys = useCredits ? (['cr'] as const) : (['pp', 'gp', 'ep', 'sp', 'cp'] as const);
 
-	return [
-		['pp', 'platinum'],
-		['gp', 'gold'],
-		['ep', 'electrum'],
-		['sp', 'silver'],
-		['cp', 'copper'],
-	];
+	return keys.map((key): [string, string] => [key, CONFIG.A5E.currencyDenominations[key]]);
 }
 
 // ----------------------------------------------

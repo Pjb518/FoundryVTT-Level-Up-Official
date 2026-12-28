@@ -114,14 +114,17 @@ function getTraitGroups(actor: any): TraitGroup[] {
 			grant.applied.grantType === 'bonus' && grant.applied.bonusType === type;
 
 		const grantedIds = new Set(grants.filter(isGrantBonus).map((g) => g.applied.bonusId));
+
 		const lookup: Lookup = {
 			isGranting: (grant, key) =>
 				isGrantBonus(grant) && covers(system.bonuses[type]?.[grant.applied.bonusId], key),
+
 			isChanging: (change, key) =>
 				change.key.startsWith(`system.attributes.${type}.${key}.`) ||
 				(key === 'fly' && change.key === 'system.attributes.movement.traits.hover') ||
 				(change.key === `flags.a5e.effects.bonuses.${type}` &&
 					change.values.some((bonus) => covers(bonus, key))),
+
 			isStored: (key) =>
 				source.attributes[type][key]?.distance > 0 ||
 				source.attributes[type][key]?.unit === 'unlimited' ||
@@ -153,13 +156,15 @@ function getTraitGroups(actor: any): TraitGroup[] {
 				const [label] = prepareConditionResistances({
 					system: { traits: { conditionResistances } },
 				});
+
 				if (!label) return [];
 
-				// Treats only unstored entries as an Effect's, as Effects add them under new ids.
+				// Treats only un-stored entries as an Effect's, as Effects add them under new ids.
 				const isStored = id in (source.traits.conditionResistances ?? {});
 
 				return pill(label, [id], {
 					isGranting: (grant) => !!grant.applied.resistanceIds?.includes(id),
+
 					isChanging: (change) =>
 						!isStored &&
 						change.key === 'flags.a5e.effects.conditionResistances' &&
@@ -168,6 +173,7 @@ function getTraitGroups(actor: any): TraitGroup[] {
 								(added) => added?.condition === entry.condition,
 							),
 						),
+
 					isStored: () => isStored,
 				});
 			})
@@ -474,5 +480,5 @@ type Lookup = {
 // Exports
 // ----------------------------------------------
 
-export { getTraitGroups };
 export type { TraitGroup, TraitPill, TraitSource };
+export { getTraitGroups };

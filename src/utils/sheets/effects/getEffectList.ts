@@ -2,7 +2,7 @@
 import { getActiveStance, isStanceEffect } from '#utils/activeStance.ts';
 import { getConcentration } from '#utils/concentration.ts';
 import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
-import { getNameSorts, type FilterGroup, type SortOrder } from '#utils/sheets/lists/listTools.ts';
+import { type FilterGroup, getNameSorts, type SortOrder } from '#utils/sheets/lists/listTools.ts';
 import { isLooseCondition } from '#utils/view/conditionStates.ts';
 
 /** Lists the groups in their order on the page. */
@@ -192,6 +192,7 @@ interface EffectGroup {
 // Exports
 // ----------------------------------------------
 export {
+	type EffectGroup,
 	getEffectFilters,
 	getEffectGroups,
 	getEffectSorts,
@@ -204,5 +205,4 @@ export {
 	isConcentrationEffect,
 	isLegacyCopy,
 	isStanceRow,
-	type EffectGroup,
 };

@@ -4,9 +4,9 @@ import { tick } from 'svelte';
 import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { setRowOpen } from '#stores/rowPreferences.svelte.ts';
 import { getFoldKey } from '#utils/sheets/lists/foldKeys.ts';
-import { getNoteSections, removeSecrets, type NoteText } from '#utils/sheets/notes/getNotesPage.ts';
+import { getNoteSections, type NoteText, removeSecrets } from '#utils/sheets/notes/getNotesPage.ts';
 
-import { findExcerpts, type Excerpt } from './matchFind.ts';
+import { type Excerpt, findExcerpts } from './matchFind.ts';
 
 /**
  * Gets the texts this user may search, as they are shown.
@@ -16,6 +16,7 @@ import { findExcerpts, type Excerpt } from './matchFind.ts';
 async function getSearchableTexts(actor: any): Promise<SearchableText[]> {
 	const { details } = actor.system;
 	const viewer = !actor.isOwner;
+
 	const sections = getNoteSections(details, {
 		editing: false,
 		viewer,
@@ -29,6 +30,7 @@ async function getSearchableTexts(actor: any): Promise<SearchableText[]> {
 				viewer ? removeSecrets(source) : source,
 				{ secrets: !viewer, rollData: actor.getRollData(), relativeTo: actor },
 			);
+
 			const root = new DOMParser().parseFromString(html, 'text/html').body;
 
 			return { section: section.id, field, blocks: getBlocks(root).map((b) => b.text) };
@@ -186,4 +188,4 @@ interface Quote extends Excerpt {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { findQuotes, getSearchableTexts, revealQuote, type Quote, type SearchableText };
+export { findQuotes, getSearchableTexts, type Quote, revealQuote, type SearchableText };

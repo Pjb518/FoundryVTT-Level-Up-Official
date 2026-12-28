@@ -64,6 +64,7 @@ async function revealItem(sheet: any, actor: any, item: any) {
 		await unfoldItem(actor, item, page);
 		actorSheetTempSettings[actor.uuid].currentTab = page;
 		await tick();
+
 		row = sheet.element.querySelector(selector);
 	}
 
@@ -93,6 +94,7 @@ async function revealSource(sheet: any, actor: any, source: any) {
 		const group = getEffectGroups(actor).find(({ effects }) =>
 			effects.some((effect: any) => effect.uuid === source.uuid),
 		);
+
 		if (group) return revealEffect(sheet, actor, source, group.id);
 	} else if (actor.items.get(source.id)?.uuid === source.uuid) {
 		return revealItem(sheet, actor, source);
@@ -134,6 +136,7 @@ async function revealSetting(
 	if (carrying) {
 		const toggle = sheet.element.querySelector('.a5e-carrying__toggle');
 		if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
+
 		await tick();
 	}
 
@@ -195,6 +198,7 @@ async function unfoldItem(actor: any, item: any, page: string) {
 		if (getOpenSpellBook(actor, books) !== 'all') {
 			const settings = actorSheetTempSettings[actor.uuid];
 			if (book) settings.currentSpellBook = book;
+
 			settings.showAllSpellBooks = !book;
 		}
 
@@ -215,6 +219,7 @@ async function unfoldItem(actor: any, item: any, page: string) {
 		const group = getInteractionGroups(actor).find(
 			(g) => g.interactions.includes(item) || g.rules.includes(item),
 		);
+
 		return group && open(group.type);
 	}
 

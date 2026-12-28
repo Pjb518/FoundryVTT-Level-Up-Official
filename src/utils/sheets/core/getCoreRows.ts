@@ -2,7 +2,6 @@ import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
 import { formatModifier } from '#utils/formatModifier.ts';
 import { getExpertiseDieSize } from '#utils/getExpertiseDieSize.ts';
 import { getSkillModifier } from '#utils/getSkillModifier.ts';
-import { replaceHyphenWithMinusSign } from '#utils/replaceHyphenWithMinusSign.ts';
 
 /**
  * Returns new objects on every call.
@@ -42,6 +41,7 @@ function getSkillRows(actor: any): SkillRow[] {
 					expertiseDice: extraDice,
 					others,
 				});
+
 				return getExpertiseDieSize(value, false);
 			};
 
@@ -89,6 +89,7 @@ function getDisadvantageCause(src: any, others: { type: string; src: any }[] = [
 		if (counts.override?.value === CONFIG.A5E.ROLL_MODE.DISADVANTAGE) {
 			return [counts.override.source];
 		}
+
 		return counts.disadvantages?.sources ?? [];
 	});
 
@@ -146,8 +147,8 @@ type SkillRow = {
 	specialties: { name: string; die: string | null }[];
 };
 
+export type { AbilityRow, SkillRow };
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
 export { getAbilityRows, getNextProficiency, getSkillRows };
-export type { AbilityRow, SkillRow };

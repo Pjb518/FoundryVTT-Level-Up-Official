@@ -4,8 +4,9 @@ import { isTurnCost, type TurnCost } from '#utils/spentMarks.ts';
 /**
  * Lists what the turn board holds, favorites first.
  *
- * With `all` it also holds everything else that has an Action, apart from interactions and
+ * With all it also holds everything else that has an Action, apart from interactions and
  * spells that are not on hand.
+ *
  * Journey and downtime activities never show, and neither do hidden items on a locked sheet.
  */
 function getBoardItems(items: any[], { all, isLocked }: { all: boolean; isLocked: boolean }) {

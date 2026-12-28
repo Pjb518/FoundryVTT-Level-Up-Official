@@ -59,6 +59,7 @@ function describeChange({ key, type, value }: any): string {
 	if (!known) return `${key} ${type} ${formatStored(value)}`.trim();
 
 	const name = _loc(known);
+
 	if (type === 'conditional' && value && typeof value === 'object') {
 		return _loc('A5E.effectsPage.changes.conditional', {
 			name,

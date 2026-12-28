@@ -14,6 +14,7 @@ function getFavoriteRolls(actor: any, item: any, actionId: string | null): Favor
 		: item.actions?.count === 1
 			? item.actions.first
 			: null;
+
 	if (!action) return { roll: '', formula: '', damage: '' };
 
 	const rolls = action.getRollsByType();

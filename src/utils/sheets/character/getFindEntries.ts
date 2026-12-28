@@ -57,13 +57,16 @@ function getFindEntries(context: FindContext): FindEntry[] {
 function getRollEntries({ actor, sheet, isLocked }: FindContext): FindEntry[] {
 	const rolls = actor.isOwner && isLocked;
 	const entries: FindEntry[] = [];
+
 	const add = (name: string, kind: string, side: string, icon: string, run: () => unknown) =>
 		entries.push({ name, kind: _loc(kind), side, icon: `fa-solid ${icon}`, run });
+
 	const roll = (run: (options: any) => unknown, show: () => unknown) =>
 		rolls ? () => run(getKeyPressAsOptions(pressedKeys)) : show;
 
 	for (const skill of getSkillRows(actor)) {
 		const key = skill.key;
+
 		add(
 			skill.name,
 			'A5E.find.kinds.skill',
@@ -108,6 +111,7 @@ function getRollEntries({ actor, sheet, isLocked }: FindContext): FindEntry[] {
 				() => revealCore(sheet, actor, card),
 			),
 		);
+
 		add(
 			_loc('A5E.find.save', { ability: name }),
 			'A5E.find.kinds.save',
@@ -138,6 +142,7 @@ function getRollEntries({ actor, sheet, isLocked }: FindContext): FindEntry[] {
 function getItemEntries({ actor, sheet, isLocked }: FindContext): FindEntry[] {
 	const items: any[] = [...actor.items];
 	const byUuid = new Map(items.map((item) => [item.uuid, item]));
+
 	const isHidden = (item: any): boolean => {
 		if (item.type !== 'object') return false;
 		if (item.system.hidden) return true;
@@ -222,6 +227,7 @@ function getConditionEntries({ actor, sheet }: FindContext): FindEntry[] {
 	return getConditionTiles().map((condition) => {
 		const { id, _id, img } = condition;
 		let side = '';
+
 		if (isConditionActive(actor, condition)) {
 			side = manager.isLeveled(id)
 				? _loc('A5E.find.level', { level: actor.effects.get(_id)?.system.level?.value ?? 0 })
@@ -311,4 +317,4 @@ interface FindEntry {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { getFindEntries, type FindContext, type FindEntry };
+export { type FindContext, type FindEntry, getFindEntries };

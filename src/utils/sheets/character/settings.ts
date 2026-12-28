@@ -230,6 +230,7 @@ type SettingSection = {
 	settings: Setting[];
 };
 
+export type { Setting, SettingSection, SettingValue };
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
@@ -243,4 +244,3 @@ export {
 	resetSetting,
 	writeSetting,
 };
-export type { Setting, SettingSection, SettingValue };

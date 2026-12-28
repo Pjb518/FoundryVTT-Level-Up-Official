@@ -15,6 +15,7 @@ function findMatches<T extends Named>(entries: T[], query: string, quotes: T[]):
 		.filter(({ rank }) => rank !== null)
 		.sort((a, b) => a.rank! - b.rank!)
 		.map(({ entry }) => entry);
+
 	const places = PLACES - Math.min(quotes.length, QUOTE_PLACES);
 
 	return [...named.slice(0, places), ...quotes].slice(0, PLACES);
@@ -88,4 +89,4 @@ interface RowState {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { canUseRow, findExcerpts, findMatches, type Excerpt };
+export { canUseRow, type Excerpt, findExcerpts, findMatches };

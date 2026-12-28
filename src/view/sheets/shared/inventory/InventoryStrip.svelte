@@ -61,7 +61,7 @@
     {#each coins as [key, name] (key)}
       <span class="a5e-inventory-strip__coin">
         <AmountInput
-          label={_loc(`A5E.currency.${name}`)}
+          label={name}
           value={actor.reactive.system.currency[key] ?? 0}
           disabled={!canChange}
           onChange={(value) => update(`system.currency.${key}`, value)}

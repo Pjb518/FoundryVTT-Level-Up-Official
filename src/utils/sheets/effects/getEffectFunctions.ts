@@ -28,6 +28,7 @@ function getEffectFunctions(
 			);
 		} else if (!getLockReason(effect)) {
 			const off = effect.disabled;
+
 			first.push(
 				command(
 					'toggle',

@@ -24,11 +24,13 @@ function getContainerOrders(): ContainerOrder[] {
 /** Gets the comparison of a container's own order, or nothing when it follows the page. */
 function getContainerCompare(container: any) {
 	const { containerSortMethod: method, containerSortDirection: direction } = container.system;
+
 	const compare = {
 		alphabetical: (a: any, b: any) => a.name.localeCompare(b.name),
 		quantity: (a: any, b: any) => a.system.quantity - b.system.quantity,
 		weight: (a: any, b: any) => getStackWeight(a) - getStackWeight(b),
 	}[method as string];
+
 	if (!compare) return undefined;
 
 	const sign = direction === 'descending' ? -1 : 1;
@@ -66,6 +68,7 @@ function aimDrop(event: DragEvent, actor: any, source: any): DropAim | null {
 
 	// Leaves a container's edges for reordering, unless its contents are shown below it.
 	const hasContentsShown = !!row.querySelector('[data-contents]');
+
 	if (isContainer && (!source || (at > 0.25 && (at < 0.75 || hasContentsShown)))) {
 		return source?.system.containerId === item.uuid
 			? null
@@ -170,9 +173,9 @@ interface DropAim {
 export {
 	aimDrop,
 	applyDrop,
+	type ContainerOrder,
+	type DropAim,
 	getContainerCompare,
 	getContainerOrders,
 	takeOut,
-	type ContainerOrder,
-	type DropAim,
 };
