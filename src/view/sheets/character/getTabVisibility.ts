@@ -1,5 +1,3 @@
-import { isBasicManeuver } from '#utils/isBasicManeuver.ts';
-
 /** Decides which optional tabs show, from what the actor has and the "always show" settings. */
 function getTabVisibility(actor: any) {
 	const flags = actor.flags?.a5e ?? {};
@@ -25,7 +23,7 @@ function getTabVisibility(actor: any) {
 		maneuvers:
 			Boolean(flags.showManeuverTab) ||
 			attributes.exertion?.max > 0 ||
-			items.some((item) => item.type === 'maneuver' && !isBasicManeuver(item)),
+			items.some((item) => item.type === 'maneuver' && item.system.degree > 0),
 		spells:
 			Boolean(flags.showSpellTab) ||
 			hasSpellResource ||
