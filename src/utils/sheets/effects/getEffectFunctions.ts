@@ -3,6 +3,13 @@ import { endStance } from '#utils/activeStance.ts';
 import { endConcentration } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
 import type { RowCommand, RowGroup } from '#utils/sheets/rows/getRowFunctions.ts';
+import {
+	command,
+	configureCommand,
+	deleteCommand,
+	duplicateCommand,
+	shareCommand,
+} from '#utils/sheets/rows/rowCommands.ts';
 
 import { canDeleteEffect } from './canDeleteEffect.ts';
 import {
@@ -24,7 +31,7 @@ function getEffectFunctions(
 	if (canChange) {
 		if (isStanceRow(actor, effect)) {
 			first.push(
-				command('endStance', 'fa-xmark', 'A5E.effectsPage.endStance', () => endStance(actor)),
+				command('endStance', 'fa-xmark', _loc('A5E.effectsPage.endStance'), () => endStance(actor)),
 			);
 		} else if (!getLockReason(effect)) {
 			const off = effect.disabled;
@@ -33,7 +40,7 @@ function getEffectFunctions(
 				command(
 					'toggle',
 					off ? 'fa-toggle-on' : 'fa-toggle-off',
-					off ? 'A5E.effectsPage.turnOn' : 'A5E.effectsPage.turnOff',
+					_loc(off ? 'A5E.effectsPage.turnOn' : 'A5E.effectsPage.turnOff'),
 					() => effect.toggleActiveState(),
 				),
 			);
@@ -41,14 +48,14 @@ function getEffectFunctions(
 
 		if (isConcentrationEffect(actor, effect)) {
 			first.push(
-				command('endConcentration', 'fa-xmark', 'A5E.effectsPage.endConcentration', () =>
+				command('endConcentration', 'fa-xmark', _loc('A5E.effectsPage.endConcentration'), () =>
 					endConcentration(actor),
 				),
 			);
 		}
 	}
 
-	first.push(command('share', 'fa-share', 'A5E.rows.share', () => share(effect)));
+	first.push(shareCommand(() => share(effect)));
 
 	const item = getSourceItem(effect);
 	if (item?.id && actor.items.get(item.id)?.uuid === item.uuid) {
@@ -72,23 +79,15 @@ function getEffectFunctions(
 
 function getEditCommands(effect: any): RowCommand[] {
 	const passive = effect.type === 'passive';
-	const commands = [
-		command('configure', 'fa-gear', 'A5E.buttons.tooltips.configure', () =>
-			effect.sheet?.render(true),
-		),
-	];
+	const commands = [configureCommand(() => effect.sheet?.render(true))];
 
 	if (!passive) {
-		commands.push(
-			command('duplicate', 'fa-clone', 'A5E.buttons.tooltips.duplicate', () =>
-				effect.duplicateEffect(),
-			),
-		);
+		commands.push(duplicateCommand(() => effect.duplicateEffect()));
 	}
 
 	if (canDeleteEffect(effect)) {
 		commands.push(
-			command('delete', 'fa-trash', 'A5E.buttons.tooltips.delete', () =>
+			deleteCommand(() =>
 				deleteWithConfirmation({
 					name: effect.name,
 					type: 'Active Effect',
@@ -99,10 +98,6 @@ function getEditCommands(effect: any): RowCommand[] {
 	}
 
 	return commands;
-}
-
-function command(id: string, icon: string, label: string, run: () => unknown): RowCommand {
-	return { id, icon: `fa-solid ${icon}`, label: _loc(label), run };
 }
 
 // ----------------------------------------------

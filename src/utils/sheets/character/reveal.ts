@@ -237,13 +237,8 @@ async function unfoldItem(actor: any, item: any, page: string) {
 		top = container;
 	}
 
-	return open(Object.keys(getInventoryGroup(top))[0]);
-}
-
-function getInventoryGroup(item: any) {
-	return Object.fromEntries(
-		Object.entries(groupItemsByType([item], 'objectType')).filter(([, items]) => items.length),
-	);
+	const groups = Object.entries(groupItemsByType([top], 'objectType'));
+	return open(groups.find(([, items]) => items.length)?.[0] as string);
 }
 
 // ----------------------------------------------

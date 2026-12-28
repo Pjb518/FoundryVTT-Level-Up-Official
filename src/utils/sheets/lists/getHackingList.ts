@@ -1,4 +1,4 @@
-import { getNameSorts, type FilterGroup, type SortOrder } from './listTools.ts';
+import { getCostFilter, getNameSorts, type FilterGroup, type SortOrder } from './listTools.ts';
 
 function getHackingItems(actor: any): any[] {
 	return [...actor.items]
@@ -7,14 +7,8 @@ function getHackingItems(actor: any): any[] {
 }
 
 function getHackingFilters(): FilterGroup[] {
-	const costs = Object.entries(CONFIG.A5E.abilityActivationTypes);
-
 	return [
-		{
-			id: 'cost',
-			label: _loc('A5E.listTools.actionCost'),
-			options: costs.map(([value, label]) => ({ key: `cost:${value}`, label: _loc(label) })),
-		},
+		getCostFilter(),
 		{
 			id: 'other',
 			label: _loc('A5E.listTools.other'),

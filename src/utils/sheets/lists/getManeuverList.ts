@@ -4,7 +4,13 @@ import {
 	getTraditionName,
 } from '#utils/sheets/rows/getManeuverDetails.ts';
 
-import { getNameSorts, type FilterGroup, type SortOrder } from './listTools.ts';
+import {
+	getCostFilter,
+	getNameSorts,
+	toOptions,
+	type FilterGroup,
+	type SortOrder,
+} from './listTools.ts';
 
 /** Lists the quick switch's choices, and the action cost each shows. */
 const MANEUVER_KINDS = ['all', 'action', 'bonusAction', 'reaction', 'stance'];
@@ -43,19 +49,15 @@ function getManeuverFilters(actor: any): FilterGroup[] {
 				.map((value) => ({ key: `tradition:${value}`, label: getTraditionName(value) }))
 				.sort((a, b) => a.label.localeCompare(b.label)),
 		},
-		{
-			id: 'cost',
-			label: _loc('A5E.listTools.actionCost'),
-			options: costs.map(([value, label]) => ({ key: `cost:${value}`, label: _loc(label) })),
-		},
+		getCostFilter(costs),
 		{
 			id: 'other',
 			label: _loc('A5E.listTools.other'),
-			options: [
+			options: toOptions('other', [
 				['affordable', 'A5E.maneuversPage.affordable'],
 				['bloodied', 'A5E.featuresPage.needsBloodied'],
 				['concentration', 'A5E.SpellConcentration'],
-			].map(([value, label]) => ({ key: `other:${value}`, label: _loc(label) })),
+			]),
 		},
 	];
 

@@ -4,7 +4,13 @@ import {
 	isUsableFeature,
 } from '#utils/sheets/rows/getFeatureDetails.ts';
 
-import { getNameSorts, type FilterGroup, type SortOrder } from './listTools.ts';
+import {
+	getCostFilter,
+	getNameSorts,
+	toOptions,
+	type FilterGroup,
+	type SortOrder,
+} from './listTools.ts';
 
 /** Orders the groups after the Classes. */
 const FEATURE_GROUPS = [
@@ -78,15 +84,8 @@ function getGroupName(type: string): string {
 }
 
 function getFeatureFilters(): FilterGroup[] {
-	const toOptions = (group: string, entries: [string, string][]) =>
-		entries.map(([value, label]) => ({ key: `${group}:${value}`, label: _loc(label) }));
-
 	return [
-		{
-			id: 'cost',
-			label: _loc('A5E.listTools.actionCost'),
-			options: toOptions('cost', Object.entries(CONFIG.A5E.abilityActivationTypes)),
-		},
+		getCostFilter(),
 		{
 			id: 'other',
 			label: _loc('A5E.listTools.other'),

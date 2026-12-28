@@ -37,7 +37,7 @@
   function getShownGroups() {
     return groups.flatMap((group) => {
       const items = group.features.filter((item: any) => isOfKind(item.reactive, kind));
-      const list = narrowList(items, { getChildren: () => [], matcher, compare });
+      const list = narrowList(items, { matcher, compare });
       // Lists a group's own item even with no Features, unless the list is narrowed.
       const headed = group.item && !matcher.narrowed && kind === "all";
 

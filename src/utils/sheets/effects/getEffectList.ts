@@ -2,7 +2,13 @@
 import { getActiveStance, isStanceEffect } from '#utils/activeStance.ts';
 import { getConcentration } from '#utils/concentration.ts';
 import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
-import { type FilterGroup, getNameSorts, type SortOrder } from '#utils/sheets/lists/listTools.ts';
+import { getSecondsLeft } from '#utils/sheets/effects/getTimeLeft.ts';
+import {
+	type FilterGroup,
+	getNameSorts,
+	type SortOrder,
+	toOptions,
+} from '#utils/sheets/lists/listTools.ts';
 import { isLooseCondition } from '#utils/view/conditionStates.ts';
 
 /** Lists the groups in their order on the page. */
@@ -108,9 +114,6 @@ function getSource(actor: any, effect: any): string {
 }
 
 function getEffectFilters(): FilterGroup[] {
-	const toOptions = (group: string, entries: [string, string][]) =>
-		entries.map(([value, label]) => ({ key: `${group}:${value}`, label: _loc(label) }));
-
 	return [
 		{
 			id: 'state',
@@ -153,8 +156,7 @@ function getEffectTags(effect: any): string[] {
 	return tags;
 }
 
-/** Offers the sort orders, taking how many seconds an effect has left. */
-function getEffectSorts(getSeconds: (effect: any) => number): SortOrder[] {
+function getEffectSorts(): SortOrder[] {
 	return [
 		...getNameSorts(),
 		{
@@ -163,7 +165,7 @@ function getEffectSorts(getSeconds: (effect: any) => number): SortOrder[] {
 			icon: 'fa-solid fa-clock',
 			// Endless effects compare as equal, which keeps their saved order.
 			compare: (a, b) => {
-				const [first, second] = [getSeconds(a), getSeconds(b)];
+				const [first, second] = [getSecondsLeft(a), getSecondsLeft(b)];
 				return first === second ? 0 : first - second;
 			},
 		},

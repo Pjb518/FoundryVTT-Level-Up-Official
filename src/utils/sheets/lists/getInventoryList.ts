@@ -1,13 +1,16 @@
 import { getStackWeight } from '#utils/sheets/inventory/getStackWeight.ts';
 
-import { getNameSorts, type FilterGroup, type SortOrder } from './listTools.ts';
+import {
+	getCostFilter,
+	getNameSorts,
+	toOptions,
+	type FilterGroup,
+	type SortOrder,
+} from './listTools.ts';
 
 /** Gets the filters the Inventory offers, where only an unlocked sheet lists hidden Objects. */
 function getInventoryFilters({ editing }: { editing: boolean }): FilterGroup[] {
-	const { abilityActivationTypes, itemRarity } = CONFIG.A5E;
-	const toOptions = (group: string, entries: [string, string][]) =>
-		entries.map(([value, label]) => ({ key: `${group}:${value}`, label: _loc(label) }));
-
+	const { itemRarity } = CONFIG.A5E;
 	const other: [string, string][] = [
 		['equipped', 'A5E.listTools.equipped'],
 		['attuned', 'A5E.rows.attuned'],
@@ -21,11 +24,7 @@ function getInventoryFilters({ editing }: { editing: boolean }): FilterGroup[] {
 	if (editing) other.push(['hidden', 'A5E.rows.hidden']);
 
 	return [
-		{
-			id: 'cost',
-			label: _loc('A5E.listTools.actionCost'),
-			options: toOptions('cost', Object.entries(abilityActivationTypes)),
-		},
+		getCostFilter(),
 		{
 			id: 'rarity',
 			label: _loc('A5E.listTools.rarity'),

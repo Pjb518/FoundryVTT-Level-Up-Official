@@ -113,7 +113,7 @@
         : groups;
 
     return switched.flatMap((group) => {
-      const list = narrowList(group.spells, { getChildren: () => [], matcher, compare });
+      const list = narrowList(group.spells, { matcher, compare });
       if (matcher.narrowed && !list.items.length) return [];
 
       return [{ ...group, items: list.items }];

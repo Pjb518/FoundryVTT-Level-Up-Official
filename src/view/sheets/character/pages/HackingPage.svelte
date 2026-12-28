@@ -49,7 +49,7 @@
     }),
   );
   let items = $derived.by(getItems);
-  let shown = $derived(narrowList(items, { getChildren: () => [], matcher, compare }).items);
+  let shown = $derived(narrowList(items, { matcher, compare }).items);
 </script>
 
 {#snippet columns(item: any, actionId: string | null)}

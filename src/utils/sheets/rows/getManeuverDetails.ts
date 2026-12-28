@@ -1,8 +1,9 @@
 /** Works out what a Maneuver's row says about it: what it spends, why that was lowered and where it came from. */
+import { getActions } from './getActions.ts';
 
 /** Lists the different amounts of Exertion that using a Maneuver, or one of its Actions, takes. */
 function getExertionSpends(item: any, actionId: string | null): number[] {
-	const actions = actionId ? [item.actions.get(actionId)] : [...(item.actions?.values() ?? [])];
+	const actions = getActions(item, actionId);
 	const amounts = actions.flatMap((action: any) =>
 		Object.values<any>(action?.consumers ?? {})
 			.filter((c) => c.type === 'resource' && c.resource === 'exertion')

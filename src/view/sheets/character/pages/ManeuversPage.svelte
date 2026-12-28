@@ -40,7 +40,7 @@
   function getShownGroups() {
     return groups.flatMap((group) => {
       const items = group.maneuvers.filter((item: any) => isOfManeuverKind(item.reactive, kind));
-      const list = narrowList(items, { getChildren: () => [], matcher, compare });
+      const list = narrowList(items, { matcher, compare });
 
       return list.items.length ? [{ ...group, items: list.items }] : [];
     });

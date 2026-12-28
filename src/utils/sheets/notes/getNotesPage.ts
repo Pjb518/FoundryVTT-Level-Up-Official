@@ -37,7 +37,7 @@ function getNoteSections(
 ): NoteSection[] {
 	const isWritten = (key: string) => {
 		const html = String(details[key] ?? '');
-		return !isBlank(viewer ? removeSecrets(html) : html);
+		return !isBlank(viewer ? parseWithoutSecrets(html).innerHTML : html);
 	};
 
 	return NOTE_SECTIONS.flatMap<NoteSection>(({ id, texts }) => {
@@ -55,6 +55,13 @@ function getNoteSections(
 		const hasFields = id === 'looks' && Object.keys(DETAIL_FIELDS).some((key) => details[key]);
 		return written.length || hasFields ? [{ id, texts: written }] : [];
 	});
+}
+
+function getTextName(field: NoteText): string {
+	if (field === 'notes') return _loc('A5E.tabs.notes');
+	if (field === 'appearance') return _loc('A5E.details.appearance');
+	if (field === 'bio') return _loc('A5E.details.backstory');
+	return _loc(`A5E.notesPage.texts.${field}`);
 }
 
 /** Marks the blocks of a text that folded headings hide, given each block's heading level or 0. */
@@ -80,11 +87,11 @@ function canRollHeightAndWeight(
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
-function removeSecrets(html: string): string {
+function parseWithoutSecrets(html: string): HTMLElement {
 	const { body } = new DOMParser().parseFromString(html, 'text/html');
 	for (const secret of body.querySelectorAll('section.secret:not(.revealed)')) secret.remove();
 
-	return body.innerHTML;
+	return body;
 }
 
 // ----------------------------------------------
@@ -100,5 +107,13 @@ interface NoteSection {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { canRollHeightAndWeight, DETAIL_FIELDS, getHiddenBlocks, getNoteSections, isBlank };
+export {
+	canRollHeightAndWeight,
+	DETAIL_FIELDS,
+	getHiddenBlocks,
+	getNoteSections,
+	getTextName,
+	isBlank,
+	parseWithoutSecrets,
+};
 export type { NoteSection, NoteText };

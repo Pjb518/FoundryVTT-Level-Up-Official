@@ -14,6 +14,7 @@
     canRollHeightAndWeight,
     DETAIL_FIELDS,
     getNoteSections,
+    getTextName,
     type NoteSection,
     type NoteText,
   } from "#utils/sheets/notes/getNotesPage.ts";
@@ -58,13 +59,6 @@
     const top = list.scrollTop + 40;
     jumpedTo = -10;
     current = sections.findLast(({ id }) => (elements[id]?.offsetTop ?? 0) <= top)?.id ?? null;
-  }
-
-  function getTextName(field: NoteText) {
-    if (field === "notes") return _loc("A5E.tabs.notes");
-    if (field === "appearance") return _loc("A5E.details.appearance");
-    if (field === "bio") return _loc("A5E.details.backstory");
-    return _loc(`A5E.notesPage.texts.${field}`);
   }
 
   function finishEditing(field: NoteText) {

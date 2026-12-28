@@ -10,6 +10,7 @@
   import { watchEffects } from "#utils/sheets/effects/watchEffects.ts";
   import { getCharacterTabs } from "./getCharacterTabs.ts";
   import { getFindEntries, type FindEntry } from "#utils/sheets/character/getFindEntries.ts";
+  import { getTextName } from "#utils/sheets/notes/getNotesPage.ts";
   import { findMatches } from "#utils/sheets/character/matchFind.ts";
   import {
     findQuotes,
@@ -66,13 +67,6 @@
     }));
 
     return findMatches<Match>(entries, query, quotes);
-  }
-
-  function getTextName(field: string) {
-    if (field === "notes") return _loc("A5E.tabs.notes");
-    if (field === "appearance") return _loc("A5E.details.appearance");
-    if (field === "bio") return _loc("A5E.details.backstory");
-    return _loc(`A5E.notesPage.texts.${field}`);
   }
 
   function getHint() {

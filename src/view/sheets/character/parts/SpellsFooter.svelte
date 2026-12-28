@@ -6,7 +6,6 @@
     getSheetIsLocked,
   } from "#utils/sheets/sheetContext.ts";
   import { getMaxPreparedSpells } from "#utils/getMaxPreparedSpells.ts";
-  import { replaceHyphenWithMinusSign } from "#utils/replaceHyphenWithMinusSign.ts";
   import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
   import { getPreparedTally } from "#utils/sheets/lists/getSpellList.ts";
   import { getOpenSpellBook, getSpellBooks } from "#utils/sheets/lists/spellBooks.ts";

@@ -1,5 +1,8 @@
 /** Works out what a Feature's row and group say about it: where it came from, what it gives and spends. */
 import { getEnricherText } from '#managers/A5eEnricherManager.ts';
+import { parseWithoutSecrets } from '#utils/sheets/notes/getNotesPage.ts';
+
+import { getActions } from './getActions.ts';
 
 /** Gets the item that granted a Feature, and at which level, where the actor's grants know. */
 function getGrantSource(actor: any, item: any): { source: any; level: number } | null {
@@ -77,16 +80,13 @@ function getExcerpt(html: string, relativeTo?: any): string {
 		.replace(/\[\[[^\]]*\]\]\{([^}]*)\}/g, '$1')
 		.replace(/\[\[(?:\/\w+\s*)?([^\]]*)\]\]/g, '$1');
 
-	const { body } = new DOMParser().parseFromString(spaced, 'text/html');
-	for (const secret of body.querySelectorAll('section.secret:not(.revealed)')) secret.remove();
-
-	const text = body.textContent ?? '';
+	const text = parseWithoutSecrets(spaced).textContent ?? '';
 	return text.replace(/\s+/g, ' ').trim().slice(0, 200);
 }
 
 /** Lists what using an item, or one of its Actions, takes from the actor. */
 function getSpends(actor: any, item: any, actionId: string | null): string[] {
-	const actions = actionId ? [item.actions.get(actionId)] : [...(item.actions?.values() ?? [])];
+	const actions = getActions(item, actionId);
 
 	const spends = actions.flatMap((action: any) =>
 		Object.values<any>(action?.consumers ?? {}).flatMap((consumer) => {

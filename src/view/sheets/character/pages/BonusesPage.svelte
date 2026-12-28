@@ -200,7 +200,7 @@
   );
   let shown = $derived(
     groups.flatMap((group) => {
-      const { items } = narrowList(group.bonuses, { getChildren: () => [], matcher, compare });
+      const { items } = narrowList(group.bonuses, { matcher, compare });
       return items.length ? [{ group, bonuses: items as Bonus[] }] : [];
     }),
   );

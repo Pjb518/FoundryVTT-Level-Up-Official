@@ -1,6 +1,6 @@
 import { getCheckText } from '#utils/sheets/rows/getInteractionDetails.ts';
 
-import { getNameSorts, type FilterGroup, type SortOrder } from './listTools.ts';
+import type { FilterGroup } from './listTools.ts';
 
 /** Lists the groups of the page in order. */
 const INTERACTION_TYPES = ['basicAction', 'journey', 'downtime', 'other'] as const;
@@ -75,10 +75,6 @@ function getInteractionTags(item: any): string[] {
 	return [...new Set([...costs, ...rolls]), ...(hasUses ? ['other:uses'] : [])];
 }
 
-function getInteractionSorts(): SortOrder[] {
-	return [...getNameSorts()];
-}
-
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
@@ -109,7 +105,6 @@ interface InteractionGroup {
 export {
 	getInteractionFilters,
 	getInteractionGroups,
-	getInteractionSorts,
 	getInteractionTags,
 	INTERACTION_TYPES,
 	type InteractionGroup,

@@ -1,5 +1,20 @@
 /** Searches, filters and sorts the rows of a sheet's list pages. */
 
+/** Builds a group's filter options from keys and their label keys. */
+function toOptions(group: string, entries: [string, string][]) {
+	return entries.map(([value, label]) => ({ key: `${group}:${value}`, label: _loc(label) }));
+}
+
+function getCostFilter(
+	entries: [string, string][] = Object.entries(CONFIG.A5E.abilityActivationTypes),
+): FilterGroup {
+	return {
+		id: 'cost',
+		label: _loc('A5E.listTools.actionCost'),
+		options: toOptions('cost', entries),
+	};
+}
+
 /** Moves a filter from off to "show only", then to "hide", then off again. */
 function cycleFilter(choice: FilterChoice | undefined): FilterChoice | undefined {
 	if (!choice) return 'show';
@@ -46,7 +61,7 @@ function createMatcher({ groups, choices, search, getName, getTags }: MatcherOpt
  */
 function narrowList(
 	items: any[],
-	{ getChildren, matcher, compare, getCompare }: NarrowOptions,
+	{ getChildren = () => [], matcher, compare, getCompare }: NarrowOptions,
 ): NarrowedList {
 	const contents = new Map<any, any[]>();
 	const opened = new Set<any>();
@@ -149,7 +164,8 @@ interface Matcher {
 }
 
 interface NarrowOptions {
-	getChildren: (item: any) => any[];
+	/** Left out for a list whose items hold no others. */
+	getChildren?: (item: any) => any[];
 	matcher: Matcher;
 	compare: (a: any, b: any) => number;
 	/** Gives an item's contents an order of their own. */
@@ -169,10 +185,12 @@ export {
 	countFilters,
 	createMatcher,
 	cycleFilter,
+	getCostFilter,
 	getComparison,
 	getKeptOrder,
 	getNameSorts,
 	narrowList,
+	toOptions,
 	type FilterChoice,
 	type FilterChoices,
 	type FilterGroup,

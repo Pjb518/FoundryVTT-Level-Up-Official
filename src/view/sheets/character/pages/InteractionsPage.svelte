@@ -12,7 +12,7 @@
   import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
   import ListSection from "#view/sheets/shared/list/ListSection.svelte";
   import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
-  import { createMatcher, getComparison, getKeptOrder, narrowList } from "#utils/sheets/lists/listTools.ts";
+  import { createMatcher, getComparison, getKeptOrder, getNameSorts, narrowList } from "#utils/sheets/lists/listTools.ts";
   import { getGroupFoldKey } from "#utils/sheets/lists/foldKeys.ts";
   import BrowseButton from "#view/sheets/shared/list/BrowseButton.svelte";
   import { getListView } from "#stores/sheets/listViews.svelte.ts";
@@ -23,7 +23,6 @@
   import {
     getInteractionFilters,
     getInteractionGroups,
-    getInteractionSorts,
     getInteractionTags,
     INTERACTION_TYPES,
     type InteractionGroup,
@@ -36,7 +35,7 @@
   }
 
   function narrow(items: any[]) {
-    return narrowList(items, { getChildren: () => [], matcher, compare }).items;
+    return narrowList(items, { matcher, compare }).items;
   }
 
   function getShownGroups() {
@@ -99,7 +98,7 @@
 
   const view = getListView(`${actor.uuid}|interactions`);
   const canChange = actor.isOwner && sheet.isEditable;
-  const sorts = getInteractionSorts();
+  const sorts = getNameSorts();
   const kinds = ["all", "basicAction", "journey", "downtime"].map((id) => ({
     id,
     label: _loc(`A5E.interactionsPage.kinds.${id}`),

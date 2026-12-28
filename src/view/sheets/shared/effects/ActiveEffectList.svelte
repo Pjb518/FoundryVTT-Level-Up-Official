@@ -35,7 +35,7 @@
 
   function getShownGroups() {
     return groups.flatMap((group) => {
-      const { items } = narrowList(group.effects, { getChildren: () => [], matcher, compare });
+      const { items } = narrowList(group.effects, { matcher, compare });
       // Keeps plain Effects shown for those who can add to them.
       const hint = group.id === "plain" && canChange && !matcher.narrowed && !items.length;
 
@@ -77,7 +77,7 @@
   const view = getListView(`${actor.uuid}|effects`);
   const canChange = actor.isOwner && sheet.isEditable;
   const filterGroups = getEffectFilters();
-  const sorts = getEffectSorts(getSecondsLeft);
+  const sorts = getEffectSorts();
 
   let compare = $derived(getComparison(sorts.find((order) => order.id === view.sort)));
   let sorted = $derived(sorts.some((order) => order.id === view.sort && order.compare));

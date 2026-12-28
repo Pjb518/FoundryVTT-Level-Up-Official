@@ -15,6 +15,7 @@ import {
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
 
 import { getGoToTab } from './getInteractionDetails.ts';
+import { configureCommand, deleteCommand, duplicateCommand, shareCommand } from './rowCommands.ts';
 
 /** Uses an item or one of its Actions through the system's activation. */
 function useItem(item: any, actionId: string | null = null) {
@@ -371,25 +372,6 @@ function goToCommand(actor: any, tab: string): RowCommand {
 			actorSheetTempSettings[actor.uuid].currentTab = tab;
 		},
 	};
-}
-
-function shareCommand(run: () => unknown): RowCommand {
-	return { id: 'share', icon: 'fa-solid fa-share', label: _loc('A5E.rows.share'), run };
-}
-
-function configureCommand(run: () => unknown): RowCommand {
-	const label = _loc('A5E.buttons.tooltips.configure');
-	return { id: 'configure', icon: 'fa-solid fa-gear', label, run };
-}
-
-function duplicateCommand(run: () => unknown): RowCommand {
-	const label = _loc('A5E.buttons.tooltips.duplicate');
-	return { id: 'duplicate', icon: 'fa-solid fa-clone', label, run };
-}
-
-function deleteCommand(run: () => unknown): RowCommand {
-	const label = _loc('A5E.buttons.tooltips.delete');
-	return { id: 'delete', icon: 'fa-solid fa-trash', label, run };
 }
 
 // ----------------------------------------------

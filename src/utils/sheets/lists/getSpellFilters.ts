@@ -1,4 +1,5 @@
 import { CASTING_TIMES, type SpellFilterGroup } from './getSpellList.ts';
+import { toOptions } from './listTools.ts';
 
 /** Gets every filter of the spell list, in the order the menu has them. */
 function getSpellFilters(): SpellFilterGroup[] {
@@ -19,7 +20,7 @@ function getSpellFilters(): SpellFilterGroup[] {
 		{
 			id: 'time',
 			label: _loc('A5E.spellsPage.filters.time'),
-			options: getOptions(
+			options: toOptions(
 				'time',
 				[...CASTING_TIMES, ...otherTimes].map((time) => [time, times[time]]),
 			),
@@ -27,19 +28,19 @@ function getSpellFilters(): SpellFilterGroup[] {
 		{
 			id: 'component',
 			label: _loc('A5E.spellsPage.filters.components'),
-			options: getOptions('component', Object.entries(spellComponents)),
+			options: toOptions('component', Object.entries(spellComponents)),
 		},
 		{
 			id: 'primary',
 			label: _loc('A5E.spellsPage.filters.primary'),
-			options: getOptions('primary', Object.entries(spellSchools.primary)).sort(byLabel),
+			options: toOptions('primary', Object.entries(spellSchools.primary)).sort(byLabel),
 		},
 		{
 			id: 'secondary',
 			label: _loc('A5E.spellsPage.filters.secondary'),
 			folded: true,
 			counted: true,
-			options: getOptions('secondary', Object.entries(spellSchools.secondary)).sort(byLabel),
+			options: toOptions('secondary', Object.entries(spellSchools.secondary)).sort(byLabel),
 		},
 	];
 }
@@ -47,10 +48,6 @@ function getSpellFilters(): SpellFilterGroup[] {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
-function getOptions(group: string, entries: [string, string][]) {
-	return entries.map(([value, label]) => ({ key: `${group}:${value}`, label: _loc(label) }));
-}
-
 function byLabel(a: { label: string }, b: { label: string }): number {
 	return a.label.localeCompare(b.label);
 }
