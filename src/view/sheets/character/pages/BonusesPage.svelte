@@ -3,32 +3,32 @@
     getSheetActor,
     getSheetApp,
     getSheetIsLocked,
-  } from "#view/sheets/sheetContext.ts";
+  } from "#utils/sheets/sheetContext.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
-  import { watchEffects } from "#view/sheets/character/effects/watchEffects.ts";
-  import ListSection from "#view/sheets/list/ListSection.svelte";
-  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
+  import { watchEffects } from "#utils/sheets/effects/watchEffects.ts";
+  import ListSection from "#view/sheets/shared/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
   import {
     createMatcher,
     type FilterGroup,
     getComparison,
     narrowList,
     getNameSorts,
-  } from "#view/sheets/list/listTools.ts";
-  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
-  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
-  import { revealSource } from "#view/sheets/character/reveal.ts";
-  import BonusRow from "./BonusRow.svelte";
-  import { getBonusFunctions } from "./getBonusFunctions.ts";
+  } from "#utils/sheets/lists/listTools.ts";
+  import { getGroupFoldKey } from "#utils/sheets/lists/foldKeys.ts";
+  import { getListView } from "#stores/sheets/listViews.svelte.ts";
+  import { revealSource } from "#utils/sheets/character/reveal.ts";
+  import BonusRow from "#view/sheets/character/parts/BonusRow.svelte";
+  import { getBonusFunctions } from "#utils/sheets/bonuses/getBonusFunctions.ts";
   import {
     type Bonus,
     type BonusGroup,
     getBonusGroups,
     getSortUpdates,
     moveBonus,
-  } from "./getBonusList.ts";
-  import { getConditions, getReach } from "./getBonusText.ts";
-  import SaveDCs from "./SaveDCs.svelte";
+  } from "#utils/sheets/bonuses/getBonusList.ts";
+  import { getConditions, getReach } from "#utils/sheets/bonuses/getBonusText.ts";
+  import SaveDCs from "#view/sheets/character/parts/SaveDCs.svelte";
 
   function getGroups(): BonusGroup[] {
     watchEffects();

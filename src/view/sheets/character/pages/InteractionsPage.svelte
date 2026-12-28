@@ -4,22 +4,22 @@
     getSheetActor,
     getSheetApp,
     getSheetIsLocked,
-  } from "#view/sheets/sheetContext.ts";
+  } from "#utils/sheets/sheetContext.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
   import { restoreInteractions } from "#utils/defaultItems.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
-  import AmountInput from "#view/sheets/list/AmountInput.svelte";
-  import ListSection from "#view/sheets/list/ListSection.svelte";
-  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
-  import { createMatcher, getComparison, getKeptOrder, narrowList } from "#view/sheets/list/listTools.ts";
-  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
-  import BrowseButton from "#view/sheets/list/BrowseButton.svelte";
-  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
-  import QuickSwitch from "#view/sheets/list/QuickSwitch.svelte";
-  import { getActivityCosts } from "#view/sheets/rows/getInteractionDetails.ts";
-  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
-  import RowUses from "#view/sheets/rows/RowUses.svelte";
+  import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
+  import ListSection from "#view/sheets/shared/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
+  import { createMatcher, getComparison, getKeptOrder, narrowList } from "#utils/sheets/lists/listTools.ts";
+  import { getGroupFoldKey } from "#utils/sheets/lists/foldKeys.ts";
+  import BrowseButton from "#view/sheets/shared/list/BrowseButton.svelte";
+  import { getListView } from "#stores/sheets/listViews.svelte.ts";
+  import QuickSwitch from "#view/sheets/shared/list/QuickSwitch.svelte";
+  import { getActivityCosts } from "#utils/sheets/rows/getInteractionDetails.ts";
+  import ItemRow from "#view/sheets/shared/rows/SafeItemRow.svelte";
+  import RowUses from "#view/sheets/shared/rows/RowUses.svelte";
   import {
     getInteractionFilters,
     getInteractionGroups,
@@ -28,7 +28,7 @@
     INTERACTION_TYPES,
     type InteractionGroup,
     type InteractionType,
-  } from "./getInteractionList.ts";
+  } from "#utils/sheets/lists/getInteractionList.ts";
 
   function getGroups(): InteractionGroup[] {
     for (const item of actor.reactive.items) item.reactive.system;

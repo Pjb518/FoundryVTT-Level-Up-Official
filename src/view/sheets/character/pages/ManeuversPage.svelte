@@ -3,25 +3,25 @@
     getSheetActor,
     getSheetApp,
     getSheetIsLocked,
-  } from "#view/sheets/sheetContext.ts";
+  } from "#utils/sheets/sheetContext.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
-  import ListSection from "#view/sheets/list/ListSection.svelte";
-  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
-  import { createMatcher, getComparison, getKeptOrder, narrowList } from "#view/sheets/list/listTools.ts";
-  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
-  import BrowseButton from "#view/sheets/list/BrowseButton.svelte";
-  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
-  import QuickSwitch from "#view/sheets/list/QuickSwitch.svelte";
-  import { getActionCosts } from "#view/sheets/rows/getActionCosts.ts";
+  import ListSection from "#view/sheets/shared/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
+  import { createMatcher, getComparison, getKeptOrder, narrowList } from "#utils/sheets/lists/listTools.ts";
+  import { getGroupFoldKey } from "#utils/sheets/lists/foldKeys.ts";
+  import BrowseButton from "#view/sheets/shared/list/BrowseButton.svelte";
+  import { getListView } from "#stores/sheets/listViews.svelte.ts";
+  import QuickSwitch from "#view/sheets/shared/list/QuickSwitch.svelte";
+  import { getActionCosts } from "#utils/sheets/rows/getActionCosts.ts";
   import {
     getDegreeName,
     getExertionSpends,
     getLoweredText,
-  } from "#view/sheets/rows/getManeuverDetails.ts";
-  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
-  import { getUsesActionId } from "#view/sheets/rows/getUsesActionId.ts";
-  import RowUses from "#view/sheets/rows/RowUses.svelte";
+  } from "#utils/sheets/rows/getManeuverDetails.ts";
+  import ItemRow from "#view/sheets/shared/rows/SafeItemRow.svelte";
+  import { getUsesActionId } from "#utils/sheets/rows/getUsesActionId.ts";
+  import RowUses from "#view/sheets/shared/rows/RowUses.svelte";
   import {
     getManeuverFilters,
     getManeuverGroups,
@@ -30,7 +30,7 @@
     isOfManeuverKind,
     MANEUVER_KINDS,
     type ManeuverGroup,
-  } from "./getManeuverList.ts";
+  } from "#utils/sheets/lists/getManeuverList.ts";
 
   function getGroups(): ManeuverGroup[] {
     for (const item of actor.reactive.items) item.reactive.system;

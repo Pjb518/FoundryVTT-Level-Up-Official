@@ -1,7 +1,7 @@
+import { reorderEffect } from '#utils/sheets/effects/sortEffects.ts';
+import { aimDrop, applyDrop } from '#utils/sheets/inventory/containers.ts';
 import CharacterSheetComponent from '#view/sheets/character/CharacterSheet.svelte';
-import { reorderEffect } from '#view/sheets/character/effects/sortEffects.ts';
-import LimitedWindow from '#view/sheets/frame/LimitedWindow.svelte';
-import { aimDrop, applyDrop } from '#view/sheets/inventory/containers.ts';
+import LimitedWindow from '#view/sheets/shared/frame/LimitedWindow.svelte';
 
 import ActorSheet, { type SheetDropContext } from './ActorSheet.svelte.ts';
 import { addFavorite, FAVORITE_TYPES } from './addFavorite.ts';

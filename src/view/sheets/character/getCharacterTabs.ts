@@ -1,22 +1,21 @@
+import { getTabVisibility } from '#utils/sheets/getTabVisibility.ts';
 import { countActiveConditions } from '#utils/view/conditionStates.ts';
 import type { Tab } from '#view/navigation/data.ts';
-
-import CorePage from './CorePage.svelte';
-import EffectsPage from './effects/EffectsPage.svelte';
-import { getTabVisibility } from './getTabVisibility.ts';
-import BonusesPage from './pages/BonusesPage.svelte';
-import FeaturesFooter from './pages/FeaturesFooter.svelte';
-import FeaturesPage from './pages/FeaturesPage.svelte';
-import HackingFooter from './pages/HackingFooter.svelte';
-import HackingPage from './pages/HackingPage.svelte';
-import InteractionsPage from './pages/InteractionsPage.svelte';
-import InventoryPage from './pages/InventoryPage.svelte';
-import ManeuversFooter from './pages/ManeuversFooter.svelte';
-import ManeuversPage from './pages/ManeuversPage.svelte';
-import NotesPage from './pages/NotesPage.svelte';
-import SpellsFooter from './pages/SpellsFooter.svelte';
-import SpellsPage from './pages/SpellsPage.svelte';
-import SettingsPage from './settings/SettingsPage.svelte';
+import BonusesPage from '#view/sheets/character/pages/BonusesPage.svelte';
+import CorePage from '#view/sheets/character/pages/CorePage.svelte';
+import EffectsPage from '#view/sheets/character/pages/EffectsPage.svelte';
+import FeaturesPage from '#view/sheets/character/pages/FeaturesPage.svelte';
+import HackingPage from '#view/sheets/character/pages/HackingPage.svelte';
+import InteractionsPage from '#view/sheets/character/pages/InteractionsPage.svelte';
+import InventoryPage from '#view/sheets/character/pages/InventoryPage.svelte';
+import ManeuversPage from '#view/sheets/character/pages/ManeuversPage.svelte';
+import NotesPage from '#view/sheets/character/pages/NotesPage.svelte';
+import SettingsPage from '#view/sheets/character/pages/SettingsPage.svelte';
+import SpellsPage from '#view/sheets/character/pages/SpellsPage.svelte';
+import FeaturesFooter from '#view/sheets/character/parts/FeaturesFooter.svelte';
+import HackingFooter from '#view/sheets/character/parts/HackingFooter.svelte';
+import ManeuversFooter from '#view/sheets/character/parts/ManeuversFooter.svelte';
+import SpellsFooter from '#view/sheets/character/parts/SpellsFooter.svelte';
 
 /** Lists the new Character sheet's tabs. */
 function getCharacterTabs(actor: any): Tab[] {

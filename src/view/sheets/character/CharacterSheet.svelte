@@ -5,7 +5,7 @@
     setSheetActor,
     setSheetApp,
     setSheetIsLocked,
-  } from "#view/sheets/sheetContext.ts";
+  } from "#utils/sheets/sheetContext.ts";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { sheetTheme } from "#stores/sheetTheme.svelte.ts";
   import {
@@ -15,15 +15,15 @@
     setSheetView,
   } from "#stores/sheetView.svelte.ts";
 
-  import AbilityCards from "#view/sheets/core/AbilityCards.svelte";
-  import { getCombatId } from "#view/sheets/frame/getCombatId.svelte.ts";
-  import LockToggle from "#view/sheets/frame/LockToggle.svelte";
-  import SheetBoundary from "#view/sheets/frame/SheetBoundary.svelte";
-  import SheetFrame from "#view/sheets/frame/SheetFrame.svelte";
-  import TabBar from "#view/sheets/frame/TabBar.svelte";
-  import Sidebar from "#view/sheets/sidebar/Sidebar.svelte";
+  import AbilityCards from "#view/sheets/shared/core/AbilityCards.svelte";
+  import { getCombatId } from "#stores/sheets/getCombatId.svelte.ts";
+  import LockToggle from "#view/sheets/shared/frame/LockToggle.svelte";
+  import SheetBoundary from "#view/sheets/shared/frame/SheetBoundary.svelte";
+  import SheetFrame from "#view/sheets/shared/frame/SheetFrame.svelte";
+  import TabBar from "#view/sheets/shared/frame/TabBar.svelte";
+  import Sidebar from "#view/sheets/shared/sidebar/Sidebar.svelte";
   import CombatHeader from "./CombatHeader.svelte";
-  import FindAnything from "./find/FindAnything.svelte";
+  import FindAnything from "./FindAnything.svelte";
   import { getCharacterTabs } from "./getCharacterTabs.ts";
 
   function updateCurrentTab(name: string) {

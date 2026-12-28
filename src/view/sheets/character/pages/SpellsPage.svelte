@@ -3,13 +3,13 @@
     getSheetActor,
     getSheetApp,
     getSheetIsLocked,
-  } from "#view/sheets/sheetContext.ts";
+  } from "#utils/sheets/sheetContext.ts";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
   import { getUsualCost, isSameCost, type BookCostConfig } from "#utils/spellCost.ts";
-  import ListSection from "#view/sheets/list/ListSection.svelte";
-  import ListToolbar from "#view/sheets/list/ListToolbar.svelte";
+  import ListSection from "#view/sheets/shared/list/ListSection.svelte";
+  import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
   import {
     createMatcher,
     getComparison,
@@ -17,18 +17,18 @@
     narrowList,
     type SortOrder,
     getNameSorts,
-  } from "#view/sheets/list/listTools.ts";
-  import { getGroupFoldKey } from "#view/sheets/list/foldKeys.ts";
-  import BrowseButton from "#view/sheets/list/BrowseButton.svelte";
-  import { getListView } from "#view/sheets/list/listViews.svelte.ts";
-  import QuickSwitch from "#view/sheets/list/QuickSwitch.svelte";
-  import { getActionCosts } from "#view/sheets/rows/getActionCosts.ts";
-  import { getRowData } from "#view/sheets/rows/getRowData.ts";
-  import { getCostText, getRowSpellCost } from "#view/sheets/rows/getRowSpellCost.ts";
-  import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
-  import { getUsesActionId } from "#view/sheets/rows/getUsesActionId.ts";
-  import RowUses from "#view/sheets/rows/RowUses.svelte";
-  import { getSpellFilters } from "./getSpellFilters.ts";
+  } from "#utils/sheets/lists/listTools.ts";
+  import { getGroupFoldKey } from "#utils/sheets/lists/foldKeys.ts";
+  import BrowseButton from "#view/sheets/shared/list/BrowseButton.svelte";
+  import { getListView } from "#stores/sheets/listViews.svelte.ts";
+  import QuickSwitch from "#view/sheets/shared/list/QuickSwitch.svelte";
+  import { getActionCosts } from "#utils/sheets/rows/getActionCosts.ts";
+  import { getRowData } from "#utils/sheets/rows/getRowData.ts";
+  import { getCostText, getRowSpellCost } from "#utils/sheets/rows/getRowSpellCost.ts";
+  import ItemRow from "#view/sheets/shared/rows/SafeItemRow.svelte";
+  import { getUsesActionId } from "#utils/sheets/rows/getUsesActionId.ts";
+  import RowUses from "#view/sheets/shared/rows/RowUses.svelte";
+  import { getSpellFilters } from "#utils/sheets/lists/getSpellFilters.ts";
   import {
     getBookOfSpell,
     getOfferedFilters,
@@ -41,10 +41,10 @@
     isCastable,
     isReadySpell,
     type SpellGroup,
-  } from "./getSpellList.ts";
-  import SpellBookStrip from "./SpellBookStrip.svelte";
-  import SpellSlots from "./SpellSlots.svelte";
-  import { getOpenSpellBook, getSpellBooks } from "./spellBooks.ts";
+  } from "#utils/sheets/lists/getSpellList.ts";
+  import SpellBookStrip from "#view/sheets/character/parts/SpellBookStrip.svelte";
+  import SpellSlots from "#view/sheets/character/parts/SpellSlots.svelte";
+  import { getOpenSpellBook, getSpellBooks } from "#utils/sheets/lists/spellBooks.ts";
 
   /** Gets the cost the open book's headings show for a level. "All" leaves it to the rows. */
   function getHeadingCost(level: number) {

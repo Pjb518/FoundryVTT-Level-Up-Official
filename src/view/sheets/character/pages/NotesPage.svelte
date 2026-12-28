@@ -5,19 +5,19 @@
     getSheetActor,
     getSheetApp,
     getSheetIsLocked,
-  } from "#view/sheets/sheetContext.ts";
-  import { getFoldKey as buildFoldKey } from "#view/sheets/list/foldKeys.ts";
+  } from "#utils/sheets/sheetContext.ts";
+  import { getFoldKey as buildFoldKey } from "#utils/sheets/lists/foldKeys.ts";
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
-  import QuickSwitch from "#view/sheets/list/QuickSwitch.svelte";
+  import QuickSwitch from "#view/sheets/shared/list/QuickSwitch.svelte";
   import {
     canRollHeightAndWeight,
     DETAIL_FIELDS,
     getNoteSections,
     type NoteSection,
     type NoteText,
-  } from "./getNotesPage.ts";
-  import NoteTextBody from "./NoteText.svelte";
+  } from "#utils/sheets/notes/getNotesPage.ts";
+  import NoteTextBody from "#view/sheets/character/parts/NoteText.svelte";
 
   type Id = NoteSection["id"];
 

@@ -1,5 +1,5 @@
+import { getCombatId } from '#stores/sheets/getCombatId.svelte.ts';
 import { getSheetView } from '#stores/sheetView.svelte.ts';
-import { getCombatId } from '#view/sheets/frame/getCombatId.svelte.ts';
 
 /** Lists the activation costs that have a mark, which are also the turn board's columns. */
 const TURN_COSTS = ['action', 'bonusAction', 'reaction'] as const;

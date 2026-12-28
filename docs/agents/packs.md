@@ -23,7 +23,7 @@ Fix new errors and warnings in the code. This applies to the lint and syntax bas
 
 ## Lint and oxlint-tsgolint
 
-`npm run lint` runs type-aware oxlint on `src/` (`build/checkLint.mjs`, which fails on any error except the promise findings in `build/lintBaseline.txt`, and prints warnings), the Svelte syntax check, Biome on `.svelte` files and JSON outside `packs/`, and Stylelint on SCSS files and Svelte style blocks.
+`npm run lint` runs type-aware oxlint on `src/` (`build/checkLint.mjs`, which fails on any error except the promise findings in `build/lintBaseline.txt`, and prints warnings), the Svelte syntax check, the sheet folder check (`build/checkSheetFolders.mjs`), Biome on `.svelte` files and JSON outside `packs/`, and Stylelint on SCSS files and Svelte style blocks.
 
 The Svelte syntax check (`build/checkSvelteSyntax.mjs`) rejects string-key context, `class:` and `use:` in the reworked sheet folders under `src/view/sheets/`. Uses from before the check are in `build/svelteSyntaxBaseline.txt`. After removing some, run it with `--update`.
 

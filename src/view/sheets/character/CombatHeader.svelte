@@ -1,15 +1,15 @@
 <script lang="ts">
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
-  import ViewSwitch from "#view/sheets/frame/ViewSwitch.svelte";
-  import ActorName from "#view/sheets/sidebar/ActorName.svelte";
-  import Badges from "#view/sheets/sidebar/Badges.svelte";
-  import Defenses from "#view/sheets/sidebar/Defenses.svelte";
-  import HitPoints from "#view/sheets/sidebar/HitPoints.svelte";
-  import Identity from "#view/sheets/sidebar/Identity.svelte";
-  import Portrait from "#view/sheets/sidebar/Portrait.svelte";
-  import RestButton from "#view/sheets/sidebar/RestButton.svelte";
-  import Traits from "#view/sheets/sidebar/Traits.svelte";
+  import ViewSwitch from "#view/sheets/shared/frame/ViewSwitch.svelte";
+  import ActorName from "#view/sheets/shared/sidebar/ActorName.svelte";
+  import Badges from "#view/sheets/shared/sidebar/Badges.svelte";
+  import Defenses from "#view/sheets/shared/sidebar/Defenses.svelte";
+  import HitPoints from "#view/sheets/shared/sidebar/HitPoints.svelte";
+  import Identity from "#view/sheets/shared/sidebar/Identity.svelte";
+  import Portrait from "#view/sheets/shared/sidebar/Portrait.svelte";
+  import RestButton from "#view/sheets/shared/sidebar/RestButton.svelte";
+  import Traits from "#view/sheets/shared/sidebar/Traits.svelte";
 
   type Props = {
     actor: any;
