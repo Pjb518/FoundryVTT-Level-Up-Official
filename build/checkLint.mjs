@@ -4,7 +4,7 @@
  * Runs type-aware oxlint on src/ and prints warnings without failing.
  * Pass --update to rewrite the baseline.
  */
-import { compareToBaseline, runTool, writeBaseline } from './lib/baseline.mjs';
+import { compareToBaseline, runTool, updateBaseline } from './lib/baseline.mjs';
 
 const BASELINE = new URL('./lintBaseline.txt', import.meta.url);
 const BASELINED_RULES = new Set([
@@ -22,8 +22,7 @@ const {
 });
 
 if (process.argv.includes('--update')) {
-	writeBaseline(BASELINE, baselined);
-	console.log(`Lint baseline written with ${baselined.length} findings`);
+	updateBaseline('Lint', BASELINE, baselined);
 } else {
 	report();
 }
