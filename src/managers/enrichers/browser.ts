@@ -172,9 +172,7 @@ const RANGE_FILTER_KEYS = ['cr', 'diceCost', 'exertion'];
 // Mirrors the filters in the compendium browser's constructFilters
 const FILTER_KEYS = [
 	...RANGE_FILTER_KEYS,
-	'actionCost',
 	'asi',
-	'castingTime',
 	'class',
 	'classes',
 	'components',

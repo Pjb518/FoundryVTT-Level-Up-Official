@@ -15,42 +15,6 @@ function getSourceFilterSection() {
 	};
 }
 
-function getActionCostSection(isMonsterFeature = false) {
-	const {
-		none: _none,
-		lairAction,
-		legendaryAction,
-		...options
-	} = CONFIG.A5E.abilityActivationTypes;
-
-	return {
-		filterKey: 'actionCost',
-		heading: _loc('A5E.filterLabels.actionCost'),
-		options: isMonsterFeature ? { ...options, lairAction, legendaryAction } : options,
-	};
-}
-
-function getCastingTimeSection() {
-	const { action, bonusAction, reaction, minute, hour, day, special } =
-		CONFIG.A5E.abilityActivationTypes;
-
-	return {
-		filterKey: 'castingTime',
-		heading: _loc('A5E.filterLabels.castingTime'),
-		// Adds weeks, which no Action can be set to but a compendium spell takes.
-		options: {
-			action,
-			bonusAction,
-			reaction,
-			minute,
-			hour,
-			day,
-			week: _loc('A5E.durations.week'),
-			special,
-		},
-	};
-}
-
 function getGenericConfig() {
 	return [getSourceFilterSection()];
 }
@@ -127,7 +91,6 @@ function getFeatureFilterConfig(filterSelections?: Record<string, any>) {
 	}
 
 	config.push(
-		getActionCostSection(),
 		{
 			filterKey: 'classes',
 			heading: 'Class',
@@ -155,7 +118,6 @@ function getHackingFilterConfig() {
 			},
 			type: 'range',
 		},
-		getActionCostSection(),
 		getSourceFilterSection(),
 	];
 }
@@ -167,7 +129,6 @@ function getInteractionFilterConfig() {
 			heading: 'Interaction Type',
 			options: CONFIG.A5E.interactionTypes,
 		},
-		getActionCostSection(),
 		getSourceFilterSection(),
 	];
 }
@@ -193,7 +154,6 @@ function getManeuverFilterConfig() {
 			heading: 'Maneuver Traditions',
 			options: CONFIG.A5E.maneuverTraditions,
 		},
-		getActionCostSection(),
 		{
 			filterKey: 'miscellaneous',
 			heading: 'Miscellaneous',
@@ -273,7 +233,6 @@ function getMonsterFeatureFilterConfig() {
 			heading: 'Feature Type',
 			options: featureTypeOptions,
 		},
-		getActionCostSection(true),
 		getSourceFilterSection(),
 	];
 }
@@ -290,7 +249,6 @@ function getObjectFilterConfig() {
 			heading: 'Item Rarity',
 			options: CONFIG.A5E.itemRarity,
 		},
-		getActionCostSection(),
 		{
 			filterKey: 'miscellaneous',
 			heading: 'Miscellaneous',
@@ -315,7 +273,6 @@ function getSpellFilterConfig() {
 			heading: 'Spell Levels',
 			options: CONFIG.A5E.spellLevels,
 		},
-		getCastingTimeSection(),
 		{
 			filterKey: 'primarySpellSchools',
 			heading: 'Primary Spell Schools',

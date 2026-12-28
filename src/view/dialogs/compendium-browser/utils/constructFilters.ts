@@ -10,10 +10,6 @@ const archetypesFilterConfig = {
 };
 
 const spellsFilterConfig = {
-	castingTime: {
-		key: 'system.actions',
-		type: 'activation',
-	},
 	spellLists: {
 		key: 'system.classes',
 		type: 'array',
@@ -69,10 +65,6 @@ const spellsFilterConfig = {
 };
 
 const maneuverFilterConfig = {
-	actionCost: {
-		key: 'system.actions',
-		type: 'activation',
-	},
 	exertion: {
 		key: 'system.exertionCost',
 		type: 'range',
@@ -139,10 +131,6 @@ const monstersFilterConfig = {
 };
 
 const objectFilterConfig = {
-	actionCost: {
-		key: 'system.actions',
-		type: 'activation',
-	},
 	objectType: {
 		key: 'system.objectType',
 		type: 'value',
@@ -170,10 +158,6 @@ const objectFilterConfig = {
 };
 
 const featureConfig = {
-	actionCost: {
-		key: 'system.actions',
-		type: 'activation',
-	},
 	featureType: {
 		key: 'system.featureType',
 		type: 'value',
@@ -218,10 +202,6 @@ const featureConfig = {
 };
 
 const hackingFilterConfig = {
-	actionCost: {
-		key: 'system.actions',
-		type: 'activation',
-	},
 	diceCost: {
 		key: 'system.diceCost',
 		type: 'range',
@@ -233,10 +213,6 @@ const hackingFilterConfig = {
 };
 
 const interactionConfig = {
-	actionCost: {
-		key: 'system.actions',
-		type: 'activation',
-	},
 	interactionType: {
 		key: 'system.interactionType',
 		type: 'value',
@@ -248,10 +224,6 @@ const interactionConfig = {
 };
 
 const monsterFeatureConfig = {
-	actionCost: {
-		key: 'system.actions',
-		type: 'activation',
-	},
 	featureType: {
 		key: 'system.featureType',
 		type: 'value',
@@ -296,14 +268,6 @@ const typeMap = {
 	spell: spellsFilterConfig,
 	vehicle: vehicleFilterConfig,
 };
-
-// Matches when any of the document's actions has the activation type.
-function activationFilter(key, value, mode) {
-	return (doc) => {
-		const actions = Object.values<any>(foundry.utils.getProperty(doc, key) ?? {});
-		return actions.some((action) => action?.activation?.type === value) === mode;
-	};
-}
 
 function arrayFilter(key, value, mode) {
 	if (mode) {
@@ -366,7 +330,6 @@ export function constructFilters(filtersSelections: Record<string, any>, compend
 				let filter: any;
 
 				if (type === 'array') filter = arrayFilter(key, value, true);
-				else if (type === 'activation') filter = activationFilter(key, value, true);
 				else if (subFilters?.[value]?.type === 'boolean') {
 					filter = booleanFilter(subFilters[value].key, true);
 				} else if (type === 'boolean') filter = booleanFilter(key, true);
@@ -382,7 +345,6 @@ export function constructFilters(filtersSelections: Record<string, any>, compend
 				let filter: any;
 
 				if (type === 'array') filter = arrayFilter(key, value, false);
-				else if (type === 'activation') filter = activationFilter(key, value, false);
 				else if (subFilters?.[value]?.type === 'boolean') {
 					filter = booleanFilter(subFilters[value].key, false);
 				} else if (type === 'boolean') filter = booleanFilter(key, false);

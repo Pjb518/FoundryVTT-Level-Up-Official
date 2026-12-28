@@ -9,8 +9,6 @@ import type { FilterChoices, FilterGroup } from './listTools.ts';
 
 /** Maps each of a page's filter groups to the browser's name for it. */
 const GROUP_FILTERS: Record<string, string> = {
-	cost: 'actionCost',
-	time: 'castingTime',
 	rarity: 'rarity',
 	tradition: 'maneuverTraditions',
 	primary: 'primarySpellSchools',
@@ -64,9 +62,6 @@ function getBrowserSearch(
 	if (tab === 'maneuver' && quick === 'stance') {
 		select('miscellaneous', 'stance', 'inclusive');
 		selections.miscellaneous.inclusiveMode = 1;
-	} else if (tab === 'maneuver' && quick && quick !== 'all') {
-		if (selections.actionCost) selections.actionCost.inclusive = [];
-		select('actionCost', quick, 'inclusive');
 	}
 
 	return { searchTerm: search.trim(), selections };

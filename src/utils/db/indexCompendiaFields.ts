@@ -1,7 +1,6 @@
 const FIELD_MAPPINGS = {
 	archetype: ['system.description', 'system.class', 'system.source'],
 	feature: [
-		'system.actions',
 		'system.asi',
 		'system.description',
 		'system.classes',
@@ -15,10 +14,9 @@ const FIELD_MAPPINGS = {
 		'system.source',
 		'system.synergy',
 	],
-	hacking: ['system.actions', 'system.description', 'system.diceCost', 'system.source'],
-	interaction: ['system.actions', 'system.description', 'system.interactionType', 'system.source'],
+	hacking: ['system.description', 'system.diceCost', 'system.source'],
+	interaction: ['system.description', 'system.interactionType', 'system.source'],
 	maneuver: [
-		'system.actions',
 		'system.description',
 		'system.exertionCost',
 		'system.concentration',
@@ -40,7 +38,6 @@ const FIELD_MAPPINGS = {
 	],
 	vehicle: ['system.description', 'system.details.terrain', 'system.traits.size', 'system.source'],
 	spell: [
-		'system.actions',
 		'system.concentration',
 		'system.components',
 		'system.classes',
@@ -52,7 +49,6 @@ const FIELD_MAPPINGS = {
 		'system.source',
 	],
 	object: [
-		'system.actions',
 		'system.requiresAttunement',
 		'system.bulky',
 		'system.objectType',
