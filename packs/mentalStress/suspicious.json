@@ -1,0 +1,35 @@
+{
+	"_id": "4DoDPFGomPXUEvzQ",
+	"name": "Suspicious",
+	"img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+	"type": "base",
+	"description": "<p>A suspicious creature has lost faith in the goodness of the people and circumstances around it. A suspicious creature has advantage on Sleight of Hand checks, and Perception checks to detect hidden foes, but it has disadvantage on Insight checks as it is unable to objectively interpret intentions.</p>",
+	"statuses": [],
+	"system": {
+		"changes": [
+			{
+				"key": "system.skills.slt.rollMode",
+				"type": "add",
+				"value": 1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.ins.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		}
+	},
+	"flags": {},
+	"folder": null
+}

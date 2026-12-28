@@ -1,0 +1,43 @@
+{
+	"_id": "Nnyo1Ww4MvuTwIk9",
+	"name": "Flippant",
+	"img": "icons/magic/control/mouth-smile-deception-purple.webp",
+	"type": "base",
+	"description": "<p>A flippant creature refuses to face the enormity of whatever event befell it. Not only does a flippant creature superficially shrug off the experience, it goes to reckless ends to prove it is ‘unaffected’ with little regard for itself or allies. A flippant creature has advantage on Dexterity checks, but has disadvantage on Wisdom checks and saving throws.</p>",
+	"statuses": [],
+	"system": {
+		"changes": [
+			{
+				"key": "system.abilities.dex.check.rollMode",
+				"type": "add",
+				"value": 1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.abilities.wis.check.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.abilities.wis.save.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		}
+	},
+	"flags": {},
+	"folder": null
+}

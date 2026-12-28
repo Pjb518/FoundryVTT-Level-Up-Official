@@ -1,0 +1,38 @@
+{
+	"_id": "O9PxAYQczv1DTeyF",
+	"name": "Inimical",
+	"img": "icons/magic/unholy/silhouette-robe-evil-glow.webp",
+	"type": "base",
+	"description": "<p>When an inimical creature is bloodied, on its next turn it takes the Attack action against the nearest creature to it. The inimical creature has disadvantage on these attacks as it flails without control. In addition, an inimical creature has disadvantage on checks and saving throws made against being grappled or restrained.</p>",
+	"statuses": [],
+	"system": {
+		"changes": [
+			{
+				"key": "flags.a5e.effects.conditionResistances",
+				"type": "custom",
+				"value": {
+					"loh3FHjH1Gfkmnyi": {
+						"condition": "grappled",
+						"custom": false,
+						"rollMode": -1
+					},
+					"ROBf8arZtGvAIfdU": {
+						"condition": "restrained",
+						"custom": false,
+						"rollMode": -1
+					}
+				},
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		}
+	},
+	"flags": {},
+	"folder": null
+}

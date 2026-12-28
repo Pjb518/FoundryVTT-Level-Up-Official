@@ -1,0 +1,67 @@
+{
+	"_id": "QYpySpDnOeduessm",
+	"name": "Enraged",
+	"img": "icons/skills/wounds/injury-face-impact-orange.webp",
+	"type": "base",
+	"description": "<p>An enraged creature is unable to shake its frustration with an enemy or its own perceived failings after an encounter. An enraged creature has advantage on Strength checks, but has disadvantage on all other ability checks. Whenever an enraged creature fails an ability check, it throws or attempts to break any tools or objects involved in the check.</p>",
+	"statuses": [],
+	"system": {
+		"changes": [
+			{
+				"key": "system.abilities.str.check.rollMode",
+				"type": "add",
+				"value": 1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.abilities.dex.check.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.abilities.con.check.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.abilities.int.check.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.abilities.wis.check.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.abilities.cha.check.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		}
+	},
+	"flags": {},
+	"folder": null
+}

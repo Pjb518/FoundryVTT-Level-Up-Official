@@ -1,0 +1,59 @@
+{
+	"_id": "Wwnqbp5PHBlFDm81",
+	"name": "Memory Wipe",
+	"img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+	"type": "base",
+	"description": "<p>A creature with a memory wipe becomes forgetful in the extreme after its encounter, perhaps not remembering the event at all. A memory wiped creature has disadvantage on Arcana, Culture, History, Nature, and Religion checks, and any other knowledge-based check as its capacity to easily recall information is profoundly affected.</p>",
+	"statuses": [],
+	"system": {
+		"changes": [
+			{
+				"key": "system.skills.arc.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.cul.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.his.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.nat.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.rel.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		}
+	},
+	"flags": {},
+	"folder": null
+}

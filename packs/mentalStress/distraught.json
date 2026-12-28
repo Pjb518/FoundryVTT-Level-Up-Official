@@ -1,0 +1,43 @@
+{
+	"_id": "N3vwRU5MyJb14qv1",
+	"name": "Distraught",
+	"img": "icons/magic/control/fear-fright-white.webp",
+	"type": "base",
+	"description": "<p>A distraught creature is visibly and deeply shaken by a recent experience, and its apparent distress moves people to do what they can to help. Once per long rest, a distraught creature can choose to gain advantage on a check made to persuade neutral or friendly creatures to aid it, but it has disadvantage on Deception, Performance, and initiative checks.</p>",
+	"statuses": [],
+	"system": {
+		"changes": [
+			{
+				"key": "system.skills.dec.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.prf.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.attributes.initiative.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		}
+	},
+	"flags": {},
+	"folder": null
+}

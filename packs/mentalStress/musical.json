@@ -1,0 +1,51 @@
+{
+	"_id": "f3bCTaVzl9G1WIB3",
+	"name": "Musical",
+	"img": "icons/skills/trades/music-notes-sound-blue.webp",
+	"type": "base",
+	"description": "<p>A musical creature has temporarily taken leave of social norms after a deep shock or strange encounter. Instead of talking, it now sporadically sings its thoughts and during conversation, giving it disadvantage on Deception, Intimidation, and Stealth checks but advantage on Performance checks.</p>",
+	"statuses": [],
+	"system": {
+		"changes": [
+			{
+				"key": "system.skills.dec.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.itm.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.ste.rollMode",
+				"type": "add",
+				"value": -1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			},
+			{
+				"key": "system.skills.prf.rollMode",
+				"type": "add",
+				"value": 1,
+				"phase": "initial",
+				"priority": 0,
+				"dataTarget": "self"
+			}
+		],
+		"riders": {
+			"conditions": [],
+			"effects": [],
+			"items": []
+		}
+	},
+	"flags": {},
+	"folder": null
+}
