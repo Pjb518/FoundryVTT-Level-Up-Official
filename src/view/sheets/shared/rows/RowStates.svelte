@@ -120,6 +120,7 @@
 
     &:focus-visible {
       outline: 2px solid var(--a5e-color-focus);
+      outline-offset: 0;
     }
 
     &.a5e-row-states__button--away {

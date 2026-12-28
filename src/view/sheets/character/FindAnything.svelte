@@ -157,7 +157,7 @@
 <button
   bind:this={button}
   type="button"
-  class="a5e-find__open"
+  class="a5e-find__open a5e-bare-button"
   aria-label={_loc("A5E.find.button")}
   aria-haspopup="dialog"
   aria-expanded={isOpen}
@@ -246,19 +246,10 @@
     width: auto;
     min-width: 2.25rem;
     height: 2.5rem;
-    min-height: 0;
-    margin: 0;
     margin-inline-start: auto;
-    padding: 0;
-    border: 0;
     border-radius: 0;
-    background: transparent;
     color: var(--a5e-color-frame-brass);
     font-size: 0.9rem;
-
-    & i {
-      margin: 0;
-    }
 
     &:hover {
       background: var(--a5e-color-frame-tint);

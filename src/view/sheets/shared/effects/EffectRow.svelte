@@ -289,11 +289,6 @@
     & button {
       min-height: 0;
       margin: 0;
-
-      &:focus-visible {
-        outline: 2px solid var(--a5e-color-focus);
-        outline-offset: -2px;
-      }
     }
 
     & i {

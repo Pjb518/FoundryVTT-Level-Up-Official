@@ -38,7 +38,7 @@
 {#snippet fold()}
   <button
     type="button"
-    class="a5e-list-section__fold"
+    class="a5e-list-section__fold a5e-bare-button"
     aria-label={heading ? title : undefined}
     aria-expanded={open}
     disabled={forceOpen}
@@ -118,11 +118,6 @@
     align-items: center;
     width: auto;
     height: auto;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
     color: inherit;
     font: inherit;
 
@@ -133,11 +128,6 @@
     &:disabled {
       cursor: default;
       opacity: 1;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
     }
 
     & i {

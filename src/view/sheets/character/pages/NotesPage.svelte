@@ -106,7 +106,7 @@
     {@const label = _loc("A5E.notesPage.edit", { name: getTextName(field) })}
     <button
       type="button"
-      class="a5e-notes__pencil"
+      class="a5e-notes__pencil a5e-bare-button"
       aria-label={label}
       data-tooltip={label}
       onclick={() => (editing = field)}
@@ -199,7 +199,7 @@
           <h2>
             <button
               type="button"
-              class="a5e-notes__toggle"
+              class="a5e-notes__toggle a5e-bare-button"
               aria-expanded={open}
               onclick={() => toggle(section)}
             >
@@ -315,11 +315,6 @@
     align-items: center;
     width: auto;
     height: auto;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
     color: var(--a5e-color-brass);
     font: inherit;
 
@@ -335,11 +330,6 @@
     &:hover {
       color: var(--a5e-color-ink-strong);
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
   }
 
   .a5e-notes__body {
@@ -351,20 +341,10 @@
     flex: none;
     width: 1.4rem;
     height: 1.4rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
     color: var(--a5e-color-ink-quiet);
 
     &:hover {
       background: var(--a5e-color-tint);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
     }
   }
 
@@ -476,11 +456,6 @@
 
     &:hover {
       background: var(--a5e-color-tint);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
     }
   }
 

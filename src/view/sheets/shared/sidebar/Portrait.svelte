@@ -111,10 +111,6 @@
     color: var(--a5e-color-brass-ring);
     font-size: 0.75rem;
 
-    & i {
-      margin: 0;
-    }
-
     &:hover {
       background: var(--a5e-color-frame-badge);
       color: var(--a5e-color-frame-accent-ink);

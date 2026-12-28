@@ -418,6 +418,10 @@
   .a5e-spells :global(.a5e-spells__add) {
     width: 1.45rem;
     height: 1.45rem;
+
+    &:focus-visible {
+      outline-offset: 0;
+    }
   }
 
   .a5e-spells .a5e-spells__book {
@@ -437,6 +441,7 @@
 
     &:focus-visible {
       outline: 2px solid var(--a5e-color-focus);
+      outline-offset: 0;
     }
 
     & i {

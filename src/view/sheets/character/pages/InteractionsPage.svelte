@@ -171,7 +171,7 @@
         {@const hint = _loc(favorite ? "A5E.rows.unfavorite" : "A5E.rows.favorite")}
         <button
           type="button"
-          class="a5e-interactions__favorite"
+          class="a5e-interactions__favorite a5e-bare-button"
           aria-label={hint}
           aria-pressed={!!favorite}
           data-tooltip={hint}
@@ -200,7 +200,7 @@
         {#if canChange}
           <button
             type="button"
-            class="a5e-interactions__step"
+            class="a5e-interactions__step a5e-bare-button"
             aria-label="{label} -1"
             disabled={!attributes[name]}
             onclick={() => setValue(name, Math.max(0, (attributes[name] ?? 0) - 1))}
@@ -217,7 +217,7 @@
         {#if canChange}
           <button
             type="button"
-            class="a5e-interactions__step"
+            class="a5e-interactions__step a5e-bare-button"
             aria-label="{label} +1"
             onclick={() => setValue(name, (attributes[name] ?? 0) + 1)}
           >
@@ -335,7 +335,6 @@
   .a5e-interactions__uses {
     display: flex;
     justify-content: center;
-
   }
 
   /* Keeps room for uses on all rows once one has them, so no text runs under them. */
@@ -354,25 +353,12 @@
   .a5e-interactions .a5e-interactions__step {
     width: 1.4rem;
     height: 1.4rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
     color: var(--a5e-color-ink-quiet);
 
     &:hover:not(:disabled) {
       background: var(--a5e-color-tint);
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
-
-    & i {
-      margin: 0;
-    }
   }
 
   /* Shows the stars of favorites only, until a row is pointed at or reached by keyboard. */
@@ -448,11 +434,6 @@
 
     &:hover {
       background: var(--a5e-color-tint);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
     }
   }
 </style>

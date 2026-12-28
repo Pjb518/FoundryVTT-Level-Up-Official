@@ -385,10 +385,6 @@
     display: grid;
     place-items: center;
     height: var(--row-height);
-
-    & i {
-      margin: 0;
-    }
   }
 
   .a5e-skills__caret {
@@ -401,10 +397,6 @@
     height: var(--row-height);
     color: var(--a5e-color-ink-quiet);
     font-size: 0.625rem;
-
-    & i {
-      margin: 0;
-    }
   }
 
   .a5e-skills__specialties {

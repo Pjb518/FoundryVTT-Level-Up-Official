@@ -60,7 +60,7 @@
 
     <button
       type="button"
-      class="a5e-setting__reset"
+      class="a5e-setting__reset a5e-bare-button"
       aria-label={hint}
       data-tooltip={hint}
       data-tooltip-direction="UP"
@@ -251,18 +251,9 @@
     justify-content: center;
     width: 1.3rem;
     height: 1.1rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
     border-radius: 3px;
-    background: transparent;
     color: var(--a5e-color-brass);
     font-size: 0.7rem;
-
-    & i {
-      margin: 0;
-    }
 
     &:hover {
       background: var(--a5e-color-tint);
@@ -270,6 +261,7 @@
 
     &:focus-visible {
       outline: 2px solid var(--a5e-color-focus);
+      outline-offset: 0;
     }
   }
 
@@ -303,11 +295,6 @@
     &[aria-pressed="true"] {
       background: var(--a5e-color-accent);
       color: var(--a5e-color-on-accent);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
     }
   }
 </style>

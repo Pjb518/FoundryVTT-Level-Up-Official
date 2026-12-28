@@ -91,7 +91,7 @@
   {#if functions.length}
     <button
       type="button"
-      class="a5e-bonus-row__more"
+      class="a5e-bonus-row__more a5e-bare-button"
       aria-label={_loc("A5E.rows.options", { name: bonus.name })}
       aria-haspopup="menu"
       aria-expanded={!!menu}
@@ -197,12 +197,7 @@
   .a5e-bonus-row .a5e-bonus-row__more {
     width: 1.3rem;
     height: 100%;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
     border-radius: 0;
-    background: transparent;
     color: var(--a5e-color-ink-quiet);
 
     &:hover {
@@ -210,13 +205,5 @@
       color: var(--a5e-color-ink-strong);
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
-
-    & i {
-      margin: 0;
-    }
   }
 </style>

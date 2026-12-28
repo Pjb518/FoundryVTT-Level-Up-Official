@@ -213,10 +213,6 @@
     right: 0.2rem;
     color: var(--a5e-color-ink-quiet);
     font-size: 0.75rem;
-
-    & i {
-      margin: 0;
-    }
   }
 
   .a5e-abilities__field {

@@ -53,7 +53,7 @@
 
           <button
             type="button"
-            class="a5e-traits__config"
+            class="a5e-traits__config a5e-bare-button"
             aria-label={hint}
             data-tooltip={hint}
             onclick={() => openConfig(group)}
@@ -152,16 +152,7 @@
     place-content: center;
     width: 1.4rem;
     height: 1.4rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
     color: var(--a5e-color-frame-ink);
-
-    & i {
-      margin: 0;
-    }
 
     &:hover {
       background: var(--a5e-color-frame-tint);

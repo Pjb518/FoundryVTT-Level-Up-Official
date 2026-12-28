@@ -126,11 +126,6 @@
       background: var(--a5e-color-accent);
       color: var(--a5e-color-on-accent);
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
   }
 
   .a5e-settings__list {
@@ -179,11 +174,6 @@
 
     &:hover {
       background: var(--a5e-color-tint);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
     }
   }
 

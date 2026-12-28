@@ -74,14 +74,11 @@
 
     &:focus-visible {
       outline: 2px solid var(--a5e-color-focus);
+      outline-offset: 0;
     }
 
     &:disabled {
       opacity: 0.45;
-    }
-
-    & i {
-      margin: 0;
     }
   }
 </style>

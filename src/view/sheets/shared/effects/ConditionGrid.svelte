@@ -156,7 +156,7 @@
 
             <button
               type="button"
-              class="a5e-condition__step"
+              class="a5e-condition__step a5e-bare-button"
               aria-label={lower}
               aria-disabled={!canStep(tile, -1)}
               onclick={() => step(tile, -1)}
@@ -172,7 +172,7 @@
 
             <button
               type="button"
-              class="a5e-condition__step"
+              class="a5e-condition__step a5e-bare-button"
               aria-label={raise}
               aria-disabled={!canStep(tile, 1)}
               onclick={() => step(tile, 1)}
@@ -239,11 +239,6 @@
       background: var(--a5e-color-tint);
       color: inherit;
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
   }
 
   .a5e-condition__img {
@@ -286,23 +281,9 @@
     place-items: center;
     width: 1.35rem;
     height: 1.35rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
     border-radius: 3px;
-    background: transparent;
     color: inherit;
     font-size: 0.6875rem;
-
-    & i {
-      margin: 0;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
 
     &[aria-disabled="true"] {
       opacity: 0.4;

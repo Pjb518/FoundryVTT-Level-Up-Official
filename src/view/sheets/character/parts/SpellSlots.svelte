@@ -53,7 +53,7 @@
     {#each { length: slot.max } as _, index}
       <button
         type="button"
-        class="a5e-spell-slots__pip"
+        class="a5e-spell-slots__pip a5e-bare-button"
         aria-label={_loc("A5E.spellsPage.slot", { level: name, number: index + 1 })}
         aria-pressed={index < slot.current}
         disabled={!canChange}
@@ -81,11 +81,6 @@
     place-items: center;
     width: 0.95rem;
     height: 1.5rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
 
     &::before {
       content: "";
@@ -106,6 +101,7 @@
 
     &:focus-visible {
       outline: 2px solid var(--a5e-color-focus);
+      outline-offset: 0;
     }
   }
 </style>

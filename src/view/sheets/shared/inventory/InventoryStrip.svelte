@@ -45,7 +45,7 @@
 {#snippet supplyStep(change: number, icon: string, label: string)}
   <button
     type="button"
-    class="a5e-inventory-strip__step"
+    class="a5e-inventory-strip__step a5e-bare-button"
     aria-label={label}
     data-tooltip={label}
     data-tooltip-direction="UP"
@@ -266,12 +266,7 @@
     place-items: center;
     width: 1.2rem;
     height: 1.2rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
     border-radius: 3px;
-    background: transparent;
     color: var(--a5e-color-ink-quiet);
     font-size: 0.625rem;
 
@@ -285,6 +280,7 @@
 
     &:focus-visible {
       outline: 2px solid var(--a5e-color-focus);
+      outline-offset: 0;
     }
   }
 

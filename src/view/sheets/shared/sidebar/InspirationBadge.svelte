@@ -117,10 +117,6 @@
     color: var(--a5e-color-frame-brass);
     font-size: var(--a5e-text-xs);
 
-    & i {
-      margin: 0;
-    }
-
     &:focus-visible {
       outline: 2px solid var(--a5e-color-frame-focus);
       outline-offset: 1px;

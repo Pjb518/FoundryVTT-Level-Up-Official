@@ -173,10 +173,6 @@
     color: var(--a5e-color-frame-ink);
     font-size: var(--a5e-text-sm);
 
-    & i {
-      margin: 0;
-    }
-
     &:hover {
       background: var(--a5e-color-frame-tint);
       color: var(--a5e-color-frame-ink-strong);

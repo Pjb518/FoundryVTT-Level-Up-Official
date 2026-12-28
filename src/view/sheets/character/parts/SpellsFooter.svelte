@@ -243,10 +243,7 @@
 
     &:focus-visible {
       outline: 2px solid var(--a5e-color-focus);
-    }
-
-    & i {
-      margin: 0;
+      outline-offset: 0;
     }
   }
 
