@@ -54,7 +54,7 @@
 
 {#snippet columns(item: any, actionId: string | null)}
   {@const costs = getActionCosts(item.reactive, actionId)}
-  <span class="a5e-hacking__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
+  <span class="a5e-hacking__cost a5e-list-page__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
     {#each costs.slice(0, 2) as cost (cost.short)}
       <span>{cost.short}</span>
     {/each}
@@ -68,7 +68,7 @@
   </span>
 {/snippet}
 
-<div class="a5e-hacking">
+<div class="a5e-hacking a5e-list-page">
   <ListToolbar
     {view}
     searchLabel={_loc("A5E.hackingPage.search")}
@@ -79,21 +79,21 @@
     compendium="hacking"
   />
 
-  <div class="a5e-hacking__list" data-sorted={sorted ? "" : undefined}>
+  <div class="a5e-hacking__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
     {#if !items.length}
-      <p class="a5e-hacking__empty">
+      <p class="a5e-hacking__empty a5e-list-page__empty">
         {_loc(canChange ? "A5E.hackingPage.empty" : "A5E.hackingPage.emptyView")}
         {#if canChange}
           <BrowseButton tab="hacking" {view} {filterGroups} />
         {/if}
       </p>
     {:else if !shown.length}
-      <p class="a5e-hacking__empty">{_loc("A5E.listTools.noMatch")}</p>
+      <p class="a5e-hacking__empty a5e-list-page__empty">{_loc("A5E.listTools.noMatch")}</p>
     {:else}
       <section data-sort-group>
         <header class="a5e-hacking__heading">
           <h3>{_loc("A5E.hacking.tab")}</h3>
-          <span class="a5e-hacking__cost">{_loc("A5E.featuresPage.cost")}</span>
+          <span class="a5e-hacking__cost a5e-list-page__cost">{_loc("A5E.featuresPage.cost")}</span>
           <span class="a5e-hacking__dice">{_loc("A5E.hacking.diePlural")}</span>
         </header>
 
@@ -108,37 +108,6 @@
 </div>
 
 <style>
-  .a5e-hacking {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
-  .a5e-hacking__list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > :global(*) {
-      flex: none;
-    }
-  }
-
-  .a5e-hacking__cost {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 4.5rem;
-    font-size: var(--a5e-text-xs);
-    line-height: 1.1;
-    text-align: center;
-  }
-
   .a5e-hacking__dice {
     display: flex;
     flex-direction: column;
@@ -171,9 +140,5 @@
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .a5e-hacking__empty {
-    color: var(--a5e-color-ink-quiet);
   }
 </style>

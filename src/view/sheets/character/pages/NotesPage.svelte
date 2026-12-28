@@ -173,7 +173,7 @@
   {/if}
 {/snippet}
 
-<div class="a5e-notes">
+<div class="a5e-notes a5e-list-page">
   {#if sections.length}
     <div class="a5e-notes__switches">
       <QuickSwitch
@@ -189,7 +189,7 @@
     </div>
   {/if}
 
-  <div class="a5e-notes__list" bind:this={list} onscroll={followScroll}>
+  <div class="a5e-notes__list a5e-list-page__list" bind:this={list} onscroll={followScroll}>
     {#each sections as section (section.id)}
       {@const { id, texts } = section}
       {@const open = isOpen(id)}
@@ -258,14 +258,6 @@
 </div>
 
 <style>
-  .a5e-notes {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
   .a5e-notes__switches {
     display: flex;
     flex: none;
@@ -281,16 +273,6 @@
 
   .a5e-notes__list {
     position: relative;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > * {
-      flex: none;
-    }
   }
 
   .a5e-notes__pencil > i {

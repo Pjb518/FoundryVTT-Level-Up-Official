@@ -6,6 +6,7 @@
   } from "#utils/sheets/sheetContext.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
+  import AddButton from "#view/sheets/shared/list/AddButton.svelte";
   import ListSection from "#view/sheets/shared/list/ListSection.svelte";
   import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "#utils/sheets/lists/listTools.ts";
@@ -118,7 +119,7 @@
   <!-- Keeps empty cells for passive Features, so their text stops before the columns. -->
   {@const usable = !!actionId || isUsableFeature(item.reactive)}
   {@const costs = usable ? getActionCosts(item.reactive, actionId) : []}
-  <span class="a5e-features__cost" data-tooltip={costs.map((cost) => cost.long).join(", ") || undefined}>
+  <span class="a5e-features__cost a5e-list-page__cost" data-tooltip={costs.map((cost) => cost.long).join(", ") || undefined}>
     {#each costs.slice(0, 2) as cost (cost.short)}
       <span>{cost.short}</span>
     {/each}
@@ -138,11 +139,11 @@
 {/snippet}
 
 {#snippet headings()}
-  <span class="a5e-features__cost">{_loc("A5E.featuresPage.cost")}</span>
+  <span class="a5e-features__cost a5e-list-page__cost">{_loc("A5E.featuresPage.cost")}</span>
   <span class="a5e-features__uses">{_loc("A5E.rows.uses")}</span>
 {/snippet}
 
-<div class="a5e-features">
+<div class="a5e-features a5e-list-page">
   <ListToolbar
     {view}
     searchLabel={_loc("A5E.featuresPage.search")}
@@ -160,9 +161,9 @@
     compendium="feature"
   />
 
-  <div class="a5e-features__list" data-sorted={sorted ? "" : undefined}>
+  <div class="a5e-features__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
     {#if empty}
-      <p class="a5e-features__empty">
+      <p class="a5e-features__empty a5e-list-page__empty">
         {_loc(canChange ? "A5E.featuresPage.empty" : "A5E.featuresPage.emptyView")}
         {#if canChange}
           <BrowseButton tab="feature" {view} {filterGroups} />
@@ -181,15 +182,7 @@
         {#snippet tools()}
           {#if canChange && !sheetIsLocked()}
             {@const label = _loc("A5E.featuresPage.addTo", { name: getGroupName(group.type) })}
-            <button
-              type="button"
-              class="a5e-features__add"
-              aria-label={label}
-              data-tooltip={label}
-              onclick={() => addToGroup(group)}
-            >
-              <i class="fa-solid fa-plus" inert></i>
-            </button>
+            <AddButton class="a5e-features__add" {label} onclick={() => addToGroup(group)} />
           {/if}
         {/snippet}
 
@@ -208,7 +201,7 @@
           {/each}
         </ListSection>
       {:else}
-        <p class="a5e-features__empty">
+        <p class="a5e-features__empty a5e-list-page__empty">
           {_loc(
             matcher.narrowed || kind === "all"
               ? "A5E.listTools.noMatch"
@@ -221,37 +214,6 @@
 </div>
 
 <style>
-  .a5e-features {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
-  .a5e-features__list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > :global(*) {
-      flex: none;
-    }
-  }
-
-  .a5e-features__cost {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 4.5rem;
-    font-size: var(--a5e-text-xs);
-    line-height: 1.1;
-    text-align: center;
-  }
-
   .a5e-features__uses {
     display: flex;
     flex-direction: column;
@@ -268,33 +230,5 @@
     line-height: 1.1;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .a5e-features .a5e-features__add {
-    width: 1.4rem;
-    height: 1.4rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--a5e-color-ink-quiet);
-
-    &:hover {
-      background: var(--a5e-color-tint);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
-
-    & i {
-      margin: 0;
-    }
-  }
-
-  .a5e-features__empty {
-    color: var(--a5e-color-ink-quiet);
   }
 </style>

@@ -6,6 +6,7 @@
   } from "#utils/sheets/sheetContext.ts";
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
+  import AddButton from "#view/sheets/shared/list/AddButton.svelte";
   import ListSection from "#view/sheets/shared/list/ListSection.svelte";
   import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, narrowList } from "#utils/sheets/lists/listTools.ts";
@@ -116,7 +117,7 @@
 {#snippet columns(item: any, actionId: string | null)}
   {@const costs = getActionCosts(item.reactive, actionId)}
   {@const exertion = getExertion(item, actionId)}
-  <span class="a5e-maneuvers__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
+  <span class="a5e-maneuvers__cost a5e-list-page__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
     {#each costs.slice(0, 2) as cost (cost.short)}
       <span>{cost.short}</span>
     {/each}
@@ -131,11 +132,11 @@
 {/snippet}
 
 {#snippet headings()}
-  <span class="a5e-maneuvers__cost">{_loc("A5E.featuresPage.cost")}</span>
+  <span class="a5e-maneuvers__cost a5e-list-page__cost">{_loc("A5E.featuresPage.cost")}</span>
   <span class="a5e-maneuvers__exertion">{_loc("A5E.exertion.title")}</span>
 {/snippet}
 
-<div class="a5e-maneuvers">
+<div class="a5e-maneuvers a5e-list-page">
   <ListToolbar
     {view}
     searchLabel={_loc("A5E.maneuversPage.search")}
@@ -149,9 +150,9 @@
     compendium="maneuver"
   />
 
-  <div class="a5e-maneuvers__list" data-sorted={sorted ? "" : undefined}>
+  <div class="a5e-maneuvers__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
     {#if !groups.length}
-      <p class="a5e-maneuvers__empty">
+      <p class="a5e-maneuvers__empty a5e-list-page__empty">
         {_loc(canChange ? "A5E.maneuversPage.empty" : "A5E.maneuversPage.emptyView")}
         {#if canChange}
           <BrowseButton tab="maneuver" {view} {filterGroups} />
@@ -163,15 +164,7 @@
           {#if canChange && !sheetIsLocked()}
             {@const name = getDegreeName(group.degree)}
             {@const label = _loc("A5E.maneuversPage.addTo", { name })}
-            <button
-              type="button"
-              class="a5e-maneuvers__add"
-              aria-label={label}
-              data-tooltip={label}
-              onclick={() => addToDegree(String(group.degree))}
-            >
-              <i class="fa-solid fa-plus" inert></i>
-            </button>
+            <AddButton class="a5e-maneuvers__add" {label} onclick={() => addToDegree(String(group.degree))} />
           {/if}
         {/snippet}
 
@@ -189,7 +182,7 @@
           {/each}
         </ListSection>
       {:else}
-        <p class="a5e-maneuvers__empty">
+        <p class="a5e-maneuvers__empty a5e-list-page__empty">
           {_loc(
             matcher.narrowed || kind === "all"
               ? "A5E.listTools.noMatch"
@@ -202,14 +195,6 @@
 </div>
 
 <style>
-  .a5e-maneuvers {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
   /* Gives the five choices a line of their own when the sheet is narrow. */
   @container (max-width: 36rem) {
     .a5e-maneuvers > :global(.a5e-list-toolbar) {
@@ -221,62 +206,11 @@
     }
   }
 
-  .a5e-maneuvers__list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > :global(*) {
-      flex: none;
-    }
-  }
-
-  .a5e-maneuvers__cost {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 4.5rem;
-    font-size: var(--a5e-text-xs);
-    line-height: 1.1;
-    text-align: center;
-  }
-
   .a5e-maneuvers__exertion {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 4.5rem;
-  }
-
-  .a5e-maneuvers .a5e-maneuvers__add {
-    width: 1.4rem;
-    height: 1.4rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--a5e-color-ink-quiet);
-
-    &:hover {
-      background: var(--a5e-color-tint);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
-    }
-
-    & i {
-      margin: 0;
-    }
-  }
-
-  .a5e-maneuvers__empty {
-    color: var(--a5e-color-ink-quiet);
   }
 </style>

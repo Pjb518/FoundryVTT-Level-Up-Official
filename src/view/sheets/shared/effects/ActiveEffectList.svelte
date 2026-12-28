@@ -94,7 +94,7 @@
   let shown = $derived.by(getShownGroups);
 </script>
 
-<div class="a5e-effects">
+<div class="a5e-effects a5e-list-page">
   <ListToolbar
     {view}
     searchLabel={_loc("A5E.effectsPage.search")}
@@ -110,7 +110,7 @@
       : undefined}
   />
 
-  <div class="a5e-effects__list" data-sorted={sorted ? "" : undefined}>
+  <div class="a5e-effects__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
     {#each shown as group (group.id)}
       {#snippet headings()}
         <span class="a5e-effects__column">
@@ -138,11 +138,11 @@
         {/each}
 
         {#if group.hint}
-          <li class="a5e-effects__empty">{_loc("A5E.effectsPage.plainHint")}</li>
+          <li class="a5e-effects__empty a5e-list-page__empty">{_loc("A5E.effectsPage.plainHint")}</li>
         {/if}
       </ListSection>
     {:else}
-      <p class="a5e-effects__empty">
+      <p class="a5e-effects__empty a5e-list-page__empty">
         {_loc(matcher.narrowed ? "A5E.listTools.noMatch" : "A5E.effectsPage.empty")}
       </p>
     {/each}
@@ -150,27 +150,6 @@
 </div>
 
 <style>
-  .a5e-effects {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
-  .a5e-effects__list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > :global(*) {
-      flex: none;
-    }
-  }
-
   .a5e-effects__column {
     width: 6rem;
     text-align: center;
@@ -183,7 +162,6 @@
 
   .a5e-effects__empty {
     padding: 0.35rem 0.5rem;
-    color: var(--a5e-color-ink-quiet);
     list-style: none;
   }
 </style>

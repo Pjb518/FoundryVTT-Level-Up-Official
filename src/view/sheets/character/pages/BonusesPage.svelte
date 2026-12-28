@@ -209,7 +209,7 @@
   );
 </script>
 
-<div class="a5e-bonuses">
+<div class="a5e-bonuses a5e-list-page">
   {#if groups.length || editing || !hasDC}
     <ListToolbar
       {view}
@@ -225,7 +225,7 @@
 
   <SaveDCs {editing} />
 
-  <div class="a5e-bonuses__list">
+  <div class="a5e-bonuses__list a5e-list-page__list">
     {#each shown as { group, bonuses } (group.type)}
       <ListSection
         title={getGroupName(group.type)}
@@ -253,9 +253,9 @@
       </ListSection>
     {:else}
       {#if matcher.narrowed}
-        <p class="a5e-bonuses__empty">{_loc("A5E.listTools.noMatch")}</p>
+        <p class="a5e-bonuses__empty a5e-list-page__empty">{_loc("A5E.listTools.noMatch")}</p>
       {:else if editing || !hasDC}
-        <p class="a5e-bonuses__empty">
+        <p class="a5e-bonuses__empty a5e-list-page__empty">
           {_loc(canChange ? "A5E.bonusesPage.empty" : "A5E.bonusesPage.emptyView")}
         </p>
       {/if}
@@ -264,29 +264,7 @@
 </div>
 
 <style>
-  .a5e-bonuses {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
-  .a5e-bonuses__list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > :global(*) {
-      flex: none;
-    }
-  }
-
   .a5e-bonuses__empty {
     padding: 0.35rem 0.5rem;
-    color: var(--a5e-color-ink-quiet);
   }
 </style>

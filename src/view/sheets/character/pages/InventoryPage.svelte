@@ -167,7 +167,7 @@
   {/if}
 {/snippet}
 
-<div class="a5e-inventory">
+<div class="a5e-inventory a5e-list-page">
   <InventoryStrip {actor} isLocked={sheetIsLocked()} {canChange} />
 
   <ListToolbar
@@ -188,7 +188,7 @@
 
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
-    class="a5e-inventory__list"
+    class="a5e-inventory__list a5e-list-page__list"
     data-sorted={sorted ? "" : undefined}
     ondragstartcapture={onDragStart}
     ondragover={onDragOver}
@@ -218,7 +218,7 @@
         {/each}
       </ListSection>
     {:else}
-      <p class="a5e-inventory__empty">
+      <p class="a5e-inventory__empty a5e-list-page__empty">
         {#if objects.length}
           {_loc("A5E.listTools.noMatch")}
         {:else}
@@ -233,27 +233,6 @@
 </div>
 
 <style>
-  .a5e-inventory {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
-  .a5e-inventory__list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > :global(*) {
-      flex: none;
-    }
-  }
-
   /* Draws the drop line, set while something is dragged over the list. */
   .a5e-inventory__list :global([data-drop]) {
     position: relative;
@@ -296,9 +275,5 @@
   .a5e-inventory__weight {
     width: 3.25rem;
     text-align: center;
-  }
-
-  .a5e-inventory__empty {
-    color: var(--a5e-color-ink-quiet);
   }
 </style>

@@ -10,6 +10,7 @@
   import { restoreInteractions } from "#utils/defaultItems.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
+  import AddButton from "#view/sheets/shared/list/AddButton.svelte";
   import ListSection from "#view/sheets/shared/list/ListSection.svelte";
   import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
   import { createMatcher, getComparison, getKeptOrder, getNameSorts, narrowList } from "#utils/sheets/lists/listTools.ts";
@@ -157,7 +158,7 @@
     <RowUses {item} {actionId} />
   </span>
 
-  <span class="a5e-interactions__cost">
+  <span class="a5e-interactions__cost a5e-list-page__cost">
     {#each getActivityCosts(actions).slice(0, 2) as cost (cost)}
       <span>{cost}</span>
     {/each}
@@ -186,7 +187,7 @@
 {/snippet}
 
 {#snippet headings()}
-  <span class="a5e-interactions__cost">{_loc("A5E.interactionsPage.cost")}</span>
+  <span class="a5e-interactions__cost a5e-list-page__cost">{_loc("A5E.interactionsPage.cost")}</span>
   <span class="a5e-interactions__star"></span>
 {/snippet}
 
@@ -255,7 +256,7 @@
   </button>
 {/snippet}
 
-<div class="a5e-interactions">
+<div class="a5e-interactions a5e-list-page">
   <ListToolbar
     {view}
     searchLabel={_loc("A5E.interactionsPage.search")}
@@ -273,20 +274,12 @@
     compendium="interaction"
   />
 
-  <div class="a5e-interactions__list" data-sorted={sorted ? "" : undefined}>
+  <div class="a5e-interactions__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
     {#each shown as group (group.type)}
       {#snippet tools()}
         {#if canChange && !sheetIsLocked()}
           {@const label = _loc("A5E.interactionsPage.addTo", { name: getGroupName(group.type) })}
-          <button
-            type="button"
-            class="a5e-interactions__add"
-            aria-label={label}
-            data-tooltip={label}
-            onclick={() => addToGroup(group.type)}
-          >
-            <i class="fa-solid fa-plus" inert></i>
-          </button>
+          <AddButton class="a5e-interactions__add" {label} onclick={() => addToGroup(group.type)} />
         {/if}
       {/snippet}
 
@@ -316,7 +309,7 @@
       </ListSection>
     {:else}
       {#if !empty}
-        <p class="a5e-interactions__empty">
+        <p class="a5e-interactions__empty a5e-list-page__empty">
           {_loc(
             matcher.narrowed || kind === "all"
               ? "A5E.interactionsPage.noMatch"
@@ -327,7 +320,7 @@
     {/each}
 
     {#if empty}
-      <div class="a5e-interactions__empty">
+      <div class="a5e-interactions__empty a5e-list-page__empty">
         <p>{_loc(canChange ? "A5E.interactionsPage.empty" : "A5E.interactionsPage.emptyView")}</p>
         {#if canChange}
           {@render restoreButton()}
@@ -339,27 +332,6 @@
 </div>
 
 <style>
-  .a5e-interactions {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
-  .a5e-interactions__list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > :global(*) {
-      flex: none;
-    }
-  }
-
   .a5e-interactions__uses {
     display: flex;
     justify-content: center;
@@ -371,16 +343,6 @@
     width: 4.5rem;
   }
 
-  .a5e-interactions__cost {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 4.5rem;
-    font-size: var(--a5e-text-xs);
-    line-height: 1.1;
-    text-align: center;
-  }
-
   .a5e-interactions__star {
     display: flex;
     justify-content: center;
@@ -389,8 +351,7 @@
   }
 
   .a5e-interactions .a5e-interactions__favorite,
-  .a5e-interactions .a5e-interactions__step,
-  .a5e-interactions .a5e-interactions__add {
+  .a5e-interactions .a5e-interactions__step {
     width: 1.4rem;
     height: 1.4rem;
     min-height: 0;
@@ -470,10 +431,6 @@
     color: var(--a5e-color-brass);
     font-size: var(--a5e-text-xs);
     list-style: none;
-  }
-
-  .a5e-interactions__empty {
-    color: var(--a5e-color-ink-quiet);
   }
 
   .a5e-interactions .a5e-interactions__restore {

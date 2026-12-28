@@ -8,6 +8,7 @@
   import { setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import createItem from "#utils/createItem.ts";
   import { getUsualCost, isSameCost, type BookCostConfig } from "#utils/spellCost.ts";
+  import AddButton from "#view/sheets/shared/list/AddButton.svelte";
   import ListSection from "#view/sheets/shared/list/ListSection.svelte";
   import ListToolbar from "#view/sheets/shared/list/ListToolbar.svelte";
   import {
@@ -244,7 +245,7 @@
 
 {#snippet columns(item: any, actionId: string | null)}
   {@const costs = getActionCosts(item.reactive, actionId)}
-  <span class="a5e-spells__time" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
+  <span class="a5e-spells__time a5e-list-page__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
     {#each costs.slice(0, 2) as cost (cost.short)}
       <span>{cost.short}</span>
     {/each}
@@ -295,14 +296,14 @@
 {/snippet}
 
 {#snippet headings()}
-  <span class="a5e-spells__time">{_loc("A5E.spellsPage.time")}</span>
+  <span class="a5e-spells__time a5e-list-page__cost">{_loc("A5E.spellsPage.time")}</span>
   {#if hasUses}
     <span class="a5e-spells__uses">{_loc("A5E.spellsPage.uses")}</span>
   {/if}
   <span class="a5e-spells__ready"></span>
 {/snippet}
 
-<div class="a5e-spells">
+<div class="a5e-spells a5e-list-page">
   {#if books.length > 1 || editing}
     <SpellBookStrip {books} {open} {editing} />
   {/if}
@@ -320,9 +321,9 @@
     compendium="spell"
   />
 
-  <div class="a5e-spells__list" data-sorted={sorted ? "" : undefined}>
+  <div class="a5e-spells__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
     {#if !groups.length}
-      <p class="a5e-spells__empty">
+      <p class="a5e-spells__empty a5e-list-page__empty">
         {_loc(canChange ? "A5E.spellsPage.empty" : "A5E.spellsPage.emptyView")}
         {#if canChange}
           <BrowseButton tab="spell" {view} {filterGroups} />
@@ -347,15 +348,7 @@
         {#snippet tools()}
           {#if editing}
             {@const label = _loc("A5E.spellsPage.addTo", { name })}
-            <button
-              type="button"
-              class="a5e-spells__add"
-              aria-label={label}
-              data-tooltip={label}
-              onclick={() => addSpell(String(group.level))}
-            >
-              <i class="fa-solid fa-plus" inert></i>
-            </button>
+            <AddButton class="a5e-spells__add" {label} onclick={() => addSpell(String(group.level))} />
           {/if}
         {/snippet}
 
@@ -374,7 +367,7 @@
           {/each}
         </ListSection>
       {:else}
-        <p class="a5e-spells__empty">
+        <p class="a5e-spells__empty a5e-list-page__empty">
           {_loc(matcher.narrowed ? "A5E.listTools.noMatch" : "A5E.spellsPage.nonePrepared")}
         </p>
       {/each}
@@ -383,26 +376,7 @@
 </div>
 
 <style>
-  .a5e-spells {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-  }
-
   .a5e-spells__list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: 0;
-    overflow-y: auto;
-
-    & > :global(*) {
-      flex: none;
-    }
-
     & h3 {
       margin: 0;
       border: 0;
@@ -414,14 +388,8 @@
     }
   }
 
-  .a5e-spells__time {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .a5e-spells .a5e-spells__time {
     width: 4rem;
-    font-size: var(--a5e-text-xs);
-    line-height: 1.1;
-    text-align: center;
   }
 
   .a5e-spells__uses {
@@ -447,8 +415,7 @@
     }
   }
 
-  .a5e-spells .a5e-spells__book,
-  .a5e-spells .a5e-spells__add {
+  .a5e-spells .a5e-spells__book {
     display: grid;
     place-items: center;
     width: 1.45rem;
@@ -472,10 +439,6 @@
     }
   }
 
-  .a5e-spells .a5e-spells__add {
-    border: 0;
-  }
-
   .a5e-spells .a5e-spells__book {
     border: 1px dashed var(--a5e-color-edge);
     border-radius: 4px;
@@ -489,9 +452,5 @@
       border-style: solid;
       color: var(--a5e-color-ink-strong);
     }
-  }
-
-  .a5e-spells__empty {
-    color: var(--a5e-color-ink-quiet);
   }
 </style>
