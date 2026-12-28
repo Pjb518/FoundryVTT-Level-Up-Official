@@ -3,7 +3,7 @@
   import { setContext, untrack } from "svelte";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import {
-    followFight,
+    followCombat,
     getSheetView,
     setSheetView,
     type SheetView,
@@ -12,7 +12,7 @@
 
   import AbilityCards from "#view/sheets/core/AbilityCards.svelte";
   import FindAnything from "./find/FindAnything.svelte";
-  import { getFightId } from "#view/sheets/frame/getFightId.svelte.ts";
+  import { getCombatId } from "#view/sheets/frame/getCombatId.svelte.ts";
 
   import LockToggle from "#view/sheets/frame/LockToggle.svelte";
   import SheetBoundary from "#view/sheets/frame/SheetBoundary.svelte";
@@ -46,18 +46,18 @@
   let isLocked = $derived(!canModify(actor) || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true));
 
   let view = $derived(getSheetView(actor.uuid));
-  let fightId = $derived(getFightId(actor));
+  let combatId = $derived(getCombatId(actor));
   let isCombatLayout = $derived(view === "combat" && currentTab.name === "core");
 
   // Follows the player's navigation setting for tabs down the side, in either view.
   let isSideNav = $derived(sheetTheme.navigation === "side");
 
-  // Runs before the page is drawn, so a sheet opened during a fight never shows the old view.
+  // Runs before the page is drawn, so a sheet opened during a combat never shows the old view.
   $effect.pre(() => {
-    const id = fightId;
+    const id = combatId;
 
     untrack(() => {
-      if (followFight(actor.uuid, id)) updateCurrentTab("core");
+      if (followCombat(actor.uuid, id)) updateCurrentTab("core");
     });
   });
 

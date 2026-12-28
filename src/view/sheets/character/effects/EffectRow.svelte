@@ -4,7 +4,7 @@
   import { getContext } from "svelte";
   import { showRowButtons } from "#stores/rowPreferences.svelte.ts";
   import { endStance } from "#utils/activeStance.ts";
-  import { getFightId } from "#view/sheets/frame/getFightId.svelte.ts";
+  import { getCombatId } from "#view/sheets/frame/getCombatId.svelte.ts";
   import RowMenu from "#view/sheets/rows/RowMenu.svelte";
   import RowUses from "#view/sheets/rows/RowUses.svelte";
   import { getChangeFacts, getRiderFacts, getTriggerFacts } from "./getEffectFacts.ts";
@@ -28,7 +28,7 @@
   };
 
   function getRound(): number | null {
-    const id = getFightId(actor);
+    const id = getCombatId(actor);
     return id ? (game.combats?.get(id)?.round ?? null) : null;
   }
 

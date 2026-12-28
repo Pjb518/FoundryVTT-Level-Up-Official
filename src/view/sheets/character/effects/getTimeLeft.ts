@@ -1,6 +1,6 @@
-/** Words how long an effect has left, in rounds during a fight and normal time outside. */
+/** Words how long an effect has left, in rounds during a combat and normal time outside. */
 
-/** Keeps hours and minutes for longer effects even in a fight, where rounds would be silly numbers. */
+/** Keeps hours and minutes for longer effects even in a combat, where rounds would be silly numbers. */
 const ROUNDS_UP_TO = 600;
 
 const UNITS = [
@@ -25,7 +25,7 @@ function getSecondsLeft(effect: any): number {
 /**
  * Gets the tag of a row and the tooltip saying exactly when the effect ends.
  *
- * The fight's round is null outside a fight.
+ * The combat's round is null outside a combat.
  */
 function getTimeLeft(effect: any, round: number | null, concentration = false): TimeLeft | null {
 	const seconds = getSecondsLeft(effect);

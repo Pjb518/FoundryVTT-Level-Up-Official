@@ -1,17 +1,17 @@
 import { getSheetView } from '#stores/sheetView.svelte.ts';
-import { getFightId } from '#view/sheets/frame/getFightId.svelte.ts';
+import { getCombatId } from '#view/sheets/frame/getCombatId.svelte.ts';
 
 /** Lists the activation costs that have a mark, which are also the turn board's columns. */
 const TURN_COSTS = ['action', 'bonusAction', 'reaction'] as const;
 
 /**
- * Reads which costs a Character has spent in the given fight.
+ * Reads which costs a Character has spent in the given combat.
  *
- * Marks made in another fight, or outside this one, count as cleared.
+ * Marks made in another combat, or outside this one, count as cleared.
  */
-function getSpentMarks(actor: any, fightId: string | null): SpentMarks {
+function getSpentMarks(actor: any, combatId: string | null): SpentMarks {
 	const stored = actor.flags?.a5e?.spentMarks;
-	const current = stored?.fight === fightId ? stored : null;
+	const current = stored?.combatId === combatId ? stored : null;
 
 	return {
 		action: !!current?.action,
@@ -21,8 +21,8 @@ function getSpentMarks(actor: any, fightId: string | null): SpentMarks {
 }
 
 async function setSpentMark(actor: any, cost: TurnCost, spent: boolean) {
-	const fight = getFightId(actor);
-	const marks = { fight, ...getSpentMarks(actor, fight), [cost]: spent };
+	const combatId = getCombatId(actor);
+	const marks = { combatId, ...getSpentMarks(actor, combatId), [cost]: spent };
 
 	await actor.update({ 'flags.a5e.spentMarks': marks });
 }
@@ -43,8 +43,8 @@ function markUsedAction(item: any, { actionId, action }: { actionId?: string; ac
 	const cost = action?.activation?.type;
 	if (!isTurnCost(cost)) return;
 
-	// Skips marking outside a fight and the combat view, so no marks are left behind.
-	if (!getFightId(actor) && getSheetView(actor.uuid) !== 'combat') return;
+	// Skips marking outside a combat and the combat view, so no marks are left behind.
+	if (!getCombatId(actor) && getSheetView(actor.uuid) !== 'combat') return;
 
 	void setSpentMark(actor, cost, true);
 }

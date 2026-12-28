@@ -1,10 +1,10 @@
-import { createSubscriber } from 'svelte/reactivity';
-
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
 import { endStanceOnUnconscious } from '#utils/activeStance.ts';
 import getActionDuration from '#utils/getActionDuration.ts';
 import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
+import { isSameOrBaseActor } from '#utils/isSameOrBaseActor.ts';
+import { subscribeToHooks } from '#utils/subscribeToHooks.ts';
 
 import evaluateConditional from './utils/evaluateConditional.ts';
 
@@ -26,16 +26,18 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	constructor(data: any, context = {}) {
 		super(data, context);
 
-		this.#subscribe = createSubscriber((update) => {
-			const updateEffectHook = Hooks.on('updateActiveEffect', (triggeringDocument, _, { diff }) => {
-				if (diff === false) return;
+		this.#subscribe = subscribeToHooks(['updateActiveEffect'], (document, updateOptions) => {
+			if (updateOptions?.diff === false || document.id !== this.id) return false;
+			if (document.uuid === this.uuid) return true;
 
-				if (triggeringDocument._id === this.id) update();
-			});
+			// Follows the base effect for one on a token actor or its items.
+			const parent: any = this.parent;
+			const actor = parent?.documentName === 'Item' ? parent.actor : parent;
+			const changedParent = document.parent;
+			const changedActor =
+				changedParent?.documentName === 'Item' ? changedParent.parent : changedParent;
 
-			return () => {
-				Hooks.off('updateActiveEffect', updateEffectHook);
-			};
+			return isSameOrBaseActor(changedActor, actor);
 		});
 	}
 
@@ -474,7 +476,9 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 
 	override _onCreate(data, options, userId) {
 		super._onCreate(data, options, userId);
+
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('apply', this);
+
 		void endStanceOnUnconscious(this, userId);
 	}
 
@@ -482,6 +486,7 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		super._onDelete(options, userId);
 
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('remove', this);
+
 		if (this.statuses.has('concentration') && game.users.activeGM?.isSelf) {
 			this.#endConcentrationEffects();
 		}

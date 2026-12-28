@@ -67,6 +67,10 @@ _Avoid_: Rider
 
 ## Activation and combat
 
+**Combat**:
+A turn-by-turn conflict run in rounds, tracked by Foundry's combat tracker.
+_Avoid_: Fight
+
 **Action**:
 One way of using a **Feature**, spell, **Maneuver** or **Object**. A single item can offer several.
 _Avoid_: Activation, attack mode

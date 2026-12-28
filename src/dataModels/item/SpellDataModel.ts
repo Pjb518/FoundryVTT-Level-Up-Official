@@ -5,7 +5,6 @@ import { actions, uses } from './common.ts';
 import fields = foundry.data.fields;
 
 const schema = {
-	/** Says the spell costs nothing, for display and filters only. */
 	atWill: new fields.BooleanField({ required: true, initial: false }),
 	classes: new fields.ArrayField(new fields.StringField({ required: true, initial: '' }), {
 		required: true,
@@ -21,7 +20,6 @@ const schema = {
 		required: true,
 		initial: [],
 	}),
-	/** Always ready and not counted as prepared, so it goes with `prepared` set to always. */
 	innate: new fields.BooleanField({ required: true, initial: false }),
 	level: new fields.NumberField({
 		required: true,
@@ -69,5 +67,4 @@ class A5ESpellData extends A5EBaseItemData<
 	}
 }
 
-// eslint-disable-next-line import/prefer-default-export
 export { A5ESpellData };

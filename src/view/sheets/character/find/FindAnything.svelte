@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getContext, tick } from "svelte";
 
-  import { getFightId } from "#view/sheets/frame/getFightId.svelte.ts";
+  import { getCombatId } from "#view/sheets/frame/getCombatId.svelte.ts";
   import { watchEffects } from "#view/sheets/character/effects/watchEffects.ts";
   import { getFindEntries, type FindEntry } from "./getFindEntries.ts";
   import { findMatches } from "./matchFind.ts";
@@ -38,7 +38,7 @@
     watchEffects();
     const doc = actor.reactive;
     for (const item of doc.items) item.reactive.system;
-    const id = getFightId(actor);
+    const id = getCombatId(actor);
 
     return getFindEntries({
       actor: doc,

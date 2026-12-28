@@ -294,7 +294,7 @@ interface FindContext {
 	actor: any;
 	sheet: any;
 	isLocked: boolean;
-	/** Holds the round of the actor's fight, or null outside one. */
+	/** Holds the round of the actor's combat, or null outside one. */
 	round: number | null;
 }
 

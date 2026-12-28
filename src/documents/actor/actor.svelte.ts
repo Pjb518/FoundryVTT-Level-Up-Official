@@ -1,7 +1,5 @@
 // *****************************************************************************************
 
-import { createSubscriber } from 'svelte/reactivity';
-
 import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
 import type { RollModeData } from '#data/fields/RollModeField.ts';
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
@@ -18,6 +16,8 @@ import SpellBookManager from '#managers/SpellBookManager.ts';
 import { endStanceAtZeroHp } from '#utils/activeStance.ts';
 import { calculateCarryCapacity } from '#utils/calculateCarryCapacity.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
+import { isSameOrBaseActor } from '#utils/isSameOrBaseActor.ts';
+import { subscribeToHooks } from '#utils/subscribeToHooks.ts';
 import AbilityBonusConfigDialog from '#view/components/bonuses/AbilityBonusConfigDialog.svelte';
 import AttackBonusConfigDialog from '#view/components/bonuses/AttackBonusConfigDialog.svelte';
 import DamageBonusConfigDialog from '#view/components/bonuses/DamageBonusConfigDialog.svelte';
@@ -170,55 +170,26 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			notes: {},
 		};
 
-		this.#subscribe = createSubscriber((update: any) => {
-			const updateActorHook = Hooks.on('updateActor', (triggeringDocument: any, _, { diff }) => {
-				if (diff === false) return;
-				if (triggeringDocument._id === this.id) update();
-			});
+		this.#subscribe = subscribeToHooks(
+			[
+				'updateActor',
+				'createItem',
+				'updateItem',
+				'deleteItem',
+				'createActiveEffect',
+				'updateActiveEffect',
+				'deleteActiveEffect',
+			],
+			(document, updateOptions) => {
+				if (updateOptions?.diff === false) return false;
 
-			const embeddedItemHooks = ['create', 'delete', 'update'].reduce(
-				(hooks, hookType) => {
-					// @ts-expect-error
-					hooks[hookType] = Hooks.on(`${hookType}Item`, (triggeringDocument: any, _, { diff }) => {
-						if (diff === false) return;
+				// Climbs from an item or effect to the actor that holds it.
+				let owner = document;
+				while (owner && owner.documentName !== 'Actor') owner = owner.parent;
 
-						if (triggeringDocument?.actor?._id === this.id) update();
-					});
-
-					return hooks;
-				},
-				{} as Record<string, number>,
-			);
-
-			const embeddedEffectHooks = ['create', 'delete', 'update'].reduce(
-				(hooks, hookType) => {
-					hooks[hookType] = Hooks.on(
-						// @ts-expect-error
-						`${hookType}ActiveEffect`,
-						(triggeringDocument: any, _, { diff }) => {
-							if (diff === false) return;
-
-							// Looks one level deeper for effects on the actor's items.
-							const parent = triggeringDocument?.parent;
-							if (parent?._id === this.id || parent?.parent?._id === this.id) update();
-						},
-					);
-
-					return hooks;
-				},
-				{} as Record<string, number>,
-			);
-
-			return () => {
-				Hooks.off('updateActor', updateActorHook);
-				Hooks.off('createItem', embeddedItemHooks.create);
-				Hooks.off('deleteItem', embeddedItemHooks.delete);
-				Hooks.off('updateItem', embeddedItemHooks.update);
-				Hooks.off('createActiveEffect', embeddedEffectHooks.create);
-				Hooks.off('deleteActiveEffect', embeddedEffectHooks.delete);
-				Hooks.off('updateActiveEffect', embeddedEffectHooks.update);
-			};
-		});
+				return isSameOrBaseActor(owner, this);
+			},
+		);
 
 		this.effectPhases = { beforeDerived: [], afterDerived: [] };
 	}

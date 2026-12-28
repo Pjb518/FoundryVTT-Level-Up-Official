@@ -1,5 +1,5 @@
 /**
- * Remembers which view of an actor's sheet a player sees, and the fight that view was last set for.
+ * Remembers which view of an actor's sheet a player sees, and the combat that view was last set for.
  *
  * It is kept in the player's browser, so a view chosen by hand survives a reload.
  */
@@ -12,20 +12,20 @@ function setSheetView(actorUuid: string, view: SheetView): void {
 }
 
 /**
- * Takes the actor's current fight and switches the view if the fight started or ended.
+ * Takes the actor's current combat and switches the view if the combat started or ended.
  *
  * Returns whether the sheet switched to combat, which also calls for the Core page.
  */
-function followFight(actorUuid: string, fightId: string | null): boolean {
+function followCombat(actorUuid: string, combatId: string | null): boolean {
 	const stored = load(actorUuid);
-	if (stored.fight === fightId) return false;
+	if (stored.combatId === combatId) return false;
 
 	const isAutomatic = game.settings.get('a5e', 'switchViewsAutomatically') as boolean;
-	const automatic: SheetView = fightId ? 'combat' : 'regular';
+	const automatic: SheetView = combatId ? 'combat' : 'regular';
 
-	save(actorUuid, { fight: fightId, view: isAutomatic ? automatic : stored.view });
+	save(actorUuid, { combatId, view: isAutomatic ? automatic : stored.view });
 
-	return isAutomatic && !!fightId;
+	return isAutomatic && !!combatId;
 }
 
 // ----------------------------------------------
@@ -38,7 +38,7 @@ function getStorageKey(actorUuid: string): string {
 function load(actorUuid: string): Stored {
 	if (views[actorUuid]) return views[actorUuid];
 
-	const fallback: Stored = { fight: null, view: 'regular' };
+	const fallback: Stored = { combatId: null, view: 'regular' };
 
 	try {
 		const stored = JSON.parse(localStorage.getItem(getStorageKey(actorUuid)) ?? 'null');
@@ -61,10 +61,10 @@ const views: Record<string, Stored> = $state({});
 // ----------------------------------------------
 type SheetView = 'regular' | 'combat';
 
-type Stored = { fight: string | null; view: SheetView };
+type Stored = { combatId: string | null; view: SheetView };
 
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { followFight, getSheetView, setSheetView };
+export { followCombat, getSheetView, setSheetView };
 export type { SheetView };

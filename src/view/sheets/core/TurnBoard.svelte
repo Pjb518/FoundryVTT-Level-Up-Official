@@ -6,7 +6,7 @@
   import { endConcentration, getConcentration } from "#utils/concentration.ts";
   import { getSpentMarks, setSpentMark, TURN_COSTS } from "#utils/spentMarks.ts";
 
-  import { getFightId } from "#view/sheets/frame/getFightId.svelte.ts";
+  import { getCombatId } from "#view/sheets/frame/getCombatId.svelte.ts";
   import ItemRow from "#view/sheets/rows/SafeItemRow.svelte";
   import RowUses from "#view/sheets/rows/RowUses.svelte";
   import Favorites from "./Favorites.svelte";
@@ -46,7 +46,7 @@
   );
   let stance = $derived(getActiveStance(actor.reactive));
   let concentration = $derived(getConcentration(actor.reactive));
-  let marks = $derived(getSpentMarks(actor.reactive, getFightId(actor)));
+  let marks = $derived(getSpentMarks(actor.reactive, getCombatId(actor)));
   let otherOpen = $derived(!!columns.other.length && isRowOpen(otherKey, false));
 </script>
 

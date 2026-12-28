@@ -1,5 +1,4 @@
 import * as R from 'remeda';
-import { createSubscriber } from 'svelte/reactivity';
 
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { ActionsManager } from '#managers/ActionsManager.ts';
@@ -9,6 +8,8 @@ import { RollStateManager } from '#managers/RollStateManager.ts';
 import type { Action } from '#types/action.d.ts';
 import { endDeletedStance } from '#utils/activeStance.ts';
 import { isNonFriendlyNpc } from '#utils/isNonFriendlyNpc.ts';
+import { isSameOrBaseActor } from '#utils/isSameOrBaseActor.ts';
+import { subscribeToHooks } from '#utils/subscribeToHooks.ts';
 import { getSummaryData } from '#utils/summaries/getSummaryData.ts';
 import ActionSelectionDialog from '#view/dialogs/action/ActionSelectionDialog.svelte';
 import { ActionActivationDialog } from '#view/dialogs/initializers/ActionActivationDialog.svelte.ts';
@@ -76,37 +77,17 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			targetScaling: {},
 		};
 
-		this.#subscribe = createSubscriber((update) => {
-			const updateItemHook = Hooks.on('updateItem', (triggeringDocument, _, { diff }) => {
-				if (diff === false) return;
+		this.#subscribe = subscribeToHooks(
+			['updateItem', 'createActiveEffect', 'updateActiveEffect', 'deleteActiveEffect'],
+			(document, updateOptions) => {
+				if (updateOptions?.diff === false) return false;
 
-				if (triggeringDocument._id === this.id) update();
-			});
+				const item = document.documentName === 'Item' ? document : document.parent;
+				if (item?.documentName !== 'Item' || item.id !== this.id) return false;
 
-			const embeddedEffectHooks = ['create', 'delete', 'update'].reduce(
-				(hooks, hookType) => {
-					hooks[hookType] = Hooks.on(
-						// @ts-expect-error
-						`${hookType}ActiveEffect`,
-						(triggeringDocument: any, _, { diff }) => {
-							if (diff === false) return;
-
-							if (triggeringDocument?.parent?._id === this.id) update();
-						},
-					);
-
-					return hooks;
-				},
-				{} as Record<string, number>,
-			);
-
-			return () => {
-				Hooks.off('updateItem', updateItemHook);
-				Hooks.off('createActiveEffect', embeddedEffectHooks.create);
-				Hooks.off('deleteActiveEffect', embeddedEffectHooks.delete);
-				Hooks.off('updateActiveEffect', embeddedEffectHooks.update);
-			};
-		});
+				return item.uuid === this.uuid || isSameOrBaseActor(item.parent, this.actor);
+			},
+		);
 	}
 
 	/** Gets a reactive instance of the actor */
