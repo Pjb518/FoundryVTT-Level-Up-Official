@@ -94,7 +94,8 @@ function runSvelteCheck() {
 	for (const line of output.split(/\r?\n/)) {
 		const match = /^\d+ ERROR "([^"]+\.svelte)" (\d+):(\d+) (.*)$/.exec(line);
 		if (match) {
-			const [, file, row, col, message] = match;
+			const [, reportedFile, row, col, message] = match;
+			const file = toForwardSlashes(reportedFile);
 			errors.push({
 				line: `${file}(${row},${col}): ${message}`,
 				key: `${file}: ${relativeToRoot(message)}`,
@@ -110,8 +111,12 @@ function toKey(line) {
 	return relativeToRoot(line.replace(/\(\d+,\d+\)/, ''));
 }
 
-/** Replaces the checkout path with '.', so messages that embed absolute paths match on any checkout */
+/** Replaces the checkout path with '.' in any letter case, since Windows tools vary the drive letter */
 function relativeToRoot(text) {
-	const root = process.cwd().replaceAll('\\', '/');
-	return text.replaceAll(root, '.');
+	const root = RegExp.escape(toForwardSlashes(process.cwd()));
+	return text.replace(new RegExp(root, 'gi'), '.');
+}
+
+function toForwardSlashes(path) {
+	return path.replace(/\\+/g, '/');
 }
