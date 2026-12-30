@@ -1,4 +1,3 @@
-import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
 import { endConcentration, isConcentratingOn } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
@@ -12,6 +11,7 @@ import {
 	SPELL_STATES,
 	type SpellState,
 } from '#utils/sheets/lists/getSpellList.ts';
+import { openPage } from '#utils/sheets/openPage.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
 
 import { getGoToTab } from './getInteractionDetails.ts';
@@ -369,7 +369,7 @@ function goToCommand(actor: any, tab: string): RowCommand {
 		icon: 'fa-solid fa-arrow-right',
 		label: _loc('A5E.interactionsPage.goTo', { tab: _loc(`A5E.tabs.${tab}`) }),
 		run: () => {
-			actorSheetTempSettings[actor.uuid].currentTab = tab;
+			openPage(actor, tab);
 		},
 	};
 }

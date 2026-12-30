@@ -18,6 +18,7 @@ import { getFeatureGroups } from '#utils/sheets/lists/getFeatureList.ts';
 import { getInteractionGroups } from '#utils/sheets/lists/getInteractionList.ts';
 import { getBookOfSpell } from '#utils/sheets/lists/getSpellList.ts';
 import { getOpenSpellBook, getSpellBooks } from '#utils/sheets/lists/spellBooks.ts';
+import { openPage } from '#utils/sheets/openPage.ts';
 import { groupItemsByType } from '#utils/view/groupItemsByType.ts';
 
 import type { SettingSection } from './settings.ts';
@@ -32,7 +33,7 @@ const ITEM_PAGES: Record<string, string> = {
 };
 
 async function revealPage(sheet: any, actor: any, page: string) {
-	actorSheetTempSettings[actor.uuid].currentTab = page;
+	openPage(actor, page);
 	await tick();
 
 	focus(sheet.element.querySelector('.a5e-tab-bar [aria-current="page"]'));
@@ -45,7 +46,7 @@ async function revealCore(sheet: any, actor: any, selector: string) {
 		await setRowOpen(getFoldKey(actor.uuid, 'core', 'combatSkills'), true);
 	}
 
-	actorSheetTempSettings[actor.uuid].currentTab = 'core';
+	openPage(actor, 'core');
 	await tick();
 
 	mark(sheet.element.querySelector(selector));
@@ -62,7 +63,7 @@ async function revealItem(sheet: any, actor: any, item: any) {
 		if (!page || visibility[page] === false) return item.sheet.render(true);
 
 		await unfoldItem(actor, item, page);
-		actorSheetTempSettings[actor.uuid].currentTab = page;
+		openPage(actor, page);
 		await tick();
 
 		row = sheet.element.querySelector(selector);
@@ -78,7 +79,7 @@ async function revealEffect(sheet: any, actor: any, effect: any, group: string) 
 
 	clearList(`${actor.uuid}|effects`);
 	await setRowOpen(getGroupFoldKey(actor.uuid, 'effects', group), true);
-	settings.currentTab = 'effects';
+	openPage(actor, 'effects');
 	settings.currentEffectsTab = 'effects';
 	await tick();
 
@@ -106,7 +107,7 @@ async function revealSource(sheet: any, actor: any, source: any) {
 async function revealCondition(sheet: any, actor: any, id: string) {
 	const settings = actorSheetTempSettings[actor.uuid];
 
-	settings.currentTab = 'effects';
+	openPage(actor, 'effects');
 	settings.currentEffectsTab = 'conditions';
 	await tick();
 
@@ -116,7 +117,7 @@ async function revealCondition(sheet: any, actor: any, id: string) {
 async function revealBonus(sheet: any, actor: any, bonus: Bonus) {
 	clearList(`${actor.uuid}|bonuses`);
 	await setRowOpen(getGroupFoldKey(actor.uuid, 'bonuses', bonus.type), true);
-	actorSheetTempSettings[actor.uuid].currentTab = 'bonuses';
+	openPage(actor, 'bonuses');
 	await tick();
 
 	mark(sheet.element.querySelector(`[data-bonus-id="${bonus.id}"]`));
@@ -130,7 +131,7 @@ async function revealSetting(
 	carrying: boolean,
 ) {
 	setFolded(section, false);
-	actorSheetTempSettings[actor.uuid].currentTab = 'settings';
+	openPage(actor, 'settings');
 	await tick();
 
 	if (carrying) {

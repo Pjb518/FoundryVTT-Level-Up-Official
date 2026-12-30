@@ -213,6 +213,12 @@ export default function init() {
 		label: 'A5E.sheetClasses.npc',
 	});
 
+	foundry.documents.collections.Actors.registerSheet('a5e', CharacterSheetA5e, {
+		types: ['npc'],
+		makeDefault: false,
+		label: 'A5E.sheetClasses.npcNew',
+	});
+
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
 		types: ['vehicle'],
 		makeDefault: true,
