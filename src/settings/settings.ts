@@ -56,6 +56,19 @@ export const settings = [
 	},
 	{
 		namespace,
+		key: 'npcTwoColumns',
+		options: {
+			name: 'A5E.settings.npcTwoColumns',
+			hint: 'A5E.settings.hints.npcTwoColumns',
+			scope: scope.user,
+			config: false,
+			default: true,
+			type: Boolean,
+			onChange: onRowPreferenceChange,
+		},
+	},
+	{
+		namespace,
 		key: 'openRows',
 		options: {
 			scope: scope.user,

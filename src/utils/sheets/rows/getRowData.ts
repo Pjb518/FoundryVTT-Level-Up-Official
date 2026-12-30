@@ -74,7 +74,9 @@ function getRowData(
 
 	const concentrating = isConcentratingOn(actor, item, actionId);
 
-	const stat = compact ? getCompactFacts(actor, item, actionId, action) : null;
+	// Leaves a spell the facts it has on the Spells page.
+	const stat =
+		compact && item.type !== 'spell' ? getCompactFacts(actor, item, actionId, action) : null;
 
 	return {
 		name: actionId ? action.name : item.name,
@@ -211,7 +213,11 @@ function getCompactFacts(actor: any, item: any, actionId: string | null, action:
 		return { ...text((description ?? '').split('</p>')[0], Infinity), fullText: true };
 	}
 
-	const isTrait = !actionId && item.type === 'feature' && getListedSection(item) === 'traits';
+	// Shows the text of traits and of the Spellcasting Feature, whatever they roll.
+	const isTrait =
+		!actionId &&
+		item.type === 'feature' &&
+		['traits', 'spellcasting'].includes(getListedSection(item));
 	const numbers = action && !isTrait ? getActionNumbers(actor, item, action) : [];
 	const { type, reactionTrigger } = action?.activation ?? {};
 	const trigger = !actionId && type === 'reaction' ? (reactionTrigger ?? '') : '';
@@ -257,7 +263,7 @@ function getCompactMarks(item: any, actionId: string | null, action: any): strin
 	const own = actionId ? null : item.system.uses;
 	const uses = own?.max ? own : action?.uses;
 	const { type, cost } = action?.activation ?? {};
-	const marks: string[] = [];
+	const marks: string[] = !actionId && item.type === 'spell' ? getCastingTimes(item) : [];
 
 	if (uses?.per === 'recharge') {
 		const threshold = Number(uses.recharge?.threshold) || 6;
@@ -271,6 +277,21 @@ function getCompactMarks(item: any, actionId: string | null, action: any): strin
 	}
 
 	return marks;
+}
+
+/** Gets a spell's casting times, with the amount only where it isn't a part of a turn. */
+function getCastingTimes(item: any): string[] {
+	const times = [...(item.actions?.values() ?? [])].flatMap((action: any) => {
+		const type = action.activation?.type;
+		if (!type || type === 'none') return [];
+
+		const isLong = ['minute', 'hour', 'day', 'week'].includes(type);
+		const types = CONFIG.A5E.abilityActivationTypes as Record<string, string>;
+
+		return [isLong ? (getActivationCostLabel(item, action) ?? '') : _loc(types[type])];
+	});
+
+	return [...new Set(times)].slice(0, 2);
 }
 
 function getAttackFact(action: any): string {

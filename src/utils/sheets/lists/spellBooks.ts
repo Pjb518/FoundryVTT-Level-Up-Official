@@ -17,6 +17,14 @@ function getSpellBooks(actor: any): SpellBookEntry[] {
 	}));
 }
 
+/** Gets the save DC and attack bonus of a book, or the actor's own without one. */
+function getSpellStats(actor: any, book?: SpellBookEntry): { dc: number; attack: number } {
+	const { abilities, attributes } = actor.reactive.system;
+	const mod = book?.mod ?? abilities[attributes.spellcasting || 'int'].check.mod;
+
+	return { dc: book?.dc ?? attributes.spellDC, attack: attributes.prof + mod };
+}
+
 function getOpenSpellBook(actor: any, books: SpellBookEntry[]): string {
 	const settings = actorSheetTempSettings[actor.uuid];
 
@@ -47,4 +55,4 @@ interface SpellBookEntry {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { getOpenSpellBook, getSpellBooks, type SpellBookEntry };
+export { getOpenSpellBook, getSpellBooks, getSpellStats, type SpellBookEntry };

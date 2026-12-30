@@ -8,7 +8,11 @@
   import { getMaxPreparedSpells } from "#utils/getMaxPreparedSpells.ts";
   import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
   import { getPreparedTally } from "#utils/sheets/lists/getSpellList.ts";
-  import { getOpenSpellBook, getSpellBooks } from "#utils/sheets/lists/spellBooks.ts";
+  import {
+    getOpenSpellBook,
+    getSpellBooks,
+    getSpellStats,
+  } from "#utils/sheets/lists/spellBooks.ts";
 
   interface Pool {
     key: string;
@@ -221,14 +225,12 @@
       </span>
     {/each}
   {:else}
-    {@const book = openBooks[0]}
-    {@const mod =
-      book?.mod ?? actor.reactive.system.abilities[attributes.spellcasting || "int"].check.mod}
+    {@const { dc, attack } = getSpellStats(actor, openBooks[0])}
     <span>
       {_loc("A5E.spellsPage.spellAttack")}
-      <strong>{formatModifier(attributes.prof + mod)}</strong>
+      <strong>{formatModifier(attack)}</strong>
     </span>
-    <span>{_loc("A5E.spells.dc")} <strong>{book?.dc ?? attributes.spellDC}</strong></span>
+    <span>{_loc("A5E.spells.dc")} <strong>{dc}</strong></span>
   {/if}
 </span>
 
