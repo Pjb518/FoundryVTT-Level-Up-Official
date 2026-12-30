@@ -1,14 +1,19 @@
 <script lang="ts">
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
+  import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getSkillRows, type SkillRow } from "#utils/sheets/core/getCoreRows.ts";
+  import { revealSource } from "#utils/sheets/character/reveal.ts";
   import { getTraitGroups } from "#utils/sheets/core/getTraitGroups.ts";
+  import { getEffectGroups } from "#utils/sheets/effects/getEffectList.ts";
+  import { watchEffects } from "#utils/sheets/effects/watchEffects.ts";
   import { getNoteSections } from "#utils/sheets/notes/getNotesPage.ts";
   import { openPage } from "#utils/sheets/openPage.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
 
   import AbilityCards from "#view/sheets/shared/core/AbilityCards.svelte";
+  import ConditionGrid from "#view/sheets/shared/effects/ConditionGrid.svelte";
   import LockToggle from "#view/sheets/shared/frame/LockToggle.svelte";
   import ActorName from "#view/sheets/shared/sidebar/ActorName.svelte";
   import Badges from "#view/sheets/shared/sidebar/Badges.svelte";
@@ -55,6 +60,21 @@
     return group?.pills.map((pill) => pill.label).join(", ") ?? "";
   }
 
+  /** Lists what the Conditions icons don't: temporary effects and conditions without a tile. */
+  function getEffects() {
+    watchEffects();
+
+    return getEffectGroups(actor.reactive)
+      .filter((group) => group.id !== "inactive")
+      .flatMap((group) => group.effects)
+      .filter((effect) => effect.isTemporary || effect.type === "condition");
+  }
+
+  function addCondition() {
+    openPage(actor, "effects");
+    actorSheetTempSettings[actor.uuid].currentEffectsTab = "conditions";
+  }
+
   function getInfo() {
     const perception = game.i18n.format("A5E.sidebar.passivePerceptionValue", {
       value: `${actor.reactive.system.skills.prc.passive}`,
@@ -76,6 +96,10 @@
   let traits = $derived(getTraitGroups(actor.reactive));
   let skills = $derived(getSkillRows(actor.reactive).filter(hasSkill));
   let info = $derived.by(getInfo);
+  let effects = $derived.by(getEffects);
+  let isDead = $derived(
+    actor.reactive.system.attributes.hp.value <= 0 && !actor.reactive.flags?.a5e?.deathSaves,
+  );
   let hasNotes = $derived(
     getNoteSections(actor.reactive.system.details, {
       editing: false,
@@ -100,7 +124,11 @@
 
 <!-- The window's own buttons cover minimizing and moving for the keyboard. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<header class="a5e-compact-header" onpointerdown={dragWindow} ondblclick={minimize}>
+<header
+  class={["a5e-compact-header", { "a5e-compact-header--dead": isDead }]}
+  onpointerdown={dragWindow}
+  ondblclick={minimize}
+>
   <div class="a5e-compact-header__top">
     <div class="a5e-compact-header__art">
       <Portrait {actor} isLocked showName={false} />
@@ -148,6 +176,14 @@
       {/if}
     </div>
   </div>
+
+  <ConditionGrid
+    {actor}
+    activeOnly
+    {effects}
+    onOpenEffect={(effect) => revealSource(sheet, actor, effect)}
+    onAdd={addCondition}
+  />
 
   <AbilityCards {actor} isLocked compact />
 
@@ -359,6 +395,10 @@
     }
   }
 
+  .a5e-compact-header--dead :global(.a5e-portrait__image) {
+    filter: grayscale(1) brightness(0.75);
+  }
+
   .a5e-compact-header__speed {
     margin: 0.15rem 0 0;
 
@@ -465,6 +505,10 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 1rem;
       align-items: start;
+
+      & > :global(.a5e-condition-icons) {
+        grid-column: 1 / -1;
+      }
     }
   }
 </style>
