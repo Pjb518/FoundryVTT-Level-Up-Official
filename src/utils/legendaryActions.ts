@@ -20,6 +20,16 @@ function spendLegendaryActions(item: any, { actionId, action, dialog }: Activati
 	void pool.update({ 'system.uses.value': value });
 }
 
+/** Says whether the pool pays for the action, so another item keeps its own uses. */
+function paidByPool(item: any, action: any): boolean {
+	const actor = item.actor;
+	if (!isNewSheetNpc(actor) || action?.activation?.type !== 'legendaryAction') return false;
+
+	const pool = getLegendaryPool(actor);
+
+	return !!pool && pool.id !== item.id && !!getPoolMax(actor, pool);
+}
+
 /** Says whether enough is left in the pool, which only dims a row. */
 function canPayLegendary(actor: any, action: any): boolean {
 	if (actor?.type !== 'npc' || action?.activation?.type !== 'legendaryAction') return true;
@@ -68,4 +78,4 @@ interface ActivationData {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { canPayLegendary, spendLegendaryActions };
+export { canPayLegendary, paidByPool, spendLegendaryActions };
