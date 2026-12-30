@@ -17,6 +17,7 @@ import { getFoldKey, getGroupFoldKey } from '#utils/sheets/lists/foldKeys.ts';
 import { getFeatureGroups } from '#utils/sheets/lists/getFeatureList.ts';
 import { getInteractionGroups } from '#utils/sheets/lists/getInteractionList.ts';
 import { getBookOfSpell } from '#utils/sheets/lists/getSpellList.ts';
+import { getStatBlockGroups } from '#utils/sheets/lists/getStatBlockGroups.ts';
 import { getOpenSpellBook, getSpellBooks } from '#utils/sheets/lists/spellBooks.ts';
 import { openPage } from '#utils/sheets/openPage.ts';
 import { groupItemsByType } from '#utils/view/groupItemsByType.ts';
@@ -58,11 +59,14 @@ async function revealItem(sheet: any, actor: any, item: any) {
 	let row = sheet.element.querySelector(`.a5e-core ${selector}`);
 
 	if (!row) {
-		const page = ITEM_PAGES[item.type];
+		// Lists an NPC's Spellcasting Feature with its spells.
+		const isSpellcasting =
+			actor.type === 'npc' && getStatBlockGroups(actor).spellcasting.includes(item);
+		const page = isSpellcasting ? 'spells' : ITEM_PAGES[item.type];
 		const visibility: Record<string, boolean> = getTabVisibility(actor);
 		if (!page || visibility[page] === false) return item.sheet.render(true);
 
-		await unfoldItem(actor, item, page);
+		if (!isSpellcasting) await unfoldItem(actor, item, page);
 		openPage(actor, page);
 		await tick();
 
