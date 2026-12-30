@@ -60,7 +60,10 @@
       ? { classes: group.item.slug }
       : {};
 
-    await createItem(actor, "feature", group.type, system);
+    // An NPC's groups are not Feature types, so the group is chosen on the item.
+    if (actor.type === "npc") {
+      await createItem(actor, "feature", undefined, {}, { a5e: { section: group.type } });
+    } else await createItem(actor, "feature", group.type, system);
     setRowOpen(getFoldKey(group), true);
   }
 
