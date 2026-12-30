@@ -43,6 +43,7 @@
     isReadySpell,
     type SpellGroup,
   } from "#utils/sheets/lists/getSpellList.ts";
+  import { getStatBlockGroups } from "#utils/sheets/lists/getStatBlockGroups.ts";
   import SpellBookStrip from "#view/sheets/character/parts/SpellBookStrip.svelte";
   import SpellSlots from "#view/sheets/character/parts/SpellSlots.svelte";
   import { getOpenSpellBook, getSpellBooks } from "#utils/sheets/lists/spellBooks.ts";
@@ -158,6 +159,13 @@
     return getGroupFoldKey(actor.uuid, "spells", level);
   }
 
+  function getSpellcasting(): any[] {
+    if (actor.type !== "npc") return [];
+
+    for (const item of actor.reactive.items) item.reactive.system;
+    return getStatBlockGroups(actor.reactive).spellcasting;
+  }
+
   async function addSpell(level: string) {
     // Stops here, as a spell can't be made without a book.
     const spellBook =
@@ -220,6 +228,7 @@
     }),
   );
   let groups = $derived(getGroups(listed));
+  let spellcasting = $derived.by(getSpellcasting);
   let shown = $derived.by(getShownGroups);
   let hasUses = $derived(
     listed.some((item: any) => {
@@ -322,6 +331,14 @@
   />
 
   <div class="a5e-spells__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
+    {#if spellcasting.length}
+      <ul class="a5e-spells__spellcasting">
+        {#each spellcasting as item (item.id)}
+          <ItemRow {item} page="features" />
+        {/each}
+      </ul>
+    {/if}
+
     {#if !groups.length}
       <p class="a5e-spells__empty a5e-list-page__empty">
         {_loc(canChange ? "A5E.spellsPage.empty" : "A5E.spellsPage.emptyView")}
@@ -386,6 +403,12 @@
       line-height: 1.1;
       white-space: nowrap;
     }
+  }
+
+  .a5e-spells__spellcasting {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .a5e-spells .a5e-spells__time {

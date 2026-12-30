@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { toggleNpcLock } from "#utils/sheets/npcView.ts";
   import { toggleSheetLockedState } from "#utils/view/toggleSheetLockedState.ts";
 
   type Props = {
@@ -19,7 +20,8 @@
     aria-pressed={!isLocked}
     data-tooltip={hint}
     data-tooltip-direction="UP"
-    onclick={() => toggleSheetLockedState(actor)}
+    onclick={() =>
+      actor.type === "npc" ? toggleNpcLock(actor) : toggleSheetLockedState(actor)}
   >
     <i class="fa-solid {isLocked ? 'fa-lock' : 'fa-lock-open'}" inert></i>
 

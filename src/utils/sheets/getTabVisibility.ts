@@ -1,3 +1,5 @@
+import { getStatBlockGroups } from '#utils/sheets/lists/getStatBlockGroups.ts';
+
 /** Decides which optional tabs show, from what the actor has and the "always show" settings. */
 function getTabVisibility(actor: any) {
 	const flags = actor.flags?.a5e ?? {};
@@ -27,7 +29,8 @@ function getTabVisibility(actor: any) {
 		spells:
 			Boolean(flags.showSpellTab) ||
 			hasSpellResource ||
-			items.some((item) => item.type === 'spell'),
+			items.some((item) => item.type === 'spell') ||
+			(actor.type === 'npc' && getStatBlockGroups(actor).spellcasting.length > 0),
 		interactions:
 			actor.type !== 'npc' ||
 			Boolean(flags.showInteractionsTab) ||

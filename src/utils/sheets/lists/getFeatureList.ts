@@ -144,15 +144,14 @@ function isOfKind(item: any, kind: string): boolean {
 // Helpers
 // ----------------------------------------------
 function getNpcGroups(actor: any): FeatureGroup[] {
-	const { groups, spellcasting } = getStatBlockGroups(actor);
-	// Keeps the Spellcasting Feature reachable while the Spells page doesn't list it.
-	const traits = [...groups.traits, ...spellcasting];
+	// Leaves out the Spellcasting Feature, which the Spells page lists.
+	const { groups } = getStatBlockGroups(actor);
 
 	return STAT_BLOCK_SECTIONS.map((id) => ({
 		id,
 		type: id,
 		item: null,
-		features: (id === 'traits' ? traits : groups[id]).filter((item) => item.type === 'feature'),
+		features: groups[id].filter((item) => item.type === 'feature'),
 	}));
 }
 

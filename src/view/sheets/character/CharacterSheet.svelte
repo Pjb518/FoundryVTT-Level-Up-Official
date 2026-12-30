@@ -16,6 +16,8 @@
   } from "#stores/sheetView.svelte.ts";
 
   import AbilityCards from "#view/sheets/shared/core/AbilityCards.svelte";
+  import { changeNpcView, getNpcView } from "#utils/sheets/npcView.ts";
+  import CompactView from "#view/sheets/character/compact/CompactView.svelte";
   import { getCombatId } from "#stores/sheets/getCombatId.svelte.ts";
   import LockToggle from "#view/sheets/shared/frame/LockToggle.svelte";
   import SheetBoundary from "#view/sheets/shared/frame/SheetBoundary.svelte";
@@ -31,6 +33,8 @@
   }
 
   function changeView(next: SheetView) {
+    if (actor.type === "npc") return changeNpcView(actor, next);
+
     setSheetView(actor.uuid, next);
 
     // Shows combat on Core, as the other pages look the same in both views.
@@ -48,14 +52,16 @@
     ) ?? tabs[0],
   );
 
-  let isLocked = $derived(
-    !actor.isEditable || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true),
-  );
-
   // Keeps NPCs out of the combat view, and leaves their sheet alone in a fight.
   let hasCombatView = $derived(actor.type === "character");
 
-  let view = $derived(hasCombatView ? getSheetView(actor.uuid) : "regular");
+  let view: SheetView = $derived(hasCombatView ? getSheetView(actor.uuid) : getNpcView(actor));
+  // Compact has no edit mode, whatever is stored.
+  let isLocked = $derived(
+    view === "compact" ||
+      !actor.isEditable ||
+      (actor.reactive.flags?.a5e?.sheetIsLocked ?? true),
+  );
   let combatId = $derived(getCombatId(actor));
   let isCombatLayout = $derived(view === "combat" && currentTab.name === "core");
 
@@ -69,6 +75,13 @@
     untrack(() => {
       if (hasCombatView && followCombat(actor.uuid, id)) updateCurrentTab("core");
     });
+  });
+
+  // Sizes the window for the view, which Characters' windows leave alone.
+  $effect(() => {
+    const next = view;
+
+    if (actor.type === "npc") untrack(() => sheet.applyNpcView(next));
   });
 
   // Shares these with the pages and their parts.
@@ -125,19 +138,23 @@
   {/key}
 {/snippet}
 
-<SheetFrame
-  {nav}
-  sidebar={isCombatLayout ? undefined : sidebar}
-  header={isCombatLayout ? header : isSideNav ? pageName : undefined}
-  footer={isCombatLayout ? abilities : currentTab.footerComponent ? footer : undefined}
-  rail={isCombatLayout || isSideNav}
->
-  {#key currentTab.name}
-    <SheetBoundary name={_loc(currentTab.label ?? currentTab.name)}>
-      <currentTab.component />
-    </SheetBoundary>
-  {/key}
-</SheetFrame>
+{#if view === "compact"}
+  <CompactView {actor} {sheet} onViewChange={changeView} />
+{:else}
+  <SheetFrame
+    {nav}
+    sidebar={isCombatLayout ? undefined : sidebar}
+    header={isCombatLayout ? header : isSideNav ? pageName : undefined}
+    footer={isCombatLayout ? abilities : currentTab.footerComponent ? footer : undefined}
+    rail={isCombatLayout || isSideNav}
+  >
+    {#key currentTab.name}
+      <SheetBoundary name={_loc(currentTab.label ?? currentTab.name)}>
+        <currentTab.component />
+      </SheetBoundary>
+    {/key}
+  </SheetFrame>
+{/if}
 
 <style>
   .a5e-page-name {
