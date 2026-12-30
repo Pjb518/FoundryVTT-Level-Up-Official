@@ -40,6 +40,12 @@ function isBlank(html: string): boolean {
 	return !html.replace(/<[^>]*>|&nbsp;/g, '').trim();
 }
 
+/** Tells whether a text shows anything to this user, as viewers don't get secrets. */
+function isWritten(text: unknown, viewer: boolean): boolean {
+	const html = String(text ?? '');
+	return !isBlank(viewer ? parseWithoutSecrets(html).innerHTML : html);
+}
+
 /**
  * Lists the sections to show, each with only the texts to show in it.
  *
@@ -50,15 +56,10 @@ function getNoteSections(
 	details: Record<string, unknown>,
 	{ editing, viewer, gm, npc }: { editing: boolean; viewer: boolean; gm: boolean; npc: boolean },
 ): NoteSection[] {
-	const isWritten = (key: string) => {
-		const html = String(details[key] ?? '');
-		return !isBlank(viewer ? parseWithoutSecrets(html).innerHTML : html);
-	};
-
 	return (npc ? NPC_NOTE_SECTIONS : NOTE_SECTIONS).flatMap<NoteSection>(({ id, texts }) => {
 		if (isGmSection(id) && !gm) return [];
 
-		const written = texts.filter(isWritten);
+		const written = texts.filter((key) => isWritten(details[key], viewer));
 		if (npc) return editing || written.length ? [{ id, texts }] : [];
 
 		if (id === 'personality') {
@@ -141,6 +142,7 @@ export {
 	getNoteSections,
 	getTextName,
 	isBlank,
+	isWritten,
 	isGmSection,
 	parseWithoutSecrets,
 };

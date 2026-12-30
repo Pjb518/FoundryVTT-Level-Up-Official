@@ -12,7 +12,7 @@ async function restNpc(actor: any) {
 	await actor.triggerRest({ restType: 'long', haven: true, ignoreSupply: true });
 
 	await actor.update(getActorUpdates(actor));
-	await actor.updateEmbeddedDocuments('Item', getItemUpdates(actor));
+	await actor.updateEmbeddedDocuments('Item', getUsesUpdates(actor));
 }
 
 // ----------------------------------------------
@@ -47,21 +47,27 @@ function getActorUpdates(actor: any): Record<string, unknown> {
 	return updates;
 }
 
-/** Fills every item and Action use that has a maximum, whatever its period. */
-function getItemUpdates(actor: any): Record<string, unknown>[] {
+/**
+ * Fills every item and Action use that has a maximum.
+ *
+ * Takes uses of every period, unless periods are given.
+ */
+function getUsesUpdates(actor: any, periods?: string[]): Record<string, unknown>[] {
 	return [...actor.items].flatMap((item: any) => {
 		const rollData = actor.getRollData(item);
 		const updates: Record<string, unknown> = {};
 
-		const fill = (path: string, max: string | number | undefined) => {
-			const value = max ? getDeterministicBonus(max, rollData) : null;
-			if (value) updates[path] = value;
+		const fill = (path: string, uses: any) => {
+			if (!uses?.max || (periods && !periods.includes(uses.per))) return;
+
+			const value = getDeterministicBonus(uses.max, rollData);
+			if (value && value !== uses.value) updates[path] = value;
 		};
 
-		fill('system.uses.value', item.system.uses?.max);
+		fill('system.uses.value', item.system.uses);
 
 		for (const [id, action] of item.actions?.entries() ?? []) {
-			fill(`system.actions.${id}.uses.value`, action.uses?.max);
+			fill(`system.actions.${id}.uses.value`, action.uses);
 		}
 
 		return foundry.utils.isEmpty(updates) ? [] : [{ _id: item.id, ...updates }];
@@ -71,4 +77,4 @@ function getItemUpdates(actor: any): Record<string, unknown>[] {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { restNpc };
+export { getUsesUpdates, restNpc };

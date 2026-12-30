@@ -122,7 +122,14 @@ function getRowData(
 			concentrating || !!(action?.requiresConcentration || (!actionId && system.concentration)),
 		concentrating,
 		actionIds: listsActions ? actions.map(([id]) => id) : [],
-		spent: isSpent(actor, item, actionId) || (!!merged && isSpent(actor, item, merged)),
+		spent:
+			isSpent(actor, item, actionId) ||
+			(!!merged && isSpent(actor, item, merged)) ||
+			// Dims a Follower's Feature once none of its Actions has a use left.
+			(actor.type === 'follower' &&
+				!actionId &&
+				actions.length > 1 &&
+				actions.every(([id]) => isSpent(actor, item, id))),
 		ammo: listsActions ? null : getAmmunition(actor, item, actionId ?? single?.[0] ?? null),
 		isContainer,
 		isEmpty: isContainer && !item.containerItems?.size,

@@ -1,4 +1,4 @@
-import { isBlank, type NoteText } from './getNotesPage.ts';
+import { isBlank } from './getNotesPage.ts';
 
 /**
  * Opens Foundry's editor on a text of the actor.
@@ -7,7 +7,7 @@ import { isBlank, type NoteText } from './getNotesPage.ts';
  */
 function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
 	const { actor, field, name, enriched, onDone } = options;
-	const path = `system.details.${field}`;
+	const path = options.path ?? `system.details.${field}`;
 
 	const element = foundry.applications.elements.HTMLProseMirrorElement.create({
 		name: path,
@@ -105,7 +105,9 @@ function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
 // ----------------------------------------------
 interface NoteEditorOptions {
 	actor: any;
-	field: NoteText;
+	field: string;
+	/** Holds where the text is stored, if not among the actor's details. */
+	path?: string;
 	/** Names the text, to ask about it. */
 	name: string;
 	enriched: string;

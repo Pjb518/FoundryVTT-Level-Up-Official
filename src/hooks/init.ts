@@ -10,6 +10,7 @@ import { ExpertiseDie } from '#dice/terms/ExpertiseDie.ts';
 import { ActorA5E } from '#documents/actor/actor.svelte.ts';
 import { ItemA5E } from '#documents/item/item.svelte.ts';
 import CharacterSheetA5e from '#documents/sheets/CharacterSheet.svelte.ts';
+import { CompactFollowerSheet } from '#documents/sheets/CompactFollowerSheet.svelte.ts';
 import { ConditionManager } from '#managers/ConditionManager.ts';
 import { managers } from '#managers/index.ts';
 import { CompendiumBrowser } from '#view/dialogs/initializers/CompendiumBrowser.svelte.ts';
@@ -235,6 +236,12 @@ export default function init() {
 	foundry.documents.collections.Actors.registerSheet('a5e', FollowerSheetA5E, {
 		types: ['follower'],
 		makeDefault: true,
+		label: 'A5E.sheetClasses.followerOld',
+	});
+
+	foundry.documents.collections.Actors.registerSheet('a5e', CompactFollowerSheet, {
+		types: ['follower'],
+		makeDefault: false,
 		label: 'A5E.sheetClasses.follower',
 	});
 

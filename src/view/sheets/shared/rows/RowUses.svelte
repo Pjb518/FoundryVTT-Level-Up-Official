@@ -10,6 +10,8 @@
   type Props = {
     item: any;
     actionId?: string | null;
+    /** Says beside the uses what refills them. */
+    showPeriod?: boolean;
   };
 
   function getUses() {
@@ -55,7 +57,7 @@
     );
   }
 
-  let { item, actionId = null }: Props = $props();
+  let { item, actionId = null, showPeriod = false }: Props = $props();
 
   let actor: any = getSheetActor();
 
@@ -113,6 +115,12 @@
       {#if uses.max > 0}
         <span class="a5e-row-uses__max">/ {uses.max}</span>
       {/if}
+    {/if}
+
+    {#if showPeriod && uses.per}
+      <span class="a5e-row-uses__max">
+        {_loc(CONFIG.A5E.resourceRecoveryOptions[uses.per] ?? uses.per)}
+      </span>
     {/if}
   </span>
 {/if}
