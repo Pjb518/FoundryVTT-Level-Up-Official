@@ -83,13 +83,28 @@ function getRowData(
 			? getCompactFacts(actor, item, actionId, action)
 			: null;
 
+	const spent =
+		isSpent(actor, item, actionId) ||
+		(!!merged && isSpent(actor, item, merged)) ||
+		// Dims a Follower's Feature once none of its Actions has a use left.
+		(actor.type === 'follower' &&
+			!actionId &&
+			actions.length > 1 &&
+			actions.every(([id]) => isSpent(actor, item, id)));
+
 	return {
 		name: actionId ? action.name : item.name,
 		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
 		rarity,
 		prose: !!stat?.prose,
 		fullText: !!stat?.fullText,
-		marks: compact && !concealed ? getCompactMarks(item, actionId, action) : [],
+		marks:
+			compact && !concealed
+				? getCompactMarks(item, actionId, action)
+				: // Says in words that a Follower's row is out of uses.
+					actor.type === 'follower' && spent
+					? [_loc('A5E.follower.noneLeft')]
+					: [],
 		facts: stat
 			? stat.facts
 			: item.type === 'interaction'
@@ -122,14 +137,7 @@ function getRowData(
 			concentrating || !!(action?.requiresConcentration || (!actionId && system.concentration)),
 		concentrating,
 		actionIds: listsActions ? actions.map(([id]) => id) : [],
-		spent:
-			isSpent(actor, item, actionId) ||
-			(!!merged && isSpent(actor, item, merged)) ||
-			// Dims a Follower's Feature once none of its Actions has a use left.
-			(actor.type === 'follower' &&
-				!actionId &&
-				actions.length > 1 &&
-				actions.every(([id]) => isSpent(actor, item, id))),
+		spent,
 		ammo: listsActions ? null : getAmmunition(actor, item, actionId ?? single?.[0] ?? null),
 		isContainer,
 		isEmpty: isContainer && !item.containerItems?.size,

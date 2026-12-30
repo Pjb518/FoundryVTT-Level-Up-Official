@@ -21,9 +21,6 @@
   import NoteText from "#view/sheets/character/parts/NoteText.svelte";
   import CompactHeader from "./CompactHeader.svelte";
 
-  const TEXTS = ["personality", "quirk", "motivation"];
-  const DAILY = ["day", "shortRest", "longRest"];
-
   function getRankName(rank: string): string {
     return _loc(`A5E.follower.experienceTypes.${rank}`);
   }
@@ -67,6 +64,15 @@
     return groups;
   }
 
+  /** Ignores clicks while a swap runs, which would add the Feature twice. */
+  async function setRank(uuid: string) {
+    if (isChangingRank) return;
+
+    isChangingRank = true;
+    await changeRank(actor, features[0], uuid);
+    isChangingRank = false;
+  }
+
   /** Starts writing on a click on a text, which its links and buttons keep. */
   function write(event: MouseEvent, field: string) {
     if (isLocked || (event.target as HTMLElement).closest("a, button, .ProseMirror")) return;
@@ -74,8 +80,12 @@
     editing = field;
   }
 
+  const TEXTS = ["personality", "quirk", "motivation"];
+  const DAILY = ["day", "shortRest", "longRest"];
+
   let { actor, sheet } = $props();
 
+  let isChangingRank = false;
   let menu: Anchor | null = $state(null);
   /** Names the text being written, if any. */
   let editing: string | null = $state(null);
@@ -105,7 +115,7 @@
   setSheetApp(untrack(() => sheet));
   setSheetIsLocked(() => isLocked);
 
-  $effect(() => sheet.applyNpcView("compact"));
+  $effect(() => sheet.applyView("compact"));
 
   // Saves the text being written on locking, as taking its editor away does.
   $effect(() => {
@@ -147,7 +157,7 @@
               aria-label={getRankName(dot)}
               aria-pressed={dot === rank}
               data-tooltip={getRankName(dot)}
-              onclick={() => dot !== rank && changeRank(actor, features[0], ranks[index].uuid)}
+              onclick={() => dot !== rank && setRank(ranks[index].uuid)}
             ></button>
           {:else}
             <span
@@ -217,7 +227,8 @@
     <SheetBoundary name={_loc("A5E.tabs.features")}>
       {#if features.length}
         <ul class="a5e-follower__features">
-          {#each features as item, index (item.id)}
+          <!-- Draws a new leading row afresh, so it starts open. -->
+          {#each features as item, index (index ? item.id : `lead-${item.id}`)}
             <ItemRow
               {item}
               page="follower"
@@ -228,7 +239,7 @@
           {/each}
         </ul>
       {:else}
-        <p class="a5e-follower__empty">{_loc("A5E.follower.drop")}</p>
+        <p class="a5e-follower__empty">{_loc(actor.isOwner ? "A5E.follower.drop" : "A5E.follower.noFeature")}</p>
       {/if}
 
       {#if !isLocked}
@@ -387,6 +398,8 @@
       display: flex;
       gap: 0.35rem;
       align-items: center;
+      /* Keeps the height of the pencil, so unlocking moves nothing. */
+      min-height: 1.4rem;
       margin: 0.5rem 0 0.15rem;
       border: 0;
       color: var(--a5e-color-brass);

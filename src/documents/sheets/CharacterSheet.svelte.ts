@@ -23,29 +23,29 @@ class CharacterSheet extends ActorSheet {
 	readonly shownPermission: number = (this.actor as any).permission;
 
 	/** Holds the view an NPC's or Follower's window is sized for, and stays unset for Characters. */
-	#npcView?: SheetView;
+	#view?: SheetView;
 
 	/** Holds the view asked for before the window was in the page. */
 	#pendingView?: SheetView;
 
 	override async _onFirstRender(context: any, options: any) {
 		await super._onFirstRender(context, options);
-		if (this.#pendingView) this.applyNpcView(this.#pendingView);
+		if (this.#pendingView) this.applyView(this.#pendingView);
 	}
 
 	/** Gives an NPC's or Follower's window the look and the remembered size of its view. */
-	applyNpcView(view: SheetView) {
+	applyView(view: SheetView) {
 		this.element.classList.toggle('a5e-sheet--compact', view === 'compact');
 		// Waits for the window to be in the page, as Foundry measures its parent to place it.
 		if (!this.element.isConnected) {
 			this.#pendingView = view;
 			return;
 		}
-		if (this.#npcView === view) return;
+		if (this.#view === view) return;
 
 		// Centers the window on first opening, as it was placed for another size.
-		const place = this.#npcView ? {} : { left: null, top: null };
-		this.#npcView = view;
+		const place = this.#view ? {} : { left: null, top: null };
+		this.#view = view;
 		this.setPosition({
 			...place,
 			...(loadSize((this.actor as any).type, view) ?? getStartSize(view)),
@@ -56,12 +56,12 @@ class CharacterSheet extends ActorSheet {
 		super._onPosition(position);
 
 		// Skips the sizes of a minimized or detached window, which aren't the player's choice.
-		if (!this.#npcView || this.minimized || (this as any).window.windowId) return;
+		if (!this.#view || this.minimized || (this as any).window.windowId) return;
 		if (this.element.matches('.minimizing, .maximizing')) return;
 
 		const { width, height } = this.position;
-		const start = getStartSize(this.#npcView);
-		const key = getSizeKey((this.actor as any).type, this.#npcView);
+		const start = getStartSize(this.#view);
+		const key = getSizeKey((this.actor as any).type, this.#view);
 
 		// Stores only a resized window, so an untouched one still follows the font size setting.
 		if (width === start.width && height === start.height) localStorage.removeItem(key);

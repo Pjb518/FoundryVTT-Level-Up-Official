@@ -70,7 +70,6 @@
       class="a5e-note__editor"
       {@attach fromAction(noteEditor, () => ({
         actor,
-        field,
         path,
         name,
         enriched: enriched!,

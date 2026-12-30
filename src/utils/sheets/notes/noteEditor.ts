@@ -6,8 +6,7 @@ import { isBlank } from './getNotesPage.ts';
  * Saves however the editor goes away, unless its changes were discarded.
  */
 function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
-	const { actor, field, name, enriched, onDone } = options;
-	const path = options.path ?? `system.details.${field}`;
+	const { actor, path, name, enriched, onDone } = options;
 
 	const element = foundry.applications.elements.HTMLProseMirrorElement.create({
 		name: path,
@@ -105,9 +104,8 @@ function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
 // ----------------------------------------------
 interface NoteEditorOptions {
 	actor: any;
-	field: string;
-	/** Holds where the text is stored, if not among the actor's details. */
-	path?: string;
+	/** Holds where the text is stored. */
+	path: string;
 	/** Names the text, to ask about it. */
 	name: string;
 	enriched: string;
