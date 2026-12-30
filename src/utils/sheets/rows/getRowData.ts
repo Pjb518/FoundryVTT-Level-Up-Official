@@ -73,6 +73,9 @@ function getRowData(
 	});
 
 	const concentrating = isConcentratingOn(actor, item, actionId);
+	// Includes every Action of a row that lists them.
+	const payable = action ? [action] : actions.map(([, a]) => a);
+	const unpaid = payable.length > 0 && !payable.some((a) => canPayLegendary(actor, a));
 
 	// Leaves a spell the facts it has on the Spells page.
 	const stat =
@@ -109,7 +112,7 @@ function getRowData(
 					? 'active'
 					: 'idle'
 				: '',
-		low: (isManeuver && !canPayExertion(actor, item, actionId)) || !canPayLegendary(actor, action),
+		low: (isManeuver && !canPayExertion(actor, item, actionId)) || unpaid,
 		bloodied: getBloodied(actor, item),
 		cost: getCost(item, listsActions ? null : action),
 		costLeft: spellCost?.left ?? '',
@@ -263,7 +266,7 @@ function getActionNumbers(actor: any, item: any, action: any): string[] {
 /** Gets the recharge range, and a legendary action's cost above 1. */
 function getCompactMarks(item: any, actionId: string | null, action: any): string[] {
 	const own = actionId ? null : item.system.uses;
-	const uses = own?.max ? own : action?.uses;
+	const uses = own?.max && String(own.max) !== '0' ? own : action?.uses;
 	const { type, cost } = action?.activation ?? {};
 	const marks: string[] = !actionId && item.type === 'spell' ? getCastingTimes(item) : [];
 
