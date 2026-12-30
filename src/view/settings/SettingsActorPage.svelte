@@ -36,6 +36,7 @@
     let rightClickConfig = $derived(settings.itemRightClickConfigure.value);
     let showRowButtons = $derived(settings.showRowButtons.value);
     let switchViews = $derived(settings.switchViewsAutomatically.value);
+    let npcTwoColumns = $derived(settings.npcTwoColumns.value);
     const npcSheetViewChoices = settings.npcSheetView.data.choices;
     let npcSheetView = $derived(settings.npcSheetView.value);
     let selectedNpcSheetView = $derived(
@@ -223,6 +224,15 @@
                 selectedNpcSheetView = detail;
             }}
         />
+
+        <FieldWrapper hint="A5E.settings.hints.npcTwoColumns">
+            <Checkbox
+                label="A5E.settings.npcTwoColumns"
+                checked={updates.get("npcTwoColumns") ?? npcTwoColumns ?? true}
+                onUpdateSelection={(detail) =>
+                    updates.set("npcTwoColumns", detail)}
+            />
+        </FieldWrapper>
 
         <FieldWrapper hint="A5E.settings.hints.collapseActionList">
             <Checkbox

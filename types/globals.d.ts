@@ -261,6 +261,7 @@ declare module 'fvtt-types/configuration' {
 		'a5e.hideDeleteConfirmation': boolean;
 		/** Keeps what a player folded on the sheets, by row. */
 		'a5e.openRows': Record<string, boolean>;
+		'a5e.npcTwoColumns': boolean;
 		'a5e.showRowButtons': boolean;
 		'a5e.switchViewsAutomatically': boolean;
 		'a5e.npcSheetView': string;

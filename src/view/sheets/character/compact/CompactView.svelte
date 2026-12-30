@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
+  import { formatModifier } from "#utils/formatModifier.ts";
   import { getFoldKey } from "#utils/sheets/lists/foldKeys.ts";
   import { getGroupName } from "#utils/sheets/lists/getFeatureList.ts";
   import {
@@ -9,9 +10,16 @@
     STAT_BLOCK_SECTIONS,
     type StatBlockSection,
   } from "#utils/sheets/lists/getStatBlockGroups.ts";
+  import { getSpellsInPart } from "#utils/sheets/lists/getSpellList.ts";
+  import {
+    getSpellBooks,
+    getSpellStats,
+    type SpellBookEntry,
+  } from "#utils/sheets/lists/spellBooks.ts";
   import { getResourceRows } from "#utils/sheets/core/getResourceRows.ts";
   import { getCombatId } from "#stores/sheets/getCombatId.svelte.ts";
   import { getSpentMarks, isTurnCost, type TurnCost } from "#utils/spentMarks.ts";
+  import { showTwoColumns } from "#stores/rowPreferences.svelte.ts";
 
   import ItemRow from "#view/sheets/shared/rows/SafeItemRow.svelte";
   import RowUses from "#view/sheets/shared/rows/RowUses.svelte";
@@ -19,6 +27,7 @@
   import Resources from "#view/sheets/shared/core/Resources.svelte";
   import SpentMark from "#view/sheets/shared/core/SpentMark.svelte";
   import SheetBoundary from "#view/sheets/shared/frame/SheetBoundary.svelte";
+  import SpellsPage from "#view/sheets/character/pages/SpellsPage.svelte";
   import CompactHeader from "./CompactHeader.svelte";
 
   type Props = {
@@ -31,13 +40,30 @@
   function getGroups() {
     for (const item of actor.reactive.items) item.reactive.system;
 
-    const { groups, pool, basicManeuvers } = getStatBlockGroups(actor.reactive);
+    const { groups, pool, basicManeuvers, spellcasting } = getStatBlockGroups(actor.reactive);
     const shown = STAT_BLOCK_SECTIONS.map((id) => ({
       id,
       items: groups[id].filter((item: any) => !(item.type === "object" && item.system.hidden)),
     }));
 
-    return { sections: shown.filter(({ items }) => items.length), pool, basicManeuvers };
+    return {
+      sections: shown.filter(({ items }) => items.length),
+      pool,
+      basicManeuvers,
+      spellcasting,
+    };
+  }
+
+  function getSpells(): any[] {
+    const spells = [...actor.reactive.items].filter((item: any) => item.type === "spell");
+    for (const item of spells) item.reactive.system;
+    return spells;
+  }
+
+  /** Lists the books that have spells, or one part for an actor without books. */
+  function getSpellParts(): { id: string; book?: SpellBookEntry }[] {
+    const parts = books.length ? books.map((book) => ({ id: book.id, book })) : [{ id: "all" }];
+    return parts.filter(({ id }) => getSpellsInPart(spells, books, id).length);
   }
 
   /** Gets the turn cost a group has a mark for, during a fight. */
@@ -51,6 +77,9 @@
 
   let groups = $derived.by(getGroups);
   let combatId = $derived(getCombatId(actor));
+  let books = $derived(getSpellBooks(actor));
+  let spells = $derived.by(getSpells);
+  let spellParts = $derived.by(getSpellParts);
   let marks = $derived(getSpentMarks(actor.reactive, combatId));
   let poolOptions = $derived(groups.pool ? getPoolOptions(actor.reactive, groups.pool) : []);
   let hasResources = $derived(
@@ -60,9 +89,17 @@
   let isEmpty = $derived(
     !groups.sections.length &&
       !groups.basicManeuvers.length &&
-      !actor.reactive.items.some((item: any) => item.type === "spell"),
+      !groups.spellcasting.length &&
+      !spells.length,
   );
 </script>
+
+{#snippet spellStats(book: SpellBookEntry | undefined)}
+  {@const { dc, attack } = getSpellStats(actor, book)}
+  <span class="a5e-compact__spell-stats">
+    {_loc("A5E.spells.dc")} {dc} · {_loc("A5E.compact.toHit", { value: formatModifier(attack) })}
+  </span>
+{/snippet}
 
 {#snippet columns(item: any, actionId: string | null)}
   <RowUses {item} {actionId} />
@@ -83,52 +120,91 @@
       </div>
     {/if}
 
-    <SheetBoundary name={_loc("A5E.TabFeatures")}>
-      {#each groups.sections as { id, items } (id)}
-        {@const cost = getMarkCost(id)}
-        {@const spent = !!cost && marks[cost]}
+    <div class={["a5e-compact__columns", { "a5e-compact__columns--two": showTwoColumns() }]}>
+      <SheetBoundary name={_loc("A5E.TabFeatures")}>
+        {#each groups.sections as { id, items } (id)}
+          {@const cost = getMarkCost(id)}
+          {@const spent = !!cost && marks[cost]}
 
-        {#snippet tools()}
-          {#if cost}
-            <SpentMark {cost} {spent} />
-          {/if}
-        {/snippet}
+          {#snippet tools()}
+            {#if cost}
+              <SpentMark {cost} {spent} />
+            {/if}
+          {/snippet}
 
-        <div class={["a5e-compact__section", { "a5e-compact__section--spent": spent }]}>
-          <ListSection
-            title={getGroupName(id)}
-            count={items.length}
-            foldKey={getFoldKey(actor.uuid, "compact", id)}
-            {tools}
-          >
-            {#each items as item (item.id)}
-              <ItemRow
-                {item}
-                page="compact"
-                {columns}
-                hasFavoriteMark={false}
-                listedActions={item.id === groups.pool?.id ? poolOptions : undefined}
-              />
-            {/each}
-          </ListSection>
-        </div>
-      {/each}
+          <div class={["a5e-compact__section", { "a5e-compact__section--spent": spent }]}>
+            <ListSection
+              title={getGroupName(id)}
+              count={items.length}
+              foldKey={getFoldKey(actor.uuid, "compact", id)}
+              {tools}
+            >
+              {#each items as item (item.id)}
+                <ItemRow
+                  {item}
+                  page="compact"
+                  {columns}
+                  hasFavoriteMark={false}
+                  listedActions={item.id === groups.pool?.id ? poolOptions : undefined}
+                />
+              {/each}
+            </ListSection>
+          </div>
+        {/each}
+      </SheetBoundary>
 
-      {#if groups.basicManeuvers.length}
-        <div class="a5e-compact__section a5e-compact__section--basic">
-          <ListSection
-            title={_loc("A5E.section.names.basicManeuvers")}
-            count={groups.basicManeuvers.length}
-            foldKey={getFoldKey(actor.uuid, "compact", "basicManeuvers")}
-            startsOpen={false}
-          >
-            {#each groups.basicManeuvers as item (item.id)}
-              <ItemRow {item} page="compact" {columns} hasFavoriteMark={false} />
-            {/each}
-          </ListSection>
-        </div>
+      {#if spells.length || groups.spellcasting.length}
+        <SheetBoundary name={_loc("A5E.compact.spells")}>
+          <div class="a5e-compact__section a5e-compact__section--spells">
+            {#snippet tools()}
+              {#if books.length < 2}
+                {@render spellStats(books[0])}
+              {/if}
+            {/snippet}
+
+            <ListSection
+              title={_loc("A5E.compact.spells")}
+              count={spells.length}
+              foldKey={getFoldKey(actor.uuid, "compact", "spells")}
+              {tools}
+            >
+              {#each groups.spellcasting as item (item.id)}
+                <ItemRow {item} page="compact" {columns} hasFavoriteMark={false} />
+              {/each}
+
+              {#each spellParts as { id, book } (id)}
+                <li>
+                  {#if books.length > 1}
+                    <div class="a5e-compact__book">
+                      <h4>{book?.name}</h4>
+                      {@render spellStats(book)}
+                    </div>
+                  {/if}
+                  <SpellsPage book={id} />
+                </li>
+              {/each}
+            </ListSection>
+          </div>
+        </SheetBoundary>
       {/if}
-    </SheetBoundary>
+
+      <SheetBoundary name={_loc("A5E.section.names.basicManeuvers")}>
+        {#if groups.basicManeuvers.length}
+          <div class="a5e-compact__section a5e-compact__section--basic">
+            <ListSection
+              title={_loc("A5E.section.names.basicManeuvers")}
+              count={groups.basicManeuvers.length}
+              foldKey={getFoldKey(actor.uuid, "compact", "basicManeuvers")}
+              startsOpen={false}
+            >
+              {#each groups.basicManeuvers as item (item.id)}
+                <ItemRow {item} page="compact" {columns} hasFavoriteMark={false} />
+              {/each}
+            </ListSection>
+          </div>
+        {/if}
+      </SheetBoundary>
+    </div>
 
     {#if isEmpty}
       <p class="a5e-compact__empty">
@@ -219,6 +295,7 @@
     }
 
     & :global(.a5e-item-row__line--low:not(:hover, :focus-within) .a5e-item-row__art),
+    & :global(.a5e-item-row__line--short:not(:hover, :focus-within) .a5e-item-row__art),
     & :global(.a5e-item-row__art--spent) {
       opacity: 0.5;
     }
@@ -284,6 +361,44 @@
 
     & :global(.a5e-item-row__facts) {
       display: none;
+    }
+  }
+
+  .a5e-compact__spell-stats {
+    color: var(--a5e-color-ink-quiet);
+    font-size: var(--a5e-text-xs);
+    white-space: nowrap;
+  }
+
+  .a5e-compact__book {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.35rem 1.3rem 0 0.25rem;
+
+    & h4 {
+      margin: 0;
+      color: var(--a5e-color-brass);
+      font-size: var(--a5e-text-sm);
+    }
+  }
+
+  /* Flows like a printed stat block when wide, without parting a row or heading from itself. */
+  @container (min-width: 700px) {
+    .a5e-compact__columns--two {
+      columns: 2;
+      column-gap: 1.25rem;
+      column-rule: 1px solid var(--a5e-color-edge);
+
+      & :global(.a5e-item-row) {
+        break-inside: avoid;
+      }
+
+      & :global(:is(.a5e-list-section__heading, .a5e-spells__level)),
+      & .a5e-compact__book {
+        break-inside: avoid;
+        break-after: avoid;
+      }
     }
   }
 
