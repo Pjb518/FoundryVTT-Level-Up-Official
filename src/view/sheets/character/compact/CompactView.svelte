@@ -7,6 +7,7 @@
   import {
     getPoolOptions,
     getStatBlockGroups,
+    SECTION_OF_COST,
     STAT_BLOCK_SECTIONS,
     type StatBlockSection,
   } from "#utils/sheets/lists/getStatBlockGroups.ts";
@@ -18,7 +19,7 @@
   } from "#utils/sheets/lists/spellBooks.ts";
   import { getResourceRows } from "#utils/sheets/core/getResourceRows.ts";
   import { getCombatId } from "#stores/sheets/getCombatId.svelte.ts";
-  import { getSpentMarks, isTurnCost, type TurnCost } from "#utils/spentMarks.ts";
+  import { getSpentMarks, TURN_COSTS, type TurnCost } from "#utils/spentMarks.ts";
   import { showTwoColumns } from "#stores/rowPreferences.svelte.ts";
 
   import ItemRow from "#view/sheets/shared/rows/SafeItemRow.svelte";
@@ -28,7 +29,8 @@
   import SpentMark from "#view/sheets/shared/core/SpentMark.svelte";
   import SheetBoundary from "#view/sheets/shared/frame/SheetBoundary.svelte";
   import SpellsPage from "#view/sheets/character/pages/SpellsPage.svelte";
-  import FindAnything from "../FindAnything.svelte";
+  import FindAnything from "#view/sheets/character/FindAnything.svelte";
+  import SpellPools from "#view/sheets/character/parts/SpellPools.svelte";
   import CompactHeader from "./CompactHeader.svelte";
 
   type Props = {
@@ -69,9 +71,10 @@
 
   /** Gets the turn cost a group has a mark for, during a fight. */
   function getMarkCost(id: StatBlockSection): TurnCost | null {
-    // Names the groups in the plural, and the costs in the singular.
-    const cost = id.replace(/s$/, "");
-    return combatId && isTurnCost(cost) ? cost : null;
+    // Leaves marks out for viewers, who only read.
+    if (!combatId || !actor.isOwner) return null;
+
+    return TURN_COSTS.find((cost) => SECTION_OF_COST[cost] === id) ?? null;
   }
 
   let { actor, sheet, onViewChange }: Props = $props();
@@ -87,7 +90,8 @@
   let marks = $derived(getSpentMarks(actor.reactive, combatId));
   let poolOptions = $derived(groups.pool ? getPoolOptions(actor.reactive, groups.pool) : []);
   let hasResources = $derived(
-    !(actor.reactive.flags?.a5e?.hideGenericResources ?? true) &&
+    actor.isOwner &&
+      !(actor.reactive.flags?.a5e?.hideGenericResources ?? true) &&
       getResourceRows(actor.reactive).some((row) => row.resourceKey),
   );
   let isEmpty = $derived(
@@ -106,7 +110,9 @@
 {/snippet}
 
 {#snippet columns(item: any, actionId: string | null)}
-  <RowUses {item} {actionId} />
+  {#if actor.isOwner}
+    <RowUses {item} {actionId} />
+  {/if}
 {/snippet}
 
 <div class="a5e-compact">
@@ -180,6 +186,12 @@
               {#each groups.spellcasting as item (item.id)}
                 <ItemRow {item} page="compact" {columns} hasFavoriteMark={false} />
               {/each}
+
+              {#if actor.isOwner}
+                <li class="a5e-compact__pools">
+                  <SpellPools {books} editing={false} />
+                </li>
+              {/if}
 
               {#each spellParts as { id, book } (id)}
                 <li>
@@ -378,6 +390,14 @@
     color: var(--a5e-color-ink-quiet);
     font-size: var(--a5e-text-xs);
     white-space: nowrap;
+  }
+
+  .a5e-compact__pools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    padding-inline: 0.25rem;
+    font-size: var(--a5e-text-sm);
   }
 
   .a5e-compact__book {

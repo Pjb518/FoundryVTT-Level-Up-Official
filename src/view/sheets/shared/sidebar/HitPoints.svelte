@@ -1,5 +1,6 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
+  import { diesAtZero } from "#utils/diesAtZero.ts";
   import computeTotalAvailableHitDice from "#utils/computeTotalAvailableHitDice.ts";
   import { parseNumberEntry } from "#utils/view/parseNumberEntry.ts";
   import { rollHitPoints } from "#utils/rollHitPoints.ts";
@@ -40,10 +41,7 @@
 
   async function rollNewHitPoints() {
     const flavor = game.i18n.format("A5E.sidebar.hpRollFlavor", { name: actor.name });
-    await rollHitPoints(actor, { flavor, post: true });
-
-    // Adds what bonuses put on top of the rolled maximum.
-    await actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max });
+    await rollHitPoints(actor, { flavor, post: true, addsBonuses: true });
   }
 
   let { actor, isLocked, compact = false }: Props = $props();
@@ -60,7 +58,7 @@
   let barTotal = $derived(Math.max(hp.max + hp.temp, 1));
 
   let isNpc = $derived(actor.type === "npc");
-  let diesAtZero = $derived(isNpc && !actor.reactive.flags?.a5e?.deathSaves);
+  let isDeadly = $derived(diesAtZero(actor.reactive));
   let formula = $derived(isNpc ? actor.reactive.hitPointFormula.replace("+ -", "- ") : "");
 
   let availableHitDice = $derived(computeTotalAvailableHitDice(actor.reactive));
@@ -118,7 +116,7 @@
       {_loc("A5E.hitPoints.configurationTooltip")}
     </button>
   {:else if hp.value <= 0}
-    {#if diesAtZero}
+    {#if isDeadly}
       <strong class="a5e-hp__dead">{_loc("A5E.sidebar.dead")}</strong>
     {:else}
       <DeathSaves {actor} />
@@ -288,7 +286,7 @@
     margin: 0;
     padding: 0;
     border: 1px solid var(--a5e-color-frame-edge);
-    border-radius: 4px;
+    border-radius: var(--a5e-radius-sm);
     background: var(--a5e-color-frame-well);
     color: var(--a5e-color-frame-ink);
 

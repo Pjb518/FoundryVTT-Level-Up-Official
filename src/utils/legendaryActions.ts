@@ -1,5 +1,6 @@
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { getLegendaryPool } from '#utils/sheets/lists/getStatBlockGroups.ts';
-import { usesNewSheet } from '#utils/sheets/usesNewSheet.ts';
+import { isNewSheetNpc } from '#utils/sheets/usesNewSheet.ts';
 
 /**
  * Takes the cost of a used legendary action from the NPC's pool.
@@ -8,11 +9,11 @@ import { usesNewSheet } from '#utils/sheets/usesNewSheet.ts';
  */
 function spendLegendaryActions(item: any, { actionId, action, dialog }: ActivationData) {
 	const actor = item.actor;
-	if (!actionId || actor?.type !== 'npc' || !usesNewSheet(actor)) return;
+	if (!actionId || !isNewSheetNpc(actor)) return;
 	if (action?.activation?.type !== 'legendaryAction') return;
 
 	const pool = getLegendaryPool(actor);
-	if (!pool?.system.uses?.max) return;
+	if (!pool || !getPoolMax(actor, pool)) return;
 	if (pool.id === item.id && spentOwnUses(action, dialog)) return;
 
 	const value = Math.max((pool.system.uses.value ?? 0) - getCost(action), 0);
@@ -26,7 +27,13 @@ function canPayLegendary(actor: any, action: any): boolean {
 	const pool = getLegendaryPool(actor);
 	const uses = (pool?.reactive ?? pool)?.system.uses;
 
-	return !uses?.max || (uses.value ?? 0) >= getCost(action);
+	return !pool || !getPoolMax(actor, pool) || (uses.value ?? 0) >= getCost(action);
+}
+
+/** Reads the pool's maximum as a number, as compendium pools without one store "0". */
+function getPoolMax(actor: any, pool: any): number {
+	const max = (pool.reactive ?? pool).system.uses?.max;
+	return max ? (getDeterministicBonus(max, actor.getRollData(pool)) ?? 0) : 0;
 }
 
 // ----------------------------------------------

@@ -3,7 +3,11 @@ function usesNewSheet(actor: any): boolean {
 	return !!actor?._getSheetClass?.()?.isNewSheet;
 }
 
+function isNewSheetNpc(actor: any): boolean {
+	return actor?.type === 'npc' && usesNewSheet(actor);
+}
+
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { usesNewSheet };
+export { isNewSheetNpc, usesNewSheet };

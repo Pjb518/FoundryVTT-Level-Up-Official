@@ -1,4 +1,4 @@
-import { usesNewSheet } from '#utils/sheets/usesNewSheet.ts';
+import { isNewSheetNpc } from '#utils/sheets/usesNewSheet.ts';
 
 /** Tracks the one stance a creature is in, kept on the actor as the stance's item id. */
 
@@ -74,7 +74,7 @@ function isStanceEffect(effect: any, stance: any): boolean {
 // ----------------------------------------------
 /** Leaves NPCs on the old sheet alone, which can't show a stance. */
 function canTakeStance(actor: any): boolean {
-	return actor?.type === 'character' || (actor?.type === 'npc' && usesNewSheet(actor));
+	return actor?.type === 'character' || isNewSheetNpc(actor);
 }
 
 function isDown(actor: any): boolean {

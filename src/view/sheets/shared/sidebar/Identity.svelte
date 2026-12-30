@@ -175,7 +175,7 @@
     align-items: center;
     margin-left: auto;
     padding: 0 0.45rem;
-    border-radius: 9999px;
+    border-radius: var(--a5e-radius-full);
     background: var(--a5e-color-brass-ring);
     color: var(--a5e-color-frame-badge);
     font-size: var(--a5e-text-xs);

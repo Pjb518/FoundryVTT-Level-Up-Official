@@ -24,7 +24,11 @@ const NPC_NOTE_SECTIONS: NoteSection[] = [
 	{ id: 'notes', texts: ['notes'] },
 ];
 
-/** Says whether a section is for GMs only. A Character's backstory isn't, unlike an NPC's biography. */
+/**
+ * Says whether a section is for GMs only.
+ *
+ * A Character's backstory isn't, unlike an NPC's biography.
+ */
 function isGmSection(id: string): boolean {
 	return id === 'gm' || id === 'biography';
 }

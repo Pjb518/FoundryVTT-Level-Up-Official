@@ -1,4 +1,5 @@
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import { diesAtZero } from '#utils/diesAtZero.ts';
 
 /** Takes a long rest without asking, then fills what that rest leaves used. */
 async function restNpc(actor: any) {
@@ -21,9 +22,7 @@ function isDead(actor: any): boolean {
 	if (actor.statuses.has('dead')) return true;
 
 	const { hp, death } = actor.system.attributes;
-	if (actor.flags?.a5e?.deathSaves) return death.failure >= 3;
-
-	return hp.value <= 0;
+	return diesAtZero(actor) ? hp.value <= 0 : death.failure >= 3;
 }
 
 /** Fills Hit Dice, artifact charges and the actor's own resources with uses. */

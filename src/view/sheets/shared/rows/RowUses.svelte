@@ -6,6 +6,7 @@
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
   import { getNamedResourceUses } from "#utils/getNamedResourceUses.ts";
   import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
+  import { getLegendaryPool } from "#utils/sheets/lists/getStatBlockGroups.ts";
 
   type Props = {
     item: any;
@@ -34,6 +35,10 @@
         };
 
     if (!stored) return null;
+    // Hides the field of a legendary pool that has no number.
+    if (stored.max <= 0 && actor.type === "npc" && getLegendaryPool(owner)?.id === item.id) {
+      return null;
+    }
 
     return { ...stored, per: uses.per };
   }

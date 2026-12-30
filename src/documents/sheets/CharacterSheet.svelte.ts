@@ -25,9 +25,22 @@ class CharacterSheet extends ActorSheet {
 	/** Holds the view an NPC's window is sized for, and stays unset for Characters. */
 	#npcView?: SheetView;
 
+	/** Holds the view asked for before the window was in the page. */
+	#pendingView?: SheetView;
+
+	override async _onFirstRender(context: any, options: any) {
+		await super._onFirstRender(context, options);
+		if (this.#pendingView) this.applyNpcView(this.#pendingView);
+	}
+
 	/** Gives an NPC's window the look and the remembered size of its view. */
 	applyNpcView(view: SheetView) {
 		this.element.classList.toggle('a5e-sheet--compact', view === 'compact');
+		// Waits for the window to be in the page, as Foundry measures its parent to place it.
+		if (!this.element.isConnected) {
+			this.#pendingView = view;
+			return;
+		}
 		if (this.#npcView === view) return;
 
 		// Centers the window on first opening, as it was placed for another size.
@@ -115,6 +128,9 @@ class CharacterSheet extends ActorSheet {
 
 	/** Moves Objects in and out of containers on the Inventory, by where they are dropped. */
 	override _onSortItem(event, item) {
+		// Keeps Compact from sorting, which would move Objects in and out of containers.
+		if (this.element.classList.contains('a5e-sheet--compact')) return undefined;
+
 		const list = (event.target as HTMLElement).closest('.a5e-inventory__list');
 		if (!list || item.type !== 'object') return super._onSortItem(event, item);
 
@@ -134,7 +150,11 @@ function getSizeKey(view: SheetView): string {
 
 function loadSize(view: SheetView): Size | null {
 	try {
-		return JSON.parse(localStorage.getItem(getSizeKey(view)) ?? 'null');
+		const stored = JSON.parse(localStorage.getItem(getSizeKey(view)) ?? 'null');
+		const { width, height } = stored ?? {};
+		const isSize = Number.isFinite(width) && (height === 'auto' || Number.isFinite(height));
+
+		return isSize ? { width, height } : null;
 	} catch {
 		return null;
 	}

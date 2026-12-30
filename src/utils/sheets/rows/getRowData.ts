@@ -76,7 +76,9 @@ function getRowData(
 
 	// Leaves a spell the facts it has on the Spells page.
 	const stat =
-		compact && item.type !== 'spell' ? getCompactFacts(actor, item, actionId, action) : null;
+		compact && !concealed && item.type !== 'spell'
+			? getCompactFacts(actor, item, actionId, action)
+			: null;
 
 	return {
 		name: actionId ? action.name : item.name,
@@ -84,7 +86,7 @@ function getRowData(
 		rarity,
 		prose: !!stat?.prose,
 		fullText: !!stat?.fullText,
-		marks: compact ? getCompactMarks(item, actionId, action) : [],
+		marks: compact && !concealed ? getCompactMarks(item, actionId, action) : [],
 		facts: stat
 			? stat.facts
 			: item.type === 'interaction'

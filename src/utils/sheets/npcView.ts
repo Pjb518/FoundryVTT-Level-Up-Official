@@ -6,7 +6,11 @@ function getNpcView(actor: any): SheetView {
 	return getSheetView(getViewKey(actor), fallback);
 }
 
-/** Switches by the sheet's button. Compact is always locked, so switching to it locks the NPC. */
+/**
+ * Switches by the sheet's button.
+ *
+ * Compact is always locked, so switching to it locks the NPC.
+ */
 function changeNpcView(actor: any, view: SheetView): void {
 	unlockedFromCompact.delete(actor.uuid);
 	setSheetView(getViewKey(actor), view);

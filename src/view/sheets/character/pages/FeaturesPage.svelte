@@ -60,7 +60,7 @@
       ? { classes: group.item.slug }
       : {};
 
-    // An NPC's groups are not Feature types, so the group is chosen on the item.
+    // Stores an NPC's group on the item, as its groups are not Feature types.
     if (actor.type === "npc") {
       await createItem(actor, "feature", undefined, {}, { a5e: { section: group.type } });
     } else await createItem(actor, "feature", group.type, system);

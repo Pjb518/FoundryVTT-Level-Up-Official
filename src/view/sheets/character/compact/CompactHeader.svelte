@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
+  import { diesAtZero } from "#utils/diesAtZero.ts";
   import { actorSheetTempSettings } from "#stores/ActorSheetTempSettingsStore.svelte.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getSkillRows, type SkillRow } from "#utils/sheets/core/getCoreRows.ts";
@@ -101,7 +102,7 @@
   let info = $derived.by(getInfo);
   let effects = $derived.by(getEffects);
   let isDead = $derived(
-    actor.reactive.system.attributes.hp.value <= 0 && !actor.reactive.flags?.a5e?.deathSaves,
+    actor.reactive.system.attributes.hp.value <= 0 && diesAtZero(actor.reactive),
   );
   let hasNotes = $derived(
     getNoteSections(actor.reactive.system.details, {
@@ -125,7 +126,7 @@
   </button>
 {/snippet}
 
-<!-- The window's own buttons cover minimizing and moving for the keyboard. -->
+<!-- Leaves minimizing and moving by keyboard to the window's own buttons. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <header
   class={["a5e-compact-header", { "a5e-compact-header--dead": isDead }]}
@@ -275,7 +276,7 @@
       height: 3.75rem;
       overflow: hidden;
       border: 1px solid var(--a5e-color-brass-ring);
-      border-radius: 4px;
+      border-radius: var(--a5e-radius-sm);
     }
 
     & :global(.a5e-portrait__buttons) {
@@ -383,7 +384,7 @@
     }
 
     & :global(.a5e-badge__value) {
-      font-size: 1.2rem;
+      font-size: var(--a5e-text-lg);
     }
 
     /* Shows Elite in the type line instead. */
