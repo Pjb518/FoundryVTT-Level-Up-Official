@@ -6,7 +6,7 @@
 
 - `npm run validation -- --dry-run` checks the source packs. Without `--dry-run` it writes fixes into `packs/`. It skips dnd5e and Actor packs (`build/validation/shared/findSkipFlag.mjs`).
 - `npm run build:compendia` writes `public/packs/` and also rewrites the source JSON in `packs/`: it assigns missing `_id`s, cleans every document, rewrites only the source files whose content changed, and updates `packs/ids.json`. To see the result in Foundry, stop Foundry, back up `dist/packs/`, copy `public/packs/` over it, start Foundry.
-- `npm run migrate-packs` is for releases. Run it to test a migration, then revert `packs/`.
+- `npm run migrate-packs` is for releases. Run it to test a migration, then revert `packs/`. It runs the migrations newer than each document's `system.migrationData.version` and stamps the latest one, a file that fails stays unchanged.
 
 ## Type check
 

@@ -13,6 +13,7 @@ import { checkGrants } from '#validation/checks/grants/checkGrants.mjs';
 import { checkIdRecorded } from '#validation/checks/ids/checkIdRecorded.mjs';
 import { checkPlaceholderImages } from '#validation/checks/images/checkPlaceholderImages.mjs';
 import { checkDocumentLocation } from '#validation/checks/location/checkDocumentLocation.mjs';
+import { checkMigrationVersion } from '#validation/checks/migration/checkMigrationVersion.mjs';
 import { checkDocumentSource } from '#validation/checks/source/checkDocumentSource.mjs';
 import { checkCastSpellActionNames } from '#validation/checks/spells/checkCastSpellActionNames.mjs';
 import { checkSpellLinks } from '#validation/checks/spells/checkSpellLinks.mjs';
@@ -22,6 +23,7 @@ export const allChecks = [
 	{ name: 'descriptionEnrichers', run: checkDescriptionEnrichers },
 	{ name: 'documentLocation', run: checkDocumentLocation, needsSystemPack: true },
 	{ name: 'documentSource', run: checkDocumentSource },
+	{ name: 'migrationVersion', run: checkMigrationVersion, needsSystemPack: true },
 	{ name: 'featureType', run: checkFeatureType },
 	{ name: 'featureClasses', run: checkFeatureClasses },
 	{ name: 'classKeyCase', run: checkClassKeyCase },

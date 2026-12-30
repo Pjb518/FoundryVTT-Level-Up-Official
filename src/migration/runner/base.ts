@@ -25,6 +25,9 @@ class MigrationRunnerBase {
 
 	static MINIMUM_SAFE_VERSION = 0.022;
 
+	/** Lists caught migration errors, so the pack migration can report them */
+	readonly errors: unknown[] = [];
+
 	constructor(migrations?: MigrationBase[]) {
 		if (!migrations) migrations = [];
 		this.migrations = migrations.sort((a, b) => a.version - b.version);
@@ -75,6 +78,7 @@ class MigrationRunnerBase {
 					} catch (e) {
 						console.info(`Actor ${actorData.name} failed items update.`);
 						console.error(e);
+						this.errors.push(e);
 					}
 
 					for (const effect of item.effects) {
@@ -83,6 +87,7 @@ class MigrationRunnerBase {
 						} catch (e) {
 							console.info(`Actor ${actorData.name} failed effects update on ${item.name}`);
 							console.error(e);
+							this.errors.push(e);
 						}
 					}
 				}
@@ -93,11 +98,13 @@ class MigrationRunnerBase {
 					} catch (e) {
 						console.info(`Actor ${actorData.name} failed effects update.`);
 						console.error(e);
+						this.errors.push(e);
 					}
 				}
 			} catch (e) {
 				console.info(`Actor ${actorData.name} failed actor update.`);
 				console.error(e);
+				this.errors.push(e);
 			}
 		}
 
@@ -138,12 +145,14 @@ class MigrationRunnerBase {
 					} catch (e) {
 						console.info(`Item ${itemData.name} failed effects update.`);
 						console.error(e);
+						this.errors.push(e);
 					}
 				}
 			}
 		} catch (e) {
 			console.info(`Item ${itemData.name} failed item update.`);
 			console.error(e);
+			this.errors.push(e);
 		}
 
 		if ('game' in globalThis) {
@@ -168,6 +177,7 @@ class MigrationRunnerBase {
 				await migration.updateJournalEntry?.(journalData);
 			} catch (err) {
 				console.error(err);
+				this.errors.push(err);
 			}
 		}
 
@@ -182,6 +192,7 @@ class MigrationRunnerBase {
 				await migration.updateTable?.(tableData);
 			} catch (err) {
 				console.error(err);
+				this.errors.push(err);
 			}
 		}
 
@@ -196,6 +207,7 @@ class MigrationRunnerBase {
 				await migration.updateMacro?.(marcoData);
 			} catch (err) {
 				console.error(err);
+				this.errors.push(err);
 			}
 		}
 
@@ -211,6 +223,7 @@ class MigrationRunnerBase {
 			} catch (e) {
 				console.info(`Token ${tokenData.name} failed token update on scene ${token.scene.id}.`);
 				console.error(e);
+				this.errors.push(e);
 			}
 		}
 
@@ -226,6 +239,7 @@ class MigrationRunnerBase {
 			} catch (e) {
 				console.info(`User ${userData.name} failed user update.`);
 				console.error(e);
+				this.errors.push(e);
 			}
 		}
 

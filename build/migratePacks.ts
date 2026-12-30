@@ -55,7 +55,11 @@ const dirPaths = fs
 // Create migration runner
 const CURRENT_VERSION = MigrationRunnerCompendium.LATEST_MIGRATION_VERSION;
 
-const migrationList = MigrationList.constructFromLatestVersion(CURRENT_VERSION);
+// Passes all migrations past the baseline, the runner picks what each file is missing
+const migrationList = MigrationList.constructFromVersion(
+	MigrationRunnerCompendium.PACK_BASELINE_VERSION,
+);
+
 const migrationRunner = new MigrationRunnerCompendium(migrationList);
 
 console.log(`[INFO] - Migrating to version ${CURRENT_VERSION}...`);

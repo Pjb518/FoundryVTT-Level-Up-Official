@@ -25,6 +25,8 @@ It prints the findings grouped by pack and file, and saves them to `build/report
 
 `dnd5e-*` packs and Actor packs are skipped (see `shared/findSkipFlag.mjs`).
 
+`migration-version-outdated` warns about an Item or Actor document whose stamp differs from the newest one in `packs/`. It stays quiet until the packs have been migrated past 0.027. `npm run migrate-packs` fixes it.
+
 `image-placeholder` warnings are turned off by `checks/images/shouldWarnAboutPlaceholderImages.mjs`. Its fix, copying an item's image to its actions and effects, still runs.
 
 ## Fixes

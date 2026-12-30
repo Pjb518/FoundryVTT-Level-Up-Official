@@ -8,6 +8,9 @@ interface MigrationFailure {
 }
 
 class MigrationRunnerCompendium extends MigrationRunnerBase {
+	/** Pack documents were all at this version before they were stamped */
+	static PACK_BASELINE_VERSION = 0.027;
+
 	#isActor(doc: Record<string, any>): boolean {
 		return 'system' in doc && doc.system && 'items' in doc && Array.isArray(doc.items);
 	}
@@ -32,6 +35,56 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 
 	#isRollTable(doc: Record<string, any>): boolean {
 		return 'results' in doc;
+	}
+
+	/** Lists the documents in a file that record a version, embedded ones included */
+	#getVersionedDocuments(doc: Record<string, any>): Record<string, any>[] {
+		if (this.#isActor(doc)) {
+			const items = doc.items.flatMap((i) => [i, ...(i.effects ?? [])]);
+			return [doc, ...items, ...(doc.effects ?? [])];
+		}
+
+		if (this.#isEffect(doc)) return [doc];
+		if (this.#isItem(doc)) return [doc, ...(doc.effects ?? [])];
+
+		return [];
+	}
+
+	/** Returns the version of the oldest document in a file */
+	#getSourceVersion(source: Record<string, any>): number {
+		const baseline = MigrationRunnerCompendium.PACK_BASELINE_VERSION;
+		const versions = this.#getVersionedDocuments(source).map((doc) =>
+			// Raises stale stamps left from before the baseline
+			Math.max(doc.system?.migrationData?.version ?? baseline, baseline),
+		);
+
+		return versions.length ? Math.min(...versions) : baseline;
+	}
+
+	#stampVersion(source: Record<string, any>): void {
+		for (const doc of this.#getVersionedDocuments(source)) {
+			doc.system ??= {};
+			doc.system.migrationData = {
+				...doc.system.migrationData,
+				version: MigrationRunnerCompendium.LATEST_MIGRATION_VERSION,
+			};
+		}
+	}
+
+	/** Runs the migrations a file is missing, then stamps it with the latest version */
+	async #migrateSource(source: Record<string, any>): Promise<Record<string, any>> {
+		const version = this.#getSourceVersion(source);
+		const runner = new MigrationRunnerCompendium(
+			this.migrations.filter((m) => m.version > version),
+		);
+		const updated = foundry.utils.deepClone(await runner.getUpdatedSource(source));
+
+		// Leaves failed files unstamped and unchanged, so the next run retries them
+		if (runner.errors.length) throw runner.errors[0];
+
+		this.#stampVersion(updated);
+
+		return updated;
 	}
 
 	#getFiles(dirPath: string) {
@@ -136,7 +189,7 @@ class MigrationRunnerCompendium extends MigrationRunnerBase {
 		for (const [filePath, source] of files.entries()) {
 			let updated: Record<string, any>;
 			try {
-				updated = await this.getUpdatedSource(source);
+				updated = await this.#migrateSource(source);
 			} catch (error) {
 				console.error(error);
 				console.warn(`[ERROR] - ${filePath} failed to migrate.`);
