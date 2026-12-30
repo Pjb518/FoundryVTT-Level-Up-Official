@@ -1,8 +1,20 @@
 import { MappingField } from '#data/fields/MappingField.ts';
 import { SvelteApplicationMixin } from '#lib/ApplicationMixin/SvelteApplicationMixin.svelte.ts';
+import { sheetTheme } from '#stores/sheetTheme.svelte.ts';
 import ThemeSettingsComponent from '#view/settings/ThemeSettings.svelte';
 
+import { applyTheme } from './applyTheme.ts';
+
 import fields = foundry.data.fields;
+
+const NAVIGATIONS = ['title', 'side'] as const;
+const GRADIENTS = ['deep', 'full', 'rise', 'glow', 'side', 'faint'] as const;
+
+/** Foundry's own pictures, offered beside any image file. */
+const BACKGROUNDS = {
+	castle: 'ui/backgrounds/setup.webp',
+	scifi: 'ui/backgrounds/setup-scifi.webp',
+};
 
 export const schema = () => ({
 	currentTheme: new fields.StringField({ required: true, nullable: false, initial: 'default' }),
@@ -14,19 +26,33 @@ export const schema = () => ({
 				initial: '#426066',
 				label: 'Primary Color',
 			}),
+			navigation: new fields.StringField({
+				required: true,
+				nullable: false,
+				blank: false,
+				choices: [...NAVIGATIONS],
+				initial: 'title',
+			}),
+			gradient: new fields.StringField({
+				required: true,
+				nullable: false,
+				blank: false,
+				choices: [...GRADIENTS],
+				initial: 'deep',
+			}),
+			// Holds an image path, or nothing for no picture.
+			background: new fields.StringField({
+				required: true,
+				nullable: false,
+				blank: true,
+				initial: '',
+			}),
 		}),
 		{ initialKeys: ['default'] },
 	),
 });
 
 class ThemeSettings extends SvelteApplicationMixin(foundry.applications.api.ApplicationV2) {
-	/** Variable mappings */
-	static VAR_MAPPINGS = {
-		primaryColor: '--a5e-color-primary-base',
-	};
-
-	VAR_MAPPINGS = ThemeSettings.VAR_MAPPINGS;
-
 	config: ThemeSettings.Config;
 
 	root = ThemeSettingsComponent;
@@ -43,51 +69,17 @@ class ThemeSettings extends SvelteApplicationMixin(foundry.applications.api.Appl
 	}
 
 	async _prepareContext() {
-		return {
-			config: this.config,
-			mappings: this.VAR_MAPPINGS,
-			fields: this.prepareSettingsData(),
-			dialog: this,
-		};
-	}
-
-	prepareSettingsData() {
 		const settings = game.settings.settings.get('a5e.themeSettings')!;
 
-		// @ts-expect-error
-		const themeFields = settings.type.fields.themes.element.fields;
-
-		const data = Object.entries(themeFields ?? {}).map(
+		return {
+			config: this.config,
 			// @ts-expect-error
-			([key, field]: [string, fields.DataField]) => {
-				return {
-					key,
-					label: field.label,
-					field,
-				};
-			},
-		);
-
-		return data;
-	}
-
-	static getActiveApp(): ThemeSettings {
-		// @ts-expect-error
-		return Object.values(ui.windows).find((app) => app.id === 'a5e-theme-settings');
-	}
-
-	static async show(options = {}, dialogData = {}) {
-		const app = this.getActiveApp();
-		// @ts-expect-error
-		if (app) return app.render(false, { focus: true });
-
-		return new Promise((resolve) => {
-			// @ts-expect-error
-			options.resolve = resolve;
-
-			// @ts-expect-error
-			new this(options, dialogData).render(true, { focus: true });
-		});
+			defaults: settings.type.fields.themes.element.getInitialValue(),
+			navigations: NAVIGATIONS,
+			gradients: GRADIENTS,
+			backgrounds: BACKGROUNDS,
+			preview: ThemeSettings.previewTheme,
+		};
 	}
 
 	/** @inheritdoc */
@@ -100,23 +92,15 @@ class ThemeSettings extends SvelteApplicationMixin(foundry.applications.api.Appl
 
 	/** Apply Selected themes on startup */
 	static applyGlobalTheme() {
-		const lightTheme = document.querySelector<HTMLElement>('.theme-light');
-		const darkTheme = document.querySelector<HTMLElement>('.theme-dark');
 		const themeSettings = game.settings.get('a5e', 'themeSettings');
+		const theme = themeSettings.themes[themeSettings.currentTheme];
+		if (theme) ThemeSettings.previewTheme(theme);
+	}
 
-		const currentTheme = themeSettings.themes[themeSettings.currentTheme] ?? {};
-
-		Object.entries(this.VAR_MAPPINGS ?? {}).forEach(([key, variable]) => {
-			let value = currentTheme[key];
-			if (value === null || value === undefined) return;
-
-			// Convert number string values to strings
-			if (value instanceof Color) value = value.toString();
-
-			document.documentElement.style.setProperty(variable, value);
-			if (lightTheme) lightTheme.style.setProperty(variable, value);
-			if (darkTheme) darkTheme.style.setProperty(variable, value);
-		});
+	/** Shows a theme without saving it, on open sheets too. */
+	static previewTheme(theme: any) {
+		applyTheme(theme, document.documentElement, (path) => foundry.utils.getRoute(path));
+		sheetTheme.navigation = theme.navigation;
 	}
 }
 

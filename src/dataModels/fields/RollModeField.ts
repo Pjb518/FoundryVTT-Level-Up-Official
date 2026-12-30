@@ -164,7 +164,7 @@ class RollModeField<
 		const keyPath: string = foundry.utils.getType(_keyPath) === 'Object' ? _keyPath.key : _keyPath;
 
 		const { override, advantages, disadvantages } = counts ?? this.getCounts(model, keyPath);
-		if (override.value !== null) return override;
+		if (override.value !== null) return override.value;
 
 		const src = foundry.utils.getProperty(model._source, keyPath) ?? 0;
 		const advantageCount = advantages.suppressed

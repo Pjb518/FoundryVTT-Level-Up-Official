@@ -2,9 +2,10 @@
   import { getContext } from "svelte";
   import type { Action } from "types/action.d.ts";
   import { formulaIsNamedResource } from "#utils/formulaIsNamedResource.ts";
+  import { getNamedResourceUses } from "#utils/getNamedResourceUses.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import { weightRequired } from "#utils/view/weightRequired.ts";
-  import { getDeterministicBonus } from "../../../dice/getDeterministicBonus.ts";
+  import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
 
   type Props = {
     item: Item.OfType<"base">;
@@ -151,11 +152,11 @@
     event.preventDefault();
 
     const { target } = event;
-    if (isNamedResource) {
-      updateDocumentDataFromField(actor, target.name, Number(target.value));
-    } else {
-      updateDocumentDataFromField(item, target.name, Number(target.value));
-    }
+    updateDocumentDataFromField(
+      uses[usesType].document ?? item,
+      target.name,
+      Number(target.value),
+    );
   }
 
   function onConfigure() {
@@ -184,7 +185,7 @@
   }
 
   function generateUsesConfig() {
-    const usesData = {
+    const usesData: Record<"action" | "item", Record<string, any>> = {
       action: {
         value: action ? action.uses?.value : 0,
         max: action
@@ -210,17 +211,12 @@
     if (!maxFormula) return usesData;
 
     if (isNamedResource) {
-      const reg = new RegExp(/@resource.(\S+)/gm);
-      const slug = reg.exec(maxFormula)?.[1];
+      const resource = getNamedResourceUses(actor, maxFormula);
+      if (!resource) return usesData;
 
-      if (!slug) return usesData;
-
-      const resource =
-        foundry.utils.getProperty(actor._source, `system.resources.${slug}`) ??
-        getDeterministicBonus(maxFormula, actor.getRollData(item));
-
-      usesData[usesType].value = resource;
-      usesData[usesType].updatePath = `system.resources.${slug}`;
+      usesData[usesType].value = resource.value;
+      usesData[usesType].updatePath = resource.path;
+      usesData[usesType].document = resource.document;
     }
 
     return usesData;

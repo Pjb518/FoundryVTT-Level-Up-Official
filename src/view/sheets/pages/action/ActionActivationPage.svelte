@@ -2,7 +2,7 @@
     import type { Action } from "#types/action.js";
     import { getContext } from "svelte";
 
-    import { getDeterministicBonus } from "../../../../dice/getDeterministicBonus.ts";
+    import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
     import { updateAssociatedValues } from "#utils/view/updateAssociatedValues.ts";
     import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
 

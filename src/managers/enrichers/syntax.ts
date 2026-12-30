@@ -1,4 +1,4 @@
-import type { ParseResult } from '../A5eEnricherManager.ts';
+import type { ParseResult } from '#managers/A5eEnricherManager.ts';
 
 /**
  * Reads the `@Name[first|key:value|flag]{label}` form of an enricher.

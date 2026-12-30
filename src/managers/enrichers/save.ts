@@ -3,7 +3,8 @@ import type {
 	EnricherText,
 	KnownValues,
 	ParseResult,
-} from '../A5eEnricherManager.ts';
+} from '#managers/A5eEnricherManager.ts';
+
 import {
 	ABILITY_NAMES,
 	ROLL_FLAGS,
@@ -19,13 +20,10 @@ const save: EnricherDefinition<Record<string, string>> = {
 
 	parse: parseSave,
 
-	render(args, options) {
-		const { type, ability } = args;
-		const name = type
-			? type.capitalize()
-			: (CONFIG.A5E.abilities as Record<string, string>)[ability];
+	getText: getLabel,
 
-		return createRollEnricher(args, options, args.label || `${name} Saving Throw`);
+	render(args, options) {
+		return createRollEnricher(args, options, getLabel(args));
 	},
 
 	onShow: showDC,
@@ -50,6 +48,13 @@ const save: EnricherDefinition<Record<string, string>> = {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+
+/** Names the link as written, or after its save. */
+function getLabel({ label, type, ability }: Record<string, string>): string {
+	const name = type ? type.capitalize() : (CONFIG.A5E.abilities as Record<string, string>)[ability];
+
+	return label || `${name} Saving Throw`;
+}
 
 function parseSave(
 	{ parts, label }: EnricherText,

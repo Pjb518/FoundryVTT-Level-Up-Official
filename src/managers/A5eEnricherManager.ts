@@ -36,9 +36,52 @@ class A5eEnricherManager {
 	}
 }
 
+/** Replaces each link with what it would read, for text that is not enriched. */
+function getEnricherText(text: string, options?: TextEditor.EnrichmentOptions): string {
+	let result = text;
+
+	for (const definition of enrichers) {
+		const { name } = definition;
+
+		result = result.replace(getEnricherPattern(name), (...match) => {
+			const { argString = '', label } = match.at(-1);
+			return getLinkText(definition, argString, label, options);
+		});
+
+		const oldPattern = getOldEnricherPattern(name);
+		if (!oldPattern) continue;
+
+		result = result.replace(oldPattern, (...match) => {
+			const { argString, label } = translateOldEnricher(name, match.at(-1).argString ?? '');
+			return getLinkText(definition, argString, label, options);
+		});
+	}
+
+	return result;
+}
+
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+
+function getLinkText(
+	definition: EnricherDefinition,
+	argString: string,
+	label: string | undefined,
+	options?: TextEditor.EnrichmentOptions,
+): string {
+	const result = parseLink(definition, argString, label);
+	if ('error' in result) return label ?? '';
+
+	return definition.getText(result.args, options) ?? '';
+}
+
+function parseLink(definition: EnricherDefinition, argString: string, label: string | undefined) {
+	return definition.parse(
+		{ parts: splitParts(argString), label: label || undefined },
+		getKnownValues(),
+	);
+}
 
 function registerEnricher(
 	definition: EnricherDefinition,
@@ -64,10 +107,7 @@ async function enrichMatch(
 	label: string | undefined,
 	options?: TextEditor.EnrichmentOptions,
 ) {
-	const result = definition.parse(
-		{ parts: splitParts(argString), label: label || undefined },
-		getKnownValues(),
-	);
+	const result = parseLink(definition, argString, label);
 	if ('error' in result) return createInvalidEnricher(result.error);
 
 	const link = await definition.render(result.args, options);
@@ -84,6 +124,8 @@ interface EnricherDefinition<Args = any> {
 	/** Names the enricher as written in text, in lowercase. */
 	name: string;
 	parse(link: EnricherText, known: KnownValues): ParseResult<Args>;
+	/** Reads what the link would show, as plain text. */
+	getText(args: Args, options?: TextEditor.EnrichmentOptions): string | null;
 	/** Returns null to leave the written text in place. */
 	render(args: Args, options?: TextEditor.EnrichmentOptions): Promise<HTMLElement | string | null>;
 	/** Runs for each viewer when the link is shown, and only for enrichers that click. */
@@ -118,4 +160,4 @@ interface Owner {
 // ----------------------------------------------
 
 export type { EnricherDefinition, EnricherText, KnownValues, Owner, ParseResult };
-export { A5eEnricherManager };
+export { A5eEnricherManager, getEnricherText };

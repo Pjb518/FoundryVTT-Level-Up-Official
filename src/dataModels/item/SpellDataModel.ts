@@ -5,6 +5,7 @@ import { actions, uses } from './common.ts';
 import fields = foundry.data.fields;
 
 const schema = {
+	atWill: new fields.BooleanField({ required: true, initial: false }),
 	classes: new fields.ArrayField(new fields.StringField({ required: true, initial: '' }), {
 		required: true,
 		initial: [],
@@ -19,6 +20,7 @@ const schema = {
 		required: true,
 		initial: [],
 	}),
+	innate: new fields.BooleanField({ required: true, initial: false }),
 	level: new fields.NumberField({
 		required: true,
 		nullable: false,
@@ -65,5 +67,4 @@ class A5ESpellData extends A5EBaseItemData<
 	}
 }
 
-// eslint-disable-next-line import/prefer-default-export
 export { A5ESpellData };

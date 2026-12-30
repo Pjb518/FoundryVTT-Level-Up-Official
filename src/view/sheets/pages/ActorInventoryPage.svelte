@@ -55,7 +55,8 @@
       //Miscellaneous
       if (item.system.attuned) filterableValues.add("attuned");
       if (item.system.bulky) filterableValues.add("bulky");
-      if (item.system.equipped) filterableValues.add("equipped");
+      if (item.system.equippedState === CONFIG.A5E.EQUIPPED_STATES.EQUIPPED)
+        filterableValues.add("equipped");
       if (item.system.plotItem) filterableValues.add("plotItem");
       if (item.system.requiresAttunement)
         filterableValues.add("requiresAttunement");

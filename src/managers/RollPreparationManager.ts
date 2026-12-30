@@ -1,3 +1,8 @@
+import { constructD20RollFormula } from '#dice/constructD20RollFormula.ts';
+import { constructRollFormula } from '#dice/constructRollFormula.ts';
+import { constructCriticalConfig } from '#dice/damage/constructCriticalConfig.ts';
+import { DamageRoll } from '#dice/rolls/DamageRoll.ts';
+
 import type {
 	AbilityCheckRollData,
 	DamageRollData,
@@ -7,10 +12,6 @@ import type {
 	SkillCheckRollData,
 	ToolCheckRollData,
 } from '../dataModels/item/actions/ActionRollsDataModel.ts';
-import { constructD20RollFormula } from '../dice/constructD20RollFormula.ts';
-import { constructRollFormula } from '../dice/constructRollFormula.ts';
-import { constructCriticalConfig } from '../dice/damage/constructCriticalConfig.ts';
-import { DamageRoll } from '../dice/rolls/DamageRoll.ts';
 import type { RollStateManager } from './RollStateManager.ts';
 
 class RollPreparationManager {

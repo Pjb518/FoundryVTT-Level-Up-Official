@@ -1,4 +1,4 @@
-import { constructRollFormula } from '../dice/constructRollFormula.ts';
+import { constructRollFormula } from '#dice/constructRollFormula.ts';
 
 export default class HitDiceManager {
 	#actor: Creature;

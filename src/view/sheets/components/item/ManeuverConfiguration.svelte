@@ -37,6 +37,19 @@
                 updateDocumentDataFromField(item, "system.degree", value)}
         />
 
+        <FieldWrapper>
+            <Checkbox
+                label="A5E.items.requiresBloodied"
+                checked={itemStore.requiresBloodied}
+                onUpdateSelection={(value) =>
+                    updateDocumentDataFromField(
+                        item,
+                        "system.requiresBloodied",
+                        value,
+                    )}
+            />
+        </FieldWrapper>
+
         {#if itemStore.degree > 0}
             <RadioGroup
                 heading="A5E.maneuvers.headings.traditionPlural"

@@ -1,9 +1,10 @@
 // *****************************************************************************************
 
-import { createSubscriber } from 'svelte/reactivity';
-
 import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
 import type { RollModeData } from '#data/fields/RollModeField.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import type { D20Roll } from '#dice/rolls/D20Roll.ts';
+import { automateHpConditions } from '#documents/activeEffect/utils/automateHpConditions.ts';
 import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
@@ -12,8 +13,13 @@ import { RestManager } from '#managers/RestManager.ts';
 import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
 import { RollPreparationManager } from '#managers/RollPreparationManager.ts';
 import SpellBookManager from '#managers/SpellBookManager.ts';
+import { endStanceAtZeroHp } from '#utils/activeStance.ts';
 import { calculateCarryCapacity } from '#utils/calculateCarryCapacity.ts';
+import { canModify } from '#utils/canModify.ts';
+import { getDefaultItems } from '#utils/defaultItems.ts';
 import { getRollFormula } from '#utils/getRollFormula.ts';
+import { isSameOrBaseActor } from '#utils/isSameOrBaseActor.ts';
+import { subscribeToHooks } from '#utils/subscribeToHooks.ts';
 import AbilityBonusConfigDialog from '#view/components/bonuses/AbilityBonusConfigDialog.svelte';
 import AttackBonusConfigDialog from '#view/components/bonuses/AttackBonusConfigDialog.svelte';
 import DamageBonusConfigDialog from '#view/components/bonuses/DamageBonusConfigDialog.svelte';
@@ -41,13 +47,10 @@ import SkillConfigDialog from '#view/dialogs/actor/SkillConfigDialog.svelte';
 import VehicleCollisionConfigDialog from '#view/dialogs/actor/VehicleCollisionConfigDialog.svelte';
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
 
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
-import type { D20Roll } from '../../dice/rolls/D20Roll.ts';
 import { handleDocumentImportMigration } from '../../migration/handlers/handleDocumentMigration.ts';
 import { MigrationRunnerBase } from '../../migration/runner/base.ts';
 import displayCascadingNumbers from '../../utils/displayCascadingNumbers.js';
 import { ActiveEffectA5E } from '../activeEffect/ae.svelte.ts';
-import { automateHpConditions } from '../activeEffect/utils/automateHpConditions.ts';
 import { generateExpandedChanges } from '../activeEffect/utils/generateExpandedChanges.ts';
 import { ActorInventory } from './ActorInventory.ts';
 import type {
@@ -169,53 +172,26 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 			notes: {},
 		};
 
-		this.#subscribe = createSubscriber((update: any) => {
-			const updateActorHook = Hooks.on('updateActor', (triggeringDocument: any, _, { diff }) => {
-				if (diff === false) return;
-				if (triggeringDocument._id === this.id) update();
-			});
+		this.#subscribe = subscribeToHooks(
+			[
+				'updateActor',
+				'createItem',
+				'updateItem',
+				'deleteItem',
+				'createActiveEffect',
+				'updateActiveEffect',
+				'deleteActiveEffect',
+			],
+			(document, updateOptions) => {
+				if (updateOptions?.diff === false) return false;
 
-			const embeddedItemHooks = ['create', 'delete', 'update'].reduce(
-				(hooks, hookType) => {
-					// @ts-expect-error
-					hooks[hookType] = Hooks.on(`${hookType}Item`, (triggeringDocument: any, _, { diff }) => {
-						if (diff === false) return;
+				// Climbs from an item or effect to the actor that holds it.
+				let owner = document;
+				while (owner && owner.documentName !== 'Actor') owner = owner.parent;
 
-						if (triggeringDocument?.actor?._id === this.id) update();
-					});
-
-					return hooks;
-				},
-				{} as Record<string, number>,
-			);
-
-			const embeddedEffectHooks = ['create', 'delete', 'update'].reduce(
-				(hooks, hookType) => {
-					hooks[hookType] = Hooks.on(
-						// @ts-expect-error
-						`${hookType}ActiveEffect`,
-						(triggeringDocument: any, _, { diff }) => {
-							if (diff === false) return;
-
-							if (triggeringDocument?.parent?._id === this.id) update();
-						},
-					);
-
-					return hooks;
-				},
-				{} as Record<string, number>,
-			);
-
-			return () => {
-				Hooks.off('updateActor', updateActorHook);
-				Hooks.off('createItem', embeddedItemHooks.create);
-				Hooks.off('deleteItem', embeddedItemHooks.delete);
-				Hooks.off('updateItem', embeddedItemHooks.update);
-				Hooks.off('createActiveEffect', embeddedEffectHooks.create);
-				Hooks.off('deleteActiveEffect', embeddedEffectHooks.delete);
-				Hooks.off('updateActiveEffect', embeddedEffectHooks.update);
-			};
-		});
+				return isSameOrBaseActor(owner, this);
+			},
+		);
 
 		this.effectPhases = { beforeDerived: [], afterDerived: [] };
 	}
@@ -284,6 +260,11 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		const { max, value } = this.system.attributes.hp;
 		return (value / max) * 100 <= 50;
+	}
+
+	/** Says whether the current user may change this actor, which a locked compendium prevents. */
+	get isEditable(): boolean {
+		return canModify(this);
 	}
 
 	get driver(): Actor.Implementation | null {
@@ -464,7 +445,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const supplyCount = actor.items.reduce((acc, item) => {
 			if (item.type !== 'object') return acc;
 			if (item.system.supply && item.system.equippedState) {
-				acc += item.system.quantity || 1;
+				acc += item.system.quantity ?? 1;
 			}
 
 			return acc;
@@ -854,6 +835,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (!rollFormula) {
 			const result = await foundry.applications.api.DialogV2.prompt({
 				window: { title: _loc('A5E.vehicle.collision.title', { name: this.name }) },
+				classes: ['a5e-dialog'],
 				content: `
 					<div class="form-group">
 						<label>${_loc('A5E.vehicle.collision.damage')}</label>
@@ -2364,7 +2346,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				updates['system.attributes.strife'] = this.getConditionLevel('strife') + 1;
 			}
 		} else if (d20Result === 20) updates['system.attributes.hp.value'] = 1;
-		else if (d20Result < (this.getFlag('a5e', 'deathSaveThreshold') || 10))
+		else if (d20Result < (this.getFlag('a5e', 'deathSaveThreshold') ?? 10))
 			updates['system.attributes.death'].failure += 1;
 		else updates['system.attributes.death'].success += 1;
 
@@ -2551,7 +2533,10 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 
 		const item = sourceItem as Item.OfType<'object'>;
 
-		const container = targetActor.items.get(containerId ?? '');
+		// Sheets name a container by its uuid, as contents do.
+		const container =
+			targetActor.items.get(containerId ?? '') ??
+			targetActor.items.find((i: Item.Implementation) => i.uuid === containerId);
 		if (container && !(container.isType('object') && container.system.objectType === 'container')) {
 			ui.notifications.error('Selected Container Id is referring to a non-container Item.');
 			return;
@@ -2579,7 +2564,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 				source,
 				target,
 				quantity,
-				containerId: container?.id,
+				containerId: container?.uuid,
 				mode,
 			}).request();
 			return null;
@@ -2607,8 +2592,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const newItemData = item.toObject();
 		newItemData._id = foundry.utils.randomID();
 		newItemData.system.quantity = quantity;
-		newItemData.system.equipped = CONFIG.A5E.EQUIPPED_STATES.CARRIED;
-		newItemData.system.containerId = containerId;
+		newItemData.system.equippedState = CONFIG.A5E.EQUIPPED_STATES.CARRIED;
+		newItemData.system.containerId = container?.uuid ?? '';
 
 		const itemTransfer = [newItemData];
 
@@ -2803,6 +2788,31 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		const dialogData = await dialog.promise;
 
 		return dialogData;
+	}
+
+	/**
+	 * Removes the combatants this roll added but left unrolled, as a closed dialog does.
+	 */
+	override async rollInitiative(options: Actor.RollInitiativeOptions = {}) {
+		const existing = new Set(game.combat?.combatants.map((c) => c.id));
+		const combat = await super.rollInitiative(options);
+		if (!combat) return combat;
+
+		const unrolled = combat.combatants.filter(
+			(c) =>
+				!existing.has(c.id) &&
+				c.initiative === null &&
+				(this.isToken ? c.token === this.token : c.actor === this),
+		);
+
+		if (unrolled.length) {
+			await combat.deleteEmbeddedDocuments(
+				'Combatant',
+				unrolled.map((c) => c.id!),
+			);
+		}
+
+		return combat;
 	}
 
 	async rollDeathSavingThrow(this: Creature, options: SavingThrowRollOptions = {}) {
@@ -3156,17 +3166,15 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ================================================================= */
 	// Config Handlers
 	/** ================================================================= */
-	addBonus(this: Creature, type = 'damage') {
+	/** Adds a blank Bonus of a type and returns its id. */
+	async addBonus(this: Creature, type = 'damage') {
 		const bonuses = foundry.utils.duplicate(this._source.system.bonuses[type] ?? {});
 
 		if (!Object.keys(CONFIG.A5E.bonusTypes)?.includes(type)) return;
 
-		this.update({
-			[`system.bonuses.${type}`]: {
-				...bonuses,
-				[foundry.utils.randomID()]: {},
-			},
-		});
+		const id = foundry.utils.randomID();
+		await this.update({ [`system.bonuses.${type}`]: { ...bonuses, [id]: {} } });
+		return id;
 	}
 
 	#configure(this: Creature, key, title, data, options) {
@@ -3475,9 +3483,10 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		let defaultLabel: string;
 		const bonuses = foundry.utils.duplicate(this._source.system.bonuses[type] ?? {});
 
-		if (foundry.utils.isEmpty(bonuses)) return;
+		const source = this.system.bonuses[type]?.[id];
+		if (!source) return;
 
-		const newBonus = foundry.utils.duplicate(this.system.bonuses[type][id]);
+		const newBonus = foundry.utils.duplicate(source);
 
 		if (type === 'damage') defaultLabel = _loc('A5E.NewDamageBonus');
 		else if (type === 'healing') defaultLabel = _loc('A5E.NewHealingBonus');
@@ -3976,9 +3985,15 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		}
 
 		// Call Sub Methods
-		if (this.isCreature()) this._preCreateCreature(data, options, user);
-		if (this.isParty()) this._preCreateParty(data, options, user);
-		if (this.isVehicle()) this._preCreateVehicle(data, options, user);
+		if (this.isCreature()) await this._preCreateCreature(data, options, user);
+		if (this.isParty()) await this._preCreateParty(data, options, user);
+		if (this.isVehicle()) await this._preCreateVehicle(data, options, user);
+
+		// @ts-expect-error
+		if (!options.fromCompendium) {
+			const items = await getDefaultItems(this);
+			if (items.length) this.updateSource({ items });
+		}
 	}
 
 	/** ---------------------------------- */
@@ -4041,8 +4056,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (!['character', 'npc'].includes(this.type)) return;
 
 		// Call Sub Methods
-		if (this.isChar()) this._preCreateChar(data, options, user);
-		if (this.isNPC()) this._preCreateNPC(data, options, user);
+		if (this.isChar()) await this._preCreateChar(data, options, user);
+		if (this.isNPC()) await this._preCreateNPC(data, options, user);
 	}
 
 	/** ---------------------------------- */
@@ -4350,8 +4365,10 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ---------------------------------- */
 	_onUpdateChar(
 		this: Actor.OfType<'character'>,
-		...[_changed, _options, _userId]: Parameters<Actor['_onUpdate']>
-	) {}
+		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
+	) {
+		void endStanceAtZeroHp(this, changed, userId);
+	}
 
 	/** ---------------------------------- */
 	// On Update (NPC)

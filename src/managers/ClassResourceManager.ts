@@ -1,4 +1,4 @@
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 
 interface ClassResource {
 	name: string;

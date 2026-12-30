@@ -4,7 +4,8 @@ import type {
 	KnownValues,
 	Owner,
 	ParseResult,
-} from '../A5eEnricherManager.ts';
+} from '#managers/A5eEnricherManager.ts';
+
 import { isFormula, readParameters } from './syntax.ts';
 import {
 	createInvalidEnricher,
@@ -19,6 +20,10 @@ const damage: EnricherDefinition<DamageArguments> = {
 	name: 'damage',
 
 	parse: parseDamage,
+
+	getText(args, options) {
+		return args.label || getDefaultLabel(args.rolls, getOwner(options));
+	},
 
 	async render(args, options) {
 		const { rolls } = args;

@@ -158,23 +158,19 @@ class ActionsManager extends Map<string, A5EActionData> {
 		content.innerHTML = html;
 
 		const data: { name: string; type: string } | null =
-			await foundry.applications.api.DialogV2.prompt(
-				foundry.utils.mergeObject(
-					{
-						content,
-						window: { title: `${action.name} - Add Action Behavior` },
-						position: { width: 360 },
-						ok: {
-							label: 'Create Behavior',
-							callback: async (_event, button) => {
-								const fd = new foundry.applications.ux.FormDataExtended(button.form);
-								return fd.object;
-							},
-						},
+			await foundry.applications.api.DialogV2.prompt({
+				classes: ['a5e-dialog'],
+				content,
+				window: { title: `${action.name} - Add Action Behavior` },
+				position: { width: 360 },
+				ok: {
+					label: 'Create Behavior',
+					callback: async (_event: any, button: any) => {
+						const fd = new foundry.applications.ux.FormDataExtended(button.form);
+						return fd.object as any;
 					},
-					{},
-				),
-			);
+				},
+			});
 
 		if (!data) return null;
 

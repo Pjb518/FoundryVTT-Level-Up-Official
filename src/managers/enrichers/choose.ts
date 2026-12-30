@@ -1,10 +1,19 @@
-import type { EnricherDefinition, EnricherText, ParseResult } from '../A5eEnricherManager.ts';
+import type {
+	EnricherDefinition,
+	EnricherText,
+	ParseResult,
+} from '#managers/A5eEnricherManager.ts';
+
 import { unescapeValue } from './syntax.ts';
 import { createEnricherElement, getEnricherOwner, postEnricherMessage } from './utils.ts';
 
 const choose: EnricherDefinition<ChooseArguments> = {
 	name: 'choose',
 	parse: parseChoose,
+
+	getText({ label }) {
+		return label ?? _loc('A5E.enrichers.chooseLabel');
+	},
 
 	async render({ options, label }) {
 		const text = label ?? _loc('A5E.enrichers.chooseLabel');

@@ -1,4 +1,4 @@
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 
 export function getMaxPreparedSpells(actor: Actor | undefined): number {
 	if (!actor) return 0;

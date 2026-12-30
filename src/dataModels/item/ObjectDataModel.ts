@@ -86,6 +86,7 @@ const schema = () => ({
 		initial: [],
 	}),
 	contentsOnly: new fields.BooleanField({ required: true, initial: false }),
+	hidden: new fields.BooleanField({ required: true, initial: false }),
 	items: new fields.TypedObjectField(
 		new fields.SchemaField({
 			_id: new fields.StringField({ required: true, nullable: false, initial: '' }),

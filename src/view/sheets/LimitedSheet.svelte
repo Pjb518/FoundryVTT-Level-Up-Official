@@ -9,6 +9,14 @@
   const showDescription = description?.length
     ? (game.settings.get("a5e", "showDescriptionOnLimitedPerms") ?? false)
     : false;
+
+  // Hides secret blocks from limited viewers.
+  function enrich(text) {
+    return foundry.applications.ux.TextEditor.enrichHTML(text, {
+      secrets: false,
+      relativeTo: document,
+    });
+  }
 </script>
 
 <main>
@@ -21,7 +29,9 @@
   {#if showDescription}
     <hr class="a5e-rule a5e-limited-sheet-rule" />
     <div class="description-wrapper">
-      {@html description}
+      {#await enrich(description) then html}
+        {@html html}
+      {/await}
     </div>
   {/if}
 </main>

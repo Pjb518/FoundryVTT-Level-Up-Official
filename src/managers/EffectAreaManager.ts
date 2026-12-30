@@ -1,6 +1,7 @@
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import { getAreaRegionData } from '#utils/getAreaRegionData.ts';
+
 import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel.ts';
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
-import { getAreaRegionData } from '../utils/getAreaRegionData.ts';
 import type { RollStateManager } from './RollStateManager.ts';
 
 class EffectAreaManager {

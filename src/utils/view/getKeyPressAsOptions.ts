@@ -1,4 +1,4 @@
-import type { PressedKeys } from '../../stores/pressedKeysStore.svelte.ts';
+import type { PressedKeys } from '#stores/pressedKeysStore.svelte.ts';
 
 type Options = {
 	readonly reverseAlt: boolean;

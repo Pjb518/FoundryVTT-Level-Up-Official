@@ -1,4 +1,4 @@
-import { MigrationBase } from '../MigrationBase.ts';
+import { MigrationBase } from '#migration/MigrationBase.ts';
 
 const DOUBLE_KEY = 'doubleCarryCapacity';
 const ABILITY_KEY = 'carryCapacityAbility';

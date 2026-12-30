@@ -300,6 +300,7 @@ export default function modifyBaseOptions(options: Record<string, any>) {
 	delete options['system.details.flaws'];
 	delete options['system.details.gender'];
 	delete options['system.details.goals'];
+	delete options['system.details.gmNotes'];
 	delete options['system.details.hairColor'];
 	delete options['system.details.height'];
 	delete options['system.details.heritage'];

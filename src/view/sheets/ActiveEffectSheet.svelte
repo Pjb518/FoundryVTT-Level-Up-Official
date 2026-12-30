@@ -77,9 +77,10 @@
 
   <NavigationBar {currentTab} {tabs} showLock={false} onTabChange={updateCurrentTab} />
 
-  <section class="a5e-effect-sheet__page">
+  <!-- Disables every field for viewers. -->
+  <fieldset class="a5e-effect-sheet__page" disabled={!sheet.isEditable}>
     <currentTab.component />
-  </section>
+  </fieldset>
 </main>
 
 <style lang="scss">
@@ -101,7 +102,10 @@
 
     &__page {
       grid-area: page;
-      padding-inline: var(--a5e-spacing-sm);
+      min-width: 0;
+      margin: 0;
+      padding: 0 var(--a5e-spacing-sm);
+      border: 0;
       overflow-y: hidden;
       min-height: 0;
       height: 100%;

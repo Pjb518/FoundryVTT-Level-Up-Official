@@ -1,0 +1,84 @@
+<script lang="ts">
+  import { getSheetActor, getSheetApp } from "#utils/sheets/sheetContext.ts";
+  import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
+
+  function set(value: number) {
+    return actor.update({ "system.attributes.hackingCountdown": value });
+  }
+
+  let actor: any = getSheetActor();
+  let sheet: any = getSheetApp();
+
+  const canChange = actor.isOwner && sheet.isEditable;
+
+  let count: number = $derived(actor.reactive.system.attributes.hackingCountdown);
+</script>
+
+<div class="a5e-hacking-footer">
+  <span>{_loc("A5E.hackingPage.countdown")}</span>
+
+  {#if canChange}
+    <button
+      type="button"
+      class="a5e-hacking-footer__step"
+      aria-label={_loc("A5E.hackingPage.less")}
+      data-tooltip={_loc("A5E.hackingPage.less")}
+      data-tooltip-direction="UP"
+      disabled={!count}
+      onclick={() => set(count - 1)}
+    >
+      <i class="fa-solid fa-minus" inert></i>
+    </button>
+    <AmountInput label={_loc("A5E.hackingPage.countdown")} value={count} onChange={set} />
+  {:else}
+    <strong>{count}</strong>
+  {/if}
+
+  <span>{_loc(count === 1 ? "A5E.hackingPage.unitOne" : "A5E.hackingPage.unitMany")}</span>
+
+  {#if canChange}
+    <button
+      type="button"
+      class="a5e-hacking-footer__step"
+      aria-label={_loc("A5E.hackingPage.more")}
+      data-tooltip={_loc("A5E.hackingPage.more")}
+      data-tooltip-direction="UP"
+      onclick={() => set(count + 1)}
+    >
+      <i class="fa-solid fa-plus" inert></i>
+    </button>
+  {/if}
+</div>
+
+<style>
+  .a5e-hacking-footer {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .a5e-hacking-footer .a5e-hacking-footer__step {
+    width: 1.5rem;
+    height: 1.5rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--a5e-color-edge);
+    border-radius: 4px;
+    background: var(--a5e-color-well);
+    color: var(--a5e-color-ink);
+
+    &:enabled:hover {
+      background: var(--a5e-color-tint);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--a5e-color-focus);
+      outline-offset: 0;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+</style>

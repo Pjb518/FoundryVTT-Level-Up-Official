@@ -35,7 +35,7 @@ export default function registerFilterConfig(A5E) {
 				label: 'A5E.filterLabels.miscellaneous',
 				filters: {
 					concentration: {
-						label: 'A5E.conditions.concentration',
+						label: 'A5E.conditions.concentration.name',
 						key: 'system.concentration',
 						type: 'boolean',
 					},
@@ -104,7 +104,7 @@ export default function registerFilterConfig(A5E) {
 				label: 'A5E.filterLabels.miscellaneous',
 				filters: {
 					concentration: {
-						label: 'A5E.conditions.concentration',
+						label: 'A5E.conditions.concentration.name',
 						key: 'system.concentration',
 						type: 'boolean',
 					},

@@ -71,13 +71,14 @@
       },
     );
 
-    const chatData = {
+    // Has a type of our own, which the core types do not know.
+    const chatData: any = {
       author: game.user?.id,
       speaker: ChatMessage.getSpeaker({ actor }),
       rolls: [rollOutcome.roll],
       system: {
-        actorId: actor.uuid,
-        actorName: actor.name,
+        actorId: message.system.actorId,
+        actorName: actor?.name ?? message.alias,
         description,
         img: critTable?.img,
         tableName: critTable?.name,
@@ -87,7 +88,7 @@
       type: "rollTableOutput",
     };
 
-    ChatMessage.applyMode(chatData, game.settings.get("core", "messageMode"));
+    ChatMessage.applyMode(chatData, game.settings.get("core", "messageMode") as any);
 
     return ChatMessage.create(chatData);
   }
@@ -121,8 +122,10 @@
 
   let showRollConfig = $state(false);
 
-  const message = getContext("message");
-  const actor: Actor = fromUuidSync(message?.system.actorId);
+  const message: any = getContext("message");
+  // Leaves out compendium index entries, which have no actor methods.
+  const source = fromUuidSync(message?.system.actorId);
+  const actor: any = source instanceof Actor ? source : null;
   const { user } = game;
 
   // Get damage roll based on crit state

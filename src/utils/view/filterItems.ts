@@ -29,8 +29,8 @@ export function filterItems(actor: Actor, type: string, options: FilterOptions =
 	return actor.items
 		.filter((item) => {
 			// Filter by type first
-			if (type === 'feature' && addToFeatures(item)) return true;
-			if (item.type !== type) return false;
+			const isType = item.type === type || (type === 'feature' && addToFeatures(item));
+			if (!isType) return false;
 
 			// Filter by search term
 			if (searchTerm) {

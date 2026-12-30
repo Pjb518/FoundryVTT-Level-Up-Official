@@ -1,4 +1,4 @@
-import updateDocumentDataFromField from '../../utils/updateDocumentDataFromField.ts';
+import updateDocumentDataFromField from '#utils/updateDocumentDataFromField.ts';
 
 export function updateAssociatedValues(
 	document,

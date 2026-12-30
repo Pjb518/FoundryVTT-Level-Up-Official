@@ -1,6 +1,6 @@
 import type { Action } from 'types/action';
 
-import validateTemplateData from '../measuredTemplates/validateTemplateData.ts';
+import validateTemplateData from '#utils/measuredTemplates/validateTemplateData.ts';
 
 export default function getAreaLabel(action: Action) {
 	const area = action?.area;

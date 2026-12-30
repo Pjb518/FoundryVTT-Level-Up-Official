@@ -19,6 +19,7 @@ Test only when the user asks. Otherwise run static checks and say the change is 
 `harness/` in this skill folder, used from inside it (`npm install` there if `node_modules` is missing). `harness/README.md` lists the scripts. It is pinned to `playwright@1.65.2` to match the cached chromium.
 
 - `node session.mjs` in the background keeps one session, `./run.sh file.js` posts a script to it, `./run.sh --stop` closes it.
+- To locate something, use `find` and `ref` (see the README) before dumping HTML or guessing selectors. Refs go stale when the page changes, so find again. The canvas is not in the snapshot.
 - `PW_USER` and `PW_PORT` pick the account and port.
 - `gpu.mjs` draws on the NVIDIA GPU. Any other script that launches chromium uses the same `launchOptions`. `PW_CPU=1` draws in software, which overloads the machine with several browsers open. `UNMASKED_RENDERER_WEBGL` should name the GeForce, not SwiftShader.
 

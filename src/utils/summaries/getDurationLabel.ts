@@ -1,5 +1,6 @@
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+
 import type { A5EActionData } from '../../dataModels/item/actions/ActionDataModel.ts';
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 
 export default function getDurationLabel(item: ActionItem, action: A5EActionData) {
 	const { duration } = action;

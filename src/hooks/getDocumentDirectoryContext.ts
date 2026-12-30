@@ -1,5 +1,5 @@
-import { handleDocumentMigration } from '../migration/handlers/handleDocumentMigration.ts';
-import { handlePackMigration } from '../migration/handlers/handlePackMigration.ts';
+import { handleDocumentMigration } from '#migration/handlers/handleDocumentMigration.ts';
+import { handlePackMigration } from '#migration/handlers/handlePackMigration.ts';
 
 export default function getDocumentDirectoryContext(_app, options, type) {
 	options.push({
