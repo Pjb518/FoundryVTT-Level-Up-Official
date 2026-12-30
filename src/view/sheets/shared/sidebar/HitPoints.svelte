@@ -290,10 +290,6 @@
     background: var(--a5e-color-frame-well);
     color: var(--a5e-color-frame-ink);
 
-    & i {
-      margin: 0;
-    }
-
     &:hover {
       background: var(--a5e-color-frame-tint);
       color: var(--a5e-color-frame-ink-strong);

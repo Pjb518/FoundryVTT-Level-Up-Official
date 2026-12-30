@@ -49,10 +49,6 @@
     font-family: var(--a5e-font-family-primary);
     font-size: var(--a5e-text-sm);
 
-    & i {
-      margin: 0;
-    }
-
     &[aria-pressed="true"] {
       color: var(--a5e-color-ink-strong);
       font-weight: var(--a5e-text-semibold);
@@ -60,11 +56,6 @@
 
     &:is(button):hover {
       background: var(--a5e-color-tint);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--a5e-color-focus);
-      outline-offset: -2px;
     }
   }
 </style>

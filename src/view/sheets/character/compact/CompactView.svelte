@@ -90,9 +90,7 @@
   let marks = $derived(getSpentMarks(actor.reactive, combatId));
   let poolOptions = $derived(groups.pool ? getPoolOptions(actor.reactive, groups.pool) : []);
   let hasResources = $derived(
-    actor.isOwner &&
-      !(actor.reactive.flags?.a5e?.hideGenericResources ?? true) &&
-      getResourceRows(actor.reactive).some((row) => row.resourceKey),
+    actor.isOwner && getResourceRows(actor.reactive).some((row) => row.resourceKey),
   );
   let isEmpty = $derived(
     !groups.sections.length &&
