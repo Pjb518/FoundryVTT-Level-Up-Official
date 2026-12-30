@@ -39,6 +39,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -66,10 +69,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/creatures/reptiles/snake-fangs-bite-green.webp",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.traits.conditionImmunities",
@@ -77,7 +78,10 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

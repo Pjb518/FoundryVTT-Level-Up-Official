@@ -92,6 +92,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -109,10 +112,8 @@
 			"name": "Enervating Field",
 			"img": "icons/magic/death/skeleton-skull-soul-blue.webp",
 			"_id": "bOvK4OXsM1mBUuCW",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -120,7 +121,11 @@
 						"priority": null,
 						"type": "multiply"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

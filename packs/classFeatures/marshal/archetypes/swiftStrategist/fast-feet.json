@@ -17,10 +17,8 @@
 			"name": "Fast Feet",
 			"img": "icons/skills/movement/feet-winged-sandals-tan.webp",
 			"_id": "RYTXLkO50SFA9ksI",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -28,7 +26,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -116,6 +118,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

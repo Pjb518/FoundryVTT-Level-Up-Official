@@ -35,10 +35,13 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/creatures/magical/spirit-undead-ghost-purple.webp",
@@ -72,10 +75,13 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/creatures/magical/spirit-undead-ghost-purple.webp",
@@ -101,9 +107,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -111,17 +115,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"folder": null,
@@ -276,6 +281,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"_id": "8sawwvnsbxo6lutj",

@@ -157,7 +157,7 @@
 		"classes": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -182,8 +182,6 @@
 			"origin": "Item.T5C7pirWPjZF1raF",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"changes": [
 					{
 						"key": "system.abilities.dex.check.rollMode",
@@ -202,13 +200,14 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "self"
 			},
 			"_id": "1955cj4yVGklkZNA",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

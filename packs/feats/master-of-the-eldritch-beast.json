@@ -345,6 +345,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -362,18 +365,18 @@
 			"name": "Poisoned",
 			"img": "icons/magic/fire/barrier-wall-explosion-orange.webp",
 			"_id": "kHQJFMAgZZXTVdfb",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -387,9 +390,7 @@
 			},
 			"description": "<p>A poisoned creature has disadvantage on attack rolls and ability checks.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -417,18 +418,18 @@
 			"name": "Poisoned",
 			"img": "icons/magic/fire/barrier-wall-explosion-orange.webp",
 			"_id": "Sc2mZI3b222F2ZcQ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -442,9 +443,7 @@
 			},
 			"description": "<p>A poisoned creature has disadvantage on attack rolls and ability checks.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -465,10 +464,8 @@
 			"name": "Increase To Medium",
 			"img": "icons/magic/fire/barrier-wall-explosion-orange.webp",
 			"_id": "UmtvB2CF1s49mhjU",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.height",
@@ -488,7 +485,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -523,10 +524,8 @@
 			"name": "Increase To Large",
 			"img": "icons/magic/fire/barrier-wall-explosion-orange.webp",
 			"_id": "1mqulW454jo1a45U",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.height",
@@ -552,7 +551,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

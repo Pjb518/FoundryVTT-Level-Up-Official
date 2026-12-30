@@ -70,6 +70,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -80,10 +83,8 @@
 			"name": "Eyes of Flame",
 			"img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
 			"_id": "iVLhkyTgXJLq7rmr",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.skills.ins.ability",
@@ -91,7 +92,10 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

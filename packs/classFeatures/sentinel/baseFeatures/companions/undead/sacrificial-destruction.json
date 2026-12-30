@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -170,32 +170,26 @@
 			"origin": "Item.SEayJEaFFpGdjegb",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"poisoned"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				}
 			},
 			"name": "Poisoned",
 			"img": "icons/magic/death/skull-fire-white-yellow.webp",
 			"_id": "vbZajYBXjxku8ODJ",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,
@@ -205,9 +199,7 @@
 			},
 			"description": "<p>A poisoned creature has disadvantage on attack rolls and ability checks.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

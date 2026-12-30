@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -183,32 +183,26 @@
 			"origin": "Item.4gWDcsdqogn9UD4m",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"unconscious"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"unconscious"
+					]
+				}
 			},
 			"name": "Unconscious",
 			"img": "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
 			"_id": "8460qKdWJm8Kw38I",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,
@@ -218,9 +212,7 @@
 			},
 			"description": "<ul><li><p>An unconscious creature is incapacitated, can't move or speak, and is unaware of its surroundings.</p></li><li><p>An unconscious creature drops whatever it's holding and falls prone.</p></li><li><p>An unconscious creature automatically fails Strength and Dexterity saving throws.</p></li><li><p>Attack rolls against an unconscious creature are made with advantage.</p></li><li><p>Any attack that hits an unconscious creature is a critical hit if the attacker is within 5 feet.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"unconscious"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

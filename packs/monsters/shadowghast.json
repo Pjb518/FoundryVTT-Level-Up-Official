@@ -583,7 +583,7 @@
 			"YrtwZ1c88MifsNbL": {}
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -716,7 +716,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -833,7 +833,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -899,7 +899,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -965,7 +965,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1031,7 +1031,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1163,7 +1163,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1281,7 +1281,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1300,11 +1300,9 @@
 					"origin": "Actor.FY0dKWbH9CzFUJ4q.Item.s3dqfQvJ2PjeZ0wz",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -1317,12 +1315,13 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"name": "Strife",
 					"img": "icons/skills/wounds/anatomy-organ-brain-pink-red.webp",
 					"_id": "a08h7SxM6zDuoZiB",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -1467,7 +1466,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1595,7 +1594,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1723,7 +1722,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1851,7 +1850,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1979,7 +1978,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2107,7 +2106,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2143,7 +2142,7 @@
 				"favorite": true,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2759,29 +2758,26 @@
 					"origin": "Actor.FY0dKWbH9CzFUJ4q.Item.pXbUDh74HcAEXtxl",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"frightened\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"frightened"
+							]
+						}
 					},
 					"name": "Frightened",
 					"img": "icons/magic/light/explosion-star-glow-silhouette.webp",
 					"_id": "dLQf377d0T9M1mSR",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -2794,9 +2790,7 @@
 					},
 					"description": "<ul><li><p>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</p></li><li><p>A frightened creature can't willingly move closer to the source of its fear.</p></li></ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"frightened"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {},
 					"_stats": {
@@ -2815,22 +2809,21 @@
 					"origin": "Actor.FY0dKWbH9CzFUJ4q.Item.pXbUDh74HcAEXtxl",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Charming Banter",
 					"img": "icons/magic/light/explosion-star-glow-silhouette.webp",
 					"_id": "dNt9wly6KrkFrlLT",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -2868,29 +2861,26 @@
 					"origin": "Actor.FY0dKWbH9CzFUJ4q.Item.pXbUDh74HcAEXtxl",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"grappled"
+							]
+						}
 					},
 					"name": "Grappled",
 					"img": "icons/magic/light/explosion-star-glow-silhouette.webp",
 					"_id": "lt9qVquzFi7wo2I0",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -2903,9 +2893,7 @@
 					},
 					"description": "<ul><li><p>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</p></li><li><p>If the grappler becomes incapacitated the condition ends.</p></li><li><p>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the Doubleteam combat maneuver) the condition ends.</p></li></ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"grappled"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {},
 					"_stats": {

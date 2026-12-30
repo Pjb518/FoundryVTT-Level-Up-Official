@@ -171,7 +171,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -181,18 +184,18 @@
 			"name": "Prone",
 			"img": "icons/magic/lightning/bolt-forked-blue-yellow.webp",
 			"_id": "PpgBbm2RgcvRLKSM",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -206,9 +209,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -236,18 +237,18 @@
 			"name": "Rattled",
 			"img": "icons/magic/lightning/bolt-forked-blue-yellow.webp",
 			"_id": "2RzQ5myTBFbcbebt",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -261,9 +262,7 @@
 			},
 			"description": "<ul>\n<li>A rattled creature cannot benefit from expertise dice .</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -291,18 +290,18 @@
 			"name": "Stunned",
 			"img": "icons/magic/lightning/bolt-forked-blue-yellow.webp",
 			"_id": "N1oVS3CIsmg8aezM",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"stunned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"stunned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -316,9 +315,7 @@
 			},
 			"description": "<ul>\n<li>A stunned creature is incapacitated (see the condition), can't move, and can speak only falteringly.</li>\n<li>The creature automatically fails Strength and Dexterity saving throws.</li>\n<li>Attack rolls against the creature have advantage.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"stunned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -126,29 +126,26 @@
 			"origin": "Item.RsOEpM7BJXxU1Gis",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"charmed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"charmed"
+					]
+				}
 			},
 			"name": "Charmed",
 			"img": "icons/magic/control/mouth-smile-deception-purple.webp",
 			"_id": "zW1nAE1px2mjoYOf",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -161,9 +158,7 @@
 			},
 			"description": "<ul>\n<li>A charmed creature can't take any hostile action against the charmer.</li>\n<li>Ability checks the charmer makes to socially interact with the charmed creature have advantage.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"charmed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

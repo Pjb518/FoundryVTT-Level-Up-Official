@@ -60,6 +60,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -77,10 +80,8 @@
 			"name": "No Guts, No Glory",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "psBHO5LAba2h2K8c",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.rolls.attack.outgoing.meleeWeaponAttack.rollMode",
@@ -94,7 +95,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

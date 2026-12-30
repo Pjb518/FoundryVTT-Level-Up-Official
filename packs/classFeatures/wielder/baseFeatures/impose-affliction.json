@@ -84,7 +84,10 @@
 			"denomination": "gp",
 			"special": ""
 		},
-		"classes": "wielder"
+		"classes": "wielder",
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -113,10 +116,14 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

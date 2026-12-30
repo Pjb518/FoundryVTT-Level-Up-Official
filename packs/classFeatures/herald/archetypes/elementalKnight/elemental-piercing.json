@@ -76,6 +76,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -92,10 +95,8 @@
 			"name": "Fire Vulnerability",
 			"img": "icons/magic/fire/projectile-wave-arrow.webp",
 			"_id": "t1wa2BbBjAxjtiOQ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageVulnerabilities",
@@ -103,7 +104,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -144,10 +149,8 @@
 			"name": "Cold Vulnerability",
 			"img": "icons/magic/fire/projectile-wave-arrow.webp",
 			"_id": "a7yngbuKBqbrKn4w",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageVulnerabilities",
@@ -155,7 +158,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -196,10 +203,8 @@
 			"name": "Lightning Vulnerability",
 			"img": "icons/magic/fire/projectile-wave-arrow.webp",
 			"_id": "pqo1fMiZEi6daNlA",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageVulnerabilities",
@@ -207,7 +212,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -196,11 +196,9 @@
 			"origin": "Item.NMYWOO3kwpHOnLwt",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -225,12 +223,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Ginkgo Biloba",
 			"img": "icons/consumables/plants/leaf-elm-glowing-green.webp",
 			"_id": "fFWXVaMRwGwjpex6",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -268,29 +267,26 @@
 			"origin": "Item.NMYWOO3kwpHOnLwt",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				}
 			},
 			"name": "Poisoned",
 			"img": "icons/consumables/plants/leaf-elm-glowing-green.webp",
 			"_id": "RkgTsnC93Z0Dfc6g",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -303,9 +299,7 @@
 			},
 			"description": "<p>A poisoned creature has disadvantage on attack rolls and ability checks.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

@@ -100,7 +100,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -132,21 +132,21 @@
 		{
 			"_id": "62cb8e1ccc540e18",
 			"name": "Farsight",
-			"type": "base",
+			"type": "onUse",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"description": "<h2>Farsight</h2><p><em>Reflex (clairsentience)</em></p><p>Manifestation Time: 1 action</p><p>Range: Line of sight</p><p>Target: Self</p><p>Duration: Concentration (1 minute)</p><p>You can clearly see details of things at a distance as if they were nearby. Focus on a spot in the distance to which you have line of sight (in ideal environmental conditions on a planet with a breathable atmosphere line of sight can generally reach up to 3 miles). You can see as if you are standing in that spot.</p><p>Surge. You can spend +1 psionic point to target one willing creature instead.</p>",
 			"transfer": false,
 			"disabled": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"changes": [],
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true
 			},
 			"duration": {
 				"units": "seconds",

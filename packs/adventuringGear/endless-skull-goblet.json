@@ -91,7 +91,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -120,8 +123,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.hp.temp",
@@ -129,8 +130,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/containers/kitchenware/goblet-skeletal-black.webp",
@@ -158,8 +164,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.traits.alignment",
@@ -167,8 +171,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/containers/kitchenware/goblet-skeletal-black.webp",
@@ -196,8 +205,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.wis.save.expertiseDice",
@@ -205,8 +212,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

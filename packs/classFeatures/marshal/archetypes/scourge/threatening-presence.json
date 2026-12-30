@@ -108,6 +108,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -125,10 +128,8 @@
 			"name": "Threatening Presence",
 			"img": "icons/skills/melee/maneuver-sword-katana-yellow.webp",
 			"_id": "8LgJuvgkTMuCcNgD",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.abilities.cha.save.expertiseDice",
@@ -202,7 +203,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

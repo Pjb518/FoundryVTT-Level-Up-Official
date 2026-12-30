@@ -112,6 +112,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -151,10 +154,8 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.baseFormula",
@@ -162,7 +163,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"sort": 0,
 			"folder": null
@@ -180,10 +185,8 @@
 			"name": "Armor of Earth",
 			"img": "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
 			"_id": "VQuN5XTMbmVxKUv2",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -191,7 +194,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

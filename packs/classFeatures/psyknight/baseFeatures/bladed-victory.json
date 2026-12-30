@@ -88,6 +88,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -105,10 +108,8 @@
 			"name": "Bladed Victory",
 			"img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
 			"_id": "Hj7VMonuWG9ucerV",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -116,7 +117,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

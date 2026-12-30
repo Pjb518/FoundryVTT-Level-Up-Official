@@ -16,10 +16,8 @@
 			"name": "Full Light",
 			"img": "icons/sundries/lights/lantern-iron-yellow.webp",
 			"_id": "xqeZDgm01IgFtS4n",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -33,7 +31,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -69,10 +71,8 @@
 			"name": "Lower Hood",
 			"img": "icons/sundries/lights/lantern-iron-yellow.webp",
 			"_id": "MubN5IGOQsTTxMA1",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -86,7 +86,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -220,6 +224,9 @@
 			"type": "weight",
 			"value": 0,
 			"weightlessContents": false
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

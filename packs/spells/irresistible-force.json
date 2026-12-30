@@ -96,6 +96,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -125,8 +128,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.fatigue",
@@ -134,8 +135,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/skills/wounds/anatomy-organ-heart-red.webp",
@@ -155,9 +161,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -165,17 +169,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/skills/wounds/anatomy-organ-heart-red.webp",
@@ -195,9 +200,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"slowed"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -205,17 +208,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"slowed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"slowed"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

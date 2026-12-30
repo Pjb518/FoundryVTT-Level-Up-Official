@@ -17,10 +17,8 @@
 			"name": "Inspiring Charge",
 			"img": "icons/skills/melee/hand-grip-sword-orange.webp",
 			"_id": "hqHVZYxhJkMz8yOm",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.attacks",
@@ -28,7 +26,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -136,6 +138,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

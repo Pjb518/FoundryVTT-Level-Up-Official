@@ -110,6 +110,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -137,9 +140,7 @@
 				"startTurn": null
 			},
 			"description": "<p>Targets become prone and have a movement speed of 0 while the spell persists. In addition they cannot cast spells which require a verbal component. At the end of each of the creature’s turns they may attempt a charisma save to end the effect.</p>",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -147,17 +148,19 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

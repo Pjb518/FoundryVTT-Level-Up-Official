@@ -106,6 +106,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -141,8 +144,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.fatigue",
@@ -150,8 +151,14 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/skills/toxins/poison-skull-herbs-bottle-pink.webp",
@@ -185,8 +192,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.fatigue",
@@ -194,8 +199,13 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

@@ -130,7 +130,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -140,18 +143,18 @@
 			"name": "Restrained",
 			"img": "icons/magic/control/debuff-chains-ropes-net-purple-blue.webp",
 			"_id": "t1Zz4wFjCbiwmS4G",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"restrained\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"restrained"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -165,9 +168,7 @@
 			},
 			"description": "<ul>\n<li>A restrained creature's Speed becomes 0, and it can't benefit from bonuses to speed.</li>\n<li>Attack rolls against a restrained creature are made with advantage.</li>\n<li>A restrained creature makes attack rolls with disadvantage.</li>\n<li>The restrained creature has disadvantage on Dexterity saving throws.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"restrained"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

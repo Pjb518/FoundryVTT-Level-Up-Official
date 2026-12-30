@@ -183,6 +183,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -205,10 +208,8 @@
 			"description": "<p>A creature that is on edge is hyperaware of its surroundings and unable to fully relax. An on edge creature has advantage on Perception and initiative checks, but disadvantage on all other ability checks as it is distracted, unable to take its mind off the dangers that could potentially lurk around every corner.</p>",
 			"statuses": [],
 			"img": "icons/magic/unholy/projectile-spear-glow-pink.webp",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.skills.prc.check.rollMode",
@@ -234,7 +235,10 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

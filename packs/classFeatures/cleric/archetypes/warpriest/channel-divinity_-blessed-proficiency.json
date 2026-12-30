@@ -68,6 +68,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -78,11 +81,13 @@
 			"name": "Blessed Proficiency",
 			"img": "icons/commodities/wood/bamboo-brown.webp",
 			"_id": "KeZHIGenQ66BWAw4",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

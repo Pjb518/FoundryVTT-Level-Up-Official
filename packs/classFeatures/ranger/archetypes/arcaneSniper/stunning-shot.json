@@ -92,6 +92,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -109,18 +112,18 @@
 			"name": "Stunned",
 			"img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
 			"_id": "8CPGsvduCZSJeMt3",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"stunned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"stunned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -134,9 +137,7 @@
 			},
 			"description": "<ul>\n<li>A stunned creature is incapacitated (see the condition), can't move, and can speak only falteringly.</li>\n<li>The creature automatically fails Strength and Dexterity saving throws.</li>\n<li>Attack rolls against the creature have advantage.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"stunned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -164,18 +165,18 @@
 			"name": "Deafened",
 			"img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
 			"_id": "qCbCIyYqzkj6iR2T",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"deafened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"deafened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -189,9 +190,7 @@
 			},
 			"description": "<p>A deafened creature can't hear and automatically fails ability checks that require hearing.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"deafened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

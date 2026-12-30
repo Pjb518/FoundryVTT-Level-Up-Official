@@ -106,7 +106,7 @@
 		"classes": "bloodblade",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -136,26 +136,23 @@
 			"name": "Confused",
 			"img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
 			"_id": "BUuu8NiPpK9osJgC",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"confused\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"confused"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -169,9 +166,7 @@
 			},
 			"description": "<ul>\n<li>A confused creature can't take reactions.</li>\n<li>On its turn a confused creature rolls a d8 to determine what it does.\n<ul>\n<li>On a 1 to 4, a confused creature does nothing.</li>\n<li>On a 5 or 6, a confused creature takes no action or bonus action and uses all its movement to move in a randomly determined direction.</li>\n<li> On a 7 or 8, a confused creature makes a melee attack against a randomly determined creature within its reach or does nothing if it can't make such an attack.</li>\n</ul>\n</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"confused"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

@@ -220,7 +220,7 @@
 		"classes": "bloodblade",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -247,13 +247,11 @@
 			"name": "Wrath of the Heavens",
 			"img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
 			"_id": "uKSs8wHYo64wTNx6",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -266,7 +264,8 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {
@@ -311,26 +310,23 @@
 			"name": "Blinded",
 			"img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
 			"_id": "1WM31ZllgA4KhJuo",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -344,9 +340,7 @@
 			},
 			"description": "<ul>\n<li>A blinded creature can't see and it automatically fails ability checks that require sight.</li>\n<li>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

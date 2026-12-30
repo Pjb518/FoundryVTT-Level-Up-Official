@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -109,29 +109,26 @@
 			"origin": "Item.XOzpZaOuA9czkY52",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"unconscious\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"unconscious"
+					]
+				}
 			},
 			"name": "Unconscious",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "KPUoHj6iQIlMYVEg",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -144,9 +141,7 @@
 			},
 			"description": "<ul>\n<li>An unconscious creature is incapacitated, can't move or speak, and is unaware of its surroundings.</li>\n<li>An unconscious creature drops whatever it's holding and falls prone.</li>\n<li>An unconscious creature automatically fails Strength and Dexterity saving throws.</li>\n<li>Attack rolls against an unconscious creature are made with advantage.</li>\n<li>Any attack that hits an unconscious creature is a critical hit if the attacker is within 5 feet.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"unconscious"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

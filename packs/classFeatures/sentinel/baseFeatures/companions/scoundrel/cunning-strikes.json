@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -350,32 +350,26 @@
 			"origin": "Item.v6HorDrqUIfnHVet",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"blinded"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				}
 			},
 			"name": "Blinded",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "tOmY4y2iyrjyaPGI",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": null,
@@ -385,9 +379,7 @@
 			},
 			"description": "<ul><li><p>A blinded creature can't see and it automatically fails ability checks that require sight.</p></li><li><p>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {
@@ -406,11 +398,9 @@
 			"origin": "Item.v6HorDrqUIfnHVet",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -424,12 +414,13 @@
 						"phase": "initial",
 						"priority": 0
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Hamstring",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "3wqQI6DZm4mNXhYO",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": null,
@@ -458,32 +449,26 @@
 			"origin": "Item.v6HorDrqUIfnHVet",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"unconscious"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"unconscious"
+					]
+				}
 			},
 			"name": "Unconscious",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "ZAtUCmY1ItuDRNbw",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 1,
@@ -493,9 +478,7 @@
 			},
 			"description": "<ul><li><p>An unconscious creature is incapacitated, can't move or speak, and is unaware of its surroundings.</p></li><li><p>An unconscious creature drops whatever it's holding and falls prone.</p></li><li><p>An unconscious creature automatically fails Strength and Dexterity saving throws.</p></li><li><p>Attack rolls against an unconscious creature are made with advantage.</p></li><li><p>Any attack that hits an unconscious creature is a critical hit if the attacker is within 5 feet.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"unconscious"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

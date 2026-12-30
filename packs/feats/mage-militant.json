@@ -138,7 +138,10 @@
 			"str",
 			"dex",
 			"int"
-		]
+		],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -165,9 +168,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"_stats": {
 				"compendiumSource": null,
 				"duplicateSource": null,
@@ -179,18 +180,18 @@
 				"lastModifiedBy": null
 			},
 			"img": "icons/magic/fire/dagger-rune-enchant-flame-strong-orange.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

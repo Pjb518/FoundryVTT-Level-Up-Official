@@ -29,8 +29,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.eng.expertiseDice",
@@ -38,8 +36,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/skills/melee/strike-dagger-white-orange.webp",
@@ -67,8 +70,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.sur.expertiseDice",
@@ -76,8 +77,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},
@@ -146,6 +152,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

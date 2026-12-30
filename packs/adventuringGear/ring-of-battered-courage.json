@@ -131,7 +131,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -160,8 +163,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.traits.conditionImmunities",
@@ -175,8 +176,12 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "passive"
 		},
 		{
 			"icon": "icons/equipment/finger/ring-band-notched-gold.webp",
@@ -204,8 +209,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -219,8 +222,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/equipment/finger/ring-band-notched-gold.webp",
@@ -248,8 +256,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "flags.a5e.deathSaveThreshold",
@@ -257,8 +263,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

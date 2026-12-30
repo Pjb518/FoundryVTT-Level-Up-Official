@@ -209,7 +209,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -244,28 +244,23 @@
 			"origin": "Item.aBPlEhZwds1kh38U",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"grappled"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				],
+				"changes": [],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"grappled"
+					]
 				}
 			},
 			"_id": "GLedoJutplqbojj1",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

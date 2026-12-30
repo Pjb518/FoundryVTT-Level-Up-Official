@@ -426,7 +426,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -456,8 +459,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.value",
@@ -495,8 +496,12 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "passive"
 		}
 	],
 	"flags": {},

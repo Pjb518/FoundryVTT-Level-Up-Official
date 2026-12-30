@@ -97,6 +97,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -107,10 +110,8 @@
 			"name": "Channel Constellation",
 			"img": "icons/magic/light/orbs-smoke-pink.webp",
 			"_id": "kklStiMRCwMfIbru",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -124,7 +125,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

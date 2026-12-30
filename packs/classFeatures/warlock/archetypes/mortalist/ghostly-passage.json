@@ -116,6 +116,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -132,11 +135,13 @@
 			"name": "Ghostly Passage",
 			"img": "icons/magic/death/undead-ghost-scream-teal.webp",
 			"_id": "xgR8EMaZ1niCoHpL",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -171,10 +176,8 @@
 			"name": "End Ghostly Passage",
 			"img": "icons/magic/death/undead-ghost-scream-teal.webp",
 			"_id": "iVXsC2WMpDoPseXY",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.fatigue",
@@ -182,7 +185,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

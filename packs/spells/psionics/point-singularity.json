@@ -282,7 +282,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -317,28 +317,23 @@
 			"origin": "Item.N5dxDz1GFT7mXtVR",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"restrained"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				],
+				"changes": [],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"restrained"
+					]
 				}
 			},
 			"_id": "d6bLPIZ8wQfHCom1",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

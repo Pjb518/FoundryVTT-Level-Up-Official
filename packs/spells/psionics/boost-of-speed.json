@@ -111,7 +111,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -146,8 +146,6 @@
 			"origin": "Item.dkXCaJX0kv2gOiXk",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -173,13 +171,14 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "self"
 			},
 			"_id": "zdUdjpyzzpZCfWLF",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

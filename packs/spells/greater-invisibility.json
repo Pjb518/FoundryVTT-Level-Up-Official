@@ -23,9 +23,7 @@
 				"expired": false
 			},
 			"description": "<ul><li><p>An invisible creature is impossible to see without the aid of magic or a special sense (it gains no benefits from this condition against creatures still able to see it).</p></li><li><p>An invisible creature is heavily obscured for the purpose of hiding.</p></li><li><p>An invisible creature's location can be detected by noises it makes or tracks it leaves.</p></li><li><p>Attack rolls against an invisible creature are made with disadvantage.</p></li><li><p>An invisible creature makes attack rolls with advantage.</p></li></ul>",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -36,30 +34,25 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"invisible"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				],
+				"changes": [],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/magic/light/explosion-star-glow-silhouette.webp",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		}
@@ -199,7 +192,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},

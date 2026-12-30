@@ -29,10 +29,8 @@
 			"statuses": [],
 			"tint": "#ffffff",
 			"img": "icons/consumables/plants/leaf-stem-tree-bud-green-brown.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.int.save.expertiseDice",
@@ -40,7 +38,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"sort": 0,
 			"folder": null,
@@ -144,7 +146,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"folder": null,
 	"_id": "1wsowojgg8hcd5wi",

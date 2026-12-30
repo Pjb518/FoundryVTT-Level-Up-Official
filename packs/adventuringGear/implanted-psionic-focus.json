@@ -123,7 +123,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -139,18 +142,18 @@
 			"name": "Rattled",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "5M5pdXuJ9xy0uY0a",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -164,9 +167,7 @@
 			},
 			"description": "<ul>\n<li>A rattled creature cannot benefit from expertise dice.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

@@ -105,6 +105,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -121,11 +124,13 @@
 			"name": "Genie's Curse",
 			"img": "icons/magic/unholy/silhouette-light-fire-blue.webp",
 			"_id": "zxfiT9KdQbbhymOs",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

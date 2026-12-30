@@ -204,6 +204,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -220,10 +223,8 @@
 			"name": "Bracing Vitamins",
 			"img": "icons/tools/laboratory/vial-orange.webp",
 			"_id": "apvESzUcv4dHjzLg",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -231,7 +232,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

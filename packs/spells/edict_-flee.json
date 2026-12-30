@@ -112,6 +112,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -139,9 +142,7 @@
 				"startTurn": null
 			},
 			"description": "<p>Target becomes frightened of you, and must spend its action to dash away from you as well as their normal movement. At the end of an affected creature’s turns, it may make a charisma saving throw to end the effect, but whether it can see you or not is irrelevant and they continue to flee on each subsequent turn, expending their movement and taking the dash action, until they succeed at the saving throw or the spell ends.</p>",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -149,17 +150,19 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

@@ -30,8 +30,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.attacks",
@@ -51,8 +49,12 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "passive"
 		},
 		{
 			"icon": "icons/weapons/staves/staff-ornate-blue-jewel.webp",
@@ -87,8 +89,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.str.value",
@@ -96,8 +96,13 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/weapons/staves/staff-ornate-blue-jewel.webp",
@@ -132,8 +137,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.dex.value",
@@ -141,8 +144,13 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/weapons/staves/staff-ornate-blue-jewel.webp",
@@ -177,8 +185,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.con.value",
@@ -186,8 +192,13 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/weapons/staves/staff-ornate-blue-jewel.webp",
@@ -222,8 +233,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.int.value",
@@ -231,8 +240,13 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/weapons/staves/staff-ornate-blue-jewel.webp",
@@ -267,8 +281,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.wis.value",
@@ -276,8 +288,13 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/weapons/staves/staff-ornate-blue-jewel.webp",
@@ -312,8 +329,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.cha.value",
@@ -321,8 +336,13 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},
@@ -1140,7 +1160,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"folder": null,
 	"_id": "2zxsvg4udh7ns7vi",

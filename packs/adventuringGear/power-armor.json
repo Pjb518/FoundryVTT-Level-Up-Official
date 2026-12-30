@@ -77,7 +77,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -87,10 +90,8 @@
 			"name": "Power Armor",
 			"img": "icons/magic/defensive/armor-shield-barrier-steel.webp",
 			"_id": "0gwkepmLAiNNJ5eM",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -98,7 +99,10 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

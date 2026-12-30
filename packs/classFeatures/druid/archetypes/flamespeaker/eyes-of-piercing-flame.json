@@ -84,6 +84,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -94,10 +97,8 @@
 			"name": "Eyes of Piercing Flame",
 			"img": "icons/magic/fire/projectile-flaming-eyeball-red.webp",
 			"_id": "WZF6DwLkxI79N6BO",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -129,7 +130,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -171,6 +171,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -188,11 +191,13 @@
 			"name": "Hostile Feelings Suppression",
 			"img": "icons/environment/people/cleric-grey.webp",
 			"_id": "vdBugHEtBjawizGX",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

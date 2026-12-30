@@ -67,6 +67,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -77,11 +80,13 @@
 			"name": "Blessed Weapon",
 			"img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
 			"_id": "cX2kxbcdziTTHuRe",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

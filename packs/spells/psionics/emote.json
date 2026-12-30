@@ -100,7 +100,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -132,21 +132,21 @@
 		{
 			"_id": "037d916450a35430",
 			"name": "Emote",
-			"type": "base",
+			"type": "onUse",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"description": "<p>Can covertly communicate simple concepts with the target via basic emotions, without needing to share a language.</p>",
 			"transfer": false,
 			"disabled": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"changes": [],
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true
 			},
 			"duration": {
 				"units": "rounds",

@@ -107,7 +107,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -134,9 +137,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
@@ -145,23 +146,25 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					},
 					{
 						"key": "system.attributes.hp.max",
 						"value": "",
 						"priority": null,
 						"type": "subtract"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

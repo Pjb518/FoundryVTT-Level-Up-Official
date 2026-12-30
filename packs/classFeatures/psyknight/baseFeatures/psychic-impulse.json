@@ -235,6 +235,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -245,10 +248,8 @@
 			"name": "Gut Feeling",
 			"img": "icons/magic/perception/eye-ringed-green.webp",
 			"_id": "b2qXxUheZrZ2ulrX",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.prc.expertiseDice",
@@ -256,7 +257,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -90,6 +90,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -118,9 +121,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -128,17 +129,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/fire/dagger-rune-enchant-flame-blue-yellow.webp",
@@ -165,9 +167,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -175,17 +175,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/fire/dagger-rune-enchant-flame-blue-yellow.webp",
@@ -212,10 +213,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"blinded",
-				"rattled"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -223,17 +221,19 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\",\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded",
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/fire/dagger-rune-enchant-flame-blue-yellow.webp",
@@ -260,11 +260,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"blinded",
-				"rattled",
-				"stunned"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -272,17 +268,20 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\",\"rattled\",\"stunned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded",
+						"rattled",
+						"stunned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

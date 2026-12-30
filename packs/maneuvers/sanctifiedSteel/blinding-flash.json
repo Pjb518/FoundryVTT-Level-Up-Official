@@ -74,6 +74,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -101,27 +104,25 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"_stats": {
 				"coreVersion": "12",
 				"systemId": "a5e",
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

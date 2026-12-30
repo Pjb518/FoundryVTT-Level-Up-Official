@@ -23,9 +23,7 @@
 				"expired": false
 			},
 			"description": "<p>The target's eyes turn milky white. It is blinded and has disadvantage on Wisdom checks and saving throws.</p>",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -36,18 +34,7 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"blinded"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					},
 					{
 						"key": "system.abilities.wis.check.rollMode",
 						"value": -1,
@@ -65,15 +52,21 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		},
@@ -108,8 +101,6 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
@@ -128,14 +119,15 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets"
 			},
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"showIcon": 1,
 			"sort": 0
@@ -171,8 +163,6 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.abilities.cha.check.rollMode",
@@ -191,14 +181,15 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets"
 			},
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"showIcon": 1,
 			"sort": 0
@@ -223,9 +214,7 @@
 				"expired": false
 			},
 			"description": "<p>The target hallucinates. During combat it is confused, and it has disadvantage when using Intelligence for an ability check or saving throw.</p>",
-			"statuses": [
-				"confused"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -236,18 +225,7 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"confused"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					},
 					{
 						"key": "system.abilities.int.check.rollMode",
 						"value": -1,
@@ -265,15 +243,21 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"confused"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		},
@@ -297,9 +281,7 @@
 				"expired": false
 			},
 			"description": "<p>The target becomes discombobulated as it hacks with body-wracking coughs. It is rattled and has disadvantage when using Dexterity for an ability check, attack roll, or saving throw.</p>",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -310,18 +292,7 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"rattled"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					},
 					{
 						"key": "system.abilities.dex.check.rollMode",
 						"value": -1,
@@ -339,15 +310,21 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		},
@@ -382,8 +359,6 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.abilities.con.check.rollMode",
@@ -402,14 +377,15 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets"
 			},
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"showIcon": 1,
 			"sort": 0
@@ -577,7 +553,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},

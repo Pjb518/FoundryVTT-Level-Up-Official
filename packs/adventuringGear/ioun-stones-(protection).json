@@ -10,10 +10,8 @@
 			"name": "Ioun Stones (Protection)",
 			"img": "icons/commodities/gems/gem-faceted-oval-blue.webp",
 			"_id": "N2WuzaHoproKbNv0",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -21,7 +19,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -136,6 +138,9 @@
 			"type": "weight",
 			"value": 0,
 			"weightlessContents": false
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

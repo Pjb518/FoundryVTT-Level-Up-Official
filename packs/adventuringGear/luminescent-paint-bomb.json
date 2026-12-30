@@ -125,7 +125,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"mounted": [],
-		"versatile": ""
+		"versatile": "",
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -152,10 +155,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/tools/cooking/mortar-black.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.skills.ste.check.rollMode",
@@ -169,7 +170,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

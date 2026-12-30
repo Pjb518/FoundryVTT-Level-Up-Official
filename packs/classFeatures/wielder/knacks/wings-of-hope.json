@@ -62,6 +62,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -78,10 +81,8 @@
 			"name": "Visible Wings",
 			"img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
 			"_id": "PmKALlYrkvZe8nnd",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.itm.expertiseDice",
@@ -95,7 +96,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -136,10 +141,8 @@
 			"name": "Manifested Wings",
 			"img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
 			"_id": "agjSUsj49GH2gEhl",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.healing",
@@ -147,7 +150,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

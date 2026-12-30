@@ -107,6 +107,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -128,10 +131,7 @@
 				"startTurn": null
 			},
 			"description": "<p id=\"docs-internal-guid-78bec502-7fff-0f7a-4ff2-528ad6d0086c\" dir=\"ltr\">For the duration of the spell, this area counts as difficult terrain and any creature entering the area for the first time must make a Strength saving throw versus your spell save DC or be knocked prone as they slip and fall. While a creature is knocked prone in this way, they are also restrained. Creatures knocked prone may repeat their saving throw at the beginning of their turn and are no longer prone or restrained on a success.</p>",
-			"statuses": [
-				"prone",
-				"restrained"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -139,17 +139,20 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\",\"restrained\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"prone",
+						"restrained"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

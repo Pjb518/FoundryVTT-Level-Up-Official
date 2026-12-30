@@ -104,6 +104,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -114,18 +117,18 @@
 			"name": "Prone",
 			"img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
 			"_id": "lhupNR4ipVxCmKvt",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -139,9 +142,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -168,11 +169,13 @@
 			"name": "No Reactions",
 			"img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
 			"_id": "iJrfUWesFQCREAsL",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

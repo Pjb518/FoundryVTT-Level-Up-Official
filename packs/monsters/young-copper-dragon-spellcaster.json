@@ -44,7 +44,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -195,7 +195,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -396,7 +396,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -466,7 +466,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -603,7 +603,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -734,7 +734,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -866,7 +866,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -987,7 +987,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1108,7 +1108,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1229,7 +1229,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1350,7 +1350,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1411,7 +1411,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1565,7 +1565,7 @@
 				"spellBook": "dnM1CW9YeZ8z5tj9",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1623,10 +1623,7 @@
 						"startTurn": null
 					},
 					"description": "<p>The target is overwhelmed by the absurdity of the world and is crippled by paroxysms of laughter. The target falls prone, becomes incapacitated, and cannot stand.</p><p>Until the spell ends, at the end of each of the target's turns and when it suffers damage, the target may attempt another saving throw (with advantage if triggered by damage). On a successful save, the spell ends.</p>",
-					"statuses": [
-						"prone",
-						"incapacitated"
-					],
+					"statuses": [],
 					"_stats": {
 						"compendiumSource": null,
 						"duplicateSource": null,
@@ -1638,26 +1635,25 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/skills/wounds/injury-face-impact-orange.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"prone\",\"incapacitated\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"endsWithConcentration": true,
+						"riders": {
+							"conditions": [
+								"prone",
+								"incapacitated"
+							]
+						}
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -1781,7 +1777,7 @@
 				"spellBook": "dnM1CW9YeZ8z5tj9",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2412,7 +2408,7 @@
 			}
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null

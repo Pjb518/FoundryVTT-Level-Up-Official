@@ -165,6 +165,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"img": "icons/skills/social/trading-justice-scale-yellow.webp",
@@ -182,11 +185,13 @@
 			"name": "Balanced Curse",
 			"img": "icons/skills/social/trading-justice-scale-yellow.webp",
 			"_id": "1IdArbw36eXV5LEh",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

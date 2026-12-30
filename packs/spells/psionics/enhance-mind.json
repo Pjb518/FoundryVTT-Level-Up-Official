@@ -101,7 +101,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -133,21 +133,21 @@
 		{
 			"_id": "0e5ea9c04797bb4b",
 			"name": "Enhance Mind",
-			"type": "base",
+			"type": "onUse",
 			"img": "icons/commodities/biological/organ-brain-pink.webp",
 			"description": "<p>Expertise die to one mental ability check (Intelligence, Wisdom, or Charisma) of its choice. The expertise die can be rolled before or after the ability check is made but before the outcome is determined.</p>",
 			"transfer": false,
 			"disabled": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"changes": [],
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true
 			},
 			"duration": {
 				"units": "minutes",

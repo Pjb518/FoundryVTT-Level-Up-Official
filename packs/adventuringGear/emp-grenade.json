@@ -129,7 +129,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -146,11 +149,13 @@
 			"name": "Electonic Failure",
 			"img": "icons/weapons/thrown/grenade-round.webp",
 			"_id": "yTFMc7pj8xQklKbD",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

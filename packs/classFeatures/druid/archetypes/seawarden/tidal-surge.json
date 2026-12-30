@@ -67,6 +67,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -77,10 +80,8 @@
 			"name": "Tidal Surge",
 			"img": "icons/magic/water/wave-water-explosion.webp",
 			"_id": "9ze4IoA8XTYMwBuW",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -88,7 +89,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

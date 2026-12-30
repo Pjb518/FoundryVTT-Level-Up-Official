@@ -87,6 +87,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -125,11 +128,13 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

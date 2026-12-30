@@ -587,6 +587,9 @@
 					"max": 0
 				}
 			}
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"prototypeToken": {
@@ -707,16 +710,17 @@
 					"name": "Grappled",
 					"img": "icons/skills/melee/unarmed-punch-fist.webp",
 					"_id": "x80lDS07noV5SPtH",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"riders": {
+							"conditions": [
+								"grappled"
+							]
+						},
+						"migrationData": {
+							"version": 0.029
+						}
 					},
 					"disabled": false,
 					"duration": {
@@ -730,9 +734,7 @@
 					},
 					"description": "<ul>\n<li>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</li>\n<li>If the grappler becomes incapacitated the condition ends.</li>\n<li>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the Doubleteam combat maneuver) the condition ends.</li>\n</ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"grappled"
-					],
+					"statuses": [],
 					"sort": 0,
 					"_stats": {
 						"compendiumSource": null,
@@ -832,6 +834,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -937,6 +942,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1041,6 +1049,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1135,6 +1146,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1277,6 +1291,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1371,6 +1388,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1426,6 +1446,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "Bi6qwa5yBKi7WSSW",
@@ -1506,6 +1529,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "UN63xpLmneKIGaad",
@@ -1586,6 +1612,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "IloEcsnl88MwMhAg",
@@ -1605,7 +1634,7 @@
 					"name": "Sunlight Weakness",
 					"img": "icons/svg/item-bag.svg",
 					"_id": "0f5Bq7il0L1j7ZqF",
-					"type": "base",
+					"type": "onUse",
 					"system": {
 						"changes": [
 							{
@@ -1626,7 +1655,10 @@
 								"priority": null,
 								"type": "override"
 							}
-						]
+						],
+						"migrationData": {
+							"version": 0.029
+						}
 					},
 					"disabled": false,
 					"duration": {
@@ -1759,6 +1791,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "cQR0tDui1ew2QhaO",
@@ -1839,6 +1874,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "BZ4lrG1L59Fbw3oA",
@@ -1868,8 +1906,6 @@
 			"_id": "tp5PRUHGlsRV0bt9",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -1889,7 +1925,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -1926,8 +1965,6 @@
 			"_id": "nv1V810qYfqJDCOn",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -1947,7 +1984,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -1984,8 +2024,6 @@
 			"_id": "dkI90rLP2nGPDADE",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2005,7 +2043,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -2042,8 +2083,6 @@
 			"_id": "2M6Fo7IklGULNayf",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2063,7 +2102,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -2100,8 +2142,6 @@
 			"_id": "M0BDVnc1D0c1uOzD",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2121,7 +2161,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -2158,8 +2201,6 @@
 			"_id": "qFQ79jeONIrlxTwx",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2179,7 +2220,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -2216,8 +2260,6 @@
 			"_id": "uc9kyaBnLvSAzTEv",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2237,7 +2279,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -2274,8 +2319,6 @@
 			"_id": "dSNmkHAfHz76LOJI",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2295,7 +2338,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -2332,8 +2378,6 @@
 			"_id": "jLLe6xKSuMHIIRmZ",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2353,7 +2397,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -2390,8 +2437,6 @@
 			"_id": "tR8WcSiDa1ckCj2f",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2411,7 +2456,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {
@@ -2448,8 +2496,6 @@
 			"_id": "ivd5buSqjFVWiCdm",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -2469,7 +2515,10 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": true,
 			"duration": {

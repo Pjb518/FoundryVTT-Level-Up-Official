@@ -38,6 +38,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -48,10 +51,8 @@
 			"name": "Technological Attunement",
 			"img": "icons/magic/light/light-lantern-lit-white.webp",
 			"_id": "rsyWnGrh6tNWt6PJ",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.attunement.max",
@@ -59,7 +60,10 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

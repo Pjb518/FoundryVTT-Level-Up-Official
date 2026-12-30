@@ -93,6 +93,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
@@ -104,10 +107,8 @@
 			"name": "Will of the Divine (Radiant)",
 			"img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
 			"_id": "cU8K1siYIk66yl3K",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -115,7 +116,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -150,10 +155,8 @@
 			"name": "Will of the Divine (Necrotic)",
 			"img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
 			"_id": "AN4jMBKw1dK1Je3O",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -161,7 +164,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

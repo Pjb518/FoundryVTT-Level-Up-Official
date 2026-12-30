@@ -130,6 +130,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -159,8 +162,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -174,8 +175,13 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/symbols/rune-sigil-red-orange.webp",
@@ -203,8 +209,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -212,8 +216,13 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

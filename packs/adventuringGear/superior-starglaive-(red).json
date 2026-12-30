@@ -226,15 +226,16 @@
 		"repairTools": [],
 		"supply": false,
 		"techLevel": "standard",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
 			"origin": "Item.Ka54pqla0524IDxy",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": true,
 				"default": true,
 				"changes": [
 					{
@@ -255,12 +256,16 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"name": "Starglaive Light",
 			"img": "icons/weapons/swords/sword-flanged-lightning.webp",
 			"_id": "uYAfSIwlhpaWlEk5",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,

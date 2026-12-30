@@ -36,8 +36,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -45,8 +43,13 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/water/projectile-icecicle-glowing.webp",
@@ -73,9 +76,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -83,23 +84,25 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
 						"value": "0",
 						"priority": null,
 						"type": "override"
-					},
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},
@@ -206,6 +209,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

@@ -68,6 +68,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -78,10 +81,8 @@
 			"name": "Resilient Spell",
 			"img": "icons/magic/defensive/barrier-shield-dome-deflect-teal.webp",
 			"_id": "JsYurBUfYTKfoKRO",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.concentration.roll.rollMode",
@@ -89,7 +90,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

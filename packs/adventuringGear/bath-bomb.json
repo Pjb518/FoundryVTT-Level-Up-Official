@@ -154,7 +154,7 @@
 		"versatile": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -185,26 +185,23 @@
 			"name": "Prone",
 			"img": "icons/consumables/potions/conical-ornate-purple.webp",
 			"_id": "h0MVH4QZEkn6RTlN",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -218,9 +215,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -250,19 +245,18 @@
 			"name": "Cleaned",
 			"img": "icons/consumables/potions/conical-ornate-purple.webp",
 			"_id": "VQMnOvRwJDcMPmtl",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {

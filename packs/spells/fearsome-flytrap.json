@@ -177,7 +177,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -204,26 +204,23 @@
 			"name": "Grappled",
 			"img": "icons/magic/nature/plant-venus-flytrap-blood.webp",
 			"_id": "KVo2RFx8TOgY6SzG",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"grappled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"grappled"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -237,9 +234,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"grappled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

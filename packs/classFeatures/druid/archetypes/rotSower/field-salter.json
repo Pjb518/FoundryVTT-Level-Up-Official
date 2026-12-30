@@ -86,6 +86,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -96,10 +99,8 @@
 			"name": "Field Salter (Self)",
 			"img": "icons/magic/death/grave-tombstone-glow-teal.webp",
 			"_id": "ZOojgYOMxSRXfMGj",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.fatigue",
@@ -113,7 +114,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -148,10 +153,8 @@
 			"name": "Field Salter",
 			"img": "icons/magic/death/grave-tombstone-glow-teal.webp",
 			"_id": "l5nNnjfKkei941xn",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.fatigue",
@@ -159,7 +162,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

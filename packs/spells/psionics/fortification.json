@@ -105,7 +105,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -140,8 +140,6 @@
 			"origin": "Item.iV4eJvliq0K1sGGU",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"changes": [
 					{
 						"key": "flags.a5e.effects.damageResistances.all",
@@ -169,13 +167,15 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "self",
+				"endsWithConcentration": true
 			},
 			"_id": "zIejor1ZA4I3bxXS",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

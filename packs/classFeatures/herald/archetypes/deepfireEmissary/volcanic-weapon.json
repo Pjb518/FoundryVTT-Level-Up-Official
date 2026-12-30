@@ -92,6 +92,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -102,10 +105,8 @@
 			"name": "Volcanic Weapon",
 			"img": "icons/commodities/stone/stone-chunk-teal.webp",
 			"_id": "I8f7ehyV9dBvgagb",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
@@ -113,7 +114,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

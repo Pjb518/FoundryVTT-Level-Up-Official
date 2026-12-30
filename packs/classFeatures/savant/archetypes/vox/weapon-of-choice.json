@@ -110,7 +110,7 @@
 		"class": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -131,26 +131,23 @@
 			"name": "Weapon of Choice",
 			"img": "icons/magic/sonic/scream-wail-shout-teal.webp",
 			"_id": "sMZSvQ9uImah2ux8",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"incapacitated\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"incapacitated"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -164,9 +161,7 @@
 			},
 			"description": "<p>A creature reduced to 0 hit points this way is not dying, but rather is conscious and incapacitated.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"incapacitated"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

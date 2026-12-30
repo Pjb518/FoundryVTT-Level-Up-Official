@@ -39,6 +39,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -49,10 +52,8 @@
 			"name": "Grinding",
 			"img": "icons/tools/cooking/mill-stone-grey.webp",
 			"_id": "eglmYei6Y0E829nr",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.skills.ste.check.rollMode",
@@ -60,7 +61,10 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

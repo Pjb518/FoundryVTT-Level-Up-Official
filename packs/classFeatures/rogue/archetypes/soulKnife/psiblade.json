@@ -228,7 +228,7 @@
 		"classes": "rogue",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -245,29 +245,26 @@
 			"origin": "Item.4hVKxmKSmyYhHLCU",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				}
 			},
 			"name": "Blinded",
 			"img": "icons/skills/melee/strike-weapon-polearm-ice-blue.webp",
 			"_id": "4Xvf0JQUoIWl1AiA",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -280,9 +277,7 @@
 			},
 			"description": "<ul><li><p>A blinded creature can't see and it automatically fails ability checks that require sight.</p></li><li><p>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {
@@ -301,29 +296,26 @@
 			"origin": "Item.4hVKxmKSmyYhHLCU",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"deafened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"deafened"
+					]
+				}
 			},
 			"name": "Deafened",
 			"img": "icons/skills/melee/strike-weapon-polearm-ice-blue.webp",
 			"_id": "NcAfm6KT42hvYjSR",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -336,9 +328,7 @@
 			},
 			"description": "<ul><li><p>A deafened creature can't hear and automatically fails ability checks that require hearing.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"deafened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {
@@ -357,29 +347,26 @@
 			"origin": "Item.4hVKxmKSmyYhHLCU",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"encumbered\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"encumbered"
+					]
+				}
 			},
 			"name": "Encumbered",
 			"img": "icons/skills/melee/strike-weapon-polearm-ice-blue.webp",
 			"_id": "LAr0uucFxtdcUWIY",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -392,9 +379,7 @@
 			},
 			"description": "<ul><li><p>An encumbered creature's Speed is reduced to 5 ft.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"encumbered"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {
@@ -413,29 +398,26 @@
 			"origin": "Item.4hVKxmKSmyYhHLCU",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				}
 			},
 			"name": "Frightened",
 			"img": "icons/skills/melee/strike-weapon-polearm-ice-blue.webp",
 			"_id": "vDly6gzdR0FA7r4B",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -448,9 +430,7 @@
 			},
 			"description": "<ul><li><p>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</p></li><li><p>A frightened creature can't willingly move closer to the source of its fear.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {
@@ -469,29 +449,26 @@
 			"origin": "Item.4hVKxmKSmyYhHLCU",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				}
 			},
 			"name": "Rattled",
 			"img": "icons/skills/melee/strike-weapon-polearm-ice-blue.webp",
 			"_id": "ZvkcZ7MJ8VTrNt6f",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -504,9 +481,7 @@
 			},
 			"description": "<ul><li><p>A rattled creature cannot benefit from expertise dice.</p></li><li><p>A creature that is immune to being stunned is immune to being rattled.</p></li><li><p>A rattled creature cannot take reactions.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {

@@ -117,7 +117,7 @@
 		"requiresBloodied": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -140,8 +140,6 @@
 			"origin": "Item.q300ru35z6ijo3i6",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"changes": [
 					{
 						"key": "system.attributes.senses.blindsight.distance",
@@ -153,13 +151,14 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "self"
 			},
 			"_id": "lRXl0Lo5A15McO1h",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

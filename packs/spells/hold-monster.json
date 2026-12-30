@@ -23,9 +23,7 @@
 				"expired": false
 			},
 			"description": "<p>The target is paralyzed. At the end of each of its turns, the target makes another saving throw, ending the spell's effects on it on a successful save.</p>",
-			"statuses": [
-				"paralyzed"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -36,30 +34,25 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"paralyzed"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				],
+				"changes": [],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"paralyzed"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		}
@@ -212,7 +205,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},

@@ -39,6 +39,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -49,10 +52,8 @@
 			"name": "Zero Gravity",
 			"img": "icons/magic/movement/pinwheel-turning-blue.webp",
 			"_id": "B9eSFQtumauHMBpV",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -66,7 +67,10 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

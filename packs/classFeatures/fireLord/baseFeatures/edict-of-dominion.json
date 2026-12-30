@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -160,29 +160,26 @@
 			"origin": "Item.MoN0GbsL1faLI7FS",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"charmed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"charmed"
+					]
+				}
 			},
 			"name": "Charmed",
 			"img": "icons/magic/fire/flame-burning-fist-strike.webp",
 			"_id": "BkDZzNbPI4CpO9Lo",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -195,9 +192,7 @@
 			},
 			"description": "<ul><li><p>A charmed creature can't take any hostile action against the charmer.</p></li><li><p>Ability checks the charmer makes to socially interact with the charmed creature have advantage.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"charmed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

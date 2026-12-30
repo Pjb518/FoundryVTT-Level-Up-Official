@@ -158,7 +158,7 @@
 		"classes": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -191,26 +191,23 @@
 			"name": "Deafened",
 			"img": "icons/weapons/swords/sword-flanged-lightning.webp",
 			"_id": "avS2XenaKYQfURWU",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"deafened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"deafened"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -224,9 +221,7 @@
 			},
 			"description": "<ul>\n<li aria-level=\"1\">A deafened creature can't hear and automatically fails ability checks that require hearing.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"deafened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

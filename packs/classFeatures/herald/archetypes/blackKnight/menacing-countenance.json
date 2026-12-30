@@ -83,6 +83,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
@@ -94,11 +97,13 @@
 			"name": "Daunted",
 			"img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
 			"_id": "1DlqUq3UycsMMDBE",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -149,29 +149,26 @@
 			"origin": "Item.hNSxShccjqXxK0M7",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				}
 			},
 			"name": "Prone",
 			"img": "icons/magic/air/wind-tornado-funnel-damage-blue.webp",
 			"_id": "ROQxPgGw4Kpdm6gx",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -184,9 +181,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {

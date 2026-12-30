@@ -125,6 +125,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -157,10 +160,8 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
@@ -168,7 +169,10 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -181,18 +185,18 @@
 			"name": "Prone",
 			"img": "icons/creatures/magical/humanoid-silhouette-glowing-pink.webp",
 			"_id": "lMslHwZngPamptJz",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -206,9 +210,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

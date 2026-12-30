@@ -118,7 +118,10 @@
 			"dex",
 			"wis",
 			"cha"
-		]
+		],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -135,18 +138,19 @@
 			"name": "Spellstrike",
 			"img": "icons/magic/symbols/runes-star-pentagon-orange-purple.webp",
 			"_id": "JyucDPPg3XxK6YbJ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\",\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled",
+						"poisoned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -160,10 +164,7 @@
 			},
 			"description": "<h2>Poisoned</h2>\n<p>A poisoned creature has disadvantage on attack rolls and ability checks.</p>\n<p> </p>\n<h2>Rattled</h2>\n<ul>\n<li>A rattled creature cannot benefit from expertise dice.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled",
-				"poisoned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

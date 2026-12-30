@@ -39,6 +39,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -49,10 +52,8 @@
 			"name": "Techno-Arcanical Attunement",
 			"img": "icons/commodities/tech/antenna-powered-purple.webp",
 			"_id": "ahdUduBe1NyLdPLF",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.attunement.max",
@@ -60,7 +61,10 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

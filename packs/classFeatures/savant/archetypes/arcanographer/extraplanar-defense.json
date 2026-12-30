@@ -116,6 +116,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -126,10 +129,8 @@
 			"name": "Extraplanar Defense",
 			"img": "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp",
 			"_id": "edm1n9GHdjW7wG4t",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -137,7 +138,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -23,9 +23,7 @@
 				"expired": false
 			},
 			"description": "<p>You frighten the target by echoing its movements with ominous music and terrifying sound effects. It takes 1d4 psychic damage and becomes frightened of you until the spell ends.</p><p>At the end of each of the creature's turns, it can make another Wisdom saving throw, ending the effect on itself on a success. On a failed save, the creature takes 1d4 psychic damage.</p>",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -36,30 +34,25 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"frightened"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				],
+				"changes": [],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		}
@@ -231,7 +224,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},

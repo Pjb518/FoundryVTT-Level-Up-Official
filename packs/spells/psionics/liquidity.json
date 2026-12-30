@@ -105,7 +105,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -140,8 +140,6 @@
 			"origin": "Item.aXDBHqLuDhwi7LEb",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -153,13 +151,15 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "self",
+				"endsWithConcentration": true
 			},
 			"_id": "fjxnE79lVYwazbkX",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

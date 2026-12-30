@@ -101,6 +101,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -111,10 +114,8 @@
 			"name": "Elemental Ward",
 			"img": "icons/magic/defensive/shield-barrier-flaming-diamond-blue-yellow.webp",
 			"_id": "z5QSy8TbAxbse3Rw",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageImmunities",
@@ -122,7 +123,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -138,6 +138,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -154,10 +157,8 @@
 			"name": "Darkvision",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"_id": "rtmtm4naFVGq5nsc",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.senses.darkvision.distance",
@@ -165,7 +166,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -206,10 +211,8 @@
 			"name": "Blindsense",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"_id": "I7azFttcVhlPpM2S",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.senses.blindsight.distance",
@@ -217,7 +220,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -258,10 +265,8 @@
 			"name": "Tremorsense",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"_id": "cOoA6Z2xAo3pYfpJ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.senses.tremorsense.distance",
@@ -269,7 +274,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

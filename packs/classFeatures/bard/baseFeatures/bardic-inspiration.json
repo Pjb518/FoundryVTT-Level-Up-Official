@@ -28,11 +28,13 @@
 			"description": "<p>Within the next 10 minutes, before or after rolling an ability check, attack roll, or saving<br />throw (but before the result is determined), the creature can roll the Bardic Inspiration<br />die and add the number rolled to the result. Once the Bardic Inspiration die is rolled, it is<br />expended. A creature can have only one Bardic Inspiration die at a time.</p>",
 			"statuses": [],
 			"img": "icons/skills/trades/music-singing-voice-blue.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -128,6 +130,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

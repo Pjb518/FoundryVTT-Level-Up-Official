@@ -68,6 +68,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -101,10 +104,8 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/magic/defensive/armor-shield-barrier-steel.webp",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "permanent",
 				"changes": [
 					{
 						"key": "system.proficiencies.armor",
@@ -112,7 +113,10 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"sort": 0,
 			"folder": null

@@ -75,6 +75,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -91,10 +94,8 @@
 			"name": "Liquid Form",
 			"img": "icons/creatures/slimes/slime-movement-pseudopods-teal.webp",
 			"_id": "Lac3TkJjUst6oqMd",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.climb.distance",
@@ -102,7 +103,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -144,10 +149,8 @@
 			"name": "Slimed",
 			"img": "icons/creatures/slimes/slime-movement-pseudopods-teal.webp",
 			"_id": "3voqLfBFylf9SC3J",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.rollMode.attack.all",
@@ -155,7 +158,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

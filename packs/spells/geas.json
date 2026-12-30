@@ -17,9 +17,7 @@
 				"expired": false
 			},
 			"description": "<p>You give a command to a target which can understand you. It becomes charmed by you.</p><p>While charmed in this way, it takes 5d10 psychic damage the first time each day that it disobeys your command. Your command can be any course of action or inaction that wouldn't result in the target's death. The spell ends if the command is suicidal or you use an action to dismiss the spell. Alternatively, a <em>remove curse</em>, <em>greater restoration</em>, or <em>wish</em> spell cast on the target using a spell slot at least as high as the slot used to cast this spell also ends it.</p>",
-			"statuses": [
-				"charmed"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -30,30 +28,24 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"charmed"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				],
+				"changes": [],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"charmed"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		}
@@ -230,7 +222,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},

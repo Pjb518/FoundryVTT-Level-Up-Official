@@ -92,6 +92,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -120,9 +123,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -130,17 +131,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/fire/dagger-rune-enchant-flame-green.webp",
@@ -167,10 +169,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"poisoned",
-				"incapacitated"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -178,17 +177,19 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\",\"incapacitated\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned",
+						"incapacitated"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/fire/dagger-rune-enchant-flame-green.webp",
@@ -215,10 +216,7 @@
 				"startTurn": null
 			},
 			"description": "<p>Maximum of 3 levels of Fatigue. The fatigue persists until removed normally.</p>",
-			"statuses": [
-				"poisoned",
-				"incapacitated"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -226,23 +224,26 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\",\"incapacitated\"]",
-						"priority": null,
-						"type": "custom"
-					},
 					{
 						"key": "system.attributes.fatigue",
 						"value": "1",
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned",
+						"incapacitated"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/fire/dagger-rune-enchant-flame-green.webp",
@@ -269,10 +270,7 @@
 				"startTurn": null
 			},
 			"description": "<p>Maximum of 4 levels of Fatigue. The fatigue persists until removed normally.</p>",
-			"statuses": [
-				"poisoned",
-				"incapacitated"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -280,23 +278,26 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\",\"incapacitated\"]",
-						"priority": null,
-						"type": "custom"
-					},
 					{
 						"key": "system.attributes.fatigue",
 						"value": "1",
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned",
+						"incapacitated"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

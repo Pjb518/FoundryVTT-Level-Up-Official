@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -119,29 +119,26 @@
 			"origin": "Item.5ssTL2B0dG96iVla",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				}
 			},
 			"name": "Frightened",
 			"img": "icons/creatures/abilities/mouth-teeth-human.webp",
 			"_id": "1xaIZfReali0uuxA",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -154,9 +151,7 @@
 			},
 			"description": "<ul><li><p>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</p></li><li><p>A frightened creature can't willingly move closer to the source of its fear.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

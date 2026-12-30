@@ -89,6 +89,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -99,10 +102,8 @@
 			"name": "Trust Your Instincts",
 			"img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
 			"_id": "VKNaEnQ5qyo0we9w",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.rollMode.abilityCheck.all",
@@ -116,7 +117,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

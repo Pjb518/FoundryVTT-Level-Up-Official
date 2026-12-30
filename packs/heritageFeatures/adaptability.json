@@ -120,6 +120,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -142,10 +145,8 @@
 			"description": "<p>You can breathe underwater and gain a swim speed equal to your walking speed.</p>",
 			"statuses": [],
 			"img": "icons/consumables/mushrooms/umbontae-bumpy-purple.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.swim.distance",
@@ -153,7 +154,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -171,10 +176,8 @@
 			"name": "Arboreal",
 			"img": "icons/consumables/mushrooms/umbontae-bumpy-purple.webp",
 			"_id": "2mg8XT5r3MucLaRP",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.climb.distance",
@@ -182,7 +185,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -212,10 +219,8 @@
 			"name": "Cold Adapted",
 			"img": "icons/consumables/mushrooms/umbontae-bumpy-purple.webp",
 			"_id": "8s5YAf1eXJhn4DdU",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -223,7 +228,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -253,10 +262,8 @@
 			"name": "Heat Adapted",
 			"img": "icons/consumables/mushrooms/umbontae-bumpy-purple.webp",
 			"_id": "OoYsI7pU60CbFI0n",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -264,7 +271,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

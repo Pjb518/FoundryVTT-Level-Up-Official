@@ -141,6 +141,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -167,9 +170,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"_stats": {
 				"compendiumSource": null,
@@ -182,18 +183,18 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/magic/light/explosion-star-glow-silhouette.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"invisible\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"sort": 0,
 			"folder": null
@@ -233,11 +234,13 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/magic/symbols/runes-star-magenta.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -266,9 +269,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"_stats": {
 				"compendiumSource": null,
@@ -281,18 +282,18 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/magic/light/explosion-star-glow-silhouette.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"invisible\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"sort": 0,
 			"folder": null

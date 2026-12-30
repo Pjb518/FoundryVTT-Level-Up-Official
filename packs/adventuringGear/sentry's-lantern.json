@@ -91,7 +91,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"mounted": [],
-		"versatile": ""
+		"versatile": "",
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -107,10 +110,8 @@
 			"name": "Light",
 			"img": "icons/sundries/lights/lantern-iron-lit-yellow.webp",
 			"_id": "4MKJ5RAQn6it2BY1",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -124,7 +125,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -91,6 +91,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -108,18 +111,19 @@
 			"name": "Deafened and Poisoned",
 			"img": "icons/magic/light/hand-sparks-smoke-teal.webp",
 			"_id": "1liIoyNEhQKKwokF",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"deafened\",\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"deafened",
+						"poisoned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -133,10 +137,7 @@
 			},
 			"description": "<h2>Deafened</h2>\n<p>A deafened creature can't hear and automatically fails ability checks that require hearing.</p>\n<h2>Poisoned</h2>\n<p>A poisoned creature has disadvantage on attack rolls and ability checks.</p>\n<p> </p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"deafened",
-				"poisoned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

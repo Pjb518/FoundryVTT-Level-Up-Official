@@ -124,7 +124,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -151,26 +151,23 @@
 			"name": "Restrained",
 			"img": "icons/tools/hand/brush-paint-pink.webp",
 			"_id": "cLOoWAiCRawO5C1N",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"restrained\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"restrained"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -184,9 +181,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"restrained"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

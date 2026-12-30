@@ -23,9 +23,7 @@
 				"expired": false
 			},
 			"description": "<p>Until the spell ends, a d4 is subtracted from attack rolls and saving throws made by a target.</p><p><strong>Rare: Unnerving Bane</strong>. Targets affected by this spell are rattled.</p>",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -36,8 +34,6 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.abilities",
@@ -124,28 +120,26 @@
 						"priority": null,
 						"type": "custom",
 						"phase": "initial"
-					},
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"rattled"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
 					}
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		}
@@ -290,7 +284,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},

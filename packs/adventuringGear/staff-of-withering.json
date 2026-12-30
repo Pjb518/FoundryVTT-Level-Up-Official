@@ -16,10 +16,8 @@
 			"name": "Staff of Withering",
 			"img": "icons/weapons/staves/staff-animal-skull.webp",
 			"_id": "epu2UOH4xkKIHe4S",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
@@ -45,7 +43,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -277,6 +279,9 @@
 			"type": "weight",
 			"value": 0,
 			"weightlessContents": false
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

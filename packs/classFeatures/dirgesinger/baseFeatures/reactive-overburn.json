@@ -77,6 +77,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -94,11 +97,13 @@
 			"name": "Reactive Overburn",
 			"img": "icons/skills/trades/music-singing-voice-blue.webp",
 			"_id": "r4I1RkxPHNekFwzY",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

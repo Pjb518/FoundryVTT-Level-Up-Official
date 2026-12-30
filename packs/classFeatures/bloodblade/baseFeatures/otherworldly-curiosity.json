@@ -107,7 +107,7 @@
 		"classes": "bloodblade",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -137,26 +137,23 @@
 			"name": "Fixated",
 			"img": "icons/magic/perception/hand-eye-pink.webp",
 			"_id": "hNC78Wf2xJNt4TKi",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"fixated\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"fixated"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -170,9 +167,7 @@
 			},
 			"description": "<ul>\n<li>A fixated creature has disadvantage on Investigation and Perception checks to perceive or examine creatures or objects other than the source of its fixation.</li>\n<li>A fixated creature must spend 2 feet of movement for every 1 foot of movement away from the source of its fixation</li>\n<li>A creature that is immune to being charmed is also immune to being fixated.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"fixated"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

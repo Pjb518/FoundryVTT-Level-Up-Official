@@ -68,6 +68,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -78,10 +81,8 @@
 			"name": "Come to my Aid",
 			"img": "icons/magic/life/heart-area-circle-red-green.webp",
 			"_id": "k3MFxtLg2kFhc6BW",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.abilities.str.save.expertiseDice",
@@ -125,7 +126,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -16,10 +16,8 @@
 			"name": "Mark of the Heretic (Self)",
 			"img": "icons/skills/targeting/crosshair-arrowhead-blue.webp",
 			"_id": "yVpuiuPtMEn2mCAU",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
@@ -27,7 +25,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -62,10 +64,8 @@
 			"name": "Not Killed or Captured",
 			"img": "icons/skills/targeting/crosshair-arrowhead-blue.webp",
 			"_id": "T14bCAcw4VJ9B8RZ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.rolls.attack.outgoing.meleeWeaponAttack.rollMode",
@@ -73,7 +73,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -114,10 +118,8 @@
 			"name": "Nimbus of Light",
 			"img": "icons/skills/targeting/crosshair-arrowhead-blue.webp",
 			"_id": "pHPhe2Ipv7rJWlmO",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.conditionImmunities",
@@ -125,7 +127,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -259,6 +265,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

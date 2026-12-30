@@ -93,6 +93,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -103,11 +106,13 @@
 			"name": "Compelled",
 			"img": "icons/magic/control/mouth-smile-deception-purple.webp",
 			"_id": "7UUPTP0dY2uRmOrs",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -142,10 +147,8 @@
 			"name": "Failed By 5 Or More",
 			"img": "icons/magic/control/mouth-smile-deception-purple.webp",
 			"_id": "urCsNFb2wPKa5EMB",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.rollMode.attack.all",
@@ -153,7 +156,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

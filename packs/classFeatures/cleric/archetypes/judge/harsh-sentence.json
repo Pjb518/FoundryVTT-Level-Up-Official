@@ -17,10 +17,8 @@
 			"name": "Harsh Sentence",
 			"img": "icons/skills/melee/strike-axe-energy-pink.webp",
 			"_id": "t0BXbjYGLufPmJPN",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -28,7 +26,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -70,24 +72,25 @@
 			"name": "Harsh Sentence (14th Level)",
 			"img": "icons/skills/melee/strike-axe-energy-pink.webp",
 			"_id": "eCiuQDC9HisyADtG",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
 						"value": "floor(@attributes.movement.walk.distance/2)",
 						"priority": null,
 						"type": "override"
-					},
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -101,9 +104,7 @@
 			},
 			"description": "<p>Movement speed is halved and the creature is also rattled.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -199,6 +200,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"_stats": {

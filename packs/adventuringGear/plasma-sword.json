@@ -209,7 +209,10 @@
 		"versatile": "d10",
 		"weaponAugments": [
 			"energy"
-		]
+		],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -226,10 +229,8 @@
 			"name": "Defensive",
 			"img": "icons/weapons/swords/greatsword-evil-green.webp",
 			"_id": "sFWNX9HCVaBUedBm",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -237,7 +238,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

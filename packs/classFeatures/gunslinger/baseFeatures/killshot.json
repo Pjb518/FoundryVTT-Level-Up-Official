@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -159,32 +159,26 @@
 			"origin": "Item.nFywoTDPfyp8JW2P",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"stunned"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"stunned"
+					]
+				}
 			},
 			"name": "Stunned",
 			"img": "icons/skills/wounds/injury-pain-body-orange.webp",
 			"_id": "hhiwiDK9I95iUHh2",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 1,
@@ -194,9 +188,7 @@
 			},
 			"description": "<ul><li><p>A stunned creature is incapacitated (see the condition), can't move, and can speak only falteringly.</p></li><li><p>The creature automatically fails Strength and Dexterity saving throws.</p></li><li><p>Attack rolls against the creature have advantage.</p></li><li><p>A creature that is immune to being stunned is immune to being rattled.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"stunned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

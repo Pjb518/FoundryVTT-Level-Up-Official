@@ -192,11 +192,11 @@ class Migration028MigrateEffectTypes extends MigrationBase {
 			const effectType = LEGACY_EFFECT_TYPES[rawType] ?? rawType ?? 'passive';
 			source.type = EFFECT_TYPES.has(effectType) ? effectType : 'passive';
 
-			// Passive effects can only live on items; always-on effects on actors stay 'base'
-			const onActor = Array.isArray(parent?.items);
-			if (onActor && source.type === 'passive') source.type = 'base';
-			else if (parent && source.type === 'passive' && this.#isOnUse(source, parent)) {
-				source.type = 'onUse';
+			// Passive effects can only live on items; other always-on effects stay 'base'
+			const onItem = !!parent && !Array.isArray(parent.items);
+			if (source.type === 'passive') {
+				if (!onItem) source.type = 'base';
+				else if (this.#isOnUse(source, parent)) source.type = 'onUse';
 			}
 		}
 

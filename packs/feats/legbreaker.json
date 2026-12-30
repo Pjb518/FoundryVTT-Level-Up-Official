@@ -168,6 +168,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -195,9 +198,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"_stats": {
 				"compendiumSource": null,
 				"duplicateSource": null,
@@ -209,18 +210,18 @@
 				"lastModifiedBy": null
 			},
 			"img": "icons/skills/ranged/projectile-spiral-gray.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -262,10 +263,8 @@
 				"lastModifiedBy": null
 			},
 			"img": "icons/skills/ranged/projectile-spiral-gray.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.movement.allDistances",
@@ -273,7 +272,11 @@
 						"priority": null,
 						"type": "multiply"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

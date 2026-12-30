@@ -604,7 +604,7 @@
 			}
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -737,7 +737,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -803,7 +803,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -869,7 +869,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -991,7 +991,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1098,7 +1098,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1205,7 +1205,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1326,7 +1326,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1368,9 +1368,7 @@
 						"startTurn": null
 					},
 					"description": "",
-					"statuses": [
-						"blinded"
-					],
+					"statuses": [],
 					"_stats": {
 						"compendiumSource": null,
 						"duplicateSource": null,
@@ -1382,26 +1380,23 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/svg/item-bag.svg",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"blinded\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"blinded"
+							]
+						}
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -1517,7 +1512,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1638,7 +1633,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1770,7 +1765,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1891,7 +1886,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2012,7 +2007,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2144,7 +2139,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2215,13 +2210,11 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/weapons/swords/scimitar-worn-blue.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -2234,7 +2227,8 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"sort": 0,
 					"folder": null
@@ -2383,7 +2377,7 @@
 				"mounted": [],
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null

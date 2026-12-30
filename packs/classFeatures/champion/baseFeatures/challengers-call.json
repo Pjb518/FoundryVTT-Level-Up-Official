@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -292,22 +292,21 @@
 			"origin": "Item.gWnAQZbTDCGO6TH9",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"name": "Defensive Target",
 			"img": "icons/magic/life/heart-hand-gold-green-light.webp",
 			"_id": "qM95FzQ7rnGJdHuT",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,
@@ -342,22 +341,21 @@
 			"origin": "Item.gWnAQZbTDCGO6TH9",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"name": "Offensive Target",
 			"img": "icons/magic/life/heart-hand-gold-green-light.webp",
 			"_id": "hM4ScyDzKV5TXGVW",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,
@@ -392,22 +390,21 @@
 			"origin": "Item.gWnAQZbTDCGO6TH9",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"name": "Hinder",
 			"img": "icons/magic/life/heart-hand-gold-green-light.webp",
 			"_id": "BV5l6DeNQPsPnZXZ",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 1,
@@ -443,22 +440,21 @@
 			"origin": "Item.gWnAQZbTDCGO6TH9",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"name": "Compelled",
 			"img": "icons/magic/life/heart-hand-gold-green-light.webp",
 			"_id": "CB7fiUy3Bof1rYnc",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": null,
@@ -487,32 +483,26 @@
 			"origin": "Item.gWnAQZbTDCGO6TH9",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"rattled"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				}
 			},
 			"name": "Rattled",
 			"img": "icons/magic/life/heart-hand-gold-green-light.webp",
 			"_id": "dGrSopexfZY2mvqJ",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,

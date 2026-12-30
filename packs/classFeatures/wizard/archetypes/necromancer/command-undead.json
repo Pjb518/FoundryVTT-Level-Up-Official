@@ -73,6 +73,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -89,11 +92,13 @@
 			"name": "Command Undead",
 			"img": "icons/magic/death/undead-ghost-scream-teal.webp",
 			"_id": "WjJoaV5ac4oVvh6J",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

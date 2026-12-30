@@ -100,7 +100,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -132,21 +132,21 @@
 		{
 			"_id": "4800918433f121a9",
 			"name": "Imbue Weapon",
-			"type": "base",
+			"type": "onUse",
 			"img": "icons/weapons/swords/sword-flanged-lightning.webp",
 			"description": "<p>The weapon gains a bonus of +2 to its damage, and you can use your manifesting ability instead of Strength for attack and damage rolls made using it. The effect ends if you use this reflex again or let go of the weapon. Beginning at 3rd level the weapon’s damage type can be psychic, and if the weapon is medium-sized or smaller it gains the thrown (10/30) property. You can make a ranged weapon attack with the weapon without ending the power’s effect and can use a bonus action to cause the weapon to return to your hand; otherwise, the effect ends after the thrown attack. This weapon’s damage increases by +2 when you reach 5th level, and again at 11th level, and 17th level.</p>",
 			"transfer": false,
 			"disabled": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"changes": [],
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true
 			},
 			"duration": {
 				"units": "minutes",

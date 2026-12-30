@@ -583,7 +583,7 @@
 			"esAs6Ai0FaA6hZ0w": {}
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -716,7 +716,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -853,7 +853,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -872,29 +872,26 @@
 					"origin": "Actor.4SeUqTCZ5k3QFS3g.Item.eQ40v8DghbYXfLEI",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"confused\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"confused"
+							]
+						}
 					},
 					"name": "Confused",
 					"img": "icons/magic/control/mouth-smile-deception-purple.webp",
 					"_id": "nVJfO6HXGV4aGct6",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -907,9 +904,7 @@
 					},
 					"description": "<ul><li><p>A confused creature can't take reactions.</p></li><li><p>On its turn a confused creature rolls a [[/r 1d8]] to determine what it does.</p><ul><li><p>On a 1 to 4, a confused creature does nothing.</p></li><li><p>On a 5 or 6, a confused creature takes no action or bonus action and uses all its movement to move in a randomly determined direction.</p></li><li><p>On a 7 or 8, a confused creature makes a melee attack against a randomly determined creature within its reach or does nothing if it can't make such an attack.</p></li></ul></li></ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"confused"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {
 						"a5e": {
@@ -1054,7 +1049,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1237,7 +1232,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1395,7 +1390,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1414,29 +1409,26 @@
 					"origin": "Actor.4SeUqTCZ5k3QFS3g.Item.qPhkleTZrmtU78LT",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"grappled"
+							]
+						}
 					},
 					"name": "Grappled",
 					"img": "icons/skills/melee/strike-stake-gray.webp",
 					"_id": "MkAzEWxj9MR4Tq8f",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -1449,9 +1441,7 @@
 					},
 					"description": "<ul><li><p>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</p></li><li><p>If the grappler becomes incapacitated the condition ends.</p></li><li><p>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the @UUID[Compendium.a5e.a5e-maneuvers.Item.i5m1k81burf6n2t9]{Doubleteam} combat maneuver) the condition ends.</p></li></ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"grappled"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {},
 					"_stats": {
@@ -1559,7 +1549,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1690,7 +1680,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1818,7 +1808,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1946,7 +1936,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2074,7 +2064,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2202,7 +2192,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2330,7 +2320,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null

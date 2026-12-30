@@ -38,6 +38,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -64,22 +67,20 @@
 				"startTurn": null
 			},
 			"description": "<p>At the end of each of its turns, a confused target makes a Wisdom saving throw to end the spell's effects on it.</p>",
-			"statuses": [
-				"confused"
-			],
+			"statuses": [],
 			"img": "icons/magic/sonic/projectile-sound-rings-wave.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"confused\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"confused"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -114,22 +115,20 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"img": "icons/magic/sonic/projectile-sound-rings-wave.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -157,23 +156,21 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"restrained"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"img": "icons/creatures/tentacles/tentacles-octopus-black-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"restrained\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"restrained"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"sort": 0,
 			"folder": null,
@@ -200,23 +197,21 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"restrained"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"img": "icons/creatures/tentacles/tentacles-octopus-black-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"restrained\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"restrained"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"sort": 0,
 			"folder": null,
@@ -243,23 +238,21 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"restrained"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"img": "icons/creatures/tentacles/tentacles-octopus-black-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"restrained\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"restrained"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"sort": 0,
 			"folder": null,

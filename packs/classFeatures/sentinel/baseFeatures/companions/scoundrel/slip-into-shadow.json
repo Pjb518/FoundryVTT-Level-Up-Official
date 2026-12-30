@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -130,32 +130,26 @@
 			"origin": "Item.aSMtOlyrr2NTBd4s",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"invisible"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
+				}
 			},
 			"name": "Invisible",
 			"img": "icons/magic/unholy/silhouette-robe-evil-glow.webp",
 			"_id": "iVN95SBZdex1bb7F",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": null,
@@ -165,9 +159,7 @@
 			},
 			"description": "<ul><li><p>An invisible creature is impossible to see without the aid of magic or a special sense (it gains no benefits from this condition against creatures still able to see it).</p></li><li><p>An invisible creature is heavily obscured for the purpose of hiding.</p></li><li><p>An invisible creature's location can be detected by noises it makes or tracks it leaves.</p></li><li><p>Attack rolls against an invisible creature are made with disadvantage.</p></li><li><p>An invisible creature makes attack rolls with advantage.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {

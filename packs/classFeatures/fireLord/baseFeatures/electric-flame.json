@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -132,29 +132,26 @@
 			"origin": "Item.JSKOjRSk57OvKbbf",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				}
 			},
 			"name": "Rattled",
 			"img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
 			"_id": "Q1JbCGPD906USqjK",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -167,9 +164,7 @@
 			},
 			"description": "<ul><li><p>A rattled creature cannot benefit from expertise dice.</p></li><li><p>A creature that is immune to being stunned is immune to being rattled.</p></li><li><p>A rattled creature cannot take reactions.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {
@@ -191,29 +186,26 @@
 			"origin": "Item.JSKOjRSk57OvKbbf",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"paralyzed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"paralyzed"
+					]
+				}
 			},
 			"name": "Paralyzed",
 			"img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
 			"_id": "mwosAAmEBNqLNspV",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -226,9 +218,7 @@
 			},
 			"description": "<ul><li><p>A paralyzed creature is incapacitated and can't move or speak.</p></li><li><p>A paralyzed creature automatically fails Strength and Dexterity saving throws.</p></li><li><p>Attack rolls against a paralyzed creature have advantage.</p></li><li><p>Any attack that hits a paralyzed creature is a critical hit if the attacker is within 5 feet.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"paralyzed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

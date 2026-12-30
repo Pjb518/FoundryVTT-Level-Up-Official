@@ -16,11 +16,13 @@
 			"name": "On Fire",
 			"img": "icons/weapons/thrown/bomb-fuse-red-black.webp",
 			"_id": "ePvrZah28MBxrq8T",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -209,6 +211,9 @@
 			"type": "weight",
 			"value": 0,
 			"weightlessContents": false
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

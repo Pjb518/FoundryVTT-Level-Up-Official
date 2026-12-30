@@ -92,7 +92,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -119,9 +122,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"stunned"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
@@ -130,17 +131,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"stunned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"stunned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/sundries/books/book-symbol-canterbury-cross.webp",
@@ -169,8 +171,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.attacks",
@@ -190,8 +190,12 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "passive"
 		}
 	],
 	"flags": {},

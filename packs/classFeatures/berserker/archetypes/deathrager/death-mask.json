@@ -91,6 +91,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -107,18 +110,18 @@
 			"name": "Frightened (Death Mask)",
 			"img": "icons/equipment/head/mask-carved-wood-pink.webp",
 			"_id": "BguH4FqB5p81wemu",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -132,9 +135,7 @@
 			},
 			"description": "<ul>\n<li aria-level=\"1\">A frightened creature has <span class=\"freelinking-link\">disadvantage</span> on ability checks and attack rolls while it is able to see the source of its fear.</li>\n<li aria-level=\"1\">A frightened creature can't willingly move closer to the source of its fear.</li>\n</ul>\n<p>An affected creature can repeat the save at the end of each of its turns. </p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -161,18 +162,18 @@
 			"name": "Rattled (Death Mask)",
 			"img": "icons/equipment/head/mask-carved-wood-pink.webp",
 			"_id": "31RfAy86gqrAeX76",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -186,9 +187,7 @@
 			},
 			"description": "<ul>\n<li aria-level=\"1\">A rattled creature cannot benefit from <span class=\"freelinking-link\">expertise dice</span>.</li>\n<li aria-level=\"1\">A creature that is immune to being stunned is immune to being rattled.</li>\n<li aria-level=\"1\">A rattled creature cannot take reactions.</li>\n</ul>\n<p>An affected creature can repeat the save at the end of each of its turns. </p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -215,11 +214,13 @@
 			"name": "Immune to Death Mask",
 			"img": "icons/equipment/head/mask-carved-wood-pink.webp",
 			"_id": "Bb0Pe1CQgjsvLjK5",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

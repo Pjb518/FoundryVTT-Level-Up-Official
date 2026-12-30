@@ -29,8 +29,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -38,8 +36,13 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/commodities/materials/slime-thick-blue.webp",
@@ -59,9 +62,7 @@
 				"startTurn": null
 			},
 			"description": "<ul><li aria-level=\"1\">A restrained creature's Speed becomes 0, and it can't benefit from bonuses to speed.</li><li aria-level=\"1\">Attack rolls against a restrained creature are made with advantage.</li><li aria-level=\"1\">A restrained creature makes attack rolls with disadvantage.</li><li aria-level=\"1\">The restrained creature has disadvantage on Dexterity <span>saving throws.</span></li></ul>",
-			"statuses": [
-				"restrained"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -69,17 +70,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"restrained\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"restrained"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"folder": null,
@@ -252,6 +254,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"_id": "scnb62z2n2766vb4",

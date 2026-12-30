@@ -202,6 +202,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -230,10 +233,7 @@
 				"startTurn": null
 			},
 			"description": "<p>Incapacitated, has a movement speed of 0, and does nothing but stare blankly at the dazzling effects of your magic.</p>",
-			"statuses": [
-				"charmed",
-				"incapacitated"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -241,23 +241,26 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"charmed\",\"incapacitated\"]",
-						"priority": null,
-						"type": "custom"
-					},
 					{
 						"key": "flags.a5e.effects.movement.allDistances",
 						"value": "0",
 						"priority": null,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"charmed",
+						"incapacitated"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/symbols/ring-circle-smoke-blue.webp",
@@ -284,9 +287,7 @@
 				"startTurn": null
 			},
 			"description": "<p>Starts its turn by using its full movement to get away from you in the most direct manner possible, avoiding obvious hazards along the way.</p>",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -294,17 +295,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/symbols/ring-circle-smoke-blue.webp",
@@ -331,9 +333,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -341,17 +341,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

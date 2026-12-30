@@ -197,6 +197,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"img": "icons/commodities/metal/clasp-skull-jeweled-red.webp",
@@ -214,18 +217,18 @@
 			"name": "Poisoned",
 			"img": "icons/commodities/metal/clasp-skull-jeweled-red.webp",
 			"_id": "gsBYPQ5LRk8F2wbT",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -239,9 +242,7 @@
 			},
 			"description": "<p>A poisoned creature has disadvantage on attack rolls and ability checks.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -262,18 +263,18 @@
 			"name": "Daunted",
 			"img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
 			"_id": "saDdfJ59hiTuWPdg",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -287,9 +288,7 @@
 			},
 			"description": "<p>A daunted creature acts in various ways depending on the situation and the Narrator’s discretion. Most non-hostile daunted creatures simply find somewhere else to be. Hostile daunted creatures might also excuse themselves (often making a show of bravado before doing so). A daunted creature that attacks you takes a -1d4 penalty to their attack rolls. </p>\n<p>A creature engaged in combat with you can re-attempt their save against this effect at the end of each of their turns, ending the effect on a success. Creatures not in combat with you can retry the save every hour. A creature that successfully saves against this effect gains immunity to it for 24 hours.</p>\n<p>Your Menacing Countenance becomes so terrible that it tears at the minds of those who witness you. Creatures that fail their save against your Menacing Countenance take 2d4 of psychic damage and are rattled until they can shake off the effects. Creatures that fail their saves by 10 or more instead become supernaturally terrified, and will flee from you at maximum speed by the most direct route possible, heedless of hazards along their path, until you are out of sight.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

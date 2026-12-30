@@ -107,7 +107,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"versatile": "",
-		"mounted": []
+		"mounted": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -134,9 +137,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
@@ -145,17 +146,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/consumables/fruit/black-currant-leaf-purple.webp",
@@ -181,10 +183,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"poisoned",
-				"unconscious"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
@@ -193,17 +192,19 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\",\"unconscious\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned",
+						"unconscious"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

@@ -10,10 +10,8 @@
 			"name": "Broken Armor",
 			"img": "icons/skills/melee/shield-damaged-broken-blue.webp",
 			"_id": "bwDnl8938V6biOe8",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -21,7 +19,11 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -56,10 +58,8 @@
 			"name": "Broken Shield",
 			"img": "icons/skills/melee/shield-damaged-broken-blue.webp",
 			"_id": "C1DRhS4FfkugM61n",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -67,7 +67,11 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -108,10 +112,8 @@
 			"name": "-2 to Armor Class",
 			"img": "icons/skills/melee/shield-damaged-broken-blue.webp",
 			"_id": "9Ku8Pg8dCHqWkMzx",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -119,7 +121,11 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -209,6 +215,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

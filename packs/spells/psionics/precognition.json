@@ -100,7 +100,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -132,14 +132,12 @@
 		{
 			"_id": "e1544672398cb195",
 			"name": "Precognition",
-			"type": "base",
+			"type": "onUse",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"description": "<p>Gain an expertise die on initiative checks.</p>",
 			"transfer": false,
 			"disabled": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"changes": [
 					{
@@ -150,10 +148,12 @@
 					}
 				],
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "self",
+				"endsWithConcentration": true
 			},
 			"duration": {
 				"units": "hours",

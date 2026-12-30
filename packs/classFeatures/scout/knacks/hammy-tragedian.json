@@ -86,7 +86,7 @@
 		"class": "",
 		"classes": "scout",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -103,29 +103,26 @@
 			"origin": "Item.hmiKnGMW2gqcFCqw",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				}
 			},
 			"name": "Prone",
 			"img": "icons/skills/wounds/injury-pain-body-orange.webp",
 			"_id": "GVRLhPdXVtrNe4pJ",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -138,9 +135,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {

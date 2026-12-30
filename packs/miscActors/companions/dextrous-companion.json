@@ -625,7 +625,7 @@
 		"supply": 0,
 		"source": "martialArtistry",
 		"migrationData": {
-			"version": 0.021,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -750,36 +750,25 @@
 					"name": "Grappled",
 					"img": "icons/skills/melee/unarmed-punch-fist.webp",
 					"_id": "x80lDS07noV5SPtH",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "onUse",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\"]",
-								"priority": null,
-								"type": "custom",
-								"phase": "initial"
-							}
-						]
-					},
-					"changes": [
-						{
-							"key": "flags.a5e.effects.statusConditions",
-							"value": "[\"grappled\"]",
-							"mode": 0,
-							"priority": null
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"grappled"
+							]
 						}
-					],
+					},
+					"changes": [],
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -792,9 +781,7 @@
 					},
 					"description": "<ul>\n<li>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</li>\n<li>If the grappler becomes incapacitated the condition ends.</li>\n<li>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the Doubleteam combat maneuver) the condition ends.</li>\n</ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"grappled"
-					],
+					"statuses": [],
 					"sort": 0,
 					"_stats": {
 						"coreVersion": "13.351",
@@ -914,7 +901,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1044,7 +1031,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1173,7 +1160,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1291,7 +1278,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1482,7 +1469,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1600,7 +1587,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1684,7 +1671,7 @@
 				"mounted": [],
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1934,7 +1921,7 @@
 				"mounted": [],
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2216,7 +2203,7 @@
 				"mounted": [],
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2331,7 +2318,7 @@
 				},
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2431,7 +2418,7 @@
 				"mounted": [],
 				"macro": "",
 				"migrationData": {
-					"version": 0.021,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2483,7 +2470,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2576,7 +2563,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2625,7 +2612,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2706,22 +2693,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.DfCzc2jqHBsFPdra",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Back-To-Back",
 					"img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
 					"_id": "L0YLlQrQYZYq0INW",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "flags.a5e.effects.bonuses.skills",
@@ -2784,7 +2770,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2868,22 +2854,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.K7K15PPnKsP0UMQ8",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Block Critical",
 					"img": "icons/skills/melee/shield-block-gray-orange.webp",
 					"_id": "DoVmwaClurDDBfUv",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.fatigue",
@@ -2939,7 +2924,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3041,7 +3026,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3159,7 +3144,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3252,7 +3237,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3338,22 +3323,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.KMEexVMs1T86q8sv",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Chronicle Success",
 					"img": "icons/skills/trades/academics-merchant-scribe.webp",
 					"_id": "KjLcwOnKMcp9ToPb",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -3402,7 +3386,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3496,22 +3480,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.6u5nFQ1n789w5Tqo",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Cook Critical Success",
 					"img": "icons/consumables/food/cooked-kebab-meat-skewer-orange.webp",
 					"_id": "vcdwrNjsMfHfNiMb",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -3560,7 +3543,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3637,22 +3620,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.5HVh4CGLAZoBOrGX",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Dash",
 					"img": "icons/skills/movement/feet-winged-sandals-tan.webp",
 					"_id": "IROHSo8oWnhxFL3G",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.movement.walk.distance",
@@ -3715,7 +3697,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3858,7 +3840,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3955,7 +3937,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4098,7 +4080,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4200,7 +4182,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4293,7 +4275,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4386,7 +4368,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4496,7 +4478,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4598,7 +4580,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4675,22 +4657,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.kkkWmmHa0ODMkg3H",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Dodge",
 					"img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
 					"_id": "WzhWpvK93i4SmtHO",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "flags.a5e.effects.rollMode.abilitySave.dex",
@@ -4753,7 +4734,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4863,7 +4844,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4912,7 +4893,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -5038,22 +5019,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.6EzkQU8EtYRmcXyk",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Ability Check Help",
 					"img": "icons/skills/social/wave-halt-stop.webp",
 					"_id": "PW5VPubWLnDsA6pA",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "flags.a5e.effects.rollMode.abilityCheck.all",
@@ -5097,22 +5077,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.6EzkQU8EtYRmcXyk",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Attack Help",
 					"img": "icons/skills/social/wave-halt-stop.webp",
 					"_id": "E2iDK9LTjPTFtfvm",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "flags.a5e.effects.rollMode.attack.all",
@@ -5175,7 +5154,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -5262,22 +5241,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.fbH1dwNKZLwcz079",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Critical Failure",
 					"img": "icons/skills/trades/music-singing-voice-blue.webp",
 					"_id": "P5qIvwR4ceks8pP0",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.strife",
@@ -5314,22 +5292,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.fbH1dwNKZLwcz079",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Entertain Success",
 					"img": "icons/skills/trades/music-singing-voice-blue.webp",
 					"_id": "UiXpihwvYJ7lNCUZ",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -5378,7 +5355,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -5464,22 +5441,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.T3z381fKRakXKbvQ",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Hidden",
 					"img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
 					"_id": "MeR2t8MSP0c9mkZR",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -5528,7 +5504,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -5736,22 +5712,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.DDMWlu9uoOM9rSwU",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Mounted",
 					"img": "icons/environment/people/cavalry.webp",
 					"_id": "s8HeAowEIWyZoKl3",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -5781,22 +5756,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.DDMWlu9uoOM9rSwU",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Ridden",
 					"img": "icons/environment/people/cavalry.webp",
 					"_id": "Cl4MddecHkCXYLJp",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -5845,7 +5819,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -5926,22 +5900,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.9Eh6iTzZySmGLV5M",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Press the Attack",
 					"img": "icons/skills/melee/hand-grip-staff-teal.webp",
 					"_id": "dEXVrzeKMASnjgQh",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -5997,7 +5970,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -6107,7 +6080,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -6184,30 +6157,27 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.d62rlMRXR2RGWgtZ",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self",
+						"riders": {
+							"conditions": [
+								"prone"
+							]
+						}
 					},
 					"name": "Prone",
 					"img": "icons/skills/ranged/projectile-strike-impale-gray.webp",
 					"_id": "sZeJZGJ7j8Nzf4PH",
-					"type": "base",
-					"changes": [
-						{
-							"key": "flags.a5e.effects.statusConditions",
-							"value": "[\"prone\"]",
-							"mode": 0,
-							"priority": null
-						}
-					],
+					"type": "onUse",
+					"changes": [],
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -6220,9 +6190,7 @@
 					},
 					"description": "<ul>\n<li>Your only movement option is to crawl (every 1 foot of movement while crawling costs 1 extra foot) until you stand up.</li>\n<li>Standing up requires half your movement.</li>\n<li>You have disadvantage on melee attack rolls.</li>\n<li>An attack roll against you is made with advantage if the attacker is within 5 feet. Otherwise, the attack roll is made with disadvantage.</li>\n</ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"prone"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {},
 					"_stats": {
@@ -6257,7 +6225,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -6306,7 +6274,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -6392,22 +6360,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.pUlDpmt4q5IcGVL5",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Hunt and Gather Critical Failure",
 					"img": "icons/skills/trades/fishing-rod-gray.webp",
 					"_id": "yMqLOnB04RuFn1wq",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.fatigue",
@@ -6463,7 +6430,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -6540,22 +6507,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.DfGPRQGcKTjKUuWL",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Ready",
 					"img": "icons/skills/movement/ball-spinning-blue.webp",
 					"_id": "jXvVogMixB3u0FAV",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -6611,7 +6577,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -6721,7 +6687,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -6808,22 +6774,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.irVJ4YrfwRy0uSka",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Pray Success",
 					"img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
 					"_id": "tf1FbAN47TYJ6MZN",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -6853,22 +6818,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.irVJ4YrfwRy0uSka",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Pray Critical Success",
 					"img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
 					"_id": "5FF4FtGiTXApkgpB",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.abilities.str.check.expertiseDice",
@@ -6954,7 +6918,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -7064,7 +7028,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -7151,22 +7115,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.McHRTa1dKJFgG26e",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Scout Critical Failure",
 					"img": "icons/tools/navigation/spyglass-telescope-brass.webp",
 					"_id": "3F9hr0lbq0tII0t0",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.fatigue",
@@ -7203,22 +7166,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.McHRTa1dKJFgG26e",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Scout Success",
 					"img": "icons/tools/navigation/spyglass-telescope-brass.webp",
 					"_id": "gWdNZPEIAFDFRSYZ",
-					"type": "base",
+					"type": "onUse",
 					"changes": [],
 					"disabled": false,
 					"duration": {
@@ -7267,7 +7229,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -7393,7 +7355,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -7517,22 +7479,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.HkfMhBajJvcYIwew",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Sprint",
 					"img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
 					"_id": "1iCYTQSU7JJRQ3TL",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.movement.walk.distance",
@@ -7576,22 +7537,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.HkfMhBajJvcYIwew",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Fatigue",
 					"img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
 					"_id": "R9dGIhpgkymRwiVD",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.fatigue",
@@ -7628,22 +7588,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.HkfMhBajJvcYIwew",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": true,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"name": "Sprint",
 					"img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
 					"_id": "J0N0DsgqlD0MTd3d",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.movement.walk.distance",
@@ -7687,22 +7646,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.HkfMhBajJvcYIwew",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Fatigue",
 					"img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
 					"_id": "rwvVaL1SkLF1lmOY",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.fatigue",
@@ -7758,7 +7716,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -7868,7 +7826,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -7961,7 +7919,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8113,7 +8071,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8206,7 +8164,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8316,7 +8274,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8409,7 +8367,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8502,7 +8460,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8595,7 +8553,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8697,7 +8655,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8791,22 +8749,21 @@
 					"origin": "Actor.UyhYuNXygI4g0TSy.Item.YGYOKVTKSLBL975N",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Network Critical Failure",
 					"img": "icons/skills/social/diplomacy-handshake.webp",
 					"_id": "aqeSS5lkmI6Ct4vA",
-					"type": "base",
+					"type": "onUse",
 					"changes": [
 						{
 							"key": "system.attributes.strife",
@@ -8862,7 +8819,7 @@
 				"favorite": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8910,11 +8867,8 @@
 			"_id": "U6nreQX8y3mIH69A",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -8961,11 +8915,8 @@
 			"_id": "Jtl5peEkytCrNYRB",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -9012,11 +8963,8 @@
 			"_id": "lufABOW1qGBUAC2W",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -9063,11 +9011,8 @@
 			"_id": "0Y8JeCxImusSt2oD",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -9114,11 +9059,8 @@
 			"_id": "F9re2PD7ZWSb9eWw",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null

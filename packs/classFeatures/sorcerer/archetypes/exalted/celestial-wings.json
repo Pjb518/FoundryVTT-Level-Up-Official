@@ -92,6 +92,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -102,10 +105,8 @@
 			"name": "Celestial Wings",
 			"img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
 			"_id": "7vN0U5AZhJRnNgv8",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
@@ -119,7 +120,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -154,10 +159,8 @@
 			"name": "Emit Light",
 			"img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
 			"_id": "Jb351in4dYx5Zt6d",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -171,7 +174,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -81,6 +81,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -98,24 +101,25 @@
 			"name": "Entranced",
 			"img": "icons/magic/control/debuff-energy-hold-levitate-pink.webp",
 			"_id": "wEC2rG1zLTwj0Afr",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
 						"value": "0",
 						"priority": null,
 						"type": "override"
-					},
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"incapacitated\"]",
-						"priority": null,
-						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"incapacitated"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -129,9 +133,7 @@
 			},
 			"description": "<p>Entranced by you until the start of your next turn. Their movement speed is 0 and they are incapacitated. This effect ends early if they take any damage, or if another creature uses their action to shake them out of it.</p>\n<p>An incapacitated creature can’t take actions, bonus actions, or reactions.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"incapacitated"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

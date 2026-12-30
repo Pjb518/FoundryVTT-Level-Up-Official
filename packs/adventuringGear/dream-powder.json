@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -150,29 +150,27 @@
 			"origin": "Item.vq9yAxIAQtCf9mjF",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\",\"unconscious\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned",
+						"unconscious"
+					]
+				}
 			},
 			"name": "Poisoned",
 			"img": "icons/consumables/food/salt-seasoning-spice-pink.webp",
 			"_id": "nRRKm9H40Y5vMAT4",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -185,10 +183,7 @@
 			},
 			"description": "<ul><li><p>A poisoned creature has disadvantage on attack rolls and ability checks.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"poisoned",
-				"unconscious"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

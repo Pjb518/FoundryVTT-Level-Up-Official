@@ -138,6 +138,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -154,10 +157,8 @@
 			"name": "Darkvision",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"_id": "qIp55BApEbiE3ZtG",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.darkvision.distance",
@@ -165,7 +166,11 @@
 						"priority": null,
 						"type": "upgrade"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -201,10 +206,8 @@
 			"name": "Directional Light",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"_id": "NnHBIceRitjc7k48",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -224,7 +227,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -260,11 +267,13 @@
 			"name": "Connect",
 			"img": "icons/magic/perception/third-eye-blue-red.webp",
 			"_id": "8cli8aH9z5NSGVNN",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -138,32 +138,26 @@
 			"origin": "Item.FXInlFQqbSVoITMY",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"invisible"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
+				}
 			},
 			"name": "Nightwatcher",
 			"img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
 			"_id": "8l9FBvG6x8c3xWqA",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 600,
@@ -173,9 +167,7 @@
 			},
 			"description": "<p>Once per long rest you may become invisible for up to 10 minutes, so long as you make no hostile actions and remain in darkness or shadows during the duration.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

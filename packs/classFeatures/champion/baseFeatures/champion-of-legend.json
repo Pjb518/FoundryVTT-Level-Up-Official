@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -130,11 +130,9 @@
 			"origin": "Item.xH2OcTKDE0hLDdh0",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -142,27 +140,24 @@
 				},
 				"changes": [
 					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"doomed"
-						],
-						"phase": "initial",
-						"priority": 0
-					},
-					{
 						"key": "system.attributes.hp.max",
 						"type": "add",
 						"value": "floor(@attributes.hp.baseMax/2)",
 						"phase": "initial",
 						"priority": 0
 					}
-				]
+				],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"doomed"
+					]
+				}
 			},
 			"name": "Champion of Legend",
 			"img": "icons/skills/melee/sword-winged-holy-orange.webp",
 			"_id": "WQGsb3Y25NR9uC5u",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": null,
@@ -173,7 +168,6 @@
 			"description": "<p>If you are reduced to 0 HP while within reach of completing your current quest, you may instead choose to become Doomed and continue acting toward that goal. Your HP total increases to 1/2 of your normal maximum, leaving you bloodied. Should you be reduced to 0 HP again before achieving your goal you will die permanently when the Doomed condition ends, and no magic can resurrect you.</p>",
 			"tint": "#ffffff",
 			"statuses": [
-				"doomed",
 				"bloodied"
 			],
 			"sort": 0,

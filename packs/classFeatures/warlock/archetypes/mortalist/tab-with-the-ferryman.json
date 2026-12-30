@@ -63,6 +63,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -73,24 +76,26 @@
 			"name": "Tab with the Ferryman",
 			"img": "icons/commodities/currency/coin-embossed-skull-gold.webp",
 			"_id": "S4EBYSk6cMZndlYu",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.hp.value",
 						"value": "0",
 						"priority": null,
 						"type": "override"
-					},
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"unconscious\",\"prone\"]",
-						"priority": null,
-						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"unconscious",
+						"prone"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -104,10 +109,7 @@
 			},
 			"description": "<p>Whenever you die (via this ability or by any other means), your soul is instantly set on the path to whatever final afterlife it is destined for and cannot be trapped or destroyed. Your body is on its own, however.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"unconscious",
-				"prone"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

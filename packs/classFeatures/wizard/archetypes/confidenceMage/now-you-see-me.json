@@ -17,18 +17,18 @@
 			"name": "Invisible",
 			"img": "icons/magic/control/silhouette-hold-change-blue.webp",
 			"_id": "sIPMkussFsCugrrw",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"invisible\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -42,9 +42,7 @@
 			},
 			"description": "<ul>\n<li>An invisible creature is impossible to see without the aid of magic or a special sense (it gains no benefits from this condition against creatures still able to see it).</li>\n<li>An invisible creature is heavily obscured for the purpose of hiding. </li>\n<li>An invisible creature's location can be detected by noises it makes or tracks it leaves.</li>\n<li>Attack rolls against an invisible creature are made with disadvantage.</li>\n<li>An invisible creature makes attack rolls with advantage.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -124,6 +122,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

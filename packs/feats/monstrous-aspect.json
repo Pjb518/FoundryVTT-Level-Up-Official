@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -230,11 +230,9 @@
 			"origin": "Item.dHcznEhq0dNpIei4",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -248,12 +246,13 @@
 						"phase": "initial",
 						"priority": 0
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Fatigue",
 			"img": "icons/sundries/flags/banner-standard-moon.webp",
 			"_id": "Ko0ENTbRO7tMz8s8",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": null,
@@ -282,32 +281,26 @@
 			"origin": "Item.dHcznEhq0dNpIei4",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"frightened"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				}
 			},
 			"name": "Frightened",
 			"img": "icons/sundries/flags/banner-standard-moon.webp",
 			"_id": "zdXHlSGnCbXXGG52",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 1,
@@ -317,9 +310,7 @@
 			},
 			"description": "<ul><li><p>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</p></li><li><p>A frightened creature can't willingly move closer to the source of its fear.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

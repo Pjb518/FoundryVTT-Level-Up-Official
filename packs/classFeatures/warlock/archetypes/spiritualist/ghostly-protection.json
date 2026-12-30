@@ -78,6 +78,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -88,11 +91,13 @@
 			"name": "Ghostly Protection",
 			"img": "icons/magic/unholy/orb-stone-pink.webp",
 			"_id": "bCmNtUIZ5hYD24L4",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

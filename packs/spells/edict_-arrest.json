@@ -130,7 +130,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -168,9 +168,7 @@
 				"startTurn": null
 			},
 			"description": "<p>Targets are grappled by these bindings, and make a Charisma save at the end of their turn to end the grappled state. In addition, as an action, they may make a charisma saving throw to attempt to break the grapple to break the bindings.</p>",
-			"statuses": [
-				"grappled"
-			],
+			"statuses": [],
 			"_stats": {
 				"compendiumSource": null,
 				"duplicateSource": null,
@@ -182,27 +180,25 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"grappled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"riders": {
+					"conditions": [
+						"grappled"
+					]
+				}
 			},
 			"img": "icons/magic/nature/root-vine-entangled-humanoid.webp",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0,
 			"folder": null

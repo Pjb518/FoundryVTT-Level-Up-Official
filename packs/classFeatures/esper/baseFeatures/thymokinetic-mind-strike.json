@@ -125,7 +125,7 @@
 		"classes": "esper",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -142,11 +142,9 @@
 			"origin": "Item.jjfiIGBthv233FLq",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -159,12 +157,13 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Thymokinetic Mind Strike (Cold)",
 			"img": "icons/magic/unholy/orb-smoking-green.webp",
 			"_id": "v6RAHIKp7y7H9iqn",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -203,29 +202,26 @@
 			"origin": "Item.jjfiIGBthv233FLq",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				}
 			},
 			"name": "Thymokinetic Mind Strike (Lightning)",
 			"img": "icons/magic/unholy/orb-smoking-green.webp",
 			"_id": "A7qg2enVE1NtdfDr",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -238,9 +234,7 @@
 			},
 			"description": "<ul><li><p>A rattled creature cannot benefit from expertise dice.</p></li><li><p>A creature that is immune to being stunned is immune to being rattled.</p></li><li><p>A rattled creature cannot take reactions.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

@@ -576,6 +576,9 @@
 				"showSpellPoints": false,
 				"showSpellSlots": true
 			}
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"prototypeToken": {
@@ -723,6 +726,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -815,6 +821,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -907,6 +916,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -999,6 +1011,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1091,6 +1106,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1183,6 +1201,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1231,6 +1252,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "LMj6JZQotkzzjTSc",
@@ -1307,6 +1331,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "6So4AFvSunXbDWEg",
@@ -1358,6 +1385,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "9YUG0T8nnY0ZRd04",
@@ -1409,6 +1439,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "Wc0LXhV2whWh3uSE",
@@ -1458,8 +1491,12 @@
 								"priority": null,
 								"type": "override"
 							}
-						]
-					}
+						],
+						"migrationData": {
+							"version": 0.029
+						}
+					},
+					"type": "passive"
 				}
 			],
 			"folder": null,
@@ -1549,6 +1586,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "A7Hw0zSVBdCPh5wT",
@@ -1578,9 +1618,7 @@
 						"startTurn": null
 					},
 					"description": "",
-					"statuses": [
-						"grappled"
-					],
+					"statuses": [],
 					"folder": null,
 					"_stats": {
 						"coreVersion": "12",
@@ -1588,15 +1626,17 @@
 						"systemVersion": "0.19.17"
 					},
 					"system": {
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
-					}
+						"changes": [],
+						"riders": {
+							"conditions": [
+								"grappled"
+							]
+						},
+						"migrationData": {
+							"version": 0.029
+						}
+					},
+					"type": "onUse"
 				}
 			],
 			"folder": null,
@@ -1636,8 +1676,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "@token.width",
@@ -1651,8 +1689,12 @@
 						"priority": 0,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "base"
 		},
 		{
 			"icon": "icons/svg/aura.svg",
@@ -1680,8 +1722,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.prof",
@@ -1689,8 +1729,12 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "base"
 		}
 	],
 	"flags": {

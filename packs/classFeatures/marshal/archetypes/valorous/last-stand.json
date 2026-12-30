@@ -16,11 +16,13 @@
 			"name": "Last Stand",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "8w72llAGnrg0KuVS",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -61,10 +63,8 @@
 			"name": "0 HP",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "NWosybErrtYz4O4u",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
@@ -72,7 +72,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -213,6 +217,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

@@ -92,6 +92,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -127,8 +130,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
@@ -136,8 +137,14 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/creatures/abilities/wing-batlike-white-blue.webp",
@@ -171,8 +178,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.burrow.distance",
@@ -186,8 +191,14 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/creatures/abilities/wing-batlike-white-blue.webp",
@@ -221,8 +232,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.swim.distance",
@@ -230,8 +239,14 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},

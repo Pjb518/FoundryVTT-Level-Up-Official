@@ -23,9 +23,7 @@
 				"expired": false
 			},
 			"description": "<ul><li><p>A blinded creature can't see and it automatically fails ability checks that require sight.</p></li><li><p>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</p></li></ul>",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"tint": "#ffffff",
 			"folder": null,
 			"_stats": {
@@ -37,30 +35,24 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"blinded"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				],
+				"changes": [],
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
-			"type": "base",
+			"type": "onUse",
 			"sort": 0
 		},
 		{
@@ -95,29 +87,23 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"deafened"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				],
+				"changes": [],
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"deafened"
+					]
 				}
 			},
 			"start": null,
 			"img": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
-			"type": "base",
+			"type": "onUse",
 			"showIcon": 1,
 			"sort": 0
 		}
@@ -272,7 +258,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},

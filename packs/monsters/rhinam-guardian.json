@@ -573,6 +573,9 @@
 				"showSpellPoints": false,
 				"showSpellSlots": true
 			}
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"prototypeToken": {
@@ -718,6 +721,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "qKROe8UP1XYaU6iQ",
@@ -805,6 +811,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "wFl3C12mf7rV0DOu",
@@ -901,6 +910,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "Fnx3xxPFbciW0ESz",
@@ -988,6 +1000,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "ObZxDHtD017ZDfAw",
@@ -1075,6 +1090,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "Cfk9pLbIWStnoep4",
@@ -1171,6 +1189,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "w9zVotAECYZ42UAw",
@@ -1229,6 +1250,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_stats": {
@@ -1274,6 +1298,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "yD89KXxvNQOwvpTm",
@@ -1394,6 +1421,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "3v8H7z3JpnueDVMr",
@@ -1445,6 +1475,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "kaCNMiVpXI3CDhmG",
@@ -1543,6 +1576,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "ENa70vm6lrihcbVi",
@@ -1644,6 +1680,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "ioPBAhxBKwY65fKm",
@@ -1743,6 +1782,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "djzfq0dB1uidXoAz",
@@ -1818,7 +1860,10 @@
 				"defensiveProperties": "",
 				"flaws": [],
 				"mounted": [],
-				"versatile": ""
+				"versatile": "",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"_id": "cMuULwRC8WpSnkZ7",
 			"img": "icons/commodities/gems/gem-fragments-teal.webp",
@@ -1862,8 +1907,12 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
-					}
+						],
+						"migrationData": {
+							"version": 0.029
+						}
+					},
+					"type": "onUse"
 				},
 				{
 					"icon": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
@@ -1904,8 +1953,12 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
-					}
+						],
+						"migrationData": {
+							"version": 0.029
+						}
+					},
+					"type": "onUse"
 				},
 				{
 					"icon": "icons/skills/movement/figure-running-gray.webp",
@@ -1952,8 +2005,12 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
-					}
+						],
+						"migrationData": {
+							"version": 0.029
+						}
+					},
+					"type": "onUse"
 				}
 			],
 			"folder": null,
@@ -1994,8 +2051,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.abilities",
@@ -2003,8 +2058,13 @@
 						"priority": 0,
 						"type": "custom"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
@@ -2033,8 +2093,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.value",
@@ -2042,8 +2100,13 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		},
 		{
 			"icon": "icons/skills/movement/figure-running-gray.webp",
@@ -2072,8 +2135,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -2087,8 +2148,13 @@
 						"priority": 0,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {

@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -232,11 +232,9 @@
 			"origin": "Item.aY9AdO3JO122xqhn",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -261,12 +259,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Avatar of Ash",
 			"img": "icons/creatures/magical/spirit-fire-orange.webp",
 			"_id": "rGXCXYERJDh1E0Tv",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -304,29 +303,26 @@
 			"origin": "Item.aY9AdO3JO122xqhn",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				}
 			},
 			"name": "Blinded",
 			"img": "icons/creatures/magical/spirit-fire-orange.webp",
 			"_id": "ALxFNyU7PCXVvOjq",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -339,9 +335,7 @@
 			},
 			"description": "<ul><li><p>A blinded creature can't see and it automatically fails ability checks that require sight.</p></li><li><p>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {
@@ -367,11 +361,9 @@
 			"origin": "Item.aY9AdO3JO122xqhn",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -396,12 +388,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Avatar of Ash",
 			"img": "icons/creatures/magical/spirit-fire-orange.webp",
 			"_id": "n9usOUeHuGyHRzo3",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -439,29 +432,26 @@
 			"origin": "Item.aY9AdO3JO122xqhn",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				}
 			},
 			"name": "Blinded",
 			"img": "icons/creatures/magical/spirit-fire-orange.webp",
 			"_id": "OqbEbpf5znqhpKGl",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -474,9 +464,7 @@
 			},
 			"description": "<ul><li><p>A blinded creature can't see and it automatically fails ability checks that require sight.</p></li><li><p>Attack rolls against a blinded creature are made with advantage, and the creature's attack rolls are made with disadvantage.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

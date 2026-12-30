@@ -71,6 +71,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"img": "icons/magic/unholy/barrier-fire-pink.webp",
@@ -82,10 +85,8 @@
 			"name": "Bloodthirsty",
 			"img": "icons/skills/wounds/blood-drip-droplet-red.webp",
 			"_id": "98qdj96VGwygsYgz",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
@@ -93,7 +94,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -128,10 +133,8 @@
 			"name": "Two Allied Creatures",
 			"img": "icons/skills/wounds/blood-drip-droplet-red.webp",
 			"_id": "ZxcEx1vZQUS0XE9v",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.itm.expertiseDice",
@@ -139,7 +142,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -174,10 +181,8 @@
 			"name": "Enemies",
 			"img": "icons/skills/wounds/blood-drip-droplet-red.webp",
 			"_id": "AzJlHGz2UqyXMJqk",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.rolls.death.rollMode",
@@ -185,7 +190,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

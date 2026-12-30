@@ -445,7 +445,7 @@
 		"versatile": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -475,7 +475,7 @@
 		{
 			"name": "Defensive AC",
 			"transfer": false,
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {
@@ -491,8 +491,6 @@
 			"folder": null,
 			"flags": {},
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -504,10 +502,11 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "self"
 			},
 			"img": "icons/equipment/shield/buckler-wooden-boss.webp",
 			"_id": "bvXjjEuVTvSIkfvF",

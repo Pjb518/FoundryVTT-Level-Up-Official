@@ -179,7 +179,10 @@
 		"techLevel": "standard",
 		"versatile": "d10",
 		"energyProperties": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -196,10 +199,8 @@
 			"name": "Defensive",
 			"img": "icons/weapons/swords/shortsword-guard-brass.webp",
 			"_id": "v14g9vjf6DB3EI5y",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -207,7 +208,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -110,7 +110,7 @@
 		"classes": "cleric",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -136,26 +136,23 @@
 			"name": "Incapacitated",
 			"img": "icons/sundries/misc/teeth-dentures.webp",
 			"_id": "I9lHJRoWh3qdI5x0",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"incapacitated\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"incapacitated"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -169,9 +166,7 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [
-				"incapacitated"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

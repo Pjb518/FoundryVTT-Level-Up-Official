@@ -94,6 +94,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -104,10 +107,8 @@
 			"name": "Arcane Painter",
 			"img": "icons/commodities/materials/bowl-liquid-white.webp",
 			"_id": "IWq5DqoJiVjZU1a7",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.abilities.cha.check.expertiseDice",
@@ -121,7 +122,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

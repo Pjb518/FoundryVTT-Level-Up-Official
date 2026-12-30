@@ -108,7 +108,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"mounted": [],
-		"versatile": ""
+		"versatile": "",
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -135,10 +138,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/commodities/bones/skull-feline-grey.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
@@ -152,7 +153,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -87,29 +87,26 @@
 			"origin": "Item.ayS9uapUzpDhDPVd",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"prone\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				}
 			},
 			"name": "Prone",
 			"img": "icons/skills/ranged/projectile-strike-impale-gray.webp",
 			"_id": "sZeJZGJ7j8Nzf4PH",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -122,9 +119,7 @@
 			},
 			"description": "<ul>\n<li>Your only movement option is to crawl (every 1 foot of movement while crawling costs 1 extra foot) until you stand up.</li>\n<li>Standing up requires half your movement.</li>\n<li>You have disadvantage on melee attack rolls.</li>\n<li>An attack roll against you is made with advantage if the attacker is within 5 feet. Otherwise, the attack roll is made with disadvantage.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {},
 			"_stats": {

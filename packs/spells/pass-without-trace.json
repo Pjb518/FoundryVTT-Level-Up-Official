@@ -35,8 +35,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.ste.check.rollMode",
@@ -50,8 +48,14 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
-			}
+				],
+				"applyTo": "targets",
+				"endsWithConcentration": true,
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"flags": {},
@@ -139,6 +143,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

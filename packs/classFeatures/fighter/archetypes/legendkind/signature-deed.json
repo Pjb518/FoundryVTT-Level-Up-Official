@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -219,11 +219,9 @@
 			"origin": "Item.510YG5FjrRKztS1V",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -236,12 +234,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Signature Deed",
 			"img": "icons/sundries/documents/blueprint-helmet.webp",
 			"_id": "PXlPa2T1qHeRzThN",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -279,11 +278,9 @@
 			"origin": "Item.510YG5FjrRKztS1V",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -296,12 +293,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Signature Deed",
 			"img": "icons/sundries/documents/blueprint-helmet.webp",
 			"_id": "JRQBObHrWTggGdVT",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -339,22 +337,21 @@
 			"origin": "Item.510YG5FjrRKztS1V",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"name": "Marked",
 			"img": "icons/sundries/documents/blueprint-helmet.webp",
 			"_id": "cgRv5H1oJ2zKPBmF",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -393,11 +390,9 @@
 			"origin": "Item.510YG5FjrRKztS1V",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -410,12 +405,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Signature Deed",
 			"img": "icons/sundries/documents/blueprint-helmet.webp",
 			"_id": "QoVphcSRT0IgrNRW",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -453,29 +449,26 @@
 			"origin": "Item.510YG5FjrRKztS1V",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"doomed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"doomed"
+					]
+				}
 			},
 			"name": "Doomed",
 			"img": "icons/sundries/documents/blueprint-helmet.webp",
 			"_id": "j2poVr13Vx2HKN0V",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -488,9 +481,7 @@
 			},
 			"description": "<ul><li><p>A doomed creature dies at a time determined by the Narrator, or within 13 ([[/r 2d12]]) hours.</p></li><li><p>A doomed creature continues to be doomed even after it dies. Magic equivalent to a 7th-level or higher spell can remove the doomed condition (such as @UUID[Compendium.a5e.a5e-spells.Item.acw9pizt7nhzdwdl]{Regenerate} cast on a living creature, @UUID[Compendium.a5e.a5e-spells.Item.zontlhypt3b5gk6z]{Resurrection}, @UUID[Compendium.a5e.a5e-spells.Item.d4gqwm4bxoklygp6]{True Resurrection}, or @UUID[Compendium.a5e.a5e-spells.Item.pe52jryde7ljobzq]{Wish}).</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"doomed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

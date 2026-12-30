@@ -38,7 +38,10 @@
 			"denomination": "gp",
 			"special": ""
 		},
-		"classes": "wielder"
+		"classes": "wielder",
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -67,8 +70,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.cha.save.proficient",
@@ -76,8 +77,12 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "passive"
 		}
 	],
 	"flags": {},

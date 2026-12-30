@@ -88,6 +88,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -104,11 +107,13 @@
 			"name": "Endure Elements",
 			"img": "icons/magic/symbols/elements-air-earth-fire-water.webp",
 			"_id": "pYMPYZTvXIV084sd",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

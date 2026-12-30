@@ -587,7 +587,7 @@
 			}
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -720,7 +720,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -786,7 +786,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -852,7 +852,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -923,11 +923,8 @@
 						"lastModifiedBy": null
 					},
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
-						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -943,7 +940,7 @@
 						]
 					},
 					"img": "icons/weapons/swords/shortsword-guard-brass.webp",
-					"type": "base",
+					"type": "passive",
 					"sort": 0,
 					"folder": null
 				}
@@ -1135,7 +1132,7 @@
 				"versatile": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1278,7 +1275,7 @@
 				"spellBook": "m0m1Rc4BW4O7tL4W",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1413,7 +1410,7 @@
 				"spellBook": "m0m1Rc4BW4O7tL4W",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1546,7 +1543,7 @@
 				"spellBook": "m0m1Rc4BW4O7tL4W",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1689,7 +1686,7 @@
 				"spellBook": "m0m1Rc4BW4O7tL4W",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1835,7 +1832,7 @@
 				"spellBook": "m0m1Rc4BW4O7tL4W",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1890,9 +1887,7 @@
 						"startTurn": null
 					},
 					"description": "<p>At the end of each of its turns, a confused target makes a Wisdom saving throw to end the spell's effects on it.</p>",
-					"statuses": [
-						"confused"
-					],
+					"statuses": [],
 					"_stats": {
 						"compendiumSource": null,
 						"duplicateSource": null,
@@ -1904,27 +1899,25 @@
 						"lastModifiedBy": null
 					},
 					"system": {
-						"applyToSelf": false,
-						"effectType": "onUse",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"confused\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"endsWithConcentration": true,
+						"riders": {
+							"conditions": [
+								"confused"
+							]
+						}
 					},
 					"img": "icons/magic/sonic/projectile-sound-rings-wave.webp",
-					"type": "base",
+					"type": "onUse",
 					"tint": "#ffffff",
 					"sort": 0,
 					"folder": null
@@ -1953,9 +1946,7 @@
 						"startTurn": null
 					},
 					"description": "",
-					"statuses": [
-						"rattled"
-					],
+					"statuses": [],
 					"_stats": {
 						"compendiumSource": null,
 						"duplicateSource": null,
@@ -1967,27 +1958,25 @@
 						"lastModifiedBy": null
 					},
 					"system": {
-						"applyToSelf": false,
-						"effectType": "onUse",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"rattled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"endsWithConcentration": true,
+						"riders": {
+							"conditions": [
+								"rattled"
+							]
+						}
 					},
 					"img": "icons/magic/sonic/projectile-sound-rings-wave.webp",
-					"type": "base",
+					"type": "onUse",
 					"tint": "#ffffff",
 					"sort": 0,
 					"folder": null
@@ -2123,7 +2112,7 @@
 				"spellBook": "m0m1Rc4BW4O7tL4W",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2265,7 +2254,7 @@
 				"spellBook": "m0m1Rc4BW4O7tL4W",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2387,7 +2376,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2508,7 +2497,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2640,7 +2629,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2761,7 +2750,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2882,7 +2871,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3014,7 +3003,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null

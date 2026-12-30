@@ -83,7 +83,7 @@
 		"class": "",
 		"classes": "scientist",
 		"migrationData": {
-			"version": 0.019,
+			"version": 0.029,
 			"lastMigration": {
 				"system": null,
 				"foundry": null,
@@ -102,11 +102,9 @@
 			"origin": "Item.if9uzCDyKYVukGeP",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -125,12 +123,13 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Acceleration Dampener",
 			"img": "icons/consumables/potions/vial-cork-green.webp",
 			"_id": "AhlMnu93dw6OBEAc",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,

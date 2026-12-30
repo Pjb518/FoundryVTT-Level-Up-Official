@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -395,9 +395,7 @@
 				"expired": false
 			},
 			"description": "",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"_stats": {
 				"coreVersion": "14.369",
 				"systemId": "a5e",
@@ -407,29 +405,23 @@
 				"createdTime": 1793917325035
 			},
 			"img": "icons/skills/melee/strike-axe-energy-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"blinded"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -467,13 +459,11 @@
 				"createdTime": 1793917325035
 			},
 			"img": "icons/skills/melee/strike-axe-energy-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -487,7 +477,8 @@
 						"phase": "initial",
 						"priority": 0
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -499,22 +490,21 @@
 			"origin": "Item.fheQitalmvTdnZvx",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"name": "Taunting Smite",
 			"img": "icons/skills/melee/strike-axe-energy-pink.webp",
 			"_id": "RAeoLDyFCVUohvdc",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,

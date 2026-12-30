@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -327,32 +327,26 @@
 			"origin": "Item.zDyXL7pYv9M1lw2e",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"charmed"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"charmed"
+					]
+				}
 			},
 			"name": "Charmed",
 			"img": "icons/commodities/materials/powder-black.webp",
 			"_id": "JVa441Hz5DvUly8V",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,
@@ -362,9 +356,7 @@
 			},
 			"description": "<ul><li><p>A charmed creature can't take any hostile action against the charmer.</p></li><li><p>Ability checks the charmer makes to socially interact with the charmed creature have advantage.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"charmed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {
@@ -389,11 +381,9 @@
 			"origin": "Item.zDyXL7pYv9M1lw2e",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -407,12 +397,13 @@
 						"phase": "initial",
 						"priority": 0
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Flight",
 			"img": "icons/commodities/materials/powder-black.webp",
 			"_id": "zAFtLEqMaVDnPFfI",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,
@@ -447,33 +438,27 @@
 			"origin": "Item.zDyXL7pYv9M1lw2e",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"unconscious",
-							"prone"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"unconscious",
+						"prone"
+					]
+				}
 			},
 			"name": "Sleep",
 			"img": "icons/commodities/materials/powder-black.webp",
 			"_id": "THQbxOUT1PheBAcy",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,

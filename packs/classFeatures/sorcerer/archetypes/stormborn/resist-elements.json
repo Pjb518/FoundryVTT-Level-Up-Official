@@ -191,6 +191,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -201,10 +204,8 @@
 			"name": "Resist Elements",
 			"img": "icons/magic/defensive/shield-barrier-flaming-diamond-teal-purple.webp",
 			"_id": "H25DmEofeuhMwcPE",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -212,7 +213,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -247,10 +252,8 @@
 			"name": "Resist Elements",
 			"img": "icons/magic/defensive/shield-barrier-flaming-diamond-teal-purple.webp",
 			"_id": "YYfdLajqLF4tXMME",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -258,7 +261,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -293,10 +300,8 @@
 			"name": "Resist Elements",
 			"img": "icons/magic/defensive/shield-barrier-flaming-diamond-teal-purple.webp",
 			"_id": "QbVKQc6BRFJsdpjN",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -304,7 +309,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -346,11 +355,13 @@
 			"name": "Temporary Resistance",
 			"img": "icons/magic/defensive/shield-barrier-flaming-diamond-teal-purple.webp",
 			"_id": "iJlVRjzO8EwDZaBW",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

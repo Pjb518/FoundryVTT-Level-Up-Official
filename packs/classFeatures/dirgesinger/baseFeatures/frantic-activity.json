@@ -77,6 +77,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -87,11 +90,13 @@
 			"name": "Frantic Activity",
 			"img": "icons/skills/trades/music-singing-voice-blue.webp",
 			"_id": "0gBHhMQtJp3gY3Bl",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

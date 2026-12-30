@@ -183,6 +183,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -205,10 +208,8 @@
 			"description": "<p>Your movement speeds are reduced by 10 feet.</p>",
 			"statuses": [],
 			"img": "icons/magic/unholy/projectile-spear-glow-pink.webp",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -216,7 +217,10 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

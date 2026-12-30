@@ -208,6 +208,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -224,10 +227,8 @@
 			"name": "Burning Animosity",
 			"img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
 			"_id": "4vJQrzoViU44Ncs7",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -247,7 +248,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

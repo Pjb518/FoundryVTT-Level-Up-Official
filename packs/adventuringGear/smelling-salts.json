@@ -139,7 +139,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -155,10 +158,8 @@
 			"name": "Smelling Salts",
 			"img": "icons/commodities/gems/gem-fragments-turquoise.webp",
 			"_id": "uwiKBZAWkphmx6zO",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.fatigue",
@@ -166,7 +167,11 @@
 						"priority": null,
 						"type": "subtract"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

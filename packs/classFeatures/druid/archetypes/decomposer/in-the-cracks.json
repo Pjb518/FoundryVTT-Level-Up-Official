@@ -153,6 +153,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -163,10 +166,8 @@
 			"name": "Resistance",
 			"img": "icons/magic/death/skull-poison-green.webp",
 			"_id": "PciANQCapTboCsn3",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -174,7 +175,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -209,11 +214,13 @@
 			"name": "Opportunity Attacks",
 			"img": "icons/magic/death/skull-poison-green.webp",
 			"_id": "9uwoz4oP1tweJJSH",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -248,10 +255,8 @@
 			"name": "Climb",
 			"img": "icons/magic/death/skull-poison-green.webp",
 			"_id": "tcqQZt4dcn1gK3P0",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.climb.distance",
@@ -259,7 +264,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -294,10 +303,8 @@
 			"name": "Fly",
 			"img": "icons/magic/death/skull-poison-green.webp",
 			"_id": "5tzI8BY8DyzYoWjs",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
@@ -305,7 +312,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

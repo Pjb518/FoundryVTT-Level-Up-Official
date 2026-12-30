@@ -172,6 +172,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -182,11 +185,13 @@
 			"name": "Loyal",
 			"img": "icons/magic/control/debuff-energy-hold-green.webp",
 			"_id": "T4mBWeKaI1h0bYP9",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -227,11 +232,13 @@
 			"name": "Frightened",
 			"img": "icons/magic/control/fear-fright-shadow-monster-green.webp",
 			"_id": "gftdS11JkywGjAUX",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -106,7 +106,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -122,10 +125,8 @@
 			"name": "Reflex Enhancer",
 			"img": "icons/consumables/potions/bottle-pear-corked-blue.webp",
 			"_id": "rm8c2Z7bUjlwa0YU",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.dex.save.expertiseDice",
@@ -133,7 +134,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

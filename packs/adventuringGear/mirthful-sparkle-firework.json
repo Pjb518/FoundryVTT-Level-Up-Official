@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -182,29 +182,26 @@
 			"origin": "Item.ybKhHIJV5hyTds2g",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"incapacitated\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"incapacitated"
+					]
+				}
 			},
 			"name": "Incapacitated",
 			"img": "icons/magic/fire/explosion-fireball-large-blue.webp",
 			"_id": "lcg8Hb9tQUAoNiYL",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -217,9 +214,7 @@
 			},
 			"description": "<p>An incapacitated creature can’t take actions, bonus actions, or reactions.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"incapacitated"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

@@ -113,6 +113,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -129,11 +132,13 @@
 			"name": "Rock Skin",
 			"img": "icons/magic/earth/barrier-stone-pillar-purple.webp",
 			"_id": "BDBqbbiaFfrxN10q",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

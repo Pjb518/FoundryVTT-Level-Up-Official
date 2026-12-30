@@ -111,7 +111,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -146,8 +146,6 @@
 			"origin": "Item.ow0E7gNnsqQQd5Sy",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"changes": [
 					{
 						"key": "system.traits.damageImmunities",
@@ -163,13 +161,15 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true
 			},
 			"_id": "gtTun3skQvodIyPs",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

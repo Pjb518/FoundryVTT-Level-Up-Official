@@ -16,10 +16,8 @@
 			"name": "Lantern (standard)",
 			"img": "icons/sundries/lights/lantern-iron-lit-yellow.webp",
 			"_id": "jTTiaTyc8JrMyxEQ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -33,7 +31,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -143,6 +145,9 @@
 			"type": "weight",
 			"value": 0,
 			"weightlessContents": false
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

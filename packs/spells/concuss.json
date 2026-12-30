@@ -141,7 +141,7 @@
 		"spellBook": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -183,13 +183,11 @@
 			"description": "",
 			"statuses": [],
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -214,7 +212,8 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -234,11 +233,9 @@
 			"origin": "Item.LxkCvr9D5TcHtc5l",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -263,12 +260,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Concussed",
 			"img": "icons/skills/wounds/injury-face-impact-orange.webp",
 			"_id": "4BX4ufGZ9Ru01zM3",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,

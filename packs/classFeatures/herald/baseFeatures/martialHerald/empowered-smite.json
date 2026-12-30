@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -369,13 +369,11 @@
 				"createdTime": 1793917272294
 			},
 			"img": "icons/skills/melee/strike-axe-energy-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -396,7 +394,8 @@
 						"phase": "initial",
 						"priority": 0
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -418,9 +417,7 @@
 				"expired": false
 			},
 			"description": "",
-			"statuses": [
-				"prone"
-			],
+			"statuses": [],
 			"_stats": {
 				"coreVersion": "14.369",
 				"systemId": "a5e",
@@ -430,29 +427,23 @@
 				"createdTime": 1793917272294
 			},
 			"img": "icons/skills/melee/strike-axe-energy-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"type": "custom",
-						"value": [
-							"prone"
-						],
-						"phase": "initial",
-						"priority": 0
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"prone"
+					]
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

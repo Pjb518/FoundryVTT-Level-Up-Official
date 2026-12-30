@@ -97,7 +97,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -107,10 +110,8 @@
 			"name": "Covert Ops Jetpack",
 			"img": "icons/creatures/abilities/wing-batlike-red-pink.webp",
 			"_id": "7BYK0tavRC1UgX5P",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
@@ -118,7 +119,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -153,11 +158,13 @@
 			"name": "Gliding",
 			"img": "icons/creatures/abilities/wing-batlike-red-pink.webp",
 			"_id": "VrkoUIaZHRkqgD8h",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

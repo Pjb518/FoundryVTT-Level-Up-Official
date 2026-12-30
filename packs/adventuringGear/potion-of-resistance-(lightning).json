@@ -94,6 +94,9 @@
 			"type": "weight",
 			"value": 0,
 			"weightlessContents": false
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -110,10 +113,8 @@
 			"name": "Potion of Resistance (Lightning)",
 			"img": "icons/consumables/potions/bottle-conical-corked-labeled-shell-cyan.webp",
 			"_id": "t8fjtl1xjnvTLifH",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.traits.damageResistances",
@@ -121,7 +122,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

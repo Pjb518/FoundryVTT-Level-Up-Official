@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -177,22 +177,21 @@
 			"origin": "Item.SvYNKmJcr6wTbrnu",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"name": "Sunfire",
 			"img": "icons/magic/light/explosion-star-glow-orange.webp",
 			"_id": "a4XDRlhD7sJAFeOr",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -230,11 +229,9 @@
 			"origin": "Item.SvYNKmJcr6wTbrnu",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -253,12 +250,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Sunfire",
 			"img": "icons/magic/light/explosion-star-glow-orange.webp",
 			"_id": "DWXK6ElAZvDluDJR",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,

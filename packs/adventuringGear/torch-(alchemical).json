@@ -16,10 +16,8 @@
 			"name": "Light",
 			"img": "icons/sundries/lights/torch-white.webp",
 			"_id": "YUXxYA5MM79LVumS",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -33,7 +31,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -69,10 +71,8 @@
 			"name": "Underwater",
 			"img": "icons/sundries/lights/torch-white.webp",
 			"_id": "Yhh6hVl9XE4hMYpP",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -86,7 +86,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -222,6 +226,9 @@
 			"type": "weight",
 			"value": 0,
 			"weightlessContents": false
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

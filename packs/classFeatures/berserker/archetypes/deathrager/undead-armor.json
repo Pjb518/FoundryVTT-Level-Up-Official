@@ -205,6 +205,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -221,18 +224,18 @@
 			"name": "Frightened (Death Mask)",
 			"img": "icons/equipment/head/helm-barbute-evil-green.webp",
 			"_id": "LOGklESoeclRRWby",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -246,9 +249,7 @@
 			},
 			"description": "<ul>\n<li aria-level=\"1\">A frightened creature has <span class=\"freelinking-link\">disadvantage</span> on ability checks and attack rolls while it is able to see the source of its fear.</li>\n<li aria-level=\"1\">A frightened creature can't willingly move closer to the source of its fear.</li>\n</ul>\n<p>An affected creature can repeat the save at the end of each of its turns. </p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -276,24 +277,25 @@
 			"name": "Mild Heart Attack Failed Save (Death Mask)",
 			"img": "icons/equipment/head/helm-barbute-evil-green.webp",
 			"_id": "vRyzDRG5Jt8wcCmf",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"stunned\"]",
-						"priority": null,
-						"type": "custom"
-					},
 					{
 						"key": "system.attributes.fatigue",
 						"value": "2",
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"stunned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -307,9 +309,7 @@
 			},
 			"description": "<p>Creature is stunned until the end of its next turn, then becomes frightened for the remaining duration and suffers 2 points of Fatigue.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"stunned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -337,18 +337,18 @@
 			"name": "Mild Heart Attack Succesful Save (Death Mask)",
 			"img": "icons/equipment/head/helm-barbute-evil-green.webp",
 			"_id": "dROBjLnk8SdllBru",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"stunned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"stunned"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -362,9 +362,7 @@
 			},
 			"description": "<p>A creature that succeeds on this save suffers no fatigue, but is still stunned.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"stunned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -391,11 +389,13 @@
 			"name": "Immune to Death Mask",
 			"img": "icons/equipment/head/helm-barbute-evil-green.webp",
 			"_id": "JENxpmJxzToXHjYl",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -430,10 +430,8 @@
 			"name": "Rotted Wings",
 			"img": "icons/equipment/head/helm-barbute-evil-green.webp",
 			"_id": "FaPefx8sMVBnqq9t",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
@@ -447,7 +445,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

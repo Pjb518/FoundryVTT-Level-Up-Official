@@ -16,10 +16,8 @@
 			"name": "Wings of Light",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "MhpaC38qOQKDt2If",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
@@ -39,7 +37,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -80,10 +82,8 @@
 			"name": "Mesmerizing Scales",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "A4EgIJtsNwdP2Jtk",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.value",
@@ -91,7 +91,11 @@
 						"priority": null,
 						"type": "conditional"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -133,18 +137,18 @@
 			"name": "Charmed",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "rZkNCXmfBUYFmiRL",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"charmed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"charmed"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -158,9 +162,7 @@
 			},
 			"description": "<ul>\n<li>A charmed creature can't take any hostile action against the charmer.</li>\n<li>Ability checks the charmer makes to socially interact with the charmed creature have advantage.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"charmed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -187,11 +189,13 @@
 			"name": "Viscous Humors",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "7XlcpOF6PEJrczT9",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -226,11 +230,13 @@
 			"name": "Divine Essence",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "2RgMzQPZVi0HonMJ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -271,10 +277,8 @@
 			"name": "Scuttling Passage",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "5L4CqTbyVzFNCM1Q",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.walk.distance",
@@ -288,7 +292,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -330,18 +338,18 @@
 			"name": "Frightened",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "NFyHEl5RTm1JAzfy",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -355,9 +363,7 @@
 			},
 			"description": "<ul>\n<li>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</li>\n<li>A frightened creature can't willingly move closer to the source of its fear.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -384,10 +390,8 @@
 			"name": "Eyes of Doom",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "5BVuZvODWgioTu2D",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.senses.truesight.distance",
@@ -395,7 +399,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -430,10 +438,8 @@
 			"name": "Strife",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "QAf5GwJzKb7D2lqH",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.strife",
@@ -441,7 +447,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -476,11 +486,13 @@
 			"name": "Voice of the Messenger",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "6FkoBYp5GqwzwHKs",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -521,18 +533,18 @@
 			"name": "Deafened",
 			"img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
 			"_id": "uKoyx6rXUON4zLkr",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"deafened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"deafened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -546,9 +558,7 @@
 			},
 			"description": "<p>A deafened creature can't hear and automatically fails ability checks that require hearing.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"deafened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -916,6 +926,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

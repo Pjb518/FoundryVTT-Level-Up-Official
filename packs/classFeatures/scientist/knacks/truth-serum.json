@@ -111,7 +111,7 @@
 		"class": "",
 		"classes": "scientist",
 		"migrationData": {
-			"version": 0.019,
+			"version": 0.029,
 			"lastMigration": {
 				"system": null,
 				"foundry": null,
@@ -130,29 +130,26 @@
 			"origin": "Item.4vMDsFxvmKRRD42c",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned"
+					]
+				}
 			},
 			"name": "Poisoned",
 			"img": "icons/consumables/potions/flask-corked-purple-glow.webp",
 			"_id": "mEkRGmkoVPwQLrBV",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -165,9 +162,7 @@
 			},
 			"description": "<ul>\n<li>A poisoned creature has disadvantage on attack rolls and ability checks.</li>\n<li>While poisoned in this way, a creature cannot knowingly lie.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"poisoned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

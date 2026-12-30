@@ -24,9 +24,7 @@
 				"expired": false
 			},
 			"description": "<ul>\n<li>A paralyzed creature is incapacitated and can't move or speak.</li>\n<li>A paralyzed creature automatically fails Strength and Dexterity saving throws. </li>\n<li>Attack rolls against a paralyzed creature have advantage.</li>\n<li>Any attack that hits a paralyzed creature is a critical hit if the attacker is within 5 feet.</li>\n</ul>",
-			"statuses": [
-				"paralyzed"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -37,30 +35,24 @@
 				"lastModifiedBy": "29yBsU5WLKNyhNxo"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"paralyzed"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				],
+				"changes": [],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
+				},
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"paralyzed"
+					]
 				}
 			},
 			"showIcon": 2,
 			"start": null,
 			"img": "icons/svg/aura.svg",
-			"type": "base",
+			"type": "onUse",
 			"tint": "#ffffff",
 			"sort": 0
 		}
@@ -193,7 +185,7 @@
 		"classes": "adept",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},

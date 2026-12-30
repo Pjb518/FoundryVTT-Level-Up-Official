@@ -7,7 +7,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -135,8 +135,6 @@
 			"origin": "Item.ReukNYgMBVaXRsgH",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"changes": [
 					{
 						"key": "system.rolls.meleeWeaponAttack.outgoing.expertiseDice",
@@ -169,13 +167,14 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets"
 			},
 			"_id": "tw3vBJGvKNbRHyOK",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

@@ -586,7 +586,7 @@
 			}
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -784,7 +784,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -912,7 +912,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1040,7 +1040,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1168,7 +1168,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1296,7 +1296,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1424,7 +1424,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1478,9 +1478,7 @@
 						"startTurn": null
 					},
 					"description": "",
-					"statuses": [
-						"prone"
-					],
+					"statuses": [],
 					"_stats": {
 						"compendiumSource": null,
 						"duplicateSource": null,
@@ -1492,26 +1490,23 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/weapons/maces/mace-flanged-steel.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"prone\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"prone"
+							]
+						}
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -1665,7 +1660,7 @@
 				"versatile": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1814,7 +1809,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2070,7 +2065,7 @@
 				"versatile": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2222,7 +2217,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2347,7 +2342,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2391,9 +2386,7 @@
 						"startTurn": null
 					},
 					"description": "",
-					"statuses": [
-						"frightened"
-					],
+					"statuses": [],
 					"_stats": {
 						"compendiumSource": null,
 						"duplicateSource": null,
@@ -2405,26 +2398,23 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/svg/item-bag.svg",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"frightened\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"frightened"
+							]
+						}
 					},
 					"tint": "#ffffff",
 					"sort": 0,

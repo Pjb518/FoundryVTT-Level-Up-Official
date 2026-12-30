@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -255,11 +255,9 @@
 			"origin": "Item.ITmQZs5kRR0RO2zl",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -275,12 +273,13 @@
 						"type": "add",
 						"phase": "initial"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Infusion Blitz",
 			"img": "icons/magic/unholy/projectile-smoke-tendril-green.webp",
 			"_id": "UqfL2itJ6nNj6JT3",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 1,
@@ -316,11 +315,9 @@
 			"origin": "Item.ITmQZs5kRR0RO2zl",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -348,12 +345,13 @@
 						"type": "add",
 						"phase": "initial"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Treatment Mastery",
 			"img": "icons/magic/unholy/projectile-smoke-tendril-green.webp",
 			"_id": "Y75YZ3fNo58IsG0H",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"value": 60,

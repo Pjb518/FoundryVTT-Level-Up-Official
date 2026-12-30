@@ -8,7 +8,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -189,29 +189,26 @@
 			"origin": "Item.cxsOekmivGBb3Eqm",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"restrained\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"restrained"
+					]
+				}
 			},
 			"name": "Restrained",
 			"img": "icons/creatures/slimes/slime-giant-face-eyes.webp",
 			"_id": "UseyaLWlWIzBQUz3",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -224,9 +221,7 @@
 			},
 			"description": "<ul><li><p>A restrained creature's Speed becomes 0, and it can't benefit from bonuses to speed.</p></li><li><p>Attack rolls against a restrained creature are made with advantage.</p></li><li><p>A restrained creature makes attack rolls with disadvantage.</p></li><li><p>The restrained creature has disadvantage on Dexterity saving throws.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"restrained"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {
@@ -252,11 +247,9 @@
 			"origin": "Item.cxsOekmivGBb3Eqm",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -269,12 +262,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Adaptive Threat (Bludgeoning)",
 			"img": "icons/creatures/slimes/slime-giant-face-eyes.webp",
 			"_id": "8jD15D8RKXgaSyUB",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -306,11 +300,9 @@
 			"origin": "Item.cxsOekmivGBb3Eqm",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -323,12 +315,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Adaptive Threat (Piercing)",
 			"img": "icons/creatures/slimes/slime-giant-face-eyes.webp",
 			"_id": "ERNcrYX0k9ANMcgk",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -360,11 +353,9 @@
 			"origin": "Item.cxsOekmivGBb3Eqm",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -377,12 +368,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Adaptive Threat (Slashing)",
 			"img": "icons/creatures/slimes/slime-giant-face-eyes.webp",
 			"_id": "FRq8CtQAjCwSOSfN",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -414,11 +406,9 @@
 			"origin": "Item.cxsOekmivGBb3Eqm",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": false,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -431,12 +421,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Adaptive Threat (Force)",
 			"img": "icons/creatures/slimes/slime-giant-face-eyes.webp",
 			"_id": "Ou2JnyNq7ZJnYEFM",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,

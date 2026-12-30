@@ -587,7 +587,7 @@
 			"maxPrepared": 0
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -712,26 +712,23 @@
 					"name": "Grappled",
 					"img": "icons/skills/melee/unarmed-punch-fist.webp",
 					"_id": "x80lDS07noV5SPtH",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"grappled"
+							]
+						}
 					},
 					"disabled": false,
 					"duration": {
@@ -745,9 +742,7 @@
 					},
 					"description": "<ul>\n<li>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</li>\n<li>If the grappler becomes incapacitated the condition ends.</li>\n<li>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the Doubleteam combat maneuver) the condition ends.</li>\n</ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"grappled"
-					],
+					"statuses": [],
 					"sort": 0,
 					"_stats": {
 						"compendiumSource": null,
@@ -872,7 +867,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1008,7 +1003,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1143,7 +1138,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1267,7 +1262,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1461,7 +1456,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1585,7 +1580,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1648,7 +1643,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1714,7 +1709,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1787,19 +1782,18 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/lightning/bolt-strike-explosion-purple.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -1956,7 +1950,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2143,7 +2137,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2294,7 +2288,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2431,7 +2425,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2499,13 +2493,11 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/life/heart-cross-strong-flame-purple-orange.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -2524,7 +2516,8 @@
 								"priority": null,
 								"type": "custom"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"sort": 0,
 					"folder": null
@@ -2644,7 +2637,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2776,7 +2769,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2846,19 +2839,18 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/symbols/runes-star-pentagon-magenta.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -3144,7 +3136,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3280,7 +3272,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3458,7 +3450,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3594,7 +3586,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3665,19 +3657,18 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -3803,7 +3794,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3932,7 +3923,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4058,7 +4049,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4221,7 +4212,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4347,7 +4338,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4452,7 +4443,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4595,7 +4586,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4752,7 +4743,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4879,7 +4870,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -5001,7 +4992,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -5073,13 +5064,11 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/defensive/shield-barrier-flaming-diamond-purple-orange.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -5092,7 +5081,8 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -5136,13 +5126,11 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/defensive/shield-barrier-flaming-diamond-purple-orange.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -5155,7 +5143,8 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -5199,13 +5188,11 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/defensive/shield-barrier-flaming-diamond-purple-orange.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -5218,7 +5205,8 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -5262,13 +5250,11 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/defensive/shield-barrier-flaming-diamond-purple-orange.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -5281,7 +5267,8 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -5325,13 +5312,11 @@
 						"lastModifiedBy": null
 					},
 					"img": "icons/magic/defensive/shield-barrier-flaming-diamond-purple-orange.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -5344,7 +5329,8 @@
 								"priority": null,
 								"type": "add"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -5486,7 +5472,7 @@
 				"spellBook": "MI7wj4sdC5C0nouy",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -5527,11 +5513,8 @@
 			"_id": "ut9YOchqvoPuRN6F",
 			"type": "base",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
-				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null

@@ -16,10 +16,8 @@
 			"name": "Armaments of Nature",
 			"img": "icons/magic/nature/root-vine-fire-entangled-hand.webp",
 			"_id": "5bB9omgia50bxVPg",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.ac.baseFormula",
@@ -27,7 +25,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -208,6 +210,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

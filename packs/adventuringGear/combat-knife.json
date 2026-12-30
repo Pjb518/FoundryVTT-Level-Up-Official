@@ -286,7 +286,10 @@
 		"techLevel": "standard",
 		"versatile": "",
 		"energyProperties": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -303,10 +306,8 @@
 			"name": "Defensive",
 			"img": "icons/weapons/thrown/dagger-ringed-hollow.webp",
 			"_id": "ITaqnVswTiX96x4K",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.changes.bonuses.value",
@@ -314,7 +315,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

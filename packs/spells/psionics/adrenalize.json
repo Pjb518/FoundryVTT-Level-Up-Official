@@ -96,7 +96,7 @@
 		"favorite": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -131,7 +131,7 @@
 		{
 			"_id": "AdrenalizeFX0001",
 			"name": "Adrenalize",
-			"type": "base",
+			"type": "onUse",
 			"img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
 			"description": "<p>Gains an expertise die to one physical ability check (Strength, Dexterity, or Constitution) of its choice. The target may choose to roll the expertise die after the check is rolled but before the outcome is determined.</p>",
 			"transfer": false,
@@ -142,15 +142,15 @@
 				"expired": false
 			},
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"changes": [],
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets",
+				"endsWithConcentration": true
 			},
 			"flags": {},
 			"disabled": false,

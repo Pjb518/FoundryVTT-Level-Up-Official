@@ -154,6 +154,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -170,11 +173,13 @@
 			"name": "Vital Curse",
 			"img": "icons/magic/death/hand-undead-skeleton-fire-pink.webp",
 			"_id": "j0GXQyWCaxZ1JoEP",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

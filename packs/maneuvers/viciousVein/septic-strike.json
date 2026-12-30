@@ -110,7 +110,7 @@
 		"tradition": "viciousVein",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -140,26 +140,24 @@
 			"name": "Poisoned and Dazzled",
 			"img": "icons/skills/wounds/injury-triple-slash-bleed.webp",
 			"_id": "pApJyKz8WO1TILnz",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"poisoned\",\"dazzled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"poisoned",
+						"dazzled"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -173,10 +171,7 @@
 			},
 			"description": "<p>Poisoned</p>\n<ul>\n<li>A poisoned creature has disadvantage on attack rolls and ability checks.</li>\n</ul>\n<p>Dazzled</p>\n<ul>\n<li>A dazzled creature has disadvantage on ability checks that require sight.</li>\n<li>A dazzled creature cannot take reactions.</li>\n<li>Creatures that are immune to being blinded are immune to being dazzled.</li>\n<li>If this condition is inflicted by nonmagical environmental means (such as initial exposure to sunlight after being underground for an extended period of time), it persists for 1 round before dissipating.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"poisoned",
-				"dazzled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -207,26 +202,23 @@
 			"name": "Rattled",
 			"img": "icons/skills/wounds/injury-triple-slash-bleed.webp",
 			"_id": "OHUlgoHvSj22syBH",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -240,9 +232,7 @@
 			},
 			"description": "<ul>\n<li>A rattled creature cannot benefit from expertise dice.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

@@ -214,7 +214,7 @@
 		"classes": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -249,26 +249,23 @@
 			"name": "Invisible",
 			"img": "icons/magic/nature/stealth-hide-eyes-green.webp",
 			"_id": "G4w2Fu37wNKfzwYL",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"invisible\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -282,9 +279,7 @@
 			},
 			"description": "<ul>\n<li aria-level=\"1\">An invisible creature is impossible to see without the aid of magic or a special sense (it gains no benefits from this condition against creatures still able to see it).</li>\n<li aria-level=\"1\">An invisible creature is <span class=\"freelinking-link\">heavily obscured</span> for the purpose of hiding. </li>\n<li aria-level=\"1\">An invisible creature's location can be detected by noises it makes or tracks it leaves.</li>\n<li aria-level=\"1\">Attack rolls against an invisible creature are made with <span class=\"freelinking-link\">disadvantage</span>.</li>\n<li aria-level=\"1\">An invisible creature makes attack rolls with <span class=\"freelinking-link\">advantage</span>.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

@@ -156,7 +156,7 @@
 		"versatile": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -190,19 +190,18 @@
 			"name": "Toad",
 			"img": "icons/consumables/fruit/apple-ripe-red.webp",
 			"_id": "WaNbKMHfHCygAwyu",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {
@@ -246,19 +245,18 @@
 			"name": "Levitate",
 			"img": "icons/consumables/fruit/apple-ripe-red.webp",
 			"_id": "zI1snfBPU0w4TI8B",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {
@@ -302,19 +300,18 @@
 			"name": "Donkey Ears",
 			"img": "icons/consumables/fruit/apple-ripe-red.webp",
 			"_id": "AoH27fxq8PNDV1NB",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {
@@ -355,19 +352,18 @@
 			"name": "Speed",
 			"img": "icons/consumables/fruit/apple-ripe-red.webp",
 			"_id": "59e53vPYtyImHiWu",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": []
+				"changes": [],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {
@@ -408,26 +404,23 @@
 			"name": "Torpor",
 			"img": "icons/consumables/fruit/apple-ripe-red.webp",
 			"_id": "lWGmHybi4Fr913uf",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"unconscious\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"unconscious"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -441,9 +434,7 @@
 			},
 			"description": "<p>Immediately falls into a death-like torpor that they cannot be awoken from by nonmagical means. A successful Medicine check (DC 13) reveals that they are alive. The target wakes up on their own [[1d4]] days later, or when subjected to a @UUID[Compendium.a5e.a5e-spells.Item.l16wg9h1z9s16exb]{Remove Curse} spell.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"unconscious"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

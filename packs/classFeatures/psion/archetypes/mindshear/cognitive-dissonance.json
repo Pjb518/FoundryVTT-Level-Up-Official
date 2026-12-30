@@ -183,7 +183,7 @@
 		"class": "",
 		"classes": "psion",
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"lastMigration": {
 				"system": null,
 				"foundry": null,
@@ -203,29 +203,26 @@
 			"origin": "Item.uFa3RikWrW4dOuOC",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"confused\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"confused"
+					]
+				}
 			},
 			"name": "Confused",
 			"img": "icons/magic/control/fear-fright-mask-orange.webp",
 			"_id": "cozORVsVJCQyiGIY",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -238,9 +235,7 @@
 			},
 			"description": "<ul>\n<li>A confused creature can't take reactions.</li>\n<li>On its turn a confused creature rolls a [[/r 1d8]] to determine what it does. \n<ul>\n<li>On a 1 to 4, a confused creature does nothing. </li>\n<li>On a 5 or 6, a confused creature takes no action or bonus action and uses all its movement to move in a randomly determined direction. </li>\n<li>On a 7 or 8, a confused creature makes a melee attack against a randomly determined creature within its reach or does nothing if it can't make such an attack.</li>\n</ul>\n</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"confused"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {
@@ -266,29 +261,26 @@
 			"origin": "Item.uFa3RikWrW4dOuOC",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"slowed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"slowed"
+					]
+				}
 			},
 			"name": "Slowed",
 			"img": "icons/magic/control/fear-fright-mask-orange.webp",
 			"_id": "fLSznLo7bF7a8znl",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -301,9 +293,7 @@
 			},
 			"description": "<ul>\n<li>A slowed creature's Speed is halved.</li>\n<li>A slowed creature takes a −2 penalty to AC and Dexterity saving throws.</li>\n<li>A slowed creature cannot take reactions.</li>\n<li>On its turn, a slowed creature can take either an action or a bonus action, not both. In addition, it can't make more than one melee or ranged attack during its turn.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"slowed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

@@ -568,6 +568,9 @@
 				"showSpellPoints": false,
 				"showSpellSlots": true
 			}
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"prototypeToken": {
@@ -715,6 +718,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -807,6 +813,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -899,6 +908,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -991,6 +1003,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1083,6 +1098,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1175,6 +1193,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"folder": null,
@@ -1223,6 +1244,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "w36Ip0xe5KloAZXm",
@@ -1274,6 +1298,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "L98aGeplif178UTx",
@@ -1374,6 +1401,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "rec7c3LhYgIld0w5",
@@ -1477,6 +1507,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "ysg50MWbgNgi6QnV",
@@ -1506,9 +1539,7 @@
 						"startTurn": null
 					},
 					"description": "",
-					"statuses": [
-						"grappled"
-					],
+					"statuses": [],
 					"folder": null,
 					"_stats": {
 						"coreVersion": "12",
@@ -1516,15 +1547,17 @@
 						"systemVersion": "0.19.17"
 					},
 					"system": {
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
-					}
+						"changes": [],
+						"riders": {
+							"conditions": [
+								"grappled"
+							]
+						},
+						"migrationData": {
+							"version": 0.029
+						}
+					},
+					"type": "onUse"
 				}
 			],
 			"folder": null,
@@ -1626,6 +1659,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "lqTEFJ6pFbA9XHIn",
@@ -1782,6 +1818,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "plnqHsTlHVbTfQsu",
@@ -1864,6 +1903,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "eBLgnsKMXFzxKLO6",
@@ -1957,6 +1999,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "8RnBiDG3rBawxAe2",
@@ -2043,6 +2088,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "UZMPc9sZ63qhaM8J",
@@ -2120,6 +2168,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "q1mpyo6ylfZutwI7",
@@ -2162,8 +2213,6 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.ac.value",
@@ -2171,8 +2220,12 @@
 						"priority": 0,
 						"type": "override"
 					}
-				]
-			}
+				],
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "base"
 		}
 	],
 	"folder": null,

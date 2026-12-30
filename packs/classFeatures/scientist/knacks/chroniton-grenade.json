@@ -161,7 +161,7 @@
 		"class": "",
 		"classes": "scientist",
 		"migrationData": {
-			"version": 0.019,
+			"version": 0.029,
 			"lastMigration": {
 				"system": null,
 				"foundry": null,
@@ -180,29 +180,26 @@
 			"origin": "Item.AxxKcRguwIlKlvY7",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				}
 			},
 			"name": "Rattled",
 			"img": "icons/weapons/thrown/bomb-gas-grey-purple.webp",
 			"_id": "NqdQBYuHNa94csx0",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -215,9 +212,7 @@
 			},
 			"description": "<ul>\n<li>A rattled creature cannot benefit from expertise dice.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n<li>A rattled creature cannot take reactions.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {
@@ -243,29 +238,26 @@
 			"origin": "Item.AxxKcRguwIlKlvY7",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"slowed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"slowed"
+					]
+				}
 			},
 			"name": "Slowed",
 			"img": "icons/weapons/thrown/bomb-gas-grey-purple.webp",
 			"_id": "GiwpwWLmPtZDMXdS",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -278,9 +270,7 @@
 			},
 			"description": "<ul>\n<li>A slowed creature's Speed is halved.</li>\n<li>A slowed creature takes a −2 penalty to AC and Dexterity saving throws.</li>\n<li>A slowed creature cannot take reactions.</li>\n<li>On its turn, a slowed creature can take either an action or a bonus action, not both. In addition, it can't make more than one melee or ranged attack during its turn.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"slowed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {
@@ -306,11 +296,9 @@
 			"origin": "Item.AxxKcRguwIlKlvY7",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -335,12 +323,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Implode",
 			"img": "icons/weapons/thrown/bomb-gas-grey-purple.webp",
 			"_id": "FkY272ynTb3mkiej",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -378,11 +367,9 @@
 			"origin": "Item.AxxKcRguwIlKlvY7",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -395,12 +382,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Implode After Effects",
 			"img": "icons/weapons/thrown/bomb-gas-grey-purple.webp",
 			"_id": "CjhDYjvXlBIJFH4p",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,

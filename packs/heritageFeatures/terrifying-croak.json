@@ -27,9 +27,7 @@
 				"startTurn": null
 			},
 			"description": "<ul>\n<li aria-level=\"1\">A frightened creature has <span class=\"freelinking-link\">disadvantage</span> on ability checks and attack rolls while it is able to see the source of its fear.</li>\n<li aria-level=\"1\">A frightened creature can't willingly move closer to the source of its fear.</li>\n</ul>",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"folder": null,
 			"_stats": {
 				"coreVersion": "12",
@@ -37,17 +35,18 @@
 				"systemVersion": "0.19.17"
 			},
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
-			}
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
+			},
+			"type": "onUse"
 		}
 	],
 	"folder": null,
@@ -144,6 +143,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"_id": "zmyhuhajuatk5t7i",

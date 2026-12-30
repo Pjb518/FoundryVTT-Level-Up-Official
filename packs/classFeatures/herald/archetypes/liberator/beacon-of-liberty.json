@@ -16,10 +16,8 @@
 			"name": "Beacon of Liberty (Self)",
 			"img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
 			"_id": "MAEAjWFLNQPvlo6O",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -39,7 +37,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -80,10 +82,8 @@
 			"name": "Beacon of Liberty",
 			"img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
 			"_id": "T9aHpfUe3VowGdEV",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.conditionImmunities",
@@ -91,7 +91,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -189,6 +193,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"_stats": {

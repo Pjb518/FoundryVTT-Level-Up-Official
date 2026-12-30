@@ -183,7 +183,7 @@
 		"class": "",
 		"classes": "psion",
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"lastMigration": {
 				"system": null,
 				"foundry": null,
@@ -203,29 +203,26 @@
 			"origin": "Item.YnGhzzucGsLhEayK",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"charmed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"charmed"
+					]
+				}
 			},
 			"name": "Charmed",
 			"img": "icons/magic/control/energy-stream-link-large-orange.webp",
 			"_id": "LqpMoThLsSRKphVZ",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -238,9 +235,7 @@
 			},
 			"description": "<ul>\n<li>A charmed creature can't take any hostile action against the charmer.</li>\n<li>Ability checks the charmer makes to socially interact with the charmed creature have advantage.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"charmed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {
@@ -265,11 +260,9 @@
 			"origin": "Item.YnGhzzucGsLhEayK",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -282,12 +275,13 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"name": "Strife",
 			"img": "icons/magic/control/energy-stream-link-large-orange.webp",
 			"_id": "9fMWWZSWT0aSyrTp",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,

@@ -289,7 +289,10 @@
 		"defensiveProperties": "",
 		"flaws": [],
 		"mounted": [],
-		"versatile": ""
+		"versatile": "",
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -315,9 +318,7 @@
 				"startTurn": null
 			},
 			"description": "",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"_stats": {
 				"compendiumSource": null,
 				"duplicateSource": null,
@@ -329,18 +330,18 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/equipment/head/helm-barbute-brass-steel.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"invisible\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "self",
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -381,10 +382,8 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/equipment/head/helm-barbute-brass-steel.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.senses.truesight.distance",
@@ -392,7 +391,11 @@
 						"priority": null,
 						"type": "conditional"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -433,10 +436,8 @@
 				"lastModifiedBy": "Glw114cHAVexdKTu"
 			},
 			"img": "icons/equipment/head/helm-barbute-brass-steel.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.senses.darkvision.distance",
@@ -444,7 +445,11 @@
 						"priority": null,
 						"type": "conditional"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -457,10 +462,8 @@
 			"name": "Helm of Vigilance",
 			"img": "icons/equipment/head/helm-barbute-brass-steel.webp",
 			"_id": "bIyGvJWObkWSwW2Y",
-			"type": "base",
+			"type": "passive",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.skills",
@@ -468,7 +471,10 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

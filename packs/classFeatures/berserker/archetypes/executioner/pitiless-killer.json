@@ -84,6 +84,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
@@ -95,10 +98,8 @@
 			"name": "Pitiless Killer",
 			"img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
 			"_id": "jwHsQLJoUemoRM6L",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.traits.conditionImmunities",
@@ -106,7 +107,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -141,10 +146,8 @@
 			"name": "Public Spectacle",
 			"img": "icons/skills/social/intimidation-impressing.webp",
 			"_id": "YaLUwkw6uqDX0AVQ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.strife",
@@ -152,7 +155,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

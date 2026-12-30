@@ -80,6 +80,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -97,11 +100,13 @@
 			"name": "Moribund Curse",
 			"img": "icons/magic/death/skull-energy-light-purple.webp",
 			"_id": "OKtWZEf2KxlA1nVd",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

@@ -449,7 +449,10 @@
 			"fatigue": 0,
 			"inebriated": 0,
 			"strife": 0,
-			"spellcasting": ""
+			"spellcasting": "",
+			"carryingCapacity": {
+				"multiplier": 2
+			}
 		},
 		"details": {
 			"cr": 4,
@@ -570,6 +573,9 @@
 					"max": 0
 				}
 			}
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"prototypeToken": {
@@ -768,6 +774,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"effects": [
@@ -784,16 +793,17 @@
 					"name": "Prone",
 					"img": "icons/creatures/mammals/ox-bull-horned-glowing-orange.webp",
 					"_id": "UQyFScQVVpnptL0v",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"prone\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"riders": {
+							"conditions": [
+								"prone"
+							]
+						},
+						"migrationData": {
+							"version": 0.029
+						}
 					},
 					"disabled": false,
 					"duration": {
@@ -807,9 +817,7 @@
 					},
 					"description": "",
 					"tint": "#ffffff",
-					"statuses": [
-						"prone"
-					],
+					"statuses": [],
 					"sort": 0,
 					"_stats": {
 						"compendiumSource": null,
@@ -926,6 +934,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"effects": [],
@@ -1019,6 +1030,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "msJlP1LiHbO8RxDT",
@@ -1111,6 +1125,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "Ij7u6P6JPe9TKhe5",
@@ -1212,6 +1229,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "nVmxymnAbpjaqkzS",
@@ -1304,6 +1324,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "b2FDZ56uCl98YrlN",
@@ -1396,6 +1419,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "OkjU6Rse5jW6oJJy",
@@ -1497,6 +1523,9 @@
 					"value": 0,
 					"denomination": "gp",
 					"special": ""
+				},
+				"migrationData": {
+					"version": 0.029
 				}
 			},
 			"_id": "yq72UASzgNE0CRF8",
@@ -1522,7 +1551,6 @@
 			"filters": {},
 			"sheetIsLocked": true,
 			"showSpellTab": false,
-			"doubleCarryCapacity": true,
 			"restoreSpellPointsOnShortRest": false
 		}
 	},

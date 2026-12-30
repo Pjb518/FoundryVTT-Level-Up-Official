@@ -44,7 +44,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -110,7 +110,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -241,7 +241,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -382,7 +382,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -577,7 +577,7 @@
 				"versatile": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -738,7 +738,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -869,7 +869,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1001,7 +1001,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1122,7 +1122,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1243,7 +1243,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1364,7 +1364,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1485,7 +1485,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1552,27 +1552,24 @@
 						"lastModifiedBy": "yJDfDGWSqyOOsGj1"
 					},
 					"system": {
-						"applyToSelf": false,
-						"effectType": "onUse",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"charmed\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"charmed"
+							]
+						}
 					},
 					"img": "icons/magic/control/control-influence-puppet.webp",
-					"type": "base",
+					"type": "onUse",
 					"sort": 0,
 					"folder": null
 				}
@@ -1689,7 +1686,7 @@
 				"spellBook": "1aKj6SK5oq6RKBIi",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1756,19 +1753,18 @@
 						"lastModifiedBy": "yJDfDGWSqyOOsGj1"
 					},
 					"img": "icons/equipment/head/mask-carved-wood-brown.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": true,
-						"effectType": "onUse",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "self"
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -1881,7 +1877,7 @@
 				"spellBook": "1aKj6SK5oq6RKBIi",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2013,7 +2009,7 @@
 				"spellBook": "1aKj6SK5oq6RKBIi",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2150,7 +2146,7 @@
 				"spellBook": "1aKj6SK5oq6RKBIi",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2205,10 +2201,7 @@
 						"startTurn": null
 					},
 					"description": "",
-					"statuses": [
-						"charmed",
-						"incapacitated"
-					],
+					"statuses": [],
 					"_stats": {
 						"compendiumSource": null,
 						"duplicateSource": null,
@@ -2220,11 +2213,9 @@
 						"lastModifiedBy": "yJDfDGWSqyOOsGj1"
 					},
 					"system": {
-						"applyToSelf": false,
-						"effectType": "onUse",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -2232,21 +2223,23 @@
 						},
 						"changes": [
 							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"charmed\",\"incapacitated\"]",
-								"priority": null,
-								"type": "custom"
-							},
-							{
 								"key": "system.attributes.movement.walk.distance",
 								"value": "0",
 								"priority": null,
 								"type": "override"
 							}
-						]
+						],
+						"applyTo": "targets",
+						"endsWithConcentration": true,
+						"riders": {
+							"conditions": [
+								"charmed",
+								"incapacitated"
+							]
+						}
 					},
 					"img": "icons/magic/control/hypnosis-mesmerism-pendulum.webp",
-					"type": "base",
+					"type": "onUse",
 					"tint": "#ffffff",
 					"sort": 0,
 					"folder": null
@@ -2371,7 +2364,7 @@
 				"spellBook": "1aKj6SK5oq6RKBIi",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2508,7 +2501,7 @@
 				"spellBook": "1aKj6SK5oq6RKBIi",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2557,9 +2550,7 @@
 						"startTurn": null
 					},
 					"description": "<p>You give a command to a target which can understand you. It becomes charmed by you.</p><p>While charmed in this way, it takes 5d10 psychic damage the first time each day that it disobeys your command. Your command can be any course of action or inaction that wouldn't result in the target's death. The spell ends if the command is suicidal or you use an action to dismiss the spell. Alternatively, a <em>remove curse</em>, <em>greater restoration</em>, or <em>wish</em> spell cast on the target using a spell slot at least as high as the slot used to cast this spell also ends it.</p>",
-					"statuses": [
-						"charmed"
-					],
+					"statuses": [],
 					"_stats": {
 						"compendiumSource": null,
 						"duplicateSource": null,
@@ -2571,27 +2562,24 @@
 						"lastModifiedBy": "yJDfDGWSqyOOsGj1"
 					},
 					"system": {
-						"applyToSelf": false,
-						"effectType": "onUse",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"charmed\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"charmed"
+							]
+						}
 					},
 					"img": "icons/magic/control/debuff-chains-shackles-movement-blue.webp",
-					"type": "base",
+					"type": "onUse",
 					"tint": "#ffffff",
 					"sort": 0,
 					"folder": null
@@ -2721,7 +2709,7 @@
 				"spellBook": "1aKj6SK5oq6RKBIi",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2872,7 +2860,7 @@
 				"spellBook": "1aKj6SK5oq6RKBIi",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3505,7 +3493,7 @@
 			}
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null

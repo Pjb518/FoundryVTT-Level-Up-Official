@@ -16,10 +16,8 @@
 			"name": "Masters of Surveillance",
 			"img": "icons/magic/perception/eye-ringed-glow-angry-large-teal.webp",
 			"_id": "6Z1sU9GTb2Jic3WX",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.prc.check.rollMode",
@@ -33,7 +31,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -131,6 +133,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"_stats": {

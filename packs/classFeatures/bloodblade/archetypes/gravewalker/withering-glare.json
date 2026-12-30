@@ -150,7 +150,7 @@
 		"classes": "bloodblade",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -177,13 +177,11 @@
 			"name": "Withering Glare",
 			"img": "icons/magic/death/skeleton-worn-skull-tan.webp",
 			"_id": "9s4rhRdeugS0aqpo",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -196,7 +194,8 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {
@@ -241,26 +240,23 @@
 			"name": "Frightened",
 			"img": "icons/magic/death/skeleton-worn-skull-tan.webp",
 			"_id": "sWqfA9BPSpdwJfpi",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"frightened\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"frightened"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -274,9 +270,7 @@
 			},
 			"description": "<ul>\n<li>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</li>\n<li>A frightened creature can't willingly move closer to the source of its fear.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"frightened"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,
@@ -307,26 +301,23 @@
 			"name": "Paralyzed",
 			"img": "icons/magic/death/skeleton-worn-skull-tan.webp",
 			"_id": "h51Xb7GyV9BYhfz7",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"paralyzed\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"paralyzed"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -340,9 +331,7 @@
 			},
 			"description": "<ul>\n<li>A paralyzed creature is incapacitated and can't move or speak.</li>\n<li>A paralyzed creature automatically fails Strength and Dexterity saving throws. </li>\n<li>Attack rolls against a paralyzed creature have advantage.</li>\n<li>Any attack that hits a paralyzed creature is a critical hit if the attacker is within 5 feet.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"paralyzed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"compendiumSource": null,

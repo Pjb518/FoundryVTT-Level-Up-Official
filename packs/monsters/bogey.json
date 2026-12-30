@@ -580,7 +580,7 @@
 		"source": "paranormalPower",
 		"spellBooks": {},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -775,7 +775,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -792,29 +792,26 @@
 					"origin": "Actor.su8AUrVJ7edXxxkT.Item.mVgNExsqSVm5s1j1",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"frightened\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"frightened"
+							]
+						}
 					},
 					"name": "Frightened",
 					"img": "icons/creatures/unholy/demon-fire-horned-clawed.webp",
 					"_id": "CpZsk0d4AgzWSpUg",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -827,9 +824,7 @@
 					},
 					"description": "<ul><li><p>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</p></li><li><p>A frightened creature can't willingly move closer to the source of its fear.</p></li></ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"frightened"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {
 						"a5e": {
@@ -945,7 +940,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1087,7 +1082,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1223,7 +1218,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1240,29 +1235,27 @@
 					"origin": "Actor.su8AUrVJ7edXxxkT.Item.Mrib3huZSasoGvOJ",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"frightened\",\"grappled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"frightened",
+								"grappled"
+							]
+						}
 					},
 					"name": "Frightened and Grappled",
 					"img": "icons/creatures/unholy/demon-fire-horned-mask.webp",
 					"_id": "oMTSL8L72ymEGwbv",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -1275,10 +1268,7 @@
 					},
 					"description": "<ul><li><p>A frightened creature has disadvantage on ability checks and attack rolls while it is able to see the source of its fear.</p></li><li><p>A frightened creature can't willingly move closer to the source of its fear.</p></li><li><p>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</p></li><li><p>If the grappler becomes incapacitated the condition ends.</p></li><li><p>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the @UUID[Compendium.a5e.a5e-maneuvers.Item.i5m1k81burf6n2t9]{Doubleteam} combat maneuver) the condition ends.</p></li></ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"frightened",
-						"grappled"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {
 						"a5e": {
@@ -1511,7 +1501,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1551,31 +1541,26 @@
 						"startTurn": null
 					},
 					"description": "",
-					"statuses": [
-						"grappled",
-						"frightened"
-					],
+					"statuses": [],
 					"img": "icons/creatures/unholy/demon-fire-horned-mask.webp",
-					"type": "base",
+					"type": "onUse",
 					"system": {
-						"applyToSelf": false,
-						"effectType": "passive",
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\",\"frightened\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"grappled",
+								"frightened"
+							]
+						}
 					},
 					"tint": "#ffffff",
 					"sort": 0,
@@ -1686,7 +1671,7 @@
 				"classes": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1815,7 +1800,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1943,7 +1928,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2071,7 +2056,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2199,7 +2184,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2327,7 +2312,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2455,7 +2440,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null

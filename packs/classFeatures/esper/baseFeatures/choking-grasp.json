@@ -79,7 +79,7 @@
 		"classes": "esper",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -96,11 +96,9 @@
 			"origin": "Item.Re0mFYpiKfQ871Ak",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -108,23 +106,23 @@
 				},
 				"changes": [
 					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"grappled\"]",
-						"priority": null,
-						"type": "custom"
-					},
-					{
 						"key": "system.attributes.movement.traits.hover",
 						"value": "true",
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"grappled"
+					]
+				}
 			},
 			"name": "Grappled",
 			"img": "icons/skills/ranged/projectile-strike-egg-blue.webp",
 			"_id": "m0M1PZnd50bfhmo5",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -137,9 +135,7 @@
 			},
 			"description": "<ul><li><p>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</p></li><li><p>If the grappler becomes incapacitated the condition ends.</p></li><li><p>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the Doubleteam combat maneuver) the condition ends.</p></li></ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"grappled"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

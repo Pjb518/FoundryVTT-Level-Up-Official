@@ -90,7 +90,7 @@
 		"class": "",
 		"classes": "scientist",
 		"migrationData": {
-			"version": 0.019,
+			"version": 0.029,
 			"lastMigration": {
 				"system": null,
 				"foundry": null,
@@ -109,29 +109,26 @@
 			"origin": "Item.D3fEJOTy40WEk4F5",
 			"transfer": false,
 			"system": {
-				"effectType": "passive",
-				"applyToSelf": false,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"invisible\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"invisible"
+					]
+				}
 			},
 			"name": "Cloaking Device",
 			"img": "icons/magic/perception/silhouette-stealth-shadow.webp",
 			"_id": "X1pxiLdWYAV607vE",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,
@@ -144,9 +141,7 @@
 			},
 			"description": "<p>You cloak one creature you touch with a fragile device, turning it invisible. Anything the target is carrying or wearing is invisible as long as it remains in the target’s possession. The device functions for 30 minutes but malfunctions if the target attacks or uses a psionic power, ending the invisibility early.</p>",
 			"tint": "#ffffff",
-			"statuses": [
-				"invisible"
-			],
+			"statuses": [],
 			"sort": 0,
 			"flags": {
 				"a5e": {

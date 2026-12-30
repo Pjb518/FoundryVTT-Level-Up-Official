@@ -156,6 +156,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -190,10 +193,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.light.dim",
@@ -201,7 +202,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -231,10 +236,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -248,7 +251,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -271,27 +278,25 @@
 				"startTurn": null
 			},
 			"description": "<p>On a failed save, it is rattled.</p>",
-			"statuses": [
-				"rattled"
-			],
+			"statuses": [],
 			"_stats": {
 				"coreVersion": "12",
 				"systemId": "a5e",
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"rattled\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"rattled"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -314,27 +319,25 @@
 				"startTurn": null
 			},
 			"description": "<p dir=\"ltr\">If it fails by 5 points or more, it is also blinded. Both effects last until the end of its next turn.</p>\n<p> </p>",
-			"statuses": [
-				"blinded"
-			],
+			"statuses": [],
 			"_stats": {
 				"coreVersion": "12",
 				"systemId": "a5e",
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": "[\"blinded\"]",
-						"priority": null,
-						"type": "custom"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"blinded"
+					]
+				},
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -371,10 +374,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "flags.a5e.effects.bonuses.damage",
@@ -382,7 +383,11 @@
 						"priority": null,
 						"type": "custom"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -419,10 +424,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.bonuses.maneuverDC",
@@ -430,7 +433,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -467,10 +474,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.bonuses.maneuverDC",
@@ -478,7 +483,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -515,10 +524,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.bonuses.maneuverDC",
@@ -526,7 +533,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,
@@ -563,10 +574,8 @@
 				"systemVersion": "0.19.17"
 			},
 			"img": "icons/weapons/swords/sword-winged-pink.webp",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.bonuses.maneuverDC",
@@ -574,7 +583,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"tint": "#ffffff",
 			"sort": 0,

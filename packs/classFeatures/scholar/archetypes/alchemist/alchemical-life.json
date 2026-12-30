@@ -84,6 +84,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -94,11 +97,13 @@
 			"name": "Alchemical Life",
 			"img": "icons/creatures/magical/construct-stone-earth-gray.webp",
 			"_id": "RhWV5oGWFpjw85LE",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

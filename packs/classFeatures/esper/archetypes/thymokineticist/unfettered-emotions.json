@@ -96,7 +96,7 @@
 		"classes": "esper",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -126,13 +126,11 @@
 			"name": "Unfettered",
 			"img": "icons/magic/control/control-influence-crown-gold.webp",
 			"_id": "jZGIVCf5IPBiFqzB",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -169,7 +167,8 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {
@@ -201,11 +200,9 @@
 			"origin": "Item.1VvaChNSsxCpsE8O",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": true,
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -242,12 +239,13 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self"
 			},
 			"name": "Unfettered",
 			"img": "icons/magic/control/control-influence-crown-gold.webp",
 			"_id": "klUSgPf3HNGWCLNX",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"duration": {
 				"startTime": null,

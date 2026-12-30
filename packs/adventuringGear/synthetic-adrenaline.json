@@ -104,7 +104,10 @@
 		"supply": false,
 		"techLevel": "standard",
 		"versatile": "",
-		"weaponAugments": []
+		"weaponAugments": [],
+		"migrationData": {
+			"version": 0.029
+		}
 	},
 	"effects": [
 		{
@@ -120,10 +123,8 @@
 			"name": "Synthetic Adrenaline",
 			"img": "icons/consumables/potions/potion-flask-capped-yellow-green.webp",
 			"_id": "bHkKcjpEftRqaWBE",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.abilities.str.check.rollMode",
@@ -161,7 +162,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -196,10 +201,8 @@
 			"name": "Fatigue",
 			"img": "icons/consumables/potions/potion-flask-capped-yellow-green.webp",
 			"_id": "To2fc8Ed3i3fNyrJ",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"changes": [
 					{
 						"key": "system.attributes.fatigue",
@@ -207,7 +210,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

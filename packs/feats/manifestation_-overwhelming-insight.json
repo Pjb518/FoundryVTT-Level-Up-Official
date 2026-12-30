@@ -117,7 +117,7 @@
 		"requiresBloodied": false,
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {}
 		},
@@ -140,8 +140,6 @@
 			"origin": "Item.q300ru35z6ijo3i6",
 			"transfer": false,
 			"system": {
-				"effectType": "onUse",
-				"applyToSelf": false,
 				"changes": [
 					{
 						"key": "system.skills.prc.rollMode",
@@ -160,13 +158,14 @@
 				],
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {}
-				}
+				},
+				"applyTo": "targets"
 			},
 			"_id": "bHsvKNVMfNPctyjR",
-			"type": "base",
+			"type": "onUse",
 			"disabled": false,
 			"start": null,
 			"duration": {

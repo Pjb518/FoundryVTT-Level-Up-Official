@@ -10,11 +10,13 @@
 			"name": "Difficult Terrain",
 			"img": "icons/environment/wilderness/cave-entrance-mountain.webp",
 			"_id": "zwJM5U7bCq0Lj4W5",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -49,11 +51,13 @@
 			"name": "Extremes",
 			"img": "icons/environment/wilderness/cave-entrance-mountain.webp",
 			"_id": "vtN7xHuWGRPjhDx4",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -88,10 +92,8 @@
 			"name": "Swimming",
 			"img": "icons/environment/wilderness/cave-entrance-mountain.webp",
 			"_id": "BJcPqi2Q2YKRnOfH",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.swim.distance",
@@ -99,7 +101,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -134,11 +140,13 @@
 			"name": "Difficult Surfaces",
 			"img": "icons/environment/wilderness/cave-entrance-mountain.webp",
 			"_id": "Avfa012eW6ultP1Q",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "onUse",
-				"changes": []
+				"changes": [],
+				"applyTo": "targets",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -179,10 +187,8 @@
 			"name": "Flying",
 			"img": "icons/environment/wilderness/cave-entrance-mountain.webp",
 			"_id": "X39TiSzrtikgVACu",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.attributes.movement.fly.distance",
@@ -190,7 +196,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -321,6 +331,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"folder": null,

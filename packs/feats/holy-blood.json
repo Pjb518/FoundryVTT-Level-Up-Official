@@ -344,7 +344,7 @@
 		"classes": "",
 		"macro": "",
 		"migrationData": {
-			"version": null,
+			"version": 0.029,
 			"type": "",
 			"lastMigration": {
 				"schema": null
@@ -378,29 +378,23 @@
 			"name": "Slowed",
 			"img": "icons/magic/holy/chalice-glowing-yellow-blue.webp",
 			"_id": "kCYDU7P1z2i9eP27",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"slowed"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"slowed"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -411,9 +405,7 @@
 			},
 			"description": "<ul>\n<li>A slowed creature's Speed is halved.</li>\n<li>A slowed creature takes a −2 penalty to AC and Dexterity saving throws .</li>\n<li>A slowed creature cannot take reactions.</li>\n<li>On its turn, a slowed creature can take either an action or a bonus action, not both. In addition, it can't make more than one melee or ranged attack during its turn.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"slowed"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -445,29 +437,23 @@
 			"name": "Stunned",
 			"img": "icons/magic/holy/chalice-glowing-yellow-blue.webp",
 			"_id": "K5vZW0FPqV39yV5U",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
 					}
 				},
-				"changes": [
-					{
-						"key": "flags.a5e.effects.statusConditions",
-						"value": [
-							"stunned"
-						],
-						"priority": null,
-						"type": "custom",
-						"phase": "initial"
-					}
-				]
+				"changes": [],
+				"applyTo": "targets",
+				"riders": {
+					"conditions": [
+						"stunned"
+					]
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -478,9 +464,7 @@
 			},
 			"description": "<ul>\n<li>A stunned creature is incapacitated (see the condition), can't move, and can speak only falteringly.</li>\n<li>The creature automatically fails Strength and Dexterity saving throws.</li>\n<li>Attack rolls against the creature have advantage.</li>\n<li>A creature that is immune to being stunned is immune to being rattled.</li>\n</ul>",
 			"tint": "#ffffff",
-			"statuses": [
-				"stunned"
-			],
+			"statuses": [],
 			"sort": 0,
 			"_stats": {
 				"coreVersion": "14.370",
@@ -508,13 +492,11 @@
 			"name": "Fatigue",
 			"img": "icons/magic/holy/chalice-glowing-yellow-blue.webp",
 			"_id": "xCmvOQfSwA8MKyIW",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": false,
-				"effectType": "passive",
 				"default": true,
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -528,7 +510,8 @@
 						"type": "add",
 						"phase": "initial"
 					}
-				]
+				],
+				"applyTo": "targets"
 			},
 			"disabled": false,
 			"duration": {

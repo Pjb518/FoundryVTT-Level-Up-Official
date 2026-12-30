@@ -84,6 +84,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -94,10 +97,8 @@
 			"name": "Aura of Awe",
 			"img": "icons/magic/holy/saint-glass-portrait-halo.webp",
 			"_id": "YLAYHQ1TnPHaCGio",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.per.expertiseDice",
@@ -111,7 +112,11 @@
 						"priority": null,
 						"type": "add"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
@@ -146,10 +151,8 @@
 			"name": "Glow",
 			"img": "icons/magic/holy/saint-glass-portrait-halo.webp",
 			"_id": "gvAzStVZKoC36kq3",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "@token.light.bright",
@@ -163,7 +166,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {

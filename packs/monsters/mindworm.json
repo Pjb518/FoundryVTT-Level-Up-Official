@@ -584,7 +584,7 @@
 			"oHidSuDQxKxqAITL": {}
 		},
 		"migrationData": {
-			"version": 0.02,
+			"version": 0.029,
 			"type": "Actor",
 			"lastMigration": {
 				"schema": null
@@ -717,7 +717,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -835,7 +835,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -854,11 +854,9 @@
 					"origin": "Actor.BWzIqEPurIDFmA5n.Item.KRflc7bhk2e5GPnQ",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -877,12 +875,13 @@
 								"priority": null,
 								"type": "override"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"name": "Imagined Consumption",
 					"img": "icons/creatures/invertebrates/leech-attack-green.webp",
 					"_id": "rf6IrBeiMn4PyWaz",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -968,7 +967,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1034,7 +1033,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1100,7 +1099,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1207,7 +1206,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1422,7 +1421,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1441,29 +1440,26 @@
 					"origin": "Actor.BWzIqEPurIDFmA5n.Item.cCUkxnjbVoke9tEN",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"poisoned\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"poisoned"
+							]
+						}
 					},
 					"name": "Poisoned",
 					"img": "icons/creatures/reptiles/snake-fangs-bite-green.webp",
 					"_id": "Ft1dF4q2sZhRVMYj",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -1476,9 +1472,7 @@
 					},
 					"description": "<ul><li><p>A poisoned creature has disadvantage on attack rolls and ability checks.</p></li></ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"poisoned"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {},
 					"_stats": {
@@ -1636,7 +1630,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1655,29 +1649,26 @@
 					"origin": "Actor.BWzIqEPurIDFmA5n.Item.Y5hwLesGTz4PQzrU",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": [
-							{
-								"key": "flags.a5e.effects.statusConditions",
-								"value": "[\"grappled\"]",
-								"priority": null,
-								"type": "custom"
-							}
-						]
+						"changes": [],
+						"applyTo": "targets",
+						"riders": {
+							"conditions": [
+								"grappled"
+							]
+						}
 					},
 					"name": "Grappled",
 					"img": "icons/creatures/reptiles/snake-poised-white.webp",
 					"_id": "kko2F9soakftCtya",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -1690,9 +1681,7 @@
 					},
 					"description": "<ul><li><p>A grappled creature's Speed becomes 0, and it can't benefit from bonuses to movement speeds.</p></li><li><p>If the grappler becomes incapacitated the condition ends.</p></li><li><p>If an effect removes the grappled creature from the reach of the grappler or grappling effect (such as when a creature is shoved away by the @UUID[Compendium.a5e.a5e-maneuvers.Item.i5m1k81burf6n2t9]{Doubleteam} combat maneuver) the condition ends.</p></li></ul>",
 					"tint": "#ffffff",
-					"statuses": [
-						"grappled"
-					],
+					"statuses": [],
 					"sort": 0,
 					"flags": {},
 					"_stats": {
@@ -1827,7 +1816,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -1941,7 +1930,7 @@
 				"requiresBloodied": false,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2072,7 +2061,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2200,7 +2189,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2328,7 +2317,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2456,7 +2445,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2584,7 +2573,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2712,7 +2701,7 @@
 				"tradition": "",
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -2748,7 +2737,7 @@
 				"favorite": true,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -3312,11 +3301,9 @@
 					"origin": "Actor.BWzIqEPurIDFmA5n.Item.IOUmSWceTQokWLch",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
@@ -3329,12 +3316,13 @@
 								"priority": null,
 								"type": "override"
 							}
-						]
+						],
+						"applyTo": "targets"
 					},
 					"name": "Flight",
 					"img": "icons/magic/control/energy-stream-link-spiral-blue.webp",
 					"_id": "Im5bquCH5atEjQ5f",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -3373,22 +3361,21 @@
 					"origin": "Actor.BWzIqEPurIDFmA5n.Item.IOUmSWceTQokWLch",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Lift",
 					"img": "icons/magic/control/energy-stream-link-spiral-blue.webp",
 					"_id": "dVYRdJ60flKzA0tj",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -3448,7 +3435,7 @@
 				"favorite": true,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null
@@ -4030,22 +4017,21 @@
 					"origin": "Actor.BWzIqEPurIDFmA5n.Item.3o8ZIMFC2hmOliUU",
 					"transfer": false,
 					"system": {
-						"effectType": "onUse",
-						"applyToSelf": false,
 						"default": true,
 						"migrationData": {
-							"version": null,
+							"version": 0.029,
 							"type": "",
 							"lastMigration": {
 								"schema": null
 							}
 						},
-						"changes": []
+						"changes": [],
+						"applyTo": "targets"
 					},
 					"name": "Traumatic Interference",
 					"img": "icons/magic/holy/saint-glass-portrait-halo.webp",
 					"_id": "BRM7ThYqD1vs0i1f",
-					"type": "base",
+					"type": "onUse",
 					"disabled": false,
 					"duration": {
 						"startTime": null,
@@ -4103,7 +4089,7 @@
 				"favorite": true,
 				"macro": "",
 				"migrationData": {
-					"version": null,
+					"version": 0.029,
 					"type": "",
 					"lastMigration": {
 						"schema": null

@@ -74,6 +74,9 @@
 			"value": 0,
 			"denomination": "gp",
 			"special": ""
+		},
+		"migrationData": {
+			"version": 0.029
 		}
 	},
 	"effects": [
@@ -90,10 +93,8 @@
 			"name": "Camouflage",
 			"img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
 			"_id": "Dq6tWHeiSQxFlUfc",
-			"type": "base",
+			"type": "onUse",
 			"system": {
-				"applyToSelf": true,
-				"effectType": "onUse",
 				"changes": [
 					{
 						"key": "system.skills.ste.check.rollMode",
@@ -101,7 +102,11 @@
 						"priority": null,
 						"type": "override"
 					}
-				]
+				],
+				"applyTo": "self",
+				"migrationData": {
+					"version": 0.029
+				}
 			},
 			"disabled": false,
 			"duration": {
