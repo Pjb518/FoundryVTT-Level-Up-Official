@@ -19,9 +19,10 @@ function getExertionSpends(item: any, actionId: string | null): number[] {
 /** Says whether the actor can pay for it, where paying for any one of its Actions is enough. */
 function canPayExertion(actor: any, item: any, actionId: string | null): boolean {
 	const spends = getExertionSpends(item, actionId);
-	const current = actor.system.attributes.exertion?.current ?? 0;
+	// Lets actors without a pool, such as NPCs, pay for anything.
+	const { exertion } = actor.system.attributes;
 
-	return !spends.length || spends[0] <= current;
+	return !exertion || !spends.length || spends[0] <= exertion.current;
 }
 
 /** Says what a lowered cost was before and, where the grants know, what lowered it. */

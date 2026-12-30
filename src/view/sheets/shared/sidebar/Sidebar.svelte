@@ -28,7 +28,9 @@
   <Badges {actor} {isLocked} />
 
   <div class="a5e-sidebar__actions">
-    <ViewSwitch {view} {onViewChange} />
+    {#if actor.type === "character"}
+      <ViewSwitch {view} {onViewChange} />
+    {/if}
 
     {#if actor.isEditable}
       <RestButton {actor} />

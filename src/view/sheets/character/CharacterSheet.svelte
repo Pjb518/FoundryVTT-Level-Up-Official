@@ -52,7 +52,10 @@
     !actor.isEditable || (actor.reactive.flags?.a5e?.sheetIsLocked ?? true),
   );
 
-  let view = $derived(getSheetView(actor.uuid));
+  // Keeps NPCs out of the combat view, and leaves their sheet alone in a fight.
+  let hasCombatView = $derived(actor.type === "character");
+
+  let view = $derived(hasCombatView ? getSheetView(actor.uuid) : "regular");
   let combatId = $derived(getCombatId(actor));
   let isCombatLayout = $derived(view === "combat" && currentTab.name === "core");
 
@@ -64,7 +67,7 @@
     const id = combatId;
 
     untrack(() => {
-      if (followCombat(actor.uuid, id)) updateCurrentTab("core");
+      if (hasCombatView && followCombat(actor.uuid, id)) updateCurrentTab("core");
     });
   });
 

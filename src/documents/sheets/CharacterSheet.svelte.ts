@@ -6,8 +6,10 @@ import LimitedWindow from '#view/sheets/shared/frame/LimitedWindow.svelte';
 import ActorSheet, { type SheetDropContext } from './ActorSheet.svelte.ts';
 import { addFavorite, FAVORITE_TYPES } from './addFavorite.ts';
 
-/** Runs the reworked Character sheet, which shares drag, drop and header behavior with the old one. */
+/** Runs the reworked sheet of Characters and NPCs, with the old one's drag, drop and header. */
 class CharacterSheet extends ActorSheet {
+	static isNewSheet = true;
+
 	static override rootComponent = CharacterSheetComponent;
 	static override limitedComponent = LimitedWindow;
 

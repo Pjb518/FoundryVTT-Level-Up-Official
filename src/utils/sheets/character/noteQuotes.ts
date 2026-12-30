@@ -1,10 +1,10 @@
 /** Searches the text of a Character's notes, and jumps to the words found. */
 import { tick } from 'svelte';
 
-import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { setRowOpen } from '#stores/rowPreferences.svelte.ts';
 import { getFoldKey } from '#utils/sheets/lists/foldKeys.ts';
 import { getNoteSections, type NoteText } from '#utils/sheets/notes/getNotesPage.ts';
+import { openPage } from '#utils/sheets/openPage.ts';
 
 import { type Excerpt, findExcerpts } from './matchFind.ts';
 
@@ -54,7 +54,7 @@ async function revealQuote(sheet: any, actor: any, quote: Quote) {
 	const { section, field, index, query } = quote;
 
 	await setRowOpen(getFoldKey(actor.uuid, 'notes', section), true);
-	actorSheetTempSettings[actor.uuid].currentTab = 'notes';
+	openPage(actor, 'notes');
 	await tick();
 
 	const text = await waitFor(sheet.element, `.a5e-note__text[data-note="${field}"]`);
