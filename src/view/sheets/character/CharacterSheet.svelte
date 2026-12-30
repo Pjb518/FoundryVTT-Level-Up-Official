@@ -56,7 +56,7 @@
   let hasCombatView = $derived(actor.type === "character");
 
   let view: SheetView = $derived(hasCombatView ? getSheetView(actor.uuid) : getNpcView(actor));
-  // Compact has no edit mode, whatever is stored.
+  // Locks Compact, whatever is stored.
   let isLocked = $derived(
     view === "compact" ||
       !actor.isEditable ||

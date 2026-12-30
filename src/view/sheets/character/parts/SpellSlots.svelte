@@ -1,5 +1,6 @@
 <script lang="ts">
   import { getSheetActor, getSheetApp } from "#utils/sheets/sheetContext.ts";
+  import { getSpellMaxKey } from "#utils/sheets/lists/spellBooks.ts";
   import AmountInput from "#view/sheets/shared/list/AmountInput.svelte";
 
   type Props = {
@@ -24,8 +25,7 @@
   let sheet: any = getSheetApp();
 
   const canChange = actor.isOwner && sheet.isEditable;
-  // NPCs have no Classes to override, so they store the maximum itself.
-  const maxKey = actor.type === "npc" ? "max" : "override";
+  const maxKey = getSpellMaxKey(actor);
 
   let maxPath = $derived(`system.spellResources.slots.${level}.${maxKey}`);
 

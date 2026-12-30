@@ -67,17 +67,14 @@
   }
 }
 
-/*
- * An NPC's Compact view has no title bar, so the window's buttons float over its header.
- * The header is the handle for dragging.
- */
+/* Floats the window's buttons over Compact's header, which stands in for the title bar. */
 .application.a5e-framed-sheet.a5e-sheet--compact:not(.minimized, .minimizing) {
   min-width: 360px;
   max-height: 85vh;
 
   & .window-header {
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     top: 0.3rem;
     right: 0.35rem;
     width: max-content;

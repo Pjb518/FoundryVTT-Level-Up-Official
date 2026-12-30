@@ -4359,18 +4359,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (applyUnconscious) automateHpConditions(this, changed, userId, 'unconscious');
 
 		// Call Sub Methods
-		if (this.isChar()) this._onUpdateChar(changed, options, userId);
-		if (this.isNPC()) this._onUpdateNPC(changed, options, userId);
-	}
-
-	/** ---------------------------------- */
-	// On Update (Char)
-	/** ---------------------------------- */
-	_onUpdateChar(
-		this: Actor.OfType<'character'>,
-		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
-	) {
 		void endStanceAtZeroHp(this, changed, userId);
+		if (this.isNPC()) this._onUpdateNPC(changed, options, userId);
 	}
 
 	/** ---------------------------------- */

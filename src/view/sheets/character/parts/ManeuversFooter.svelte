@@ -20,7 +20,7 @@
   let exertion = $derived(attributes.exertion);
   // Types the maximum without a Class to calculate it.
   let typesMax = $derived(canChange && !actor.reactive.automationAvailable);
-  // NPCs have no Exertion, so they only get the DC.
+  // Shows NPCs only the DC, as they have no Exertion.
   let hasPool = $derived(
     !!exertion && (!!(exertion.max || exertion.current) || (typesMax && !sheetIsLocked())),
   );

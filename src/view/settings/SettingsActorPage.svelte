@@ -20,6 +20,7 @@
 
     let skillListFlowDirectionChoices =
         settings.skillListFlowDirection.data.choices;
+    const npcSheetViewChoices = settings.npcSheetView.data.choices;
 
     // Stores
     let trackCurrency = $derived(settings.currencyWeight.value);
@@ -37,7 +38,6 @@
     let showRowButtons = $derived(settings.showRowButtons.value);
     let switchViews = $derived(settings.switchViewsAutomatically.value);
     let npcTwoColumns = $derived(settings.npcTwoColumns.value);
-    const npcSheetViewChoices = settings.npcSheetView.data.choices;
     let npcSheetView = $derived(settings.npcSheetView.value);
     let selectedNpcSheetView = $derived(
         updates.get("npcSheetView") ?? npcSheetView ?? "compact",

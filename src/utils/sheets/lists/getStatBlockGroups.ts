@@ -60,6 +60,10 @@ function getPoolOptions(actor: any, pool: any): string[] {
 		.map(([id]) => id);
 }
 
+function isWeapon(item: any): boolean {
+	return item.type === 'object' && item.system.objectType === 'weapon';
+}
+
 function isMultiattack(item: any): boolean {
 	return MULTIATTACK_NAME.test(item.name);
 }
@@ -74,15 +78,15 @@ function getAutomaticSection(item: any): AutomaticSection {
 	const { type, system } = item;
 
 	if (type === 'maneuver' && system.degree === 0) return 'basicManeuvers';
-	const isWeapon = type === 'object' && system.objectType === 'weapon';
-	if (!isWeapon && !['feature', 'maneuver', 'hacking'].includes(type)) return null;
+	const isWeaponItem = isWeapon(item);
+	if (!isWeaponItem && !['feature', 'maneuver', 'hacking'].includes(type)) return null;
 
 	if (type === 'feature') {
 		if (POOL_NAME.test(item.name)) return 'pool';
 		if (SPELLCASTING_NAME.test(item.name)) return 'spellcasting';
 	}
 
-	if (isWeapon || MULTIATTACK_NAME.test(item.name)) return 'actions';
+	if (isWeaponItem || MULTIATTACK_NAME.test(item.name)) return 'actions';
 
 	return SECTION_OF_COST[item.actions?.first?.activation?.type] ?? 'traits';
 }
@@ -156,6 +160,8 @@ export {
 	getPoolOptions,
 	getStatBlockGroups,
 	isMultiattack,
+	isWeapon,
+	SECTION_OF_COST,
 	STAT_BLOCK_SECTIONS,
 	type StatBlockGroups,
 	type StatBlockSection,

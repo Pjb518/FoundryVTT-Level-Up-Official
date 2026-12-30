@@ -1,3 +1,5 @@
+import { diesAtZero } from '#utils/diesAtZero.ts';
+
 /** Toggles a condition that follows from the actor's hit points */
 async function automateHpConditions(
 	actor: any,
@@ -11,8 +13,7 @@ async function automateHpConditions(
 	// Guard for non hp changes
 	if (!changes?.system?.attributes?.hp) return;
 
-	const diesAtZero = actor.type === 'npc' && !actor.flags?.a5e?.deathSaves;
-	const statusId = diesAtZero && conditionId === 'unconscious' ? 'dead' : conditionId;
+	const statusId = diesAtZero(actor) && conditionId === 'unconscious' ? 'dead' : conditionId;
 	if (!game.a5e.ConditionManager.get(statusId)) return;
 
 	const { value, max } = actor.system.attributes.hp;

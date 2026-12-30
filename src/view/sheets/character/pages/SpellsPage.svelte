@@ -49,6 +49,11 @@
   import SpellSlots from "#view/sheets/character/parts/SpellSlots.svelte";
   import { getOpenSpellBook, getSpellBooks } from "#utils/sheets/lists/spellBooks.ts";
 
+  type Props = {
+    /** Draws only the levels and rows of this book, or "all" without one, for the compact view. */
+    book?: string;
+  };
+
   /** Gets the cost the open book's headings show for a level. "All" leaves it to the rows. */
   function getHeadingCost(level: number) {
     const book = books.find((book) => book.id === open);
@@ -182,11 +187,6 @@
     await actor.updateEmbeddedDocuments("Item", getKeptOrder(lists, compare));
   }
 
-  type Props = {
-    /** Draws only the levels and rows of this book, or "all" without one, for the compact view. */
-    book?: string;
-  };
-
   let { book }: Props = $props();
 
   let actor: any = getSheetActor();
@@ -308,33 +308,34 @@
   </span>
 
   {#if hasUses}
-    <span class="a5e-spells__uses">
-      {#if hasRowUses(item, actionId)}
-        <RowUses {item} {actionId} />
-      {:else}
-        {getRowCostText(item, actionId)}
-      {/if}
-    </span>
+    {@render usesCell(item, actionId, true)}
   {/if}
 
   {@render ready(item, actionId)}
 {/snippet}
 
-{#snippet compactColumns(item: any, actionId: string | null)}
+{#snippet usesCell(item: any, actionId: string | null, showsUses: boolean)}
   <span class="a5e-spells__uses">
-    {#if hasRowUses(item, actionId)}
-      <RowUses {item} {actionId} />
-    {:else}
+    {#if !hasRowUses(item, actionId)}
       {getRowCostText(item, actionId)}
+    {:else if showsUses}
+      <RowUses {item} {actionId} />
     {/if}
   </span>
+{/snippet}
+
+{#snippet compactColumns(item: any, actionId: string | null)}
+  <!-- Leaves uses out for viewers, who only read. -->
+  {@render usesCell(item, actionId, actor.isOwner)}
   {@render ready(item, actionId)}
 {/snippet}
 
 {#snippet levelTitle(level: number, name: string)}
   <h3>{name}</h3>
   {#if level && usesSlots}
-    <SpellSlots {level} {name} {editing} />
+    {#if !book || actor.isOwner}
+      <SpellSlots {level} {name} {editing} />
+    {/if}
   {:else}
     {@const cost = getHeadingCost(level)}
     {#if cost && cost.kind !== "slot"}
@@ -464,7 +465,7 @@
       border: 0;
       color: var(--a5e-color-brass);
       font-size: var(--a5e-text-xs);
-      font-weight: 600;
+      font-weight: var(--a5e-text-semibold);
     }
   }
 

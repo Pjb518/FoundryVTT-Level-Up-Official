@@ -1,6 +1,7 @@
 import { getCombatId } from '#stores/sheets/getCombatId.svelte.ts';
 import { getSheetView } from '#stores/sheetView.svelte.ts';
-import { usesNewSheet } from '#utils/sheets/usesNewSheet.ts';
+import { isWeapon } from '#utils/sheets/lists/getStatBlockGroups.ts';
+import { isNewSheetNpc } from '#utils/sheets/usesNewSheet.ts';
 
 /** Lists the activation costs that have a mark, which are also the turn board's columns. */
 const TURN_COSTS = ['action', 'bonusAction', 'reaction'] as const;
@@ -39,13 +40,12 @@ async function clearSpentMarks(actor: any) {
  */
 function markUsedAction(item: any, { actionId, action }: { actionId?: string; action?: any }) {
 	const actor = item.actor;
-	const isNpc = actor?.type === 'npc' && usesNewSheet(actor);
+	const isNpc = isNewSheetNpc(actor);
 	if (!actionId || (actor?.type !== 'character' && !isNpc)) return;
 
 	let cost = action?.activation?.type;
 	// Counts an NPC's weapon as an action, as most have the cost "none".
-	const isWeapon = item.type === 'object' && item.system.objectType === 'weapon';
-	if (isNpc && isWeapon && (!cost || cost === 'none')) cost = 'action';
+	if (isNpc && isWeapon(item) && (!cost || cost === 'none')) cost = 'action';
 	if (!isTurnCost(cost)) return;
 
 	// Skips marking outside a combat and the combat view, so no marks are left behind.

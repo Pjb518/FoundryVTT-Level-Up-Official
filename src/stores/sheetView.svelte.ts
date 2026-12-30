@@ -59,7 +59,7 @@ const views: Record<string, Stored> = $state({});
 // ----------------------------------------------
 // Types
 // ----------------------------------------------
-/** Characters switch between regular and combat, NPCs between compact and regular, their Full view. */
+/** Names the views, where "regular" is also what NPCs show as Full. */
 type SheetView = 'regular' | 'combat' | 'compact';
 
 type Stored = { combatId: string | null; view: SheetView };

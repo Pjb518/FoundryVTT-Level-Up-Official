@@ -7,7 +7,7 @@
     actor: any;
     /** Shows only what is active, as small icons for Compact's header. */
     activeOnly?: boolean;
-    /** Active Effects shown after the icons. */
+    /** Lists Active Effects to show after the icons. */
     effects?: any[];
     onOpenEffect?: (effect: any) => void;
     onAdd?: () => void;
@@ -239,12 +239,12 @@
         {#if tile.leveled}
           <div class="a5e-condition__stepper">
             {#if isOwner}
-              {@const lower = _loc("A5E.effects.conditionsTab.lower", { condition: tile.name })}
+              {@const lowerLabel = _loc("A5E.effects.conditionsTab.lower", { condition: tile.name })}
 
               <button
                 type="button"
                 class="a5e-condition__step a5e-bare-button"
-                aria-label={lower}
+                aria-label={lowerLabel}
                 aria-disabled={!canStep(tile, -1)}
                 onclick={() => step(tile, -1)}
               >
@@ -441,7 +441,7 @@
     margin: 0;
     padding: 0;
     border: 1px solid var(--a5e-color-frame-edge);
-    border-radius: 4px;
+    border-radius: var(--a5e-radius-sm);
     background: var(--a5e-color-frame-well);
     color: var(--a5e-color-frame-ink-strong);
 
@@ -479,7 +479,7 @@
     position: absolute;
     bottom: -0.2rem;
     min-width: 0.9rem;
-    border-radius: 9999px;
+    border-radius: var(--a5e-radius-full);
     background: var(--a5e-color-frame-badge);
     color: var(--a5e-color-frame-ink-strong);
     font-size: 0.6875rem;
