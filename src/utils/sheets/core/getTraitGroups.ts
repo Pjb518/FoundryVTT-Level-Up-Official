@@ -329,7 +329,7 @@ function getTraitGroups(actor: any): TraitGroup[] {
 		},
 		actor.type === 'npc' && {
 			id: 'terrain',
-			heading: 'A5E.CreatureTerrainsLabel',
+			heading: 'A5E.details.creature.labels.terrain',
 			dialogMethod: 'configureCreatureTerrains',
 			propertyKey: 'system.details.terrain',
 			pills: listPills(

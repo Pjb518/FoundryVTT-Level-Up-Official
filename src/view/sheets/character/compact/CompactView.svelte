@@ -130,7 +130,7 @@
     {/if}
 
     <div class={["a5e-compact__columns", { "a5e-compact__columns--two": showTwoColumns() }]}>
-      <SheetBoundary name={_loc("A5E.TabFeatures")}>
+      <SheetBoundary name={_loc("A5E.tabs.features")}>
         {#each groups.sections as { id, items } (id)}
           {@const cost = getMarkCost(id)}
           {@const spent = !!cost && marks[cost]}
