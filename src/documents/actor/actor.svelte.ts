@@ -178,6 +178,7 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		this.#subscribe = subscribeToHooks(
 			[
 				'updateActor',
+				'deleteActor',
 				'createItem',
 				'updateItem',
 				'deleteItem',

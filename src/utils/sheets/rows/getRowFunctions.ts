@@ -23,6 +23,13 @@ import { configureCommand, deleteCommand, duplicateCommand, shareCommand } from 
 
 /** Uses an item or one of its Actions through the system's activation. */
 function useItem(item: any, actionId: string | null = null) {
+	// Skips the choice of Action for a Follower, taking one with a use left.
+	if (!actionId && item.actor?.type === 'follower' && item.actions?.count > 1) {
+		const actions: [string, any][] = [...item.actions.entries()];
+		const ready = actions.find(([, { uses }]) => !uses?.max || uses.value > 0);
+		actionId = (ready ?? actions[0])[0];
+	}
+
 	item.activate(actionId, getKeyPressAsOptions(pressedKeys));
 }
 
@@ -73,7 +80,9 @@ function getActionFunctions(item: any, actionId: string, editing: boolean): RowG
 			commands: editing
 				? [
 						configureCommand(() => item.actions.configure(actionId)),
-						duplicateCommand(() => item.actions.duplicate(actionId)),
+						...(item.actor.type === 'follower'
+							? []
+							: [duplicateCommand(() => item.actions.duplicate(actionId))]),
 						deleteCommand(() => item.actions.remove(actionId)),
 					]
 				: [],
@@ -86,18 +95,24 @@ function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): 
 	const { favorite, hidden, objectType } = item.system;
 	const hasActions = !!item.actions?.count;
 
+	const isFollower = item.actor.type === 'follower';
+
 	const first: RowCommand[] = [
 		useCommand(item.name, () => useItem(item), hasActions),
 		shareCommand(() => item.shareItemDescription(null, {})),
 		...getConcentrationFunctions(item),
-		{
+	];
+
+	// Leaves favorites and copies out for a Follower, which has no page to use them on.
+	if (!isFollower) {
+		first.push({
 			id: 'favorite',
 			icon: 'fa-solid fa-star',
 			label: _loc(favorite ? 'A5E.rows.unfavorite' : 'A5E.rows.favorite'),
 			brief: _loc(favorite ? 'A5E.rows.unfavoriteBrief' : 'A5E.rows.favoriteBrief'),
 			run: () => item.toggleFavorite(),
-		},
-	];
+		});
+	}
 
 	const tab = getGoToTab(item);
 	if (tab && (tab === 'inventory' || getTabVisibility(item.actor)[tab])) {
@@ -141,7 +156,7 @@ function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): 
 			});
 		}
 
-		if (objectType !== 'container') {
+		if (objectType !== 'container' && !isFollower) {
 			commands.push(duplicateCommand(() => item.duplicateItem()));
 		}
 
@@ -429,6 +444,8 @@ interface RowCommand {
 	brief?: string;
 	/** Marks one choice of a labelled group. */
 	checked?: boolean;
+	/** Shows a menu entry that has nothing to do right now. */
+	disabled?: boolean;
 	/** Marks what clicking the art does too, so it gets no button. */
 	isUse?: boolean;
 	run: () => unknown;

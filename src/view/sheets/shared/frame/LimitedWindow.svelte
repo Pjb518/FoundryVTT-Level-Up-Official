@@ -24,7 +24,7 @@
 
   // Leaves out an NPC's Biography, which is for GMs only.
   let text: string = $derived(
-    showText && actor.type !== "npc" ? (actor.reactive.system.details.bio ?? "") : "",
+    showText && actor.type !== "npc" ? (actor.reactive.system.details?.bio ?? "") : "",
   );
 </script>
 

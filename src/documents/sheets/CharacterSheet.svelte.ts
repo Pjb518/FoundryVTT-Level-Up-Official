@@ -7,7 +7,7 @@ import LimitedWindow from '#view/sheets/shared/frame/LimitedWindow.svelte';
 import ActorSheet, { type SheetDropContext } from './ActorSheet.svelte.ts';
 import { addFavorite, FAVORITE_TYPES } from './addFavorite.ts';
 
-/** Runs the reworked sheet of Characters and NPCs, with the old one's drag, drop and header. */
+/** Runs the reworked sheet of Characters, NPCs and Followers, with the old one's drag, drop and header. */
 class CharacterSheet extends ActorSheet {
 	static isNewSheet = true;
 
@@ -22,43 +22,46 @@ class CharacterSheet extends ActorSheet {
 	/** Holds the access the window was drawn for, to reopen it when that changes. */
 	readonly shownPermission: number = (this.actor as any).permission;
 
-	/** Holds the view an NPC's window is sized for, and stays unset for Characters. */
-	#npcView?: SheetView;
+	/** Holds the view an NPC's or Follower's window is sized for, and stays unset for Characters. */
+	#view?: SheetView;
 
 	/** Holds the view asked for before the window was in the page. */
 	#pendingView?: SheetView;
 
 	override async _onFirstRender(context: any, options: any) {
 		await super._onFirstRender(context, options);
-		if (this.#pendingView) this.applyNpcView(this.#pendingView);
+		if (this.#pendingView) this.applyView(this.#pendingView);
 	}
 
-	/** Gives an NPC's window the look and the remembered size of its view. */
-	applyNpcView(view: SheetView) {
+	/** Gives an NPC's or Follower's window the look and the remembered size of its view. */
+	applyView(view: SheetView) {
 		this.element.classList.toggle('a5e-sheet--compact', view === 'compact');
 		// Waits for the window to be in the page, as Foundry measures its parent to place it.
 		if (!this.element.isConnected) {
 			this.#pendingView = view;
 			return;
 		}
-		if (this.#npcView === view) return;
+		if (this.#view === view) return;
 
 		// Centers the window on first opening, as it was placed for another size.
-		const place = this.#npcView ? {} : { left: null, top: null };
-		this.#npcView = view;
-		this.setPosition({ ...place, ...(loadSize(view) ?? getStartSize(view)) } as any);
+		const place = this.#view ? {} : { left: null, top: null };
+		this.#view = view;
+		this.setPosition({
+			...place,
+			...(loadSize((this.actor as any).type, view) ?? getStartSize(view)),
+		} as any);
 	}
 
 	override _onPosition(position: any) {
 		super._onPosition(position);
 
 		// Skips the sizes of a minimized or detached window, which aren't the player's choice.
-		if (!this.#npcView || this.minimized || (this as any).window.windowId) return;
+		if (!this.#view || this.minimized || (this as any).window.windowId) return;
 		if (this.element.matches('.minimizing, .maximizing')) return;
 
 		const { width, height } = this.position;
-		const start = getStartSize(this.#npcView);
-		const key = getSizeKey(this.#npcView);
+		const start = getStartSize(this.#view);
+		const key = getSizeKey((this.actor as any).type, this.#view);
 
 		// Stores only a resized window, so an untouched one still follows the font size setting.
 		if (width === start.width && height === start.height) localStorage.removeItem(key);
@@ -144,13 +147,13 @@ class CharacterSheet extends ActorSheet {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
-function getSizeKey(view: SheetView): string {
-	return `a5e.npcSheetSize.${game.user?.id}.${view}`;
+function getSizeKey(type: string, view: SheetView): string {
+	return `a5e.${type}SheetSize.${game.user?.id}.${view}`;
 }
 
-function loadSize(view: SheetView): Size | null {
+function loadSize(type: string, view: SheetView): Size | null {
 	try {
-		const stored = JSON.parse(localStorage.getItem(getSizeKey(view)) ?? 'null');
+		const stored = JSON.parse(localStorage.getItem(getSizeKey(type, view)) ?? 'null');
 		const { width, height } = stored ?? {};
 		const isSize = Number.isFinite(width) && (height === 'auto' || Number.isFinite(height));
 

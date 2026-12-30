@@ -4,7 +4,7 @@
   import { getButtonAnchor, type Anchor } from "#utils/sheets/dom/popups.ts";
   import { pressedKeys } from "#stores/pressedKeysStore.svelte.ts";
   import { getFoldKey } from "#utils/sheets/lists/foldKeys.ts";
-  import { type Snippet } from "svelte";
+  import { type Snippet, untrack } from "svelte";
   import {
     getSheetActor,
     getSheetApp,
@@ -46,6 +46,8 @@
     foldsActions?: boolean;
     /** Lists these Actions under the row, open or not. */
     listedActions?: string[];
+    /** Opens the row from the start. */
+    startsOpen?: boolean;
   };
 
   function toggle() {
@@ -118,6 +120,30 @@
     ].filter(Boolean);
   }
 
+  function revealSecret(event: Event) {
+    const block = event.target as any;
+    if (block.tagName !== "SECRET-BLOCK") return;
+
+    // Keeps it from the sheet's own form.
+    event.stopPropagation();
+    if (!canChange) return;
+
+    const paths = [
+      "system.description",
+      "system.unidentifiedDescription",
+      ...Object.keys(item._source.system.actions ?? {}).map(
+        (id) => `system.actions.${id}.description`,
+      ),
+    ];
+
+    // Saves the one text holding the block, as toggling leaves the others as they are.
+    for (const path of paths) {
+      const stored = foundry.utils.getProperty(item._source, path) as string | undefined;
+      const next = stored && block.toggleRevealed(stored);
+      if (next !== stored) return void item.update({ [path]: next });
+    }
+  }
+
   async function getDescriptions() {
     const doc = item.reactive;
     const { system } = doc;
@@ -168,6 +194,7 @@
     getLeadFact,
     foldsActions = false,
     listedActions,
+    startsOpen = false,
   }: Props = $props();
 
   let actor: any = getSheetActor();
@@ -176,7 +203,7 @@
 
   const canChange = actor.isOwner && sheet.isEditable;
 
-  let open = $state(false);
+  let open = $state(untrack(() => startsOpen));
   let menu: Anchor | null = $state(null);
   /** Holds what is typed to split off, or null while not splitting. */
   let splitAmount: string | null = $state(null);
@@ -188,6 +215,8 @@
   let isBoard = $derived(page === "board");
   // Lists an NPC's Actions on opening the row, with the text of a stat block in its facts.
   let isCompact = $derived(page === "compact");
+  // Lists a Follower's Actions the same way, whatever the world setting says.
+  let listsOnOpen = $derived(isCompact || page === "follower");
   let data = $derived.by(() =>
     getRowData(actor.reactive, item.reactive, actionId, {
       omitDamage: isCore,
@@ -231,7 +260,7 @@
     isRowOpen(actionsKey, !foldsActions && !game.settings.get("a5e", "collapseActionList")),
   );
   let underIds = $derived(
-    listedActions ?? ((isCompact ? open : actionsOpen) ? data.actionIds : []),
+    listedActions ?? ((listsOnOpen ? open : actionsOpen) ? data.actionIds : []),
   );
   let contentsKey = $derived(getFoldKey(actor.uuid, page, item.id, "contents"));
   let forced = $derived(!!opensContents?.(item));
@@ -451,7 +480,7 @@
           <span class="a5e-item-row__tag">{_loc("A5E.rows.hidden")}</span>
         {/if}
 
-        {#if data.actionIds.length && !isCompact}
+        {#if data.actionIds.length && !listsOnOpen}
           {@render fold(_loc("A5E.rows.actions", { name: data.name }), actionsOpen, actionsKey)}
         {/if}
 
@@ -523,7 +552,7 @@
 
   {#if open}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div class="a5e-item-row__body" oncontextmenu={onRightClick}>
+    <div class="a5e-item-row__body" oncontextmenu={onRightClick} onchange={revealSecret}>
       {#if summary && Object.values(summary).some(Boolean)}
         <ItemSummary summaryData={summary} />
       {/if}

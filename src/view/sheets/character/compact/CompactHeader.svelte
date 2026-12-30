@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { SheetView } from "#stores/sheetView.svelte.ts";
 
   import { diesAtZero } from "#utils/diesAtZero.ts";
@@ -11,6 +12,7 @@
   import { watchEffects } from "#utils/sheets/effects/watchEffects.ts";
   import { getNoteSections } from "#utils/sheets/notes/getNotesPage.ts";
   import { openPage } from "#utils/sheets/openPage.ts";
+  import { getSheetIsLocked } from "#utils/sheets/sheetContext.ts";
   import { getKeyPressAsOptions } from "#utils/view/getKeyPressAsOptions.ts";
 
   import AbilityCards from "#view/sheets/shared/core/AbilityCards.svelte";
@@ -25,11 +27,23 @@
   type Props = {
     actor: any;
     sheet: any;
-    onViewChange: (view: SheetView) => void;
+    onViewChange?: (view: SheetView) => void;
     /** Says whether "Find anything" is open. */
-    isFinding: boolean;
-    onFind: () => void;
+    isFinding?: boolean;
+    onFind?: () => void;
+    /** Takes the place of the buttons for Find, Notes and Full. */
+    tools?: Snippet;
+    /** Takes the place of the creature's facts under the name. */
+    children?: Snippet;
   };
+
+  /** Reads hit points, or the Condition alone for an actor without them. */
+  function getIsDead(): boolean {
+    const { attributes } = actor.reactive.system;
+    if (!attributes) return actor.reactive.statuses.has("dead");
+
+    return attributes.hp.value <= 0 && diesAtZero(actor.reactive);
+  }
 
   /** Moves the window by the header, as Compact has no title bar. */
   function dragWindow(event: PointerEvent) {
@@ -95,15 +109,23 @@
     ].filter(([, value]) => value);
   }
 
-  let { actor, sheet, onViewChange, isFinding, onFind }: Props = $props();
+  let {
+    actor,
+    sheet,
+    onViewChange,
+    isFinding = false,
+    onFind,
+    tools,
+    children,
+  }: Props = $props();
+
+  const isLocked = getSheetIsLocked();
 
   let traits = $derived(getTraitGroups(actor.reactive));
   let skills = $derived(getSkillRows(actor.reactive).filter(hasSkill));
   let info = $derived.by(getInfo);
   let effects = $derived.by(getEffects);
-  let isDead = $derived(
-    actor.reactive.system.attributes.hp.value <= 0 && diesAtZero(actor.reactive),
-  );
+  let isDead = $derived.by(getIsDead);
   let hasNotes = $derived(
     getNoteSections(actor.reactive.system.details, {
       editing: false,
@@ -135,7 +157,7 @@
 >
   <div class="a5e-compact-header__top">
     <div class="a5e-compact-header__art">
-      <Portrait {actor} isLocked showName={false} />
+      <Portrait {actor} isLocked={isLocked()} showName={false} />
     </div>
 
     <div class="a5e-compact-header__identity">
@@ -152,86 +174,98 @@
             ></i>
           {/if}
 
-          <button
-            type="button"
-            class="a5e-compact-header__tool a5e-find__open"
-            aria-label={_loc("A5E.find.button")}
-            aria-haspopup="dialog"
-            aria-expanded={isFinding}
-            data-tooltip={_loc("A5E.find.button")}
-            onclick={onFind}
-          >
-            <i class="fa-solid fa-magnifying-glass" inert></i>
-          </button>
+          {#if tools}
+            {@render tools()}
+          {:else}
+            <button
+              type="button"
+              class="a5e-compact-header__tool a5e-find__open"
+              aria-label={_loc("A5E.find.button")}
+              aria-haspopup="dialog"
+              aria-expanded={isFinding}
+              data-tooltip={_loc("A5E.find.button")}
+              onclick={onFind}
+            >
+              <i class="fa-solid fa-magnifying-glass" inert></i>
+            </button>
 
-          {#if hasNotes}
-            {@render tool("A5E.sidebar.readNotes", "fa-book", () => openPage(actor, "notes"))}
+            {#if hasNotes}
+              {@render tool("A5E.sidebar.readNotes", "fa-book", () => openPage(actor, "notes"))}
+            {/if}
+
+            {@render tool("A5E.sheet.openFull", "fa-expand", () => onViewChange?.("regular"))}
           {/if}
 
-          {@render tool("A5E.sheet.openFull", "fa-expand", () => onViewChange("regular"))}
-          <LockToggle {actor} isLocked />
+          <LockToggle {actor} isLocked={isLocked()} />
         </div>
       </div>
 
-      <ActorName {actor} isLocked />
-      <Identity {actor} isLocked compact />
-    </div>
-  </div>
+      <ActorName {actor} isLocked={isLocked()} />
 
-  <div class="a5e-compact-header__vitals">
-    <Badges {actor} isLocked />
-
-    <div class="a5e-compact-header__health">
-      <HitPoints {actor} isLocked compact />
-
-      {#if getPills("movement")}
-        <p class="a5e-compact-header__speed">
-          <span>{_loc("A5E.sidebar.speed")}</span>
-          {getPills("movement")}
-        </p>
+      {#if children}
+        {@render children()}
+      {:else}
+        <Identity {actor} isLocked compact />
       {/if}
     </div>
   </div>
 
-  <ConditionGrid
-    {actor}
-    activeOnly
-    {effects}
-    onOpenEffect={(effect) => revealSource(sheet, actor, effect)}
-    onAdd={addCondition}
-  />
+  {#if !children}
+    <div class="a5e-compact-header__vitals">
+      <Badges {actor} isLocked />
 
-  <AbilityCards {actor} isLocked compact />
+      <div class="a5e-compact-header__health">
+        <HitPoints {actor} isLocked compact />
 
-  <dl class="a5e-compact-header__info">
-    {#if skills.length}
-      <dt>{_loc("A5E.sidebar.skills")}</dt>
-      <dd class="a5e-compact-header__skills">
-        {#each skills as skill (skill.key)}
-          <button
-            type="button"
-            class="a5e-compact-header__skill"
-            data-skill={skill.key}
-            aria-label={_loc("A5E.corePage.rollSkill", { skill: skill.name })}
-            data-tooltip={skill.cause}
-            disabled={!actor.isOwner}
-            onclick={() => actor.rollSkillCheck(skill.key, getKeyPressAsOptions(pressedKeys))}
-          >
-            {skill.name}
-            <b>{skill.modifier}</b>
-            {#if skill.die}
-              <small>+{skill.die}</small>
-            {/if}
-          </button>
-        {/each}
-      </dd>
-    {/if}
+        {#if getPills("movement")}
+          <p class="a5e-compact-header__speed">
+            <span>{_loc("A5E.sidebar.speed")}</span>
+            {getPills("movement")}
+          </p>
+        {/if}
+      </div>
+    </div>
 
-    {#each info as [label, value] (label)}
-      <dt>{_loc(label)}</dt>
-      <dd>{value}</dd>
-    {/each}
-  </dl>
+    <ConditionGrid
+      {actor}
+      activeOnly
+      {effects}
+      onOpenEffect={(effect) => revealSource(sheet, actor, effect)}
+      onAdd={addCondition}
+    />
+
+    <AbilityCards {actor} isLocked compact />
+
+    <dl class="a5e-compact-header__info">
+      {#if skills.length}
+        <dt>{_loc("A5E.sidebar.skills")}</dt>
+        <dd class="a5e-compact-header__skills">
+          {#each skills as skill (skill.key)}
+            <button
+              type="button"
+              class="a5e-compact-header__skill"
+              data-skill={skill.key}
+              aria-label={_loc("A5E.corePage.rollSkill", { skill: skill.name })}
+              data-tooltip={skill.cause}
+              disabled={!actor.isOwner}
+              onclick={() => actor.rollSkillCheck(skill.key, getKeyPressAsOptions(pressedKeys))}
+            >
+              {skill.name}
+              <b>{skill.modifier}</b>
+              {#if skill.die}
+                <small>+{skill.die}</small>
+              {/if}
+            </button>
+          {/each}
+        </dd>
+      {/if}
+
+      {#each info as [label, value] (label)}
+        <dt>{_loc(label)}</dt>
+        <dd>{value}</dd>
+      {/each}
+    </dl>
+  {/if}
 </header>
 
 <style>
@@ -267,6 +301,11 @@
     display: flex;
     gap: 0.6rem;
     align-items: flex-start;
+
+    /* Keeps the full width where the header is all there is. */
+    &:only-child {
+      grid-column: 1 / -1;
+    }
   }
 
   .a5e-compact-header__art {
@@ -335,8 +374,8 @@
       padding: 0 0.3rem;
     }
 
-    /* Keeps the eye and its tooltip for viewers, without the words. */
-    & :global(.a5e-lock-toggle--view .a5e-lock-toggle__label) {
+    /* Keeps the icons and their tooltips, without the words. */
+    & :global(.a5e-lock-toggle__label) {
       display: none;
     }
   }

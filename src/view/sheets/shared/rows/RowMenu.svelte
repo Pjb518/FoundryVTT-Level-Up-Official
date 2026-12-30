@@ -15,7 +15,7 @@
   };
 
   function getItems(): HTMLButtonElement[] {
-    return [...(menu?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
+    return [...(menu?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [])];
   }
 
   function close(returnFocus = true) {
@@ -67,7 +67,7 @@
     node.style.left = `${Math.max(box.left + 4, Math.min(x, box.right - width - 4))}px`;
     node.style.top = `${Math.max(box.top + 4, Math.min(y, box.bottom - height - 4))}px`;
 
-    node.querySelector("button")?.focus({ preventScroll: true });
+    node.querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true });
   }
 
   let { groups, name, label, x, y, opener, onClose }: Props = $props();
@@ -105,6 +105,7 @@
           role={command.checked === undefined ? "menuitem" : "menuitemradio"}
           aria-checked={command.checked}
           tabindex="-1"
+          disabled={command.disabled}
           onclick={() => run(command)}
         >
           <i class={command.icon} inert></i>
@@ -174,8 +175,12 @@
     line-height: 1.2;
     text-align: left;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: var(--a5e-color-tint);
+    }
+
+    &:disabled {
+      opacity: 0.5;
     }
   }
 

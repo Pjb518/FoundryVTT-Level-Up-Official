@@ -14,12 +14,12 @@ export default function updateActor(actor, changes, _options, _userId) {
 	}
 }
 
-/** Drops the cached sheet, and reopens an NPC's open new sheet if this user's access changed. */
+/** Drops the cached sheet, and reopens an NPC's or Follower's open new sheet if this user's access changed. */
 function resetSheet(actor) {
 	const sheet = actor._sheet;
 	actor._sheet = undefined;
 
-	if (actor.type !== 'npc' || !sheet?.rendered) return;
+	if (!['npc', 'follower'].includes(actor.type) || !sheet?.rendered) return;
 	if (sheet.shownPermission === undefined || sheet.shownPermission === actor.permission) return;
 
 	sheet.close().then(() => {

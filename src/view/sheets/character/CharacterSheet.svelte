@@ -81,7 +81,7 @@
   $effect(() => {
     const next = view;
 
-    if (actor.type === "npc") untrack(() => sheet.applyNpcView(next));
+    if (actor.type === "npc") untrack(() => sheet.applyView(next));
   });
 
   // Shares these with the pages and their parts.
