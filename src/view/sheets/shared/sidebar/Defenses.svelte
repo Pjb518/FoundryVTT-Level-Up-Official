@@ -7,13 +7,20 @@
 
   let system = $derived(actor.reactive.system);
   let spellTooltip = $derived(actor.reactive.spellBooks.getSpellDCString(true));
+  // Leaves out an NPC's basic maneuvers, which need no DC of their own.
+  let showManeuverDC = $derived(
+    actor.type !== "npc" ||
+      [...actor.reactive.items].some((item) => item.type === "maneuver" && item.system.degree > 0),
+  );
 </script>
 
 <dl class="a5e-defenses">
-  <div>
-    <dt>{_loc("A5E.maneuvers.dc")}</dt>
-    <dd>{system.attributes.maneuverDC}</dd>
-  </div>
+  {#if showManeuverDC}
+    <div>
+      <dt>{_loc("A5E.maneuvers.dc")}</dt>
+      <dd>{system.attributes.maneuverDC}</dd>
+    </div>
+  {/if}
 
   <div data-tooltip={spellTooltip || null} data-tooltip-direction="UP">
     <dt>{_loc("A5E.spells.dc")}</dt>

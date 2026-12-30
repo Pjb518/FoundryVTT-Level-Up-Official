@@ -1,5 +1,9 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
+  import { displayCr, parseCr } from "#utils/challengeRating.ts";
+  import { prepareCreatureSize } from "#utils/view/helpers/prepareCreatureSize.ts";
+  import { prepareCreatureTypes } from "#utils/view/helpers/prepareCreatureTypes.ts";
+  import { prepareXP } from "#utils/view/helpers/prepareXP.ts";
   import { formatModifier } from "#utils/formatModifier.ts";
   import getRequiredExperiencePoints from "#utils/getRequiredExperiencePoints.ts";
 
@@ -20,6 +24,28 @@
     );
   }
 
+  function updateCr(input: HTMLInputElement) {
+    const cr = parseCr(input.value);
+
+    saveInput(
+      input,
+      cr === null ? input.value : displayCr(cr),
+      () => cr !== null && actor.update({ "system.details.cr": cr }),
+      () => displayCr(actor.system.details.cr),
+    );
+  }
+
+  /** Lists size, creature types, swarm and squad, as a stat block names a creature. */
+  function getTypeLine() {
+    const { creatureTypes, isSquad, isSwarm } = system.details;
+    // Copies the types, as preparing sorts them in place.
+    const types = prepareCreatureTypes({
+      system: { details: { creatureTypes: [...creatureTypes], isSquad, isSwarm } },
+    });
+
+    return `${prepareCreatureSize(actor.reactive)[0] ?? ""} ${types.join(", ")}`.trim();
+  }
+
   let { actor, isLocked }: Props = $props();
 
   let isCharacter = $derived(actor.type === "character");
@@ -30,7 +56,31 @@
 </script>
 
 <p class="a5e-identity">
-  {#if isCharacter}
+  {#if actor.type === "npc"}
+    <span class="a5e-identity__type">{getTypeLine()}</span>
+
+    <span class="a5e-identity__field">
+      {_loc("A5E.sidebar.cr")}
+
+      {#if isLocked}
+        <b>{displayCr(system.details.cr)}</b>
+      {:else}
+        <input
+          type="text"
+          class="a5e-identity__input"
+          aria-label={_loc("A5E.sidebar.cr")}
+          value={displayCr(system.details.cr)}
+          autocomplete="off"
+          onchange={({ currentTarget }) => updateCr(currentTarget)}
+        />
+      {/if}
+    </span>
+
+    <span>
+      {_loc("A5E.sidebar.xp")}
+      <b>{prepareXP(actor.reactive)?.toLocaleString(game.i18n.lang)}</b>
+    </span>
+  {:else if isCharacter}
     {#if classes.length}
       <span class="a5e-identity__classes" data-tooltip="{_loc('A5E.sidebar.level')} {level}">
         {#each classes as cls, index (cls.id)}
@@ -99,6 +149,11 @@
     & b {
       color: var(--a5e-color-frame-ink-strong);
     }
+  }
+
+  .a5e-identity__type {
+    width: 100%;
+    color: var(--a5e-color-frame-ink-strong);
   }
 
   .a5e-identity__field {

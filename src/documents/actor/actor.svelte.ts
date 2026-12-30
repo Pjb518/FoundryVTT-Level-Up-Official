@@ -4,7 +4,10 @@ import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
 import type { RollModeData } from '#data/fields/RollModeField.ts';
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import type { D20Roll } from '#dice/rolls/D20Roll.ts';
-import { automateHpConditions } from '#documents/activeEffect/utils/automateHpConditions.ts';
+import {
+	automateHpConditions,
+	replaceZeroHpCondition,
+} from '#documents/activeEffect/utils/automateHpConditions.ts';
 import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
@@ -4375,8 +4378,15 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ---------------------------------- */
 	_onUpdateNPC(
 		this: Actor.OfType<'npc'>,
-		...[_changed, _options, _userId]: Parameters<Actor['_onUpdate']>
-	) {}
+		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
+	) {
+		const applyUnconscious = game.settings.get('a5e', 'automateUnconsciousApplication') ?? true;
+		// Matches an unset flag too, which arrives as a deletion.
+		const changedKeys = Object.keys(foundry.utils.flattenObject(changed));
+		if (applyUnconscious && changedKeys.some((key) => /^flags\.a5e\.(-=)?deathSaves$/.test(key))) {
+			void replaceZeroHpCondition(this, userId);
+		}
+	}
 
 	/** ---------------------------------- */
 	// On Update (Party)
