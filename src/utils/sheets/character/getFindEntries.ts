@@ -260,7 +260,7 @@ function getSettingEntries({ actor, sheet }: FindContext): FindEntry[] {
 	};
 
 	return [
-		...getSettingSections().flatMap(({ id, settings }) =>
+		...getSettingSections(actor).flatMap(({ id, settings }) =>
 			settings
 				.filter((setting) => setting.isShown?.(actor) ?? true)
 				.map((setting) => toEntry(id, setting, false)),

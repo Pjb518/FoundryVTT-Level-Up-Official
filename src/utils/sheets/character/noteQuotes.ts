@@ -11,7 +11,7 @@ import { type Excerpt, findExcerpts } from './matchFind.ts';
 /**
  * Gets the texts this user may search, as they are shown.
  *
- * GM notes are only among them for GMs, and secrets only for owners.
+ * GM sections are only among them for GMs, and secrets only for owners.
  */
 async function getSearchableTexts(actor: any): Promise<SearchableText[]> {
 	const { details } = actor.system;
@@ -21,6 +21,7 @@ async function getSearchableTexts(actor: any): Promise<SearchableText[]> {
 		editing: false,
 		viewer,
 		gm: game.user?.isGM ?? false,
+		npc: actor.type === 'npc',
 	});
 
 	const texts = sections.flatMap((section) =>
