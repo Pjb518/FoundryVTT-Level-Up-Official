@@ -353,10 +353,6 @@
     background: transparent;
     color: var(--a5e-color-frame-brass);
 
-    & i {
-      margin: 0;
-    }
-
     &:hover {
       background: var(--a5e-color-frame-tint);
       color: var(--a5e-color-frame-ink-strong);

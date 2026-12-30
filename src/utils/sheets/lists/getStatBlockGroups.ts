@@ -163,6 +163,5 @@ export {
 	isWeapon,
 	SECTION_OF_COST,
 	STAT_BLOCK_SECTIONS,
-	type StatBlockGroups,
 	type StatBlockSection,
 };
