@@ -41,7 +41,8 @@ class BonusesManager {
 	get grantBonuses() {
 		const bonuses: Record<string, { id: string; source: string; item: any }[]> = {};
 
-		[...this.#actor.grants.values()].forEach((g) => {
+		// NPCs have no grants
+		[...(this.#actor.grants?.values() ?? [])].forEach((g) => {
 			// @ts-expect-error
 			if (!g.applied.bonusId) return;
 			// @ts-expect-error

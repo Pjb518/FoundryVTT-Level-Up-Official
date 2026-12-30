@@ -237,10 +237,11 @@
 <style>
   .a5e-compact-header {
     display: flex;
-    flex: 0 1 auto;
+    flex: none;
     flex-direction: column;
     gap: 0.35rem;
-    min-height: 0;
+    /* Scrolls only in a window too short to leave the body its minimum height. */
+    max-height: calc(100% - 6rem);
     padding: 0.4rem 0.6rem;
     overflow-y: auto;
     background: var(--a5e-gradient-bar);
