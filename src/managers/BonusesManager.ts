@@ -528,7 +528,7 @@ class BonusesManager {
 	}
 
 	prepareGlobalHealingBonuses(item: ActionItem, rolls: any): [string, HealingBonus][] {
-		const bonuses = this.#bonuses.healing;
+		const bonuses = this.#bonuses.healing ?? {};
 		const counts = {};
 
 		const healingRolls = rolls.healing ?? [];
@@ -571,7 +571,7 @@ class BonusesManager {
 		item: ActionItem,
 		rolls: ReturnType<A5EActionData['getRollsByType']>,
 	): [string, HealingBonus][] {
-		const bonuses = this.#bonuses.healing;
+		const bonuses = this.#bonuses.healing ?? {};
 		const counts = {};
 
 		const healingRolls = rolls.healing ?? [];

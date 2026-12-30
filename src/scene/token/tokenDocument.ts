@@ -140,12 +140,8 @@ class TokenDocumentA5E extends TokenDocument {
 		const { scene } = this;
 		let { actor } = this;
 
-		if (actor?.isParty()) {
-			super._prepareDetectionModes();
-			return;
-		}
-
-		if (!this.automateVision || !scene || !actor) {
+		// Only creatures have vision data.
+		if (!this.automateVision || !scene || !actor?.isCreature()) {
 			super._prepareDetectionModes();
 			return;
 		}

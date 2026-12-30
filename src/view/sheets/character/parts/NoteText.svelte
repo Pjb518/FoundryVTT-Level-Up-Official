@@ -1,18 +1,20 @@
 <script lang="ts">
   import { fromAction } from "svelte/attachments";
   import { foldHeadings } from "#utils/sheets/notes/foldHeadings.ts";
-  import { isBlank, type NoteText } from "#utils/sheets/notes/getNotesPage.ts";
+  import { isBlank } from "#utils/sheets/notes/getNotesPage.ts";
   import { noteEditor } from "#utils/sheets/notes/noteEditor.ts";
 
   type Props = {
     actor: any;
-    field: NoteText;
+    field: string;
     name: string;
     /** Stands in for a text with nothing in it. */
     hint: string;
     canChange: boolean;
     editing: boolean;
     onDone: () => void;
+    /** Holds where the text is stored, if not among the actor's details. */
+    path?: string;
   };
 
   function revealSecret(event: Event) {
@@ -22,7 +24,6 @@
     // Keeps it from the sheet's own form.
     event.stopPropagation();
 
-    const path = `system.details.${field}`;
     const stored = foundry.utils.getProperty(actor._source, path) as string;
     void actor.update({ [path]: block.toggleRevealed(stored) });
   }
@@ -34,9 +35,18 @@
     }
   }
 
-  let { actor, field, name, hint, canChange, editing, onDone }: Props = $props();
+  let {
+    actor,
+    field,
+    name,
+    hint,
+    canChange,
+    editing,
+    onDone,
+    path = `system.details.${field}`,
+  }: Props = $props();
 
-  let content: string = $derived(actor.reactive.system.details[field] ?? "");
+  let content: string = $derived((foundry.utils.getProperty(actor.reactive, path) as string) ?? "");
   let enriched: string | null = $state(null);
 
   $effect(() => {
@@ -60,7 +70,7 @@
       class="a5e-note__editor"
       {@attach fromAction(noteEditor, () => ({
         actor,
-        field,
+        path,
         name,
         enriched: enriched!,
         onDone,
@@ -104,6 +114,12 @@
     max-width: 72ch;
     line-height: 1.5;
     overflow-wrap: anywhere;
+
+    /* Foundry's link color can't be read on the light page. */
+    & :global(a:not(.content-link, .inline-roll)) {
+      color: var(--a5e-color-brass);
+      text-decoration: underline;
+    }
 
     & :global(:is(h1, h2, h3, h4)) {
       margin-block: 0.5rem 0.25rem;
