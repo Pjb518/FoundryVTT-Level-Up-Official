@@ -353,8 +353,8 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	async #onDropSpell(item: Item.OfType<'spell'>, context: SheetDropContext) {
 		const currentTab = this.tempSettings?.currentTab;
 
-		// Create Spell Scroll
-		if (currentTab === 'inventory') {
+		// Create Spell Scroll, but not on an NPC's compact view, which has no tabs
+		if (currentTab === 'inventory' && !this.element?.classList.contains('a5e-sheet--compact')) {
 			const spellLevel = item.system.level;
 
 			const { attackBonus, cost, craftingComponent, saveDC, rarity } =

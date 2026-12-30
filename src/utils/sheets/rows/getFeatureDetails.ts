@@ -71,7 +71,7 @@ function isUsableFeature(item: any): boolean {
  *
  * Leaves unrevealed secrets out for everyone, as a row is not the place to read them.
  */
-function getExcerpt(html: string, relativeTo?: any): string {
+function getExcerpt(html: string, relativeTo?: any, length = 200): string {
 	const spaced = getEnricherText(html ?? '', { relativeTo })
 		.replace(/<\/(p|div|li|h\d|tr|td)>|<br\s*\/?>/g, ' $&')
 		// Core's links and rolls show their label, or what they would roll.
@@ -81,7 +81,7 @@ function getExcerpt(html: string, relativeTo?: any): string {
 		.replace(/\[\[(?:\/\w+\s*)?([^\]]*)\]\]/g, '$1');
 
 	const text = parseWithoutSecrets(spaced).textContent ?? '';
-	return text.replace(/\s+/g, ' ').trim().slice(0, 200);
+	return text.replace(/\s+/g, ' ').trim().slice(0, length);
 }
 
 /** Lists what using an item, or one of its Actions, takes from the actor. */

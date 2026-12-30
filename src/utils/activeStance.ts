@@ -1,4 +1,6 @@
-/** Tracks the one stance a Character is in, kept on the actor as the stance's item id. */
+import { usesNewSheet } from '#utils/sheets/usesNewSheet.ts';
+
+/** Tracks the one stance a creature is in, kept on the actor as the stance's item id. */
 
 /** Calls in combat, since reaching 0 HP and falling unconscious both end the stance. */
 const ending = new Map<string, Promise<void>>();
@@ -17,7 +19,7 @@ function getActiveStance(actor: any): any {
  */
 async function takeStance(item: any, { actionId }: { actionId?: string }) {
 	const actor = item.actor;
-	if (actor?.type !== 'character' || item.type !== 'maneuver' || !item.system.isStance) return;
+	if (!canTakeStance(actor) || item.type !== 'maneuver' || !item.system.isStance) return;
 	if (!actionId || actionId !== item.actions.keys().next().value) return;
 
 	// Takes the Effect back, as the activation has applied it by now.
@@ -52,7 +54,7 @@ async function endStanceAtZeroHp(actor: any, changes: any, userId: string) {
 async function endStanceOnUnconscious(effect: any, userId: string) {
 	const actor = effect.parent;
 	if (game.user?.id !== userId || !effect.statuses.has('unconscious')) return;
-	if (actor?.type === 'character') await endStance(actor);
+	if (canTakeStance(actor)) await endStance(actor);
 }
 
 async function endDeletedStance(item: any, userId: string) {
@@ -70,6 +72,11 @@ function isStanceEffect(effect: any, stance: any): boolean {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+/** Leaves NPCs on the old sheet alone, which can't show a stance. */
+function canTakeStance(actor: any): boolean {
+	return actor?.type === 'character' || (actor?.type === 'npc' && usesNewSheet(actor));
+}
+
 function isDown(actor: any): boolean {
 	return actor.system.attributes.hp.value <= 0 || actor.statuses.has('unconscious');
 }

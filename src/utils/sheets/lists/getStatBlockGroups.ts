@@ -44,6 +44,31 @@ function getLegendaryPool(actor: any): any {
 	);
 }
 
+/** Lists the pool's Actions that are options of their own, not the pool or a Feature again. */
+function getPoolOptions(actor: any, pool: any): string[] {
+	const toKey = (name: string) =>
+		name
+			.toLowerCase()
+			.trim()
+			.replace(/s?\.?$/, '');
+	const taken = new Set(
+		[...actor.items].filter((item: any) => item.type === 'feature').map((item) => toKey(item.name)),
+	);
+
+	return [...(pool.actions?.entries() ?? [])]
+		.filter(([, action]) => !POOL_NAME.test(action.name) && !taken.has(toKey(action.name)))
+		.map(([id]) => id);
+}
+
+function isMultiattack(item: any): boolean {
+	return MULTIATTACK_NAME.test(item.name);
+}
+
+/** Gets the group the item is listed in, chosen by hand or automatic. */
+function getListedSection(item: any): string {
+	return getChosenSection(item) || (getAutomaticSection(item) ?? '');
+}
+
 /** Gets where the item goes with no group chosen by hand. */
 function getAutomaticSection(item: any): AutomaticSection {
 	const { type, system } = item;
@@ -127,7 +152,10 @@ interface StatBlockGroups {
 export {
 	getAutomaticSection,
 	getLegendaryPool,
+	getListedSection,
+	getPoolOptions,
 	getStatBlockGroups,
+	isMultiattack,
 	STAT_BLOCK_SECTIONS,
 	type StatBlockGroups,
 	type StatBlockSection,

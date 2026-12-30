@@ -5,12 +5,13 @@
   import { isRowOpen, setRowOpen } from "#stores/rowPreferences.svelte.ts";
   import { endStance, getActiveStance } from "#utils/activeStance.ts";
   import { endConcentration, getConcentration } from "#utils/concentration.ts";
-  import { getSpentMarks, setSpentMark, TURN_COSTS } from "#utils/spentMarks.ts";
+  import { getSpentMarks, TURN_COSTS } from "#utils/spentMarks.ts";
 
   import { getCombatId } from "#stores/sheets/getCombatId.svelte.ts";
   import ItemRow from "#view/sheets/shared/rows/SafeItemRow.svelte";
   import RowUses from "#view/sheets/shared/rows/RowUses.svelte";
   import Favorites from "./Favorites.svelte";
+  import SpentMark from "./SpentMark.svelte";
   import { getBoardColumns, getBoardItems } from "#utils/sheets/core/getBoardColumns.ts";
   import SkillList from "./SkillList.svelte";
 
@@ -97,22 +98,7 @@
           <header class="a5e-board__header">
             <h2 class="a5e-board__heading">{name}</h2>
 
-            {#if canMark}
-              <button
-                type="button"
-                class="a5e-board__mark"
-                aria-pressed={spent}
-                aria-label={_loc(spent ? "A5E.turnBoard.markReady" : "A5E.turnBoard.markSpent", {
-                  column: name,
-                })}
-                onclick={() => setSpentMark(actor, cost, !spent)}
-              >
-                <i class={spent ? "fa-solid fa-circle-check" : "fa-regular fa-circle"} inert></i>
-                {_loc(spent ? "A5E.turnBoard.spent" : "A5E.turnBoard.ready")}
-              </button>
-            {:else if spent}
-              <span class="a5e-board__mark">{_loc("A5E.turnBoard.spent")}</span>
-            {/if}
+            <SpentMark {cost} {spent} />
           </header>
 
           <ul class="a5e-board__list">
@@ -258,32 +244,6 @@
     font-size: var(--a5e-text-lg);
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .a5e-board__mark {
-    display: flex;
-    flex: none;
-    gap: 0.3rem;
-    align-items: center;
-    width: auto;
-    height: 1.5rem;
-    min-height: 0;
-    margin: 0;
-    padding: 0 0.4rem;
-    border: 0;
-    border-radius: 3px;
-    background: transparent;
-    color: var(--a5e-color-ink-quiet);
-    font-size: var(--a5e-text-sm);
-
-    & i {
-      margin: 0;
-    }
-
-    &[aria-pressed="true"] {
-      color: var(--a5e-color-ink-strong);
-      font-weight: var(--a5e-text-semibold);
-    }
   }
 
   .a5e-board__column--spent {
@@ -460,11 +420,6 @@
     }
   }
 
-  .a5e-board__mark:is(button):hover {
-    background: var(--a5e-color-tint);
-  }
-
-  .a5e-board__mark:focus-visible,
   .a5e-board__fold-toggle:focus-visible,
   .a5e-board__end:focus-visible,
   .a5e-board__view:focus-visible {
