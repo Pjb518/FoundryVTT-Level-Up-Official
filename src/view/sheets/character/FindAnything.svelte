@@ -10,7 +10,7 @@
   import { watchEffects } from "#utils/sheets/effects/watchEffects.ts";
   import { getCharacterTabs } from "./getCharacterTabs.ts";
   import { getFindEntries, type FindEntry } from "#utils/sheets/character/getFindEntries.ts";
-  import { getTextName } from "#utils/sheets/notes/getNotesPage.ts";
+  import { getTextName, isGmSection } from "#utils/sheets/notes/getNotesPage.ts";
   import { findMatches } from "#utils/sheets/character/matchFind.ts";
   import {
     findQuotes,
@@ -59,9 +59,9 @@
   function getMatches(): Match[] {
     const quotes: Match[] = findQuotes(texts, query).map((quote) => ({
       name: `${quote.before}${quote.found}${quote.after}`,
-      kind: getTextName(quote.field),
+      kind: getTextName(quote.field, actor.type === "npc"),
       side: "",
-      icon: quote.field === "gmNotes" ? "fa-solid fa-eye-slash" : "fa-solid fa-file-lines",
+      icon: isGmSection(quote.section) ? "fa-solid fa-eye-slash" : "fa-solid fa-file-lines",
       quote,
       run: () => revealQuote(sheet, actor, quote),
     }));
