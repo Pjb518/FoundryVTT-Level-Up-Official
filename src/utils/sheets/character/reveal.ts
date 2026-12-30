@@ -17,7 +17,7 @@ import { getFoldKey, getGroupFoldKey } from '#utils/sheets/lists/foldKeys.ts';
 import { getFeatureGroups } from '#utils/sheets/lists/getFeatureList.ts';
 import { getInteractionGroups } from '#utils/sheets/lists/getInteractionList.ts';
 import { getBookOfSpell } from '#utils/sheets/lists/getSpellList.ts';
-import { getStatBlockGroups } from '#utils/sheets/lists/getStatBlockGroups.ts';
+import { getStatBlockGroups, STAT_BLOCK_SECTIONS } from '#utils/sheets/lists/getStatBlockGroups.ts';
 import { getOpenSpellBook, getSpellBooks } from '#utils/sheets/lists/spellBooks.ts';
 import { openPage } from '#utils/sheets/openPage.ts';
 import { groupItemsByType } from '#utils/view/groupItemsByType.ts';
@@ -41,6 +41,10 @@ async function revealPage(sheet: any, actor: any, page: string) {
 }
 
 async function revealCore(sheet: any, actor: any, selector: string) {
+	// Stays in Compact for what its header lists.
+	const inCompact = sheet.element.querySelector(`.a5e-compact ${selector}`);
+	if (inCompact) return mark(inCompact);
+
 	// Unfolds the turn board's skills, which share their place with "Other".
 	if (selector.startsWith('[data-skill') && getSheetView(actor.uuid) === 'combat') {
 		await setRowOpen(getFoldKey(actor.uuid, 'core', 'combatOther'), false);
@@ -56,6 +60,9 @@ async function revealCore(sheet: any, actor: any, selector: string) {
 /** Stays on Core for a favorite shown there, and opens the item's sheet where no page lists it. */
 async function revealItem(sheet: any, actor: any, item: any) {
 	const selector = `[data-row][data-item-id="${item.id}"]`;
+	const compactRow = await findCompactRow(sheet, actor, item, selector);
+	if (compactRow) return openRow(compactRow);
+
 	let row = sheet.element.querySelector(`.a5e-core ${selector}`);
 
 	if (!row) {
@@ -171,6 +178,27 @@ function focus(element: HTMLElement | null) {
 	if (!element.matches('button, input, select, a')) element.tabIndex = -1;
 
 	element.focus({ preventScroll: true });
+}
+
+/** Unfolds the group Compact lists the item in, and gets its row if it has one there. */
+async function findCompactRow(
+	sheet: any,
+	actor: any,
+	item: any,
+	selector: string,
+): Promise<HTMLElement | null> {
+	if (!sheet.element.querySelector('.a5e-compact')) return null;
+
+	const { groups, basicManeuvers, spellcasting } = getStatBlockGroups(actor);
+	let section: string | undefined = STAT_BLOCK_SECTIONS.find((id) => groups[id].includes(item));
+	if (item.type === 'spell' || spellcasting.includes(item)) section = 'spells';
+	else if (basicManeuvers.includes(item)) section = 'basicManeuvers';
+	if (!section) return null;
+
+	await setRowOpen(getFoldKey(actor.uuid, 'compact', section), true);
+	await tick();
+
+	return sheet.element.querySelector(`.a5e-compact ${selector}`);
 }
 
 /** Outlines a row and opens it, to show what it can do. */

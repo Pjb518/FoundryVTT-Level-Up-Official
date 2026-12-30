@@ -28,6 +28,7 @@
   import SpentMark from "#view/sheets/shared/core/SpentMark.svelte";
   import SheetBoundary from "#view/sheets/shared/frame/SheetBoundary.svelte";
   import SpellsPage from "#view/sheets/character/pages/SpellsPage.svelte";
+  import FindAnything from "../FindAnything.svelte";
   import CompactHeader from "./CompactHeader.svelte";
 
   type Props = {
@@ -75,6 +76,9 @@
 
   let { actor, sheet, onViewChange }: Props = $props();
 
+  let find: ReturnType<typeof FindAnything> | undefined = $state();
+  let isFinding = $state(false);
+
   let groups = $derived.by(getGroups);
   let combatId = $derived(getCombatId(actor));
   let books = $derived(getSpellBooks(actor));
@@ -107,7 +111,12 @@
 
 <div class="a5e-compact">
   <SheetBoundary name={_loc("A5E.boundary.header")}>
-    <CompactHeader {actor} {sheet} {onViewChange} />
+    <CompactHeader {actor} {sheet} {onViewChange} {isFinding} onFind={() => find?.toggle()} />
+  </SheetBoundary>
+
+  <!-- Sits outside the header, which would clip its panel. -->
+  <SheetBoundary name={_loc("A5E.boundary.find")}>
+    <FindAnything bind:this={find} bind:isOpen={isFinding} hasButton={false} />
   </SheetBoundary>
 
   <!-- Keeps rows from being dragged to reorder, which is for Full. -->
@@ -121,7 +130,7 @@
     {/if}
 
     <div class={["a5e-compact__columns", { "a5e-compact__columns--two": showTwoColumns() }]}>
-      <SheetBoundary name={_loc("A5E.TabFeatures")}>
+      <SheetBoundary name={_loc("A5E.tabs.features")}>
         {#each groups.sections as { id, items } (id)}
           {@const cost = getMarkCost(id)}
           {@const spent = !!cost && marks[cost]}
@@ -219,6 +228,7 @@
 
 <style>
   .a5e-compact {
+    position: relative;
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;

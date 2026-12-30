@@ -25,6 +25,9 @@
     actor: any;
     sheet: any;
     onViewChange: (view: SheetView) => void;
+    /** Says whether "Find anything" is open. */
+    isFinding: boolean;
+    onFind: () => void;
   };
 
   /** Moves the window by the header, as Compact has no title bar. */
@@ -91,7 +94,7 @@
     ].filter(([, value]) => value);
   }
 
-  let { actor, sheet, onViewChange }: Props = $props();
+  let { actor, sheet, onViewChange, isFinding, onFind }: Props = $props();
 
   let traits = $derived(getTraitGroups(actor.reactive));
   let skills = $derived(getSkillRows(actor.reactive).filter(hasSkill));
@@ -148,6 +151,18 @@
             ></i>
           {/if}
 
+          <button
+            type="button"
+            class="a5e-compact-header__tool a5e-find__open"
+            aria-label={_loc("A5E.find.button")}
+            aria-haspopup="dialog"
+            aria-expanded={isFinding}
+            data-tooltip={_loc("A5E.find.button")}
+            onclick={onFind}
+          >
+            <i class="fa-solid fa-magnifying-glass" inert></i>
+          </button>
+
           {#if hasNotes}
             {@render tool("A5E.sidebar.readNotes", "fa-book", () => openPage(actor, "notes"))}
           {/if}
@@ -195,6 +210,7 @@
           <button
             type="button"
             class="a5e-compact-header__skill"
+            data-skill={skill.key}
             aria-label={_loc("A5E.corePage.rollSkill", { skill: skill.name })}
             data-tooltip={skill.cause}
             disabled={!actor.isOwner}
