@@ -235,13 +235,13 @@ export default function init() {
 
 	foundry.documents.collections.Actors.registerSheet('a5e', FollowerSheetA5E, {
 		types: ['follower'],
-		makeDefault: true,
+		makeDefault: false,
 		label: 'A5E.sheetClasses.followerOld',
 	});
 
 	foundry.documents.collections.Actors.registerSheet('a5e', CompactFollowerSheet, {
 		types: ['follower'],
-		makeDefault: false,
+		makeDefault: true,
 		label: 'A5E.sheetClasses.follower',
 	});
 
