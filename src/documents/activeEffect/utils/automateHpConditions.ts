@@ -41,7 +41,6 @@ async function replaceZeroHpCondition(actor: any, userId: string): Promise<void>
 
 	if (actor.statuses.has(replaced)) {
 		await actor.toggleStatusEffect(replaced, { active: false, overlay: true });
-		Hooks.callAll(`a5e.${replaced}` as any, actor, false);
 	}
 
 	await automateHpConditions(actor, { system: { attributes: { hp: {} } } }, userId, 'unconscious');

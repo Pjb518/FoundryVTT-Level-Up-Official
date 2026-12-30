@@ -138,6 +138,7 @@ declare module 'fvtt-types/configuration' {
 				automaticallyExecuteAvailableMacros?: boolean;
 				criticalHitThresholdSpell?: number;
 				criticalHitThresholdWeapon?: number;
+				deathSaves?: boolean;
 				deathSaveThreshold?: number;
 				destinyFulfilled?: boolean;
 				disableRandomizedHP?: boolean;

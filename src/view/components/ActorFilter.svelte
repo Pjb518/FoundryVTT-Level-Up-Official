@@ -29,9 +29,11 @@
   function onUpdateFilters(values: [string[], string[]]) {
     const [inclusiveFilters, exclusiveFilters] = values;
 
-    actor.setFlag("a5e", flagId, {
-      inclusive: inclusiveFilters,
-      exclusive: exclusiveFilters,
+    actor.update({
+      [`flags.a5e.${flagId}`]: {
+        inclusive: inclusiveFilters,
+        exclusive: exclusiveFilters,
+      },
     });
   }
 

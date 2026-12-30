@@ -4371,9 +4371,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
 	) {
 		const applyUnconscious = game.settings.get('a5e', 'automateUnconsciousApplication') ?? true;
-		// Matches an unset flag too, which arrives as a deletion.
-		const changedKeys = Object.keys(foundry.utils.flattenObject(changed));
-		if (applyUnconscious && changedKeys.some((key) => /^flags\.a5e\.(-=)?deathSaves$/.test(key))) {
+		// Matches an unset flag too: the key is present, holding a deletion operator.
+		if (applyUnconscious && foundry.utils.hasProperty(changed, 'flags.a5e.deathSaves')) {
 			void replaceZeroHpCondition(this, userId);
 		}
 	}
