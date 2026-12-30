@@ -36,6 +36,12 @@
     let rightClickConfig = $derived(settings.itemRightClickConfigure.value);
     let showRowButtons = $derived(settings.showRowButtons.value);
     let switchViews = $derived(settings.switchViewsAutomatically.value);
+    const npcSheetViewChoices = settings.npcSheetView.data.choices;
+    let npcSheetView = $derived(settings.npcSheetView.value);
+    let selectedNpcSheetView = $derived(
+        updates.get("npcSheetView") ?? npcSheetView ?? "compact",
+    );
+
     let reverseAlt = $derived(settings.reverseAltBehavior.value);
     let reverseInitAlt = $derived(
         settings.reverseInitiativeAltBehavior.value,
@@ -206,6 +212,17 @@
                     updates.set("switchViewsAutomatically", detail)}
             />
         </FieldWrapper>
+
+        <RadioGroup
+            heading="A5E.settings.npcSheetView"
+            hint="A5E.settings.hints.npcSheetView"
+            options={Object.entries(npcSheetViewChoices)}
+            selected={selectedNpcSheetView}
+            onUpdateSelection={(detail) => {
+                updates.set("npcSheetView", detail);
+                selectedNpcSheetView = detail;
+            }}
+        />
 
         <FieldWrapper hint="A5E.settings.hints.collapseActionList">
             <Checkbox

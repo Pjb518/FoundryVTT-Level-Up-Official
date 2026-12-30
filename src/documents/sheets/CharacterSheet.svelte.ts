@@ -1,3 +1,4 @@
+import type { SheetView } from '#stores/sheetView.svelte.ts';
 import { reorderEffect } from '#utils/sheets/effects/sortEffects.ts';
 import { aimDrop, applyDrop } from '#utils/sheets/inventory/containers.ts';
 import CharacterSheetComponent from '#view/sheets/character/CharacterSheet.svelte';
@@ -17,6 +18,43 @@ class CharacterSheet extends ActorSheet {
 		...ActorSheet.DEFAULT_OPTIONS,
 		classes: ['actor', 'a5e-sheet', 'a5e-sheet--actor', 'a5e-framed-sheet'],
 	};
+
+	/** Holds the view an NPC's window is sized for, and stays unset for Characters. */
+	#npcView?: SheetView;
+
+	/** Gives an NPC's window the look and the remembered size of its view. */
+	applyNpcView(view: SheetView) {
+		this.element.classList.toggle('a5e-sheet--compact', view === 'compact');
+		if (this.#npcView === view) return;
+
+		// Centers the window on first opening, as it was placed for another size.
+		const place = this.#npcView ? {} : { left: null, top: null };
+		this.#npcView = view;
+		this.setPosition({ ...place, ...(loadSize(view) ?? getStartSize(view)) } as any);
+	}
+
+	override _onPosition(position: any) {
+		super._onPosition(position);
+
+		// Skips the sizes of a minimized or detached window, which aren't the player's choice.
+		if (!this.#npcView || this.minimized || (this as any).window.windowId) return;
+		if (this.element.matches('.minimizing, .maximizing')) return;
+
+		const { width, height } = this.position;
+		const start = getStartSize(this.#npcView);
+		const key = getSizeKey(this.#npcView);
+
+		// Stores only a resized window, so an untouched one still follows the font size setting.
+		if (width === start.width && height === start.height) localStorage.removeItem(key);
+		else localStorage.setItem(key, JSON.stringify({ width, height }));
+	}
+
+	/** Keeps a compact window as tall as its content after minimizing. */
+	override async maximize() {
+		const isAutoHeight = this.position.height === 'auto';
+		await super.maximize();
+		if (isAutoHeight) this.setPosition({ height: 'auto' });
+	}
 
 	override async _onDropItem(
 		event: DragEvent,
@@ -83,6 +121,35 @@ class CharacterSheet extends ActorSheet {
 		return undefined;
 	}
 }
+
+// ----------------------------------------------
+// Helpers
+// ----------------------------------------------
+function getSizeKey(view: SheetView): string {
+	return `a5e.npcSheetSize.${game.user?.id}.${view}`;
+}
+
+function loadSize(view: SheetView): Size | null {
+	try {
+		return JSON.parse(localStorage.getItem(getSizeKey(view)) ?? 'null');
+	} catch {
+		return null;
+	}
+}
+
+/** Gets a view's size before the player resizes it, which grows with Foundry's font size. */
+function getStartSize(view: SheetView): Size {
+	const fontScale = (game.settings.get('core', 'uiConfig') as any)?.fontScale ?? 5;
+	const scale = Math.max(fontScale / 5, 1);
+
+	if (view === 'compact') return { width: 420 * scale, height: 'auto' };
+	return { width: 795 * scale, height: 706 };
+}
+
+// ----------------------------------------------
+// Types
+// ----------------------------------------------
+type Size = { width: number; height: number | 'auto' };
 
 // ----------------------------------------------
 // Exports

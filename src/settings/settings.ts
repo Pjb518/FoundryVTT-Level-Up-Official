@@ -40,6 +40,22 @@ export const settings = [
 	},
 	{
 		namespace,
+		key: 'npcSheetView',
+		options: {
+			name: 'A5E.settings.npcSheetView',
+			hint: 'A5E.settings.hints.npcSheetView',
+			scope: scope.user,
+			config: false,
+			default: 'compact',
+			type: String,
+			choices: {
+				compact: 'A5E.sheet.viewCompact',
+				regular: 'A5E.sheet.viewFull',
+			},
+		},
+	},
+	{
+		namespace,
 		key: 'openRows',
 		options: {
 			scope: scope.user,

@@ -9,6 +9,8 @@
   type Props = {
     actor: any;
     isLocked: boolean;
+    /** Leaves out bonus hit points and Hit Dice, for Compact's header. */
+    compact?: boolean;
   };
 
   function updateCurrent(input: HTMLInputElement) {
@@ -44,14 +46,15 @@
     await actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max });
   }
 
-  let { actor, isLocked }: Props = $props();
+  let { actor, isLocked, compact = false }: Props = $props();
 
   // Bonus hit points can be negative.
-  const extras = [
+  const allExtras = [
     { key: "temp", label: "A5E.sidebar.temp", min: 0 },
     { key: "bonus", label: "A5E.sidebar.bonus", min: undefined },
   ] as const;
 
+  let extras = $derived(compact ? allExtras.slice(0, 1) : allExtras);
   let hp = $derived(actor.reactive.system.attributes.hp);
   let fraction = $derived(hp.max > 0 ? Math.clamp(hp.value / hp.max, 0, 1) : 0);
   let barTotal = $derived(Math.max(hp.max + hp.temp, 1));
@@ -143,9 +146,11 @@
         </label>
       {/each}
 
-      <span data-tooltip={_loc("A5E.hitDice.remaining")}>
-        {_loc("A5E.sidebar.hitDice")} <b>{availableHitDice}</b> / {totalHitDice}
-      </span>
+      {#if !compact}
+        <span data-tooltip={_loc("A5E.hitDice.remaining")}>
+          {_loc("A5E.sidebar.hitDice")} <b>{availableHitDice}</b> / {totalHitDice}
+        </span>
+      {/if}
     </div>
   {/if}
 </div>

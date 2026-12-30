@@ -263,6 +263,7 @@ declare module 'fvtt-types/configuration' {
 		'a5e.openRows': Record<string, boolean>;
 		'a5e.showRowButtons': boolean;
 		'a5e.switchViewsAutomatically': boolean;
+		'a5e.npcSheetView': string;
 		'a5e.hideExpertiseDice': boolean;
 		'a5e.hideNonFriendlyNpcDescriptions': boolean;
 		'a5e.hideRandomizedHPRolls': boolean;
