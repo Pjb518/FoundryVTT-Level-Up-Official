@@ -15,7 +15,7 @@
 
   // Overrides what the Classes give with a typed maximum, where 0 goes back to theirs.
   function setMaximum(value: number) {
-    return actor.update({ [`system.spellResources.slots.${level}.override`]: Math.max(0, value) });
+    return actor.update({ [maxPath]: Math.max(0, value) });
   }
 
   let { level, name, editing }: Props = $props();
@@ -24,6 +24,10 @@
   let sheet: any = getSheetApp();
 
   const canChange = actor.isOwner && sheet.isEditable;
+  // NPCs have no Classes to override, so they store the maximum itself.
+  const maxKey = actor.type === "npc" ? "max" : "override";
+
+  let maxPath = $derived(`system.spellResources.slots.${level}.${maxKey}`);
 
   let slot = $derived.by(() => {
     const { current, max } = actor.reactive.system.spellResources.slots[level];
@@ -43,7 +47,7 @@
       label={_loc("A5E.spellsPage.maximum", { name })}
       value={slot.max}
       onChange={setMaximum}
-      getSaved={() => actor.system.spellResources.slots[level].override}
+      getSaved={() => foundry.utils.getProperty(actor, maxPath)}
     />
   </span>
 {:else if slot.max}

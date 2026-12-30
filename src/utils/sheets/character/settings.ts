@@ -1,32 +1,25 @@
-/** Lists the Character's settings by section, in the order the page shows them. */
-function getSettingSections(): SettingSection[] {
+/** Lists the actor's settings by section, in the order the page shows them. */
+function getSettingSections(actor: any): SettingSection[] {
+	if (actor.type === 'npc') return getNpcSettingSections();
+
 	return [
 		{
 			id: 'sheet',
 			settings: [
 				flag('showXP', 'A5E.settings.showXP', 'showXP', true),
-				flag('showPassiveScores', 'A5E.settings.showPassiveScores', 'passiveScores', true),
+				passiveScores(),
 				flag(
 					'hideGenericResources',
 					'A5E.settingsPage.hideGenericResources',
 					'hideGenericResources',
 					false,
 				),
-				flag(
-					'includeAbilityModifiersForSkills',
-					'A5E.settings.includeAbilityModifiersForSkills',
-					'abilityModifiers',
-					true,
-				),
+				abilityModifiers(),
 			],
 		},
 		{
 			id: 'tabs',
-			settings: [
-				flag('showManeuverTab', 'A5E.settingsPage.showManeuverTab', 'maneuverTab', false),
-				flag('showSpellTab', 'A5E.settingsPage.showSpellTab', 'spellTab', false),
-				flag('showHackingTab', 'A5E.settingsPage.showHackingTab', 'hackingTab', false),
-			],
+			settings: tabSettings(),
 		},
 		{
 			id: 'rolls',
@@ -49,40 +42,10 @@ function getSettingSections(): SettingSection[] {
 					hint: 'A5E.settingsPage.hints.recoverExertion',
 					fallback: () => true,
 				},
-				flag(
-					'restoreSpellSlotsOnShortRest',
-					'A5E.settings.restoreSpellSlotsOnShortRest',
-					'spellSlots',
-					false,
-				),
-				flag(
-					'restoreSpellPointsOnShortRest',
-					'A5E.settings.restoreSpellPointsOnShortRest',
-					'spellPoints',
-					true,
-				),
-				{
-					kind: 'ability',
-					path: 'system.attributes.spellcasting',
-					label: 'A5E.spells.spellcasting.defaultAbilityScore',
-					hint: 'A5E.settingsPage.hints.spellcasting',
-					fallback: () => 'int',
-				},
+				...spellSettings(),
 			],
 		},
-		{
-			id: 'inventory',
-			settings: [
-				flag('trackInventoryWeight', 'A5E.settings.trackInventoryWeight', 'trackWeight', true),
-				{
-					...flag('trackCurrencyWeight', 'A5E.settings.trackCurrencyWeight', 'coinWeight', false),
-					fallback: () => game.settings.get('a5e', 'currencyWeight') as boolean,
-					pinned: true,
-					followsWorld: true,
-					isShown: (actor) => actor._source.flags?.a5e?.trackInventoryWeight ?? true,
-				},
-			],
-		},
+		inventorySection(),
 		{
 			id: 'automation',
 			settings: [
@@ -94,17 +57,52 @@ function getSettingSections(): SettingSection[] {
 					'macros',
 					true,
 				),
+				tokenSize('tokenSize'),
+			],
+		},
+	];
+}
+
+function getNpcSettingSections(): SettingSection[] {
+	const rollsHitPoints = game.settings.get('a5e', 'randomizeNPCHitPoints');
+
+	return [
+		{
+			id: 'general',
+			settings: [
+				tokenSize('tokenSizeNpc'),
+				abilityModifiers(),
+				passiveScores(),
+				flag(
+					'hideGenericResources',
+					'A5E.settingsPage.hideGenericResources',
+					'hideGenericResourcesNpc',
+					true,
+				),
+				...tabSettings(),
+			],
+		},
+		inventorySection(),
+		{ id: 'spells', settings: spellSettings() },
+		{
+			id: 'npc',
+			settings: [
 				{
 					...flag(
-						'automatePrototypeTokenSize',
-						'A5E.settingsPage.automateTokenSize',
-						'tokenSize',
-						true,
+						'disableRandomizedHP',
+						'A5E.settingsPage.rollHitPoints',
+						rollsHitPoints ? 'rollHitPoints' : 'rollHitPointsOff',
+						false,
 					),
-					fallback: () => game.settings.get('a5e', 'automatePrototypeTokenSize') as boolean,
-					pinned: true,
-					followsWorld: true,
+					inverted: true,
 				},
+				flag('deathSaves', 'A5E.settingsPage.deathSaves', 'deathSaves', false),
+				flag(
+					'showInteractionsTab',
+					'A5E.settingsPage.showInteractionsTab',
+					'interactionsTab',
+					false,
+				),
 			],
 		},
 	];
@@ -129,7 +127,9 @@ function readSetting(actor: any, setting: Setting): SettingValue {
 }
 
 function getSettingValue(actor: any, setting: Setting): SettingValue {
-	return readSetting(actor, setting) ?? setting.fallback(actor);
+	const value = readSetting(actor, setting) ?? setting.fallback(actor);
+
+	return setting.inverted ? !value : value;
 }
 
 function isSettingChanged(actor: any, setting: Setting): boolean {
@@ -148,8 +148,10 @@ async function resetSetting(actor: any, setting: Setting) {
 }
 
 async function writeSetting(actor: any, setting: Setting, value: SettingValue) {
-	if (!setting.pinned && value === setting.fallback(actor)) await resetSetting(actor, setting);
-	else await actor.update({ [setting.path]: value });
+	const stored = setting.inverted ? !value : value;
+
+	if (!setting.pinned && stored === setting.fallback(actor)) await resetSetting(actor, setting);
+	else await actor.update({ [setting.path]: stored });
 }
 
 /** Turns the text of a number field into a value in range, or null if it is empty. */
@@ -171,6 +173,76 @@ function flag(key: string, label: string, hint: string, fallback: boolean): Sett
 		label,
 		hint: `A5E.settingsPage.hints.${hint}`,
 		fallback: () => fallback,
+	};
+}
+
+function abilityModifiers(): Setting {
+	return flag(
+		'includeAbilityModifiersForSkills',
+		'A5E.settings.includeAbilityModifiersForSkills',
+		'abilityModifiers',
+		true,
+	);
+}
+
+function passiveScores(): Setting {
+	return flag('showPassiveScores', 'A5E.settings.showPassiveScores', 'passiveScores', true);
+}
+
+function tabSettings(): Setting[] {
+	return [
+		flag('showManeuverTab', 'A5E.settingsPage.showManeuverTab', 'maneuverTab', false),
+		flag('showSpellTab', 'A5E.settingsPage.showSpellTab', 'spellTab', false),
+		flag('showHackingTab', 'A5E.settingsPage.showHackingTab', 'hackingTab', false),
+	];
+}
+
+function spellSettings(): Setting[] {
+	return [
+		flag(
+			'restoreSpellSlotsOnShortRest',
+			'A5E.settings.restoreSpellSlotsOnShortRest',
+			'spellSlots',
+			false,
+		),
+		flag(
+			'restoreSpellPointsOnShortRest',
+			'A5E.settings.restoreSpellPointsOnShortRest',
+			'spellPoints',
+			true,
+		),
+		{
+			kind: 'ability',
+			path: 'system.attributes.spellcasting',
+			label: 'A5E.spells.spellcasting.defaultAbilityScore',
+			hint: 'A5E.settingsPage.hints.spellcasting',
+			fallback: () => 'int',
+		},
+	];
+}
+
+function inventorySection(): SettingSection {
+	return {
+		id: 'inventory',
+		settings: [
+			flag('trackInventoryWeight', 'A5E.settings.trackInventoryWeight', 'trackWeight', true),
+			{
+				...flag('trackCurrencyWeight', 'A5E.settings.trackCurrencyWeight', 'coinWeight', false),
+				fallback: () => game.settings.get('a5e', 'currencyWeight') as boolean,
+				pinned: true,
+				followsWorld: true,
+				isShown: (actor) => actor._source.flags?.a5e?.trackInventoryWeight ?? true,
+			},
+		],
+	};
+}
+
+function tokenSize(hint: string): Setting {
+	return {
+		...flag('automatePrototypeTokenSize', 'A5E.settingsPage.automateTokenSize', hint, true),
+		fallback: () => game.settings.get('a5e', 'automatePrototypeTokenSize') as boolean,
+		pinned: true,
+		followsWorld: true,
 	};
 }
 
@@ -219,6 +291,8 @@ type Setting = {
 	/** Stays changed even while it matches the fallback, which can move. */
 	pinned?: boolean;
 	followsWorld?: boolean;
+	/** Shows the opposite of what is stored, for a switch worded the other way round. */
+	inverted?: boolean;
 	isShown?: (actor: any) => boolean;
 	integer?: boolean;
 	min?: number;
@@ -226,7 +300,16 @@ type Setting = {
 };
 
 type SettingSection = {
-	id: 'sheet' | 'tabs' | 'rolls' | 'resting' | 'inventory' | 'automation';
+	id:
+		| 'sheet'
+		| 'tabs'
+		| 'rolls'
+		| 'resting'
+		| 'inventory'
+		| 'automation'
+		| 'general'
+		| 'spells'
+		| 'npc';
 	settings: Setting[];
 };
 

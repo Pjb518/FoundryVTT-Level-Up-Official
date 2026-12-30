@@ -28,6 +28,10 @@ function getTabVisibility(actor: any) {
 			Boolean(flags.showSpellTab) ||
 			hasSpellResource ||
 			items.some((item) => item.type === 'spell'),
+		interactions:
+			actor.type !== 'npc' ||
+			Boolean(flags.showInteractionsTab) ||
+			items.some((item) => item.type === 'interaction'),
 	};
 }
 

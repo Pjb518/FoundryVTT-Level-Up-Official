@@ -15,6 +15,7 @@
     DETAIL_FIELDS,
     getNoteSections,
     getTextName,
+    isGmSection,
     type NoteSection,
     type NoteText,
   } from "#utils/sheets/notes/getNotesPage.ts";
@@ -70,6 +71,7 @@
   let sheetIsLocked = getSheetIsLocked();
 
   const canChange = actor.isOwner && sheet.isEditable;
+  const npc = actor.type === "npc";
   const elements: Partial<Record<Id, HTMLElement>> = $state({});
 
   let list: HTMLElement | undefined;
@@ -85,6 +87,7 @@
       editing: isEditing,
       viewer: !actor.isOwner,
       gm: game.user?.isGM ?? false,
+      npc,
     }),
   );
   let shownDetails = $derived(Object.entries(DETAIL_FIELDS).filter(([key]) => details[key]));
@@ -103,7 +106,7 @@
 
 {#snippet pencil(field: NoteText)}
   {#if canChange && editing !== field}
-    {@const label = _loc("A5E.notesPage.edit", { name: getTextName(field) })}
+    {@const label = _loc("A5E.notesPage.edit", { name: getTextName(field, npc) })}
     <button
       type="button"
       class="a5e-notes__pencil a5e-bare-button"
@@ -122,7 +125,7 @@
     {field}
     {hint}
     {canChange}
-    name={getTextName(field)}
+    name={getTextName(field, npc)}
     editing={editing === field}
     onDone={() => finishEditing(field)}
   />
@@ -181,7 +184,7 @@
         options={sections.map(({ id }) => ({
           id,
           label: _loc(`A5E.notesPage.switches.${id}`),
-          icon: id === "gm" ? "fa-eye-slash" : undefined,
+          icon: isGmSection(id) ? "fa-eye-slash" : undefined,
         }))}
         value={current ?? sections[0].id}
         onChange={jumpTo}
@@ -208,14 +211,14 @@
             </button>
           </h2>
 
-          {#if id === "gm"}
+          {#if isGmSection(id)}
             <span class="a5e-notes__hidden">
               <i class="fa-solid fa-eye-slash" inert></i>
               {_loc("A5E.notesPage.hiddenFromPlayers")}
             </span>
           {/if}
 
-          {#if open && (id === "notes" || id === "bio" || id === "gm")}
+          {#if open && id !== "personality" && id !== "looks"}
             {@render pencil(texts[0])}
           {/if}
         </header>
@@ -227,7 +230,7 @@
                 {#each texts as field (field)}
                   <div class="a5e-notes__box">
                     <header>
-                      <h3>{getTextName(field)}</h3>
+                      <h3>{getTextName(field, npc)}</h3>
                       {@render pencil(field)}
                     </header>
                     {@render body(field, _loc("A5E.notesPage.emptyBox"))}
@@ -240,7 +243,7 @@
               <!-- Lists no texts for viewers when there is nothing to read. -->
               {#each texts as field (field)}
                 <header class="a5e-notes__subheading">
-                  <h3>{getTextName(field)}</h3>
+                  <h3>{getTextName(field, npc)}</h3>
                   {@render pencil(field)}
                 </header>
                 {@render body(field, _loc("A5E.notesPage.empty"))}

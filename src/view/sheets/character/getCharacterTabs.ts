@@ -68,6 +68,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			label: 'A5E.interactions.tab',
 			icon: 'fa-solid fa-star-of-life',
 			component: InteractionsPage,
+			display: visible.interactions,
 		},
 		{
 			name: 'notes',

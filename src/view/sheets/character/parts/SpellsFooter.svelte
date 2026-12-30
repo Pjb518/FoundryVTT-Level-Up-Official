@@ -38,7 +38,7 @@
         current: hasCurrent ? current : null,
         max,
         currentPath: `system.spellResources.${key}.current`,
-        maxPath: `system.spellResources.${key}.override`,
+        maxPath: `system.spellResources.${key}.${maxKey}`,
       });
     };
 
@@ -99,6 +99,9 @@
   let sheetIsLocked = getSheetIsLocked();
 
   const canChange = actor.isOwner && sheet.isEditable;
+  const npc = actor.type === "npc";
+  // NPCs have no Classes to override, so they store the maximum itself.
+  const maxKey = npc ? "max" : "override";
 
   let editing = $derived(canChange && !sheetIsLocked());
   let books = $derived(getSpellBooks(actor));
@@ -140,6 +143,25 @@
       />
     {:else}
       <span>{tally.max || "–"}</span>
+    {/if}
+  </span>
+{/if}
+
+{#if npc}
+  {@const label = _loc("A5E.spells.spellcasting.casterLevel")}
+
+  <span class="a5e-spells-footer__group">
+    <span>{label}</span>
+
+    {#if editing}
+      <AmountInput
+        {label}
+        value={attributes.casterLevel}
+        onChange={(value) => update("system.attributes.casterLevel", value)}
+        getSaved={() => actor.system.attributes.casterLevel}
+      />
+    {:else}
+      <span>{attributes.casterLevel || "–"}</span>
     {/if}
   </span>
 {/if}
