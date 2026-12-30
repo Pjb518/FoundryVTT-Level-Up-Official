@@ -2,20 +2,12 @@
   import { getContext } from "svelte";
   import getRequiredExperiencePoints from "#utils/getRequiredExperiencePoints.ts";
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
+  import { displayCr } from "#utils/challengeRating.ts";
   import { prepareXP } from "#utils/view/helpers/prepareXP.ts";
 
   let actor: any = getContext("actor");
   let sheetIsLocked: () => boolean = getContext("sheetIsLocked");
   let actorStore = $derived(actor.reactive.system);
-
-  function displayCr(cr: number) {
-    if (!cr) return "0";
-    if (cr === 0.5) return "1/2";
-    if (cr === 0.25) return "1/4";
-    if (cr === 0.125) return "1/8";
-
-    return cr.toString();
-  }
 
   function getCharacterLevel() {
     if (actor.type !== "character") return 1;
