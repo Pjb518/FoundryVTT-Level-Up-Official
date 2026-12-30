@@ -1,0 +1,37 @@
+/*
+ * The parts the list pages of a framed sheet share.
+ */
+.a5e-framed-sheet .a5e-list-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+}
+
+.a5e-framed-sheet .a5e-list-page__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+  overflow-y: auto;
+
+  & > * {
+    flex: none;
+  }
+}
+
+.a5e-framed-sheet .a5e-list-page__empty {
+  color: var(--a5e-color-ink-quiet);
+}
+
+.a5e-framed-sheet .a5e-list-page__cost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 4.5rem;
+  font-size: var(--a5e-text-xs);
+  line-height: 1.1;
+  text-align: center;
+}

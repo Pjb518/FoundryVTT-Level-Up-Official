@@ -1,7 +1,8 @@
 import fields = foundry.data.fields;
 import DataModel = foundry.abstract.DataModel;
 
-import { getDeterministicBonus } from '../../../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import { getSpellPayment } from '#utils/spellPayment.ts';
 
 // ======================================================
 //                        Schemas
@@ -305,42 +306,32 @@ class SpellConsumerData extends DataModel<SpellConsumerData.Schema> {
 		const availablePoints = spellResources.points.current;
 		const availableSpellSlots = actor.availableSpellSlots;
 
-		const defaultLevel = this.spellLevel ?? item.system.level ?? 1;
+		const defaultLevel = this.spellLevel || item.system.level || 0;
+
+		const payment = getSpellPayment(this, {
+			itemLevel: item.system.level,
+			disabled: !!spellBook?.config.disableSpellConsumers,
+			charges: availableCharges,
+			points: availablePoints,
+			slotLevels: availableSpellSlots.map(Number),
+			levelCosts: A5E.spellLevelCost,
+		});
 
 		const spellData = {
 			baseCharges: defaultLevel,
 			basePoints: this.points ?? 1,
-			baseLevel: this.spellLevel ?? item.system.level ?? 1,
-			charges: defaultLevel,
-			consume: 'noConsume' as 'artifactCharge' | 'spellPoint' | 'spellSlot' | 'noConsume',
-			level: defaultLevel,
+			baseLevel: defaultLevel,
+			charges: payment.charges,
+			consume: payment.consume,
+			level: payment.level,
 			mode: this.mode ?? 'variable',
-			points: defaultLevel,
+			points: payment.points,
 		};
-
-		if (spellData.mode === 'chargesOnly') spellData.consume = 'artifactCharge';
-		else if (spellData.mode === 'pointsOnly') spellData.consume = 'spellPoint';
-		else if (spellData.mode === 'slotsOnly') spellData.consume = 'spellSlot';
-		else {
-			if (availableCharges > 0) spellData.consume = 'artifactCharge';
-			else if (availablePoints > 0) spellData.consume = 'spellPoint';
-			else if (availableSpellSlots.length) spellData.consume = 'spellSlot';
-			else spellData.consume = 'noConsume';
-		}
 
 		// If no level available on item
 		if (!this.spellLevel && (item.system.level === null || item.system.level === undefined)) {
 			spellData.consume = 'noConsume';
 		}
-
-		if (spellBook?.config.disableSpellConsumers) spellData.consume = 'noConsume';
-
-		const smallestAvailable = Math.min(...availableSpellSlots.map(Number));
-		if (spellData.consume === 'spellSlot' && availableSpellSlots.length)
-			spellData.level = Math.max(defaultLevel, smallestAvailable);
-
-		spellData.charges = this.charges ?? spellData.level ?? 1;
-		spellData.points = this.points ?? A5E.spellLevelCost[item.system?.level] ?? 1;
 
 		return {
 			availableCharges,

@@ -1,7 +1,6 @@
 import type { Condition, ConditionManager } from '#managers/ConditionManager.ts';
-
-import parseStatusValue from '../../utils/parseStatusValue.ts';
-import { MigrationBase } from '../MigrationBase.ts';
+import { MigrationBase } from '#migration/MigrationBase.ts';
+import parseStatusValue from '#utils/parseStatusValue.ts';
 
 const EFFECT_TYPES = new Set(['condition', 'passive', 'onUse']);
 

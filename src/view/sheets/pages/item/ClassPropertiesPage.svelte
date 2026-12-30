@@ -7,7 +7,7 @@
   import FieldWrapper from "#view/snippets/FieldWrapper.svelte";
   import RadioGroup from "#view/snippets/RadioGroup.svelte";
   import Section from "#view/snippets/Section.svelte";
-  import { getDeterministicBonus } from "../../../../dice/getDeterministicBonus.ts";
+  import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
 
   function getHpData(actor: Actor) {
     if (!actor) {

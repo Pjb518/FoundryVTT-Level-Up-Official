@@ -1,6 +1,7 @@
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+
 import type * as ConsumerData from '../dataModels/item/actions/ActionConsumersDataModel.ts';
 import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel.ts';
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
 import type { RollStateManager } from './RollStateManager.ts';
 
 class ResourceConsumptionManager {

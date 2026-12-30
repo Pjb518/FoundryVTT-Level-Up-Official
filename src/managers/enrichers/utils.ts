@@ -1,6 +1,6 @@
-import { getKeyPressAsOptions } from '../../utils/view/getKeyPressAsOptions.ts';
-import { prepareSelectedTokenActors } from '../../utils/view/helpers/prepareSelectedTokenActors.ts';
-import type { EnricherDefinition, KnownValues, Owner } from '../A5eEnricherManager.ts';
+import type { EnricherDefinition, KnownValues, Owner } from '#managers/A5eEnricherManager.ts';
+import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
+import { prepareSelectedTokenActors } from '#utils/view/helpers/prepareSelectedTokenActors.ts';
 
 /**
  * Creates the element of an enricher, storing its arguments for the click.

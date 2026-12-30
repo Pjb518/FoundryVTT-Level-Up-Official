@@ -1,4 +1,5 @@
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+
 import { ActionsManager } from '../../managers/ActionsManager.ts';
 
 const { fields } = foundry.data;
@@ -29,6 +30,14 @@ export const spellBookSchema = () => ({
 			required: true,
 			nullable: false,
 			initial: false,
+		}),
+		/** Uses the actor's maximum at 0. */
+		maxPrepared: new fields.NumberField({
+			required: true,
+			nullable: false,
+			initial: 0,
+			integer: true,
+			min: 0,
 		}),
 		showArtifactCharges: new fields.BooleanField({
 			required: true,
@@ -147,7 +156,7 @@ export class SpellBook extends foundry.abstract.DataModel<
 
 		const spell = this.#updateSpellData(item);
 		if (!spell) return;
-		actor.createEmbeddedDocuments('Item', [spell]);
+		return actor.createEmbeddedDocuments('Item', [spell]);
 	}
 
 	/** Add multiple spells to this book */
@@ -171,7 +180,7 @@ export class SpellBook extends foundry.abstract.DataModel<
 	}
 
 	/** Add Spell consumers to all spells on this book */
-	async addSpellConsumers(spells: Item.OfType<'spell'>[]) {
+	async addSpellConsumers(spells: Item.OfType<'spell'>[] = []) {
 		const actor = this.parent;
 		if (!actor) return;
 
@@ -218,6 +227,7 @@ export namespace SpellBook {
 	export interface Config {
 		ability: string;
 		disableSpellConsumers: boolean;
+		maxPrepared: number;
 		showArtifactCharges: boolean;
 		showSpellInventions: boolean;
 		showSpellPoints: boolean;

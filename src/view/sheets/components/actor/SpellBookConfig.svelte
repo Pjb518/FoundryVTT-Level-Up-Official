@@ -10,9 +10,11 @@
   type Props = {
     document: any;
     spellBookId: string;
+    /** Counts against a book's own maximum on the new Character sheet only. */
+    showPreparedMaximum?: boolean;
   };
 
-  let { document, spellBookId }: Props = $props();
+  let { document, spellBookId, showPreparedMaximum = false }: Props = $props();
 
   const abilityOptions = [
     ["default", "A5E.abilities.default"],
@@ -56,6 +58,28 @@
           )}
       />
     </FieldWrapper>
+
+    {#if showPreparedMaximum}
+      <FieldWrapper
+        heading="A5E.spellsPage.bookMaximum"
+        hint="A5E.spellsPage.bookMaximumHint"
+      >
+        <input
+          class="a5e-input a5e-input--slim"
+          type="number"
+          min="0"
+          step="1"
+          value={book?.config?.maxPrepared ?? 0}
+          onchange={({ currentTarget }) => {
+            updateDocumentDataFromField(
+              document,
+              `system.spellBooks.${spellBookId}.config.maxPrepared`,
+              Math.max(0, Math.trunc(Number(currentTarget.value) || 0)),
+            );
+          }}
+        />
+      </FieldWrapper>
+    {/if}
 
     <FieldWrapper>
       <Checkbox

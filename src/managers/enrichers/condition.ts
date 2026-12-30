@@ -3,8 +3,9 @@ import type {
 	EnricherText,
 	KnownValues,
 	ParseResult,
-} from '../A5eEnricherManager.ts';
-import type { Condition } from '../ConditionManager.ts';
+} from '#managers/A5eEnricherManager.ts';
+import type { Condition } from '#managers/ConditionManager.ts';
+
 import { readParameters, resolveName } from './syntax.ts';
 import { createEnricherElement, getRollers } from './utils.ts';
 
@@ -13,10 +14,12 @@ const condition: EnricherDefinition<Record<string, string>> = {
 
 	parse: parseCondition,
 
+	getText: getLabel,
+
 	async render(args) {
 		const span = createEnricherElement('effect', args);
 		const condition = game.a5e.ConditionManager.conditions.get(args.id)!;
-		const label = args.label || condition.name;
+		const label = getLabel(args);
 
 		span.innerHTML = `<img src="${condition.img}">${foundry.utils.escapeHTML(label)}`;
 		span.dataset.tooltip = getTooltip(condition);
@@ -36,6 +39,11 @@ const condition: EnricherDefinition<Record<string, string>> = {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+
+/** Names the link as written, or after its Condition. */
+function getLabel(args: Record<string, string>): string {
+	return args.label || game.a5e.ConditionManager.conditions.get(args.id)!.name;
+}
 
 function parseCondition(
 	{ parts, label }: EnricherText,

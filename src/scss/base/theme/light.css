@@ -1,0 +1,386 @@
+.theme-light {
+  color-scheme: light;
+
+  /* ----------------------------------
+      Colors
+  ------------------------------------ */
+  --a5e-color-background: var(--a5e-color-neutral-50);
+  --a5e-color-background-subtle: var(--a5e-color-neutral-100);
+  --a5e-color-background-muted: var(--a5e-color-neutral-200);
+  --a5e-color-surface: var(--a5e-color-neutral-0);
+  --a5e-color-surface-raised: var(--a5e-color-neutral-0);
+  --a5e-color-surface-hover: var(--a5e-color-neutral-200);
+
+  --a5e-color-text-primary: var(--a5e-color-neutral-900);
+  --a5e-color-text-secondary: var(--a5e-color-neutral-700);
+  --a5e-color-text-muted: var(--a5e-color-neutral-600);
+  --a5e-color-text-disabled: var(--a5e-color-neutral-400);
+  --a5e-color-text-inverse: oklch(1 0 0);
+
+  --a5e-color-border-subtle: var(--a5e-color-neutral-200);
+  --a5e-color-border: var(--a5e-color-neutral-300);
+  --a5e-color-border-strong: var(--a5e-color-neutral-400);
+
+  --a5e-color-primary: var(--a5e-color-primary-600);
+  --a5e-color-primary-hover: var(--a5e-color-primary-700);
+  --a5e-color-primary-active: var(--a5e-color-primary-800);
+  --a5e-color-primary-subtle: var(--a5e-color-primary-50);
+  --a5e-color-primary-border: var(--a5e-color-primary-200);
+  --a5e-color-focus-ring: var(--a5e-color-primary-500);
+  /* Picks white text below 0.62 lightness and black above it */
+  --a5e-color-primary-text: oklch(from var(--a5e-color-primary) clamp(0, (0.62 - l) * 1000, 1) 0 0);
+
+  --a5e-color-danger: var(--a5e-color-danger-600);
+  --a5e-color-danger-subtle: var(--a5e-color-danger-50);
+  --a5e-color-danger-fg: var(--a5e-color-danger-800);
+
+  --a5e-color-warning-subtle: var(--a5e-color-warning-50);
+  --a5e-color-warning-fg: var(--a5e-color-warning-800);
+
+  --a5e-color-success: var(--a5e-color-success-600);
+  --a5e-color-success-subtle: var(--a5e-color-success-50);
+  --a5e-color-success-fg: var(--a5e-color-success-800);
+
+  --a5e-color-info: var(--a5e-color-info-600);
+  --a5e-color-info-subtle: var(--a5e-color-info-50);
+  --a5e-color-info-fg: var(--a5e-color-info-800);
+
+  --a5e-color-advantage-text: oklch(44.3568% 0.05948 204.771);
+  --a5e-color-advantage-subtle: oklch(95.3201% 0.01176 203.47);
+  --a5e-color-advantage-border: oklch(86.3621% 0.03312 203.707);
+
+  --a5e-color-disadvantage-text: oklch(47.897% 0.0993 70.665);
+  --a5e-color-disadvantage-subtle: oklch(96.7543% 0.03282 83.713);
+  --a5e-color-disadvantage-border: oklch(87.5181% 0.078 83.138);
+
+  /* ----------------------------------
+      Scrollbar
+  ------------------------------------ */
+  --a5e-scrollbar-track: transparent;
+  --a5e-scrollbar-thumb: var(--a5e-color-primary);
+  --a5e-scrollbar-thumb-hover: var(--a5e-color-primary-hover);
+  --a5e-scrollbar-thumb-active: var(--a5e-color-primary-active);
+
+  /* ----------------------------------
+      Buttons
+  ------------------------------------ */
+  /* Primary */
+  --a5e-button-primary-bg: var(--a5e-color-primary);
+  --a5e-button-primary-text: var(--a5e-color-primary-text);
+  --a5e-button-primary-hover-bg: var(--a5e-color-primary-hover);
+  --a5e-button-primary-active-bg: var(--a5e-color-primary-active);
+
+  /* Secondary */
+  --a5e-button-secondary-bg: var(--a5e-color-neutral-100);
+  --a5e-button-secondary-text: var(--a5e-color-text-primary);
+  --a5e-button-secondary-border: var(--a5e-color-neutral-200);
+  --a5e-button-secondary-hover-bg: var(--a5e-color-neutral-200);
+  --a5e-button-secondary-active-bg: var(--a5e-color-neutral-300);
+
+  /* Outline */
+  --a5e-button-outline-bg: transparent;
+  --a5e-button-outline-text: var(--a5e-color-text-primary);
+  --a5e-button-outline-border: var(--a5e-color-neutral-400);
+  --a5e-button-outline-hover-bg: var(--a5e-color-neutral-100);
+
+  /* Ghost */
+  --a5e-button-ghost-bg: transparent;
+  --a5e-button-ghost-text: var(--a5e-color-text-primary);
+  --a5e-button-ghost-hover-bg: var(--a5e-color-neutral-100);
+
+  /* Danger */
+  --a5e-button-danger-bg: var(--a5e-color-danger);
+  --a5e-button-danger-text: oklch(1 0 0);
+  --a5e-button-danger-hover-bg: var(--a5e-color-danger-emphasis);
+
+  /* Button — Warning */
+  --a5e-button-warning-bg: var(--a5e-color-warning);
+  --a5e-button-warning-text: oklch(1 0 0);
+  --a5e-button-warning-border: transparent;
+  --a5e-button-warning-hover-bg: var(--a5e-color-warning-emphasis);
+  --a5e-button-warning-active-bg: var(--a5e-color-warning-emphasis);
+
+  /* ----------------------------------
+      Actor Sheet
+  ------------------------------------ */
+  --a5e-actor-sheet-aside-background: linear-gradient(
+    90deg,
+    var(--a5e-color-background-subtle),
+    var(--a5e-color-background-muted)
+  );
+
+  /* ----------------------------------
+      Item Sheet
+  ------------------------------------ */
+  /** Item Sheet Aside **/
+  --a5e-item-sheet-aside-background: linear-gradient(
+    90deg,
+    var(--a5e-color-background-subtle),
+    var(--a5e-color-background-muted)
+  );
+
+  /* TODO: Remove */
+  /* ----------------------------------
+      Deprecated
+  ------------------------------------ */
+  /* Fonts */
+  --a5e-primary-font: "Roboto Condensed", sans-serif;
+  --a5e-secondary-font: "Averia Serif Libre", serif;
+  --a5e-condensed-font: "Modesto Condensed", serif;
+  --a5e-default-font: "Liberation Serif", serif;
+  --a5e-mono-font: "Source Code Pro", monospace;
+
+  --a5e-font-primary: "Signika", Arial, sans-serif;
+  --a5e-font-modesto-condensed: "Modesto Condensed", "Palatino Linotype", serif;
+
+  /** Text Sizes **/
+  --a5e-xxs-text: 0.579rem;
+  --a5e-xs-text: 0.694rem;
+  --a5e-sm-text: 0.833rem;
+  --a5e-md-text: 1rem;
+  --a5e-lg-text: 1.2rem;
+  --a5e-xl-text: 1.44rem;
+  --a5e-xxl-text: 1.728rem;
+  --a5e-xxxl-text: 2.074rem;
+  --a5e-4xl-text: 2.4888rem;
+
+  --a5e-base-font-size: 16px;
+
+  /** Transitions **/
+  --a5e-transition-standard: all 0.15s ease-in-out;
+  --a5e-transition-slow: all 0.25s ease-in-out;
+
+  /* Sheet Colors */
+  --a5e-sheet-background: oklch(96.0168% 0.01081 81.509);
+
+  /* Text Colors */
+  --a5e-color-error: oklch(43.1867% 0.13911 25.165);
+  --a5e-color-warning: oklch(53.3291% 0.0941 73.93);
+  --a5e-color-disabled: oklch(74.0744% 0 0);
+  --a5e-color-advantage: oklch(60.4947% 0.07213 208.552);
+  --a5e-color-disadvantage: oklch(82.917% 0.15414 76.589);
+
+  --a5e-text-color-dark: oklch(21.3053% 0.01029 97.841);
+  --a5e-text-color-light: oklch(96.0168% 0.01081 81.509);
+  --a5e-text-color-medium: oklch(57.92% 0.03874 98.017);
+  --a5e-text-color-white: oklch(96.0168% 0.01081 81.509);
+  --a5e-text-color-black: oklch(21.3053% 0.01029 97.841);
+
+  /* Background Colors */
+  --a5e-background-box: oklch(0 0 0 / 0.05);
+  --a5e-background-light: oklch(96.0168% 0.01081 81.509);
+  --a5e-background-medium: oklch(0 0 0 / 0.15);
+
+  /* Input Colors */
+  --a5e-input-background: oklch(0 0 0 / 0.05);
+
+  /* Borders */
+  --a5e-border-color: oklch(84.5222% 0 0);
+  --a5e-border-radius-standard: 2px;
+
+  /** Buttons **/
+  --a5e-color-condition-text: var(--color-dark-1);
+  --a5e-button-primary: var(--a5e-color-primary);
+  --a5e-button-primary-hover: var(--a5e-color-primary);
+  --a5e-button-error: var(--a5e-color-error);
+  --a5e-button-error-hover: var(--a5e-color-error);
+  --a5e-button-gray: oklch(68.2953% 0 0);
+  --a5e-button-gray-border: oklch(57.4521% 0.01206 100.971);
+  --a5e-button-gray-hover: oklch(44.6444% 0 0);
+  --a5e-button-regular: oklch(0 0 0 / 0.1);
+  --a5e-button-regular-hover: oklch(0 0 0 / 0.2);
+
+  /** Tooltip **/
+  --a5e-tooltip-dark-background: oklch(19.3048% 0 0 / 0.6);
+  --a5e-tooltip-drop-shadow: oklch(0 0 0 / 0.4);
+  --a5e-tooltip-box-shadow-1: oklch(87.9577% 0.07346 91.813);
+  --a5e-tooltip-box-shadow-2: oklch(56.651% 0.05994 49.405);
+  --a5e-tooltip-roll-background: oklch(93.2333% 0.01363 87.491);
+  --a5e-tooltip-roll-box-shadow: oklch(53.389% 0.00946 84.587);
+
+  /** Dice Tooltip **/
+  --a5e-dice-tooltip-border-color: var(--a5e-border-color);
+  --a5e-dice-tooltip-total-background: oklch(0 0 0 / 0.05);
+
+  /** -----------------------------------
+        Components
+    ----------------------------------- **/
+  /** Chat Cards **/
+  --a5e-chat-card-background: var(--a5e-color-background);
+  --a5e-chat-card-background-blind: oklch(94.9553% 0.01821 325.72);
+  --a5e-chat-card-background-whisper: oklch(92.9872% 0.00986 286.206);
+  --a5e-chat-card-color: var(--a5e-text-color-dark);
+  --a5e-chat-card-color-medium: var(--a5e-text-color-medium);
+  --a5e-chat-card-color-dark: var(--a5e-text-color-dark);
+  --a5e-chat-card-border-color: oklch(84.5222% 0 0);
+  --a5e-chat-card-button-background: oklch(0 0 0 / 0.05);
+  --a5e-chat-card-damage-apply-background: oklch(89.9459% 0.01178 84.581);
+  --a5e-chat-card-indicator-background: oklch(82.396% 0.01216 101.518);
+
+  /** Field Wrapper **/
+  --a5e-field-wrapper-background: transparent;
+  --a5e-field-wrapper-border-color: transparent;
+  --a5e-field-wrapper-header-button-color: var(--a5e-button-gray);
+  --a5e-field-wrapper-header-button-color-hover: var(--a5e-button-gray-hover);
+  --a5e-field-wrapper-color-warning: var(--a5e-color-warning);
+
+  /* DL Box */
+  --a5e-dl-box-background: oklch(0 0 0 / 0.05);
+
+  /** Item List **/
+  --a5e-item-list-item-border-end: oklch(84.5427% 0.01746 61.917);
+  --a5e-track-color: var(--a5e-button-gray);
+  --a5e-track-color-hover: var(--a5e-button-gray-hover);
+  --a5e-track-icon-background: oklch(93.3092% 0.0122 96.429);
+  --a5e-track-icon-border: oklch(84.5222% 0 0);
+
+  /** Primary Navigation **/
+  --a5e-primary-nav-background: var(--a5e-color-primary);
+  --a5e-primary-nav-color: var(--a5e-text-color-light);
+  --a5e-primary-nav-border: var(--a5e-border-color);
+  --a5e-primary-nav-box-shadow-start: oklch(from var(--a5e-color-primary) calc(l - 0.1) c h);
+  --a5e-primary-nav-box-shadow-end: oklch(0 0 0 / 0.4);
+  --a5e-primary-nav-item-background: oklch(37.561% 0.01 164.427);
+  --a5e-primary-nav-item-color: oklch(1 0 0);
+  --a5e-primary-nav-item-active-color: oklch(42.4304% 0.1214 24.461);
+
+  /** Section **/
+  --a5e-section-color: var(--a5e-text-color-light);
+  --a5e-section-hover: oklch(1 0 0);
+  --a5e-section-shadow: oklch(37.3526% 0.00603 164.714);
+  --a5e-section-border: oklch(36.6762% 0.02672 211.334);
+
+  /** Status Effect Interface **/
+  --a5e-status-effect-active-color: oklch(68.1529% 0.17571 151.68);
+
+  /** Svelte Select **/
+  --a5e-svelte-select-list-background: inherit;
+  --a5e-svelte-select-list-group-title-color: var(--a5e-text-color-medium);
+  --a5e-svelte-select-list-item-color: var(--a5e-text-color-dark);
+  --a5e-svelte-select-list-item-active-background: var(--a5e-text-color-dark);
+  --a5e-svelte-select-list-item-active-color: var(--a5e-text-color-dark);
+
+  /** Pill **/
+  --a5e-pill-background-color: oklch(88.8782% 0.02156 81.487);
+  --a5e-pill-background-color-hover: oklch(74.5989% 0.04969 81.257);
+  --a5e-pill-border-color: oklch(76.9081% 0.03483 81.408);
+  --a5e-pill-border-color-hover: oklch(76.9081% 0.03483 81.408);
+  --a5e-pill-color: var(--a5e-text-color-dark);
+  --a5e-pill-color-hover: var(--a5e-text-color-dark);
+
+  /** Tag **/
+  --a5e-tag-background-color: transparent;
+  --a5e-tag-background-color-hover: var(--a5e-background-medium);
+  --a5e-tag-border-color: var(--a5e-border-color);
+  --a5e-tag-border-color-hover: oklch(86.9259% 0.01945 93.688);
+  --a5e-tag-color: var(--a5e-text-color-dark);
+  --a5e-tag-color-hover: var(--a5e-text-color-dark);
+
+  /** -----------------------------------
+       Action Sheet
+     ----------------------------------- **/
+  /** Area **/
+  --a5e-action-area-button-checked: var(--a5e-button-primary);
+  --a5e-action-area-button-checked-border: oklch(from var(--a5e-button-primary) calc(l - 0.05) c h);
+  --a5e-action-area-button-checked-color: var(--a5e-text-color-light);
+  --a5e-action-area-button-checked-hover: var(--a5e-button-primary);
+  --a5e-action-area-button-checked-shadow: oklch(from var(--a5e-button-primary) calc(l - 0.1) c h);
+
+  --a5e-action-area-label-border: oklch(79.2074% 0 0);
+  --a5e-action-area-label-background: transparent;
+  --a5e-action-area-label-background-hover: oklch(0 0 0 / 0.1);
+
+  /** -----------------------------------
+        Actor Sheet
+      ----------------------------------- **/
+  /** Ability Scores **/
+  --a5e-ability-score-background: var(--a5e-sheet-background);
+  --a5e-ability-score-header-border: oklch(37.4617% 0.0063 164.696);
+  --a5e-ability-score-header-color: var(--a5e-text-color-white);
+  --a5e-ability-score-header-shadow: oklch(36.3828% 0.02613 211.323);
+  --a5e-ability-score-roll-button-background: oklch(0 0 0 / 0.15);
+  --a5e-ability-score-config-button-hover-color: var(--a5e-text-color-light);
+
+  /** SideBar **/
+  --a5e-actor-sidebar-pill-color: oklch(88.8782% 0.02156 81.487);
+  --a5e-actor-sidebar-pill-border: oklch(76.9081% 0.03483 81.408);
+
+  /** Inventory **/
+  --a5e-inventory-track-container-background: oklch(72.0474% 0.02441 96.068);
+  --a5e-inventory-track-color: var(--a5e-text-color-light);
+  --a5e-inventory-track-shadow: oklch(0 0 0);
+
+  /** Skills **/
+  --a5e-skill-specialty-background: oklch(0 0 0 / 0.05);
+  --a5e-skill-background-alternate: oklch(0 0 0 / 0.05);
+  --a5e-skill-proficient-icon-color: var(--a5e-color-primary);
+
+  /** Status Track **/
+  --a5e-status-track-icon-background: oklch(96.0168% 0.01081 81.509);
+  --a5e-status-track-icon-shadow: var(--a5e-border-color);
+  --a5e-status-track-icon-color: var(--a5e-text-color-medium);
+
+  --a5e-status-track-item-background-hover: oklch(88.7415% 0.01651 95.245);
+  --a5e-status-track-item-background-selected: oklch(88.7415% 0.01651 95.245);
+  --a5e-status-track-item-color: var(--a5e-text-color-dark);
+  --a5e-status-track-item-color-hover: var(--a5e-text-color-dark);
+  --a5e-status-track-item-color-selected: var(--a5e-text-color-dark);
+  --a5e-status-track-items-background: oklch(96.0168% 0.01081 81.509);
+  --a5e-status-track-items-border: var(--a5e-border-color);
+
+  /** -----------------------------------
+      Item List
+    ----------------------------------- **/
+  --a5e-item-list-item-background-start: transparent;
+  --a5e-item-list-item-background-end: transparent;
+  --a5e-item-list-item-border-color-start: oklch(76.4855% 0.21961 148.311 / 0);
+  --a5e-item-list-item-border-color-end: oklch(52.3732% 0.14776 149.007 / 0.302);
+  --a5e-item-list-item-icon-color: var(--a5e-button-gray);
+  --a5e-item-list-item-icon-color-fav: var(--a5e-button-gray);
+  --a5e-item-list-item-icon-color-active: var(--a5e-button-gray-hover);
+  --a5e-item-list-item-indicator-background: oklch(82.1687% 0.01243 101.524);
+  --a5e-item-list-item-indicator-color: var(--a5e-text-color-dark);
+  --a5e-item-list-item-input-border-color: var(--a5e-border-color);
+  --a5e-item-list-item-track-background: oklch(93.3092% 0.0122 96.429);
+  --a5e-item-list-item-track-border-color: var(--a5e-border-color);
+  --a5e-item-list-item-track-color: var(--a5e-button-gray);
+
+  /** Highlight **/
+  --a5e-item-list-item-background-start-highlight: transparent;
+  --a5e-item-list-item-background-end-highlight: oklch(76.4855% 0.21961 148.311 / 0.302);
+  --a5e-item-list-item-border-color-start-highlight: oklch(76.4855% 0.21961 148.311 / 0);
+  --a5e-item-list-item-border-color-end-highlight: oklch(52.3732% 0.14776 149.007 / 0.302);
+  --a5e-item-list-item-icon-color-highlight: oklch(36.7362% 0.1007 150.196 / 0.302);
+  --a5e-item-list-item-icon-color-active-highlight: oklch(36.7362% 0.1007 150.196 / 0.75);
+  --a5e-item-list-item-indicator-background-highlight: oklch(62.4991% 0.17788 148.658 / 0.302);
+  --a5e-item-list-item-indicator-color-highlight: var(--a5e-text-color-dark);
+  --a5e-item-list-item-input-border-color-highlight: oklch(36.7362% 0.1007 150.196 / 0.302);
+  --a5e-item-list-item-track-background-highlight: oklch(91.4944% 0.04863 145.164);
+  --a5e-item-list-item-track-border-color-highlight: oklch(52.3732% 0.14776 149.007 / 0.302);
+
+  /** Purple Highlight **/
+  --a5e-item-list-item-background-start-highlight-purple: transparent;
+  --a5e-item-list-item-background-end-highlight-purple: oklch(47.1367% 0.10573 313.622 / 0.302);
+  --a5e-item-list-item-border-color-start-highlight-purple: oklch(61.9014% 0.22862 312.236 / 0);
+  --a5e-item-list-item-border-color-end-highlight-purple: oklch(47.1367% 0.10573 313.622 / 0.302);
+  --a5e-item-list-item-icon-color-highlight-purple: oklch(42.109% 0.15788 293.846 / 0.302);
+  --a5e-item-list-item-icon-color-active-highlight-purple: oklch(38.4166% 0.09639 313.431 / 0.75);
+  --a5e-item-list-item-indicator-background-highlight-purple: oklch(54.0949% 0.21253 311.883 / 0.302);
+  --a5e-item-list-item-indicator-color-highlight-purple: var(--a5e-text-color-dark);
+  --a5e-item-list-item-input-border-color-highlight-purple: oklch(61.9014% 0.22862 312.236 / 0.302);
+  --a5e-item-list-item-track-background-highlight-purple: oklch(91.2702% 0.02324 314.703);
+  --a5e-item-list-item-track-border-color-highlight-purple: oklch(47.1367% 0.10573 313.622 / 0.302);
+
+  /** Red Highlight **/
+  --a5e-item-list-item-background-start-highlight-red: transparent;
+  --a5e-item-list-item-background-end-highlight-red: oklch(59.0261% 0.16102 23.414 / 0.3);
+  --a5e-item-list-item-border-color-start-highlight-red: oklch(59.0261% 0.16102 23.414 / 0);
+  --a5e-item-list-item-border-color-end-highlight-red: oklch(55.2301% 0.13349 22.447 / 0.302);
+  --a5e-item-list-item-icon-color-highlight-red: oklch(43.6623% 0.15197 26.218 / 0.5);
+  --a5e-item-list-item-icon-color-active-highlight-red: oklch(38.6829% 0.07703 21.262 / 0.75);
+  --a5e-item-list-item-indicator-background-highlight-red: oklch(55.5213% 0.17733 25.06 / 0.302);
+  --a5e-item-list-item-indicator-color-highlight-red: var(--a5e-text-color-dark);
+  --a5e-item-list-item-input-border-color-highlight-red: oklch(42.8667% 0.12266 23.859 / 0.17);
+  --a5e-item-list-item-track-background-highlight-red: oklch(91.2394% 0.01683 17.466);
+  --a5e-item-list-item-track-border-color-highlight-red: oklch(55.2301% 0.13349 22.447 / 0.302);
+}

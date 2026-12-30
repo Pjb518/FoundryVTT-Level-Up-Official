@@ -1,7 +1,6 @@
 import './scss/main.scss';
 import canvasInit from './hooks/canvasInit.ts';
 import canvasReady from './hooks/canvasReady.ts';
-import createActor from './hooks/createActor.ts';
 import createToken from './hooks/createToken.ts';
 import getDocumentDirectoryContext from './hooks/getDocumentDirectoryContext.ts';
 import init from './hooks/init.ts';
@@ -16,6 +15,8 @@ import renderSettings from './hooks/renderSettings.ts';
 import renderTokenHUDA5E from './hooks/renderTokenHUDA5E.ts';
 import setup from './hooks/setup.ts';
 import updateActor from './hooks/updateActor.ts';
+import { takeStance } from './utils/activeStance.ts';
+import { markUsedAction } from './utils/spentMarks.ts';
 
 Hooks.once('init', init);
 Hooks.once('setup', setup);
@@ -34,10 +35,11 @@ Hooks.on('getCompendiumContextOptions', (app, options) =>
 	getDocumentDirectoryContext(app, options, 'Pack'),
 );
 
-Hooks.on('createActor', createActor);
 Hooks.on('createToken', createToken);
 
 Hooks.on('updateActor', updateActor);
+Hooks.on('a5e.itemActivate', markUsedAction);
+Hooks.on('a5e.itemActivate', (item, options) => void takeStance(item, options));
 
 Hooks.on('renderAbstractSidebarTab', renderAbstractSideBarTab);
 Hooks.on('renderApplicationV2', renderApplication);

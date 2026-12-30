@@ -30,7 +30,7 @@ export default async function rollInitiative(
 	const messages = [];
 
 	// eslint-disable-next-line no-restricted-syntax
-	for (const [i, id] of ids.entries()) {
+	for (const id of ids) {
 		let roll;
 
 		// Get Combatant data (non-strictly)
@@ -48,6 +48,8 @@ export default async function rollInitiative(
 			console.error(e);
 			continue;
 		}
+
+		if (!roll) continue;
 
 		updates.push({ _id: id, initiative: roll.total });
 
@@ -73,7 +75,7 @@ export default async function rollInitiative(
 		});
 
 		// Play 1 sound for the whole rolled set
-		if (i > 0) chatData.sound = null;
+		if (messages.length) chatData.sound = null;
 		messages.push(chatData);
 	}
 

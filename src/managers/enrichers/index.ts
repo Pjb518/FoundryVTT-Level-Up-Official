@@ -1,4 +1,5 @@
-import type { EnricherDefinition } from '../A5eEnricherManager.ts';
+import type { EnricherDefinition } from '#managers/A5eEnricherManager.ts';
+
 import { area } from './area.ts';
 import { browser } from './browser.ts';
 import { check } from './check.ts';

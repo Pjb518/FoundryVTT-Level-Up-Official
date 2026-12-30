@@ -52,7 +52,7 @@
 </div>
 
 <style lang="scss">
-  @use "../../../../scss/base/functions";
+  @use "../../../../scss/functions";
   @use "sass:color";
 
   :global(.tooltip-list) {

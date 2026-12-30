@@ -168,7 +168,7 @@
       <img
         class="a5e-item__image a5e-item__image--compendium-document"
         src={doc.img}
-        alt={doc.nam}
+        alt={doc.name}
       />
 
       <h3 class="a5e-item__name a5e-item__name--compendium-document">

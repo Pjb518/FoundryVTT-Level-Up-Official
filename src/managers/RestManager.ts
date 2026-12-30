@@ -1,4 +1,5 @@
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+
 import { EffectTriggerManager } from './EffectTriggerManager.ts';
 
 const SHORT_REST_TRIGGERS = ['shortRest', 'recharge', 'round', 'turn', 'minute', 'hour'];

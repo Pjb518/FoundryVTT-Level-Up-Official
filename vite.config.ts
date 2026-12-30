@@ -77,9 +77,6 @@ const config: UserConfig = {
 	plugins: [
 		langHotReload(),
 		svelte({
-			compilerOptions: {
-				compatibility: { componentApi: 4 },
-			},
 			preprocess: vitePreprocess(),
 			onwarn: (warning, handler) => {
 				// Foundry doesn't follow accessibility rules.

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { getDeterministicBonus } from "../../../../dice/getDeterministicBonus.ts";
+    import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
     import { getExpertiseDieSize } from "#utils/getExpertiseDieSize.ts";
     import { replaceHyphenWithMinusSign } from "#utils/replaceHyphenWithMinusSign";
 

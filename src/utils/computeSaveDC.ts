@@ -1,4 +1,5 @@
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+
 import getSpellBookDC from './getSpellBookDC.ts';
 
 export function computeSaveDC(

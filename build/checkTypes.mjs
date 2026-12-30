@@ -1,10 +1,10 @@
 /**
- * Fail only on type errors missing from the baselines.
+ * Fail only on type errors and Svelte warnings missing from the baselines.
  *
  * Checks .ts with tsc and .svelte with svelte-check (content mapper, TypeScript 7.1+).
  * Pass --update to rewrite the baselines.
  */
-import { compareToBaseline, runTool, writeBaseline } from './lib/baseline.mjs';
+import { compareToBaseline, runTool, updateBaseline } from './lib/baseline.mjs';
 
 const CHECKS = [
 	{
@@ -19,14 +19,16 @@ const CHECKS = [
 	},
 ];
 
+// Keep in step with the codes that onwarn skips in vite.config.ts
+const IGNORED_WARNINGS = ['a11y_click_events_have_key_events'];
+
 const update = process.argv.includes('--update');
 
 for (const check of CHECKS) {
 	const current = check.run();
 
 	if (update) {
-		writeBaseline(check.baseline, current);
-		console.log(`${check.name} baseline written with ${current.length} errors`);
+		updateBaseline(check.name, check.baseline, current);
 	} else {
 		report(check, current);
 	}
@@ -36,16 +38,17 @@ for (const check of CHECKS) {
 // Helpers
 // -------------------------
 
-function report({ name, baseline }, errors) {
-	const { added, gone } = compareToBaseline(baseline, errors);
-	if (gone) console.log(`${gone} ${name} baseline errors are gone, run npm run type-check:update`);
+function report({ name, baseline }, findings) {
+	const { added, gone } = compareToBaseline(baseline, findings);
+	if (gone)
+		console.log(`${gone} ${name} baseline findings are gone, run npm run type-check:update`);
 
 	if (!added.length) {
-		console.log(`No new ${name} type errors`);
+		console.log(`No new ${name} findings`);
 		return;
 	}
 
-	console.error(`New ${name} type errors (identical older ones are listed too):`);
+	console.error(`New ${name} findings (identical older ones are listed too):`);
 	for (const { line } of added) console.error(line);
 	process.exitCode = 1;
 }
@@ -74,7 +77,7 @@ function runTypeCheck() {
 	return errors;
 }
 
-/** Keeps only .svelte errors: svelte-check also reports .ts files, which tsc already covers */
+/** Keeps only .svelte findings: svelte-check also reports .ts files, which tsc already covers */
 function runSvelteCheck() {
 	const { stdout, error } = runTool([
 		'svelte-check',
@@ -90,19 +93,23 @@ function runSvelteCheck() {
 		throw new Error(`Svelte check did not run: ${error?.message ?? output}`);
 	}
 
-	const errors = [];
+	const findings = [];
 	for (const line of output.split(/\r?\n/)) {
-		const match = /^\d+ ERROR "([^"]+\.svelte)" (\d+):(\d+) (.*)$/.exec(line);
-		if (match) {
-			const [, file, row, col, message] = match;
-			errors.push({
-				line: `${file}(${row},${col}): ${message}`,
-				key: `${file}: ${relativeToRoot(message)}`,
-			});
-		}
+		const match = /^\d+ (ERROR|WARNING) "([^"]+\.svelte)" (\d+):(\d+) (.*)$/.exec(line);
+		if (!match) continue;
+
+		const [, severity, path, row, col, text] = match;
+		const file = path.replaceAll('\\', '/');
+		if (IGNORED_WARNINGS.some((code) => text.includes(`/e/${code}"`))) continue;
+
+		const message = severity === 'WARNING' ? `warning: ${text}` : text;
+		findings.push({
+			line: `${file}(${row},${col}): ${message}`,
+			key: `${file}: ${relativeToRoot(message)}`,
+		});
 	}
 
-	return errors;
+	return findings;
 }
 
 /** Drops line numbers and the checkout path so keys survive edits and CI */

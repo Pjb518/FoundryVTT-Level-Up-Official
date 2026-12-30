@@ -1,12 +1,11 @@
+import { constructD20RollFormula } from '#dice/constructD20RollFormula.ts';
 import type { InitiativeRollOptions } from '#documents/actor/data.ts';
 import { ModifierManager } from '#managers/ModifierManager.ts';
 import { RollOverrideManager } from '#managers/RollOverrideManager.ts';
 
-import { constructD20RollFormula } from '../dice/constructD20RollFormula.ts';
-
 export default function getDefaultInitiativeFormula(actor, options = {} as InitiativeRollOptions) {
 	const { initiative } = actor.system.attributes;
-	const abilityKey = options.abilityKey ?? 'dex';
+	const abilityKey = options.abilityKey ?? initiative.ability ?? 'dex';
 	const { skillKey } = options;
 	const defaultRollMode = options?.rollMode ?? CONFIG.A5E.ROLL_MODE.NORMAL;
 

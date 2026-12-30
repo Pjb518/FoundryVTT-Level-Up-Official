@@ -215,7 +215,10 @@ declare module 'fvtt-types/configuration' {
 	}
 
 	namespace Hooks {
-		interface HookConfig {}
+		interface HookConfig {
+			/** Reports a used or shared item, only a use has an `actionId`. */
+			'a5e.itemActivate': (item: any, data: { actionId?: string; action?: any }) => void;
+		}
 	}
 
 	interface SettingConfig {
@@ -256,6 +259,10 @@ declare module 'fvtt-types/configuration' {
 		'a5e.hideBrokenAndDamaged': boolean;
 		'a5e.hideChatDescriptionsByDefault': boolean;
 		'a5e.hideDeleteConfirmation': boolean;
+		/** Keeps what a player folded on the sheets, by row. */
+		'a5e.openRows': Record<string, boolean>;
+		'a5e.showRowButtons': boolean;
+		'a5e.switchViewsAutomatically': boolean;
 		'a5e.hideExpertiseDice': boolean;
 		'a5e.hideNonFriendlyNpcDescriptions': boolean;
 		'a5e.hideRandomizedHPRolls': boolean;

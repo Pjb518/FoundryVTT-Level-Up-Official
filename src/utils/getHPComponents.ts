@@ -1,4 +1,4 @@
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 
 export default function getTotalHp(actor: Actor.OfType<'character'>) {
 	if (!actor) return 0;

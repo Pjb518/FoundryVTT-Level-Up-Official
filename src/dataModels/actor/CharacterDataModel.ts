@@ -52,6 +52,13 @@ const characterSchema = () => ({
 				integer: true,
 			}),
 		}),
+		hackingCountdown: new fields.NumberField({
+			required: true,
+			nullable: false,
+			initial: 0,
+			integer: true,
+			min: 0,
+		}),
 		hitDice: new fields.SchemaField({
 			...['d6', 'd8', 'd10', 'd12'].reduce((acc, die) => {
 				acc[die] = hitDice();
@@ -103,6 +110,7 @@ const characterSchema = () => ({
 		flaws: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		ideals: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		goals: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
+		gmNotes: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		notes: new fields.HTMLField({ required: true, nullable: false, initial: '' }),
 		party: new fields.StringField({ required: true, nullable: false, initial: '' }),
 		prestige: new fields.NumberField({ required: true, initial: 1, integer: true }),

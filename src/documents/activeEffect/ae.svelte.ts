@@ -1,9 +1,11 @@
-import { createSubscriber } from 'svelte/reactivity';
-
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
+import { endStanceOnUnconscious } from '#utils/activeStance.ts';
 import getActionDuration from '#utils/getActionDuration.ts';
+import { isBoundToConcentration } from '#utils/isBoundToConcentration.ts';
+import { isSameOrBaseActor } from '#utils/isSameOrBaseActor.ts';
+import { subscribeToHooks } from '#utils/subscribeToHooks.ts';
 
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import evaluateConditional from './utils/evaluateConditional.ts';
 
 import fields = foundry.data.fields;
@@ -24,16 +26,18 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 	constructor(data: any, context = {}) {
 		super(data, context);
 
-		this.#subscribe = createSubscriber((update) => {
-			const updateEffectHook = Hooks.on('updateActiveEffect', (triggeringDocument, _, { diff }) => {
-				if (diff === false) return;
+		this.#subscribe = subscribeToHooks(['updateActiveEffect'], (document, updateOptions) => {
+			if (updateOptions?.diff === false || document.id !== this.id) return false;
+			if (document.uuid === this.uuid) return true;
 
-				if (triggeringDocument._id === this.id) update();
-			});
+			// Follows the base effect for one on a token actor or its items.
+			const parent: any = this.parent;
+			const actor = parent?.documentName === 'Item' ? parent.actor : parent;
+			const changedParent = document.parent;
+			const changedActor =
+				changedParent?.documentName === 'Item' ? changedParent.parent : changedParent;
 
-			return () => {
-				Hooks.off('updateActiveEffect', updateEffectHook);
-			};
+			return isSameOrBaseActor(changedActor, actor);
 		});
 	}
 
@@ -137,7 +141,9 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 							const parts = change.key.split('.');
 							const type = parts.at(-1);
 							newKey = `system.bonuses.${type}.${foundry.utils.randomID()}`;
-							result = change.value;
+							result = foundry.utils.isPlainObject(change.value)
+								? { ...(change.value as object), sourceEffect: (change as any).effect?.uuid }
+								: change.value;
 							break;
 						}
 						break;
@@ -281,10 +287,13 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		// Custom Handling for arrays
 		if (field instanceof fields.ArrayField && currentType === 'Array' && changeType === 'Array') {
 			const newValues = change.value as any[];
-			if (change.type === 'override') return newValues;
+			if (change.type === 'override') {
+				if (modifyTarget) foundry.utils.setProperty(targetDoc, change.key, newValues);
+				return newValues;
+			}
 			newValues.forEach((value) => {
 				if (change.type === 'add') current.push(value);
-				if (change.type === 'subtract') current.findSplice((v) => v === 'value');
+				if (change.type === 'subtract') current.findSplice((v) => v === value);
 			});
 			return current;
 		}
@@ -292,11 +301,15 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 		// Custom Handling for sets
 		if (
 			field instanceof fields.SetField &&
-			currentType === 'Set' && ['Array, Set'.includes(changeType)]
+			currentType === 'Set' &&
+			['Array', 'Set'].includes(changeType)
 		) {
 			const newValues = [...change.value] as any[];
-			if (change.type === 'override' && changeType === 'Array') return new Set(newValues);
-			if (change.type === 'override' && changeType === 'Set') return newValues;
+			if (change.type === 'override') {
+				const override = new Set(newValues);
+				if (modifyTarget) foundry.utils.setProperty(targetDoc, change.key, override);
+				return override;
+			}
 			newValues.forEach((value) => {
 				if (change.type === 'add') current.add(value);
 				if (change.type === 'subtract') current.delete(value);
@@ -463,13 +476,17 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 
 	override _onCreate(data, options, userId) {
 		super._onCreate(data, options, userId);
+
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('apply', this);
+
+		void endStanceOnUnconscious(this, userId);
 	}
 
 	override _onDelete(options, userId) {
 		super._onDelete(options, userId);
 
 		if (game.user.id === userId) EffectTriggerManager.dispatchEffectEvent('remove', this);
+
 		if (this.statuses.has('concentration') && game.users.activeGM?.isSelf) {
 			this.#endConcentrationEffects();
 		}
@@ -477,19 +494,12 @@ class ActiveEffectA5E<SubType extends ActiveEffect.SubType> extends ActiveEffect
 
 	/** Deletes effects bound to this concentration effect's cast */
 	#endConcentrationEffects() {
-		const { actor, item, action, message } = this.system.origin ?? {};
-		if (!actor) return;
+		const concentration = this.system.origin;
+		if (!concentration?.actor) return;
 
 		const deleteBound = (target: any, effects: any[]) => {
 			const ids = effects
-				.filter((effect) => {
-					if (effect.type !== 'onUse' || !effect.system.endsWithConcentration) return false;
-
-					const origin = effect.system.origin;
-					if (message) return origin.message === message;
-
-					return origin.actor === actor && origin.item === item && origin.action === action;
-				})
+				.filter((effect) => isBoundToConcentration(effect, concentration))
 				.map((effect) => effect.id);
 
 			if (ids.length) target.deleteEmbeddedDocuments('ActiveEffect', ids);

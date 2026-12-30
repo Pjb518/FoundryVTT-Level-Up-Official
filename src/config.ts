@@ -9,6 +9,7 @@ import registerCharacterClassesConfig from './config/registerCharacterClassesCon
 import registerClassesConfig from './config/registerClassesConfig.ts';
 import registerConditionsConfig from './config/registerConditionsConfig.ts';
 import registerContextsConfig from './config/registerContextsConfig.ts';
+import registerDefaultItemsConfig from './config/registerDefaultItemsConfig.ts';
 import registerEffectGroupConfig from './config/registerEffectGroupConfig.ts';
 import registerEffectLocalizationConfig from './config/registerEffectLocalizationConfig.ts';
 import registerEncounterElements from './config/registerEncounterElements.ts';
@@ -187,6 +188,7 @@ const abilityActivationTypes = {
 	objectInteraction: 'A5E.actions.headings.activation.objectInteraction',
 	reaction: 'A5E.actions.headings.activation.reaction',
 	special: 'A5E.actions.headings.activation.special',
+	week: 'A5E.durations.week',
 };
 
 /**
@@ -205,6 +207,7 @@ const abilityActivationTypesPlural = {
 	objectInteraction: 'A5E.actions.headings.activation.objectInteractionPlural',
 	reaction: 'A5E.actions.headings.activation.reaction',
 	special: 'A5E.actions.headings.activation.special',
+	week: 'A5E.durations.weekPlural',
 };
 
 const actionOptions = {
@@ -1041,6 +1044,7 @@ const objectTypesPlural = {
 	clothing: 'A5E.objects.types.singular.clothing',
 	consumable: 'A5E.objects.types.plural.consumable',
 	container: 'A5E.objects.types.plural.container',
+	endemicLife: 'A5E.objects.types.singular.endemicLife',
 	helm: 'A5E.objects.types.plural.helm',
 	jewelry: 'A5E.objects.types.singular.jewelry',
 	miscellaneous: 'A5E.objects.types.singular.miscellaneous',
@@ -2379,6 +2383,7 @@ const activeEffectConfig = registerActiveEffectConfig();
 const bonusesConfig = registerBonusesConfig();
 const characterClassesConfig = registerCharacterClassesConfig();
 const encounterElementsConfig = registerEncounterElements();
+const defaultItemsConfig = registerDefaultItemsConfig();
 const effectGroupConfig = registerEffectGroupConfig();
 const effectLocalizationConfig = registerEffectLocalizationConfig();
 const moduleIncompatibilitiesConfig = registerModuleIncompatibilities();
@@ -2537,6 +2542,7 @@ const A5E = {
 	// These are purposefully done first
 	...classesConfig,
 	...contextsConfig,
+	...defaultItemsConfig,
 	...conditionsConfig,
 	...grantsConfig,
 

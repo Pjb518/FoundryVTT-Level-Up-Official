@@ -3,5 +3,5 @@ export default async function updateDocumentDataFromField(
 	key: string,
 	value: any,
 ): Promise<void> {
-	document.update({ [key]: value });
+	await document.update({ [key]: value });
 }

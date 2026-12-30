@@ -3,7 +3,7 @@
   import updateDocumentDataFromField from "#utils/updateDocumentDataFromField.ts";
   import GenericActorResourceConfigDialog from "#view/dialogs/actor/GenericActorResourceConfigDialog.svelte";
   import { GenericConfigDialog } from "#view/dialogs/initializers/GenericConfigDialog.svelte.ts";
-  import { getDeterministicBonus } from "../../../../dice/getDeterministicBonus.ts";
+  import { getDeterministicBonus } from "#dice/getDeterministicBonus.ts";
 
   function configureResource(id: string) {
     let diag = actor.dialogs.genericResources[id];

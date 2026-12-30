@@ -1,4 +1,5 @@
-import simplifyDiceTerms from '../simplifyDiceTerms';
+import simplifyDiceTerms from '#dice/simplifyDiceTerms.js';
+
 import doubleDiceDamage from './doubleDiceDamage';
 import doubleDiceQuantity from './doubleDiceQuantity';
 import doubleDiceQuantityAndMods from './doubleDiceQuantityAndMods';

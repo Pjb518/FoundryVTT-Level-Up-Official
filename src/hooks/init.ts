@@ -1,7 +1,15 @@
 import { regionBehaviors } from '#data/regions/index.ts';
 import { TerrainDataA5E } from '#data/terrainDataA5E.ts';
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import { BaseRoll } from '#dice/rolls/BaseRoll.ts';
+import { D20Roll } from '#dice/rolls/D20Roll.ts';
+import { DamageRoll } from '#dice/rolls/DamageRoll.ts';
+import { BaseDie } from '#dice/terms/BaseDie.ts';
+import { D20Die } from '#dice/terms/D20Die.ts';
+import { ExpertiseDie } from '#dice/terms/ExpertiseDie.ts';
 import { ActorA5E } from '#documents/actor/actor.svelte.ts';
 import { ItemA5E } from '#documents/item/item.svelte.ts';
+import CharacterSheetA5e from '#documents/sheets/CharacterSheet.svelte.ts';
 import { ConditionManager } from '#managers/ConditionManager.ts';
 import { managers } from '#managers/index.ts';
 import { CompendiumBrowser } from '#view/dialogs/initializers/CompendiumBrowser.svelte.ts';
@@ -21,13 +29,6 @@ import actorDataModels from '../dataModels/actor/actorDataModels.ts';
 import chatDataModels from '../dataModels/chat/chatCardDataModels.ts';
 import activeEffectModels from '../dataModels/effect/effectDataModels.ts';
 import itemDataModels from '../dataModels/item/itemDataModels.ts';
-import { getDeterministicBonus } from '../dice/getDeterministicBonus.ts';
-import { BaseRoll } from '../dice/rolls/BaseRoll.ts';
-import { D20Roll } from '../dice/rolls/D20Roll.ts';
-import { DamageRoll } from '../dice/rolls/DamageRoll.ts';
-import { BaseDie } from '../dice/terms/BaseDie.ts';
-import { D20Die } from '../dice/terms/D20Die.ts';
-import { ExpertiseDie } from '../dice/terms/ExpertiseDie.ts';
 import { ActiveEffectA5E } from '../documents/activeEffect/ae.svelte.ts';
 import EffectOption from '../documents/activeEffect/EffectOption.ts';
 import constructEffectOptions from '../documents/activeEffect/utils/constructEffectOptions.ts';
@@ -195,6 +196,12 @@ export default function init() {
 		foundry.applications.sheets.ActorSheetV2,
 	);
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
+		types: ['character'],
+		makeDefault: false,
+		label: 'A5E.sheetClasses.characterOld',
+	});
+
+	foundry.documents.collections.Actors.registerSheet('a5e', CharacterSheetA5e, {
 		types: ['character'],
 		makeDefault: true,
 		label: 'A5E.sheetClasses.character',

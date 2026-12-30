@@ -11,7 +11,7 @@ function getItemName(itemType, subType) {
 
 	if (itemType === 'spell') {
 		const spellLevel = Number.parseInt(subType, 10);
-		return _loc(spellLevel === 0 ? CONFIG.A5E.spellLevels[0] : 'A5E.Spell');
+		return _loc(spellLevel === 0 ? CONFIG.A5E.spellLevels[0] : CONFIG.A5E.itemTypes.spell);
 	}
 
 	return _loc(CONFIG.A5E.itemTypes[itemType]);
@@ -86,13 +86,13 @@ const itemMappings = {
 	spell: createSpell,
 };
 
-export default async function createItem(actor, itemType, subType) {
+export default async function createItem(actor, itemType, subType?: any, system = {}) {
 	const updateData = {
 		name: _loc('A5E.items.new', {
 			type: _loc(getItemName(itemType, subType)),
 		}),
 		type: itemType,
-		system: itemMappings[itemType](subType, { actor }),
+		system: { ...itemMappings[itemType](subType, { actor }), ...system },
 	};
 
 	const documents = await actor.createEmbeddedDocuments('Item', [updateData]);

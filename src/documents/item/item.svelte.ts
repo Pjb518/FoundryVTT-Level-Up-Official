@@ -1,19 +1,21 @@
 import * as R from 'remeda';
-import { createSubscriber } from 'svelte/reactivity';
 
+import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { ActionsManager } from '#managers/ActionsManager.ts';
 import { ContainerManager } from '#managers/ContainerManager.ts';
 import { ItemGrantsManager } from '#managers/ItemGrantsManager.ts';
 import { RollStateManager } from '#managers/RollStateManager.ts';
 import type { Action } from '#types/action.d.ts';
+import { endDeletedStance } from '#utils/activeStance.ts';
 import { isNonFriendlyNpc } from '#utils/isNonFriendlyNpc.ts';
+import { isSameOrBaseActor } from '#utils/isSameOrBaseActor.ts';
+import { subscribeToHooks } from '#utils/subscribeToHooks.ts';
 import { getSummaryData } from '#utils/summaries/getSummaryData.ts';
 import ActionSelectionDialog from '#view/dialogs/action/ActionSelectionDialog.svelte';
 import { ActionActivationDialog } from '#view/dialogs/initializers/ActionActivationDialog.svelte.ts';
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
 
 import type { AttackRollData } from '../../dataModels/item/actions/ActionRollsDataModel.ts';
-import { getDeterministicBonus } from '../../dice/getDeterministicBonus.ts';
 import { handleDocumentImportMigration } from '../../migration/handlers/handleDocumentMigration.ts';
 import { MigrationRunnerBase } from '../../migration/runner/base.ts';
 import type { ActionActivationOptions, ClassCastingData } from './data.ts';
@@ -75,37 +77,17 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			targetScaling: {},
 		};
 
-		this.#subscribe = createSubscriber((update) => {
-			const updateItemHook = Hooks.on('updateItem', (triggeringDocument, _, { diff }) => {
-				if (diff === false) return;
+		this.#subscribe = subscribeToHooks(
+			['updateItem', 'createActiveEffect', 'updateActiveEffect', 'deleteActiveEffect'],
+			(document, updateOptions) => {
+				if (updateOptions?.diff === false) return false;
 
-				if (triggeringDocument._id === this.id) update();
-			});
+				const item = document.documentName === 'Item' ? document : document.parent;
+				if (item?.documentName !== 'Item' || item.id !== this.id) return false;
 
-			const embeddedEffectHooks = ['create', 'delete', 'update'].reduce(
-				(hooks, hookType) => {
-					hooks[hookType] = Hooks.on(
-						// @ts-expect-error
-						`${hookType}ActiveEffect`,
-						(triggeringDocument: any, _, { diff }) => {
-							if (diff === false) return;
-
-							if (triggeringDocument?.parent?._id === this.id) update();
-						},
-					);
-
-					return hooks;
-				},
-				{} as Record<string, number>,
-			);
-
-			return () => {
-				Hooks.off('updateItem', updateItemHook);
-				Hooks.off('createActiveEffect', embeddedEffectHooks.create);
-				Hooks.off('deleteActiveEffect', embeddedEffectHooks.delete);
-				Hooks.off('updateActiveEffect', embeddedEffectHooks.update);
-			};
-		});
+				return item.uuid === this.uuid || isSameOrBaseActor(item.parent, this.actor);
+			},
+		);
 	}
 
 	/** Gets a reactive instance of the actor */
@@ -748,15 +730,11 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	async duplicateItem() {
 		const owningActor = this.actor;
 
-		let create: boolean | undefined = true;
-
-		const newItem = foundry.utils.deepClone(this);
+		// Copies the data, as changing the document itself would rename the original.
+		const newItem: any = this.toObject();
 		newItem.name = `${newItem.name} (Copy)`;
 
-		// @ts-expect-error
-		if (this.isType('object')) create = await this.duplicateObject(newItem);
-
-		if (create === false) return;
+		if (this.isType('object') && (await this.duplicateObject(newItem)) === false) return;
 
 		if (owningActor) owningActor.createEmbeddedDocuments('Item', [newItem]);
 		else Item.createDocuments([newItem]);
@@ -766,7 +744,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 	// Object
 	/** ---------------------------------- */
 	/** Duplicate data for objects */
-	async duplicateObject(this: Item.OfType<'object'>, newItem: Item.OfType<'object'>) {
+	async duplicateObject(this: Item.OfType<'object'>, newItem: any) {
 		newItem.system.containerId = '';
 
 		// This is done here because we don't want to call super
@@ -1182,6 +1160,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			const confirm = await foundry.applications.api.DialogV2.confirm({
 				window: { title: `Confirm Revitalize - ${this.name}` },
 				content: '<p>Confirm updating item from compendium source?</p>',
+				classes: ['a5e-dialog'],
 				modal: true,
 			});
 
@@ -1507,6 +1486,15 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 				: // @ts-expect-error
 					foundry.utils.deepClone(item).system;
 
+		// Skips the targets of consumers that always point at their own Object.
+		for (const data of [thisData, otherData]) {
+			for (const action of Object.values<any>(data.actions ?? {})) {
+				for (const consumer of Object.values<any>(action.consumers ?? {})) {
+					if (consumer.type === 'quantity' || consumer.type === 'quality') consumer.itemId = '';
+				}
+			}
+		}
+
 		thisData.quantity = otherData.quantity;
 		thisData.equippedState = otherData.equippedState;
 		thisData.containerId = otherData.containerId;
@@ -1603,8 +1591,8 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 					i.system.equippedState === EQUIPPED_STATES.EQUIPPED && i.system.objectType === 'shield',
 			);
 
-			if (shields.length >= 2) newState = EQUIPPED_STATES.EQUIPPED;
-			if (newState === EQUIPPED_STATES.EQUIPPED) {
+			if (shields.length >= 2) {
+				newState = EQUIPPED_STATES.NOT_CARRIED;
 				ui.notifications.warn(_loc('A5E.armorClass.shieldAlreadyEquipped'));
 			}
 		}
@@ -1634,6 +1622,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		await this.update({
 			'system.prepared': newState,
+			'system.innate': false,
 		});
 	}
 
@@ -1962,7 +1951,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		if (keys.includes('system.hp.hitDiceUsed')) {
 			const used = foundry.utils.getProperty(data, 'system.hp.hitDiceUsed') as number;
 			const max = this.totalHitDice;
-			data.system.hp.hitDiceUsed = Math.clamp(used, 0, max);
+			foundry.utils.setProperty(data, 'system.hp.hitDiceUsed', Math.clamp(used, 0, max));
 		}
 
 		if (this.parent?.documentName === 'Actor' && keys.includes('system.classLevels')) {
@@ -2074,6 +2063,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 		// Call sub methods
 		if (this.isType('feature')) this._onDeleteFeature(options, userId);
 		if (this.isType('object')) this._onDeleteObject(options, userId);
+		if (this.isType('maneuver')) void endDeletedStance(this, userId);
 
 		if (this.isOriginItem()) this._onDeleteOrigin(options, userId);
 	}

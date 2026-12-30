@@ -1,0 +1,129 @@
+/*
+ * The window around a framed sheet.
+ *
+ * Foundry draws the title bar, outside any component, so it is styled here.
+ * Every rule stays under .a5e-framed-sheet to leave other windows alone.
+ */
+.application.a5e-framed-sheet {
+  background: var(--a5e-page-texture) repeat, var(--a5e-color-page);
+  border: 1px solid var(--a5e-color-frame-border);
+  color: var(--a5e-color-ink);
+
+  & .window-header {
+    background: var(--a5e-color-frame-badge);
+    border-bottom-color: var(--a5e-color-frame-border);
+    color: var(--a5e-color-frame-ink);
+
+    & .window-title {
+      color: var(--a5e-color-frame-ink);
+    }
+
+    & button.header-control {
+      --button-text-color: var(--a5e-color-frame-ink);
+      --button-hover-text-color: var(--a5e-color-frame-accent-ink);
+      --button-hover-background-color: var(--a5e-color-frame-tint);
+    }
+
+    & button:focus-visible {
+      outline: 2px solid var(--a5e-color-frame-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  & .window-content {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--a5e-color-ink);
+  }
+}
+
+/* Outlines what "Find anything" jumped to, and marks the words it found in a text. */
+.a5e-framed-sheet [data-found] {
+  outline: 2px solid var(--a5e-color-focus);
+  outline-offset: -2px;
+}
+
+::highlight(a5e-found) {
+  background-color: var(--a5e-color-accent);
+  color: var(--a5e-color-on-accent);
+}
+
+/* The limited window has no title bar, so Foundry's header floats over the picture. */
+.application.a5e-framed-sheet.a5e-sheet--actor-limited:not(.minimized) {
+  & .window-header {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    background: linear-gradient(var(--a5e-color-shadow), transparent);
+    border-bottom: 0;
+
+    /* Keeps the space, which is the handle for dragging. */
+    & .window-title,
+    & .window-icon {
+      visibility: hidden;
+    }
+  }
+}
+
+/* ----------------------------------
+    Theme Settings: the gradient
+    Lightness stops at 0.38, so brass text stays readable on any accent.
+    The sidebar's starts under the portrait.
+------------------------------------ */
+.application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(var(--a5e-color-frame-accent) 13rem, var(--a5e-color-frame));
+  --a5e-gradient-bar: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame-accent-deep));
+  --a5e-gradient-rail: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame));
+}
+
+[data-a5e-gradient="full"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(var(--a5e-color-frame-accent) 11rem, var(--a5e-color-frame-accent-deep));
+  --a5e-gradient-bar: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame-accent-mid));
+  --a5e-gradient-rail: linear-gradient(var(--a5e-color-frame-accent), var(--a5e-color-frame-accent-deep));
+}
+
+[data-a5e-gradient="rise"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(var(--a5e-color-frame) 14rem, var(--a5e-color-frame-accent));
+  --a5e-gradient-bar: linear-gradient(var(--a5e-color-frame), var(--a5e-color-frame-accent));
+  --a5e-gradient-rail: var(--a5e-gradient-bar);
+}
+
+[data-a5e-gradient="glow"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: radial-gradient(130% 20rem at 50% 14rem, var(--a5e-color-frame-accent), var(--a5e-color-frame));
+  --a5e-gradient-bar: radial-gradient(70% 160% at 50% 0, var(--a5e-color-frame-accent), var(--a5e-color-frame));
+  --a5e-gradient-rail: radial-gradient(300% 60% at 50% 0, var(--a5e-color-frame-accent), var(--a5e-color-frame));
+}
+
+[data-a5e-gradient="side"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(90deg, var(--a5e-color-frame), var(--a5e-color-frame-accent));
+  --a5e-gradient-bar: var(--a5e-gradient-side);
+  --a5e-gradient-rail: var(--a5e-gradient-side);
+}
+
+[data-a5e-gradient="faint"] .application.a5e-framed-sheet {
+  --a5e-gradient-side: linear-gradient(var(--a5e-color-frame-accent-faint), var(--a5e-color-frame) 26rem);
+  --a5e-gradient-bar: linear-gradient(var(--a5e-color-frame-accent-faint), var(--a5e-color-frame-accent-deep));
+  --a5e-gradient-rail: linear-gradient(var(--a5e-color-frame-accent-faint), var(--a5e-color-frame));
+}
+
+/* ----------------------------------
+    Theme Settings: the background picture
+    Multiplied in grey into the gradient, so it can only darken it.
+------------------------------------ */
+[data-a5e-background] .application.a5e-framed-sheet :is(.a5e-frame__sidebar, .a5e-combat-header) {
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--a5e-frame-picture) 60% 30% / cover;
+    filter: grayscale(1) brightness(2.4);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+}

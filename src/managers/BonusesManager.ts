@@ -39,7 +39,7 @@ class BonusesManager {
 	}
 
 	get grantBonuses() {
-		const bonuses: Record<string, { id: string; source: string }[]> = {};
+		const bonuses: Record<string, { id: string; source: string; item: any }[]> = {};
 
 		[...this.#actor.grants.values()].forEach((g) => {
 			// @ts-expect-error
@@ -49,7 +49,12 @@ class BonusesManager {
 			if (g.type === 'exertion') bonusType = 'exertion';
 
 			bonuses[bonusType] ??= [];
-			bonuses[bonusType].push({ id: g.applied.bonusId, source: g.item?.name || g.name });
+			bonuses[bonusType].push({
+				// @ts-expect-error
+				id: g.applied.bonusId,
+				source: g.item?.name || g.name,
+				item: g.item,
+			});
 		});
 
 		return bonuses;
@@ -370,7 +375,7 @@ class BonusesManager {
 				const label = game.i18n.localize('A5E.bonuses.labels.abilityBonusGlobal');
 
 				counts += 1;
-				bonus.defaultLabel = `${label} #${counts[key]}`;
+				bonus.defaultLabel = `${label} #${counts}`;
 			}
 
 			return [key, bonus];
@@ -817,7 +822,7 @@ class BonusesManager {
 				const label = game.i18n.localize('A5E.bonuses.labels.skillBonusGlobal');
 
 				counts += 1;
-				bonus.defaultLabel = `${label} #${counts[key]}`;
+				bonus.defaultLabel = `${label} #${counts}`;
 			}
 
 			return [key, bonus];

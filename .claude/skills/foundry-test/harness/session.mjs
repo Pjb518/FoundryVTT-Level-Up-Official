@@ -1,15 +1,17 @@
 // Keeps one GM browser session open and runs posted code against it
 // Start with `node session.mjs`, send with `./run.sh file.js`, stop with `./run.sh --stop`
 // PW_USER picks the Foundry user and PW_PORT the port, for running several sessions
-// Posted code is the body of an async function with `page` and `logs` in scope
+// Posted code is the body of an async function with `page`, `logs`, `login`, `snap`, `find` and `ref` in scope
 import http from 'node:http';
 
 import { chromium } from 'playwright';
 
 import { launchOptions } from './gpu.mjs';
+import { helpers } from './helpers.mjs';
 
 const browser = await chromium.launch(launchOptions);
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+const { snap, find, ref } = helpers(page, process.env.PW_PORT ?? 30777);
 const logs = [];
 page.on('pageerror', (e) => logs.push(`pageerror ${e.message}`));
 page.on(
@@ -41,7 +43,9 @@ http
 				process.exit(0);
 			}
 			try {
-				const result = await new AsyncFunction('page', 'logs', 'login', body)(page, logs, login);
+				const scope = { page, logs, login, snap, find, ref };
+				const run = new AsyncFunction(...Object.keys(scope), body);
+				const result = await run(...Object.values(scope));
 				res.end(JSON.stringify(result, null, 1) ?? 'undefined');
 			} catch (e) {
 				res.end(`ERROR ${e.stack}`);

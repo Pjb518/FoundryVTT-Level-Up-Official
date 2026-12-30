@@ -9,6 +9,7 @@ import getDocumentSourceTooltip from '#utils/getDocumentSourceTooltip.ts';
 import { GenericConfigDialog } from '#view/dialogs/initializers/GenericConfigDialog.svelte.ts';
 import ObjectQuantitySelector from '#view/dialogs/ObjectQuantitySelector.svelte';
 import ActorSheetComponent from '#view/sheets/ActorSheet.svelte';
+import LimitedSheetComponent from '#view/sheets/LimitedSheet.svelte';
 
 export default class ActorSheet extends SvelteApplicationMixin(
 	foundry.applications.sheets.ActorSheetV2,
@@ -16,6 +17,12 @@ export default class ActorSheet extends SvelteApplicationMixin(
 	declare public options: any;
 
 	public tempSettings: any;
+
+	/** Sets the component a subclass shows to those with more than limited permission. */
+	static rootComponent: any = ActorSheetComponent;
+
+	/** Sets the component a subclass shows to those with limited permission. */
+	static limitedComponent: any = LimitedSheetComponent;
 
 	protected root;
 
@@ -30,9 +37,9 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			options.classes = ['a5e-sheet', 'a5e-sheet--actor', 'a5e-sheet--actor-limited'];
 			options.position = { width: 512, height: 'auto' };
 			options.window = { resizable: false };
-			root = null;
+			root = (new.target as unknown as typeof ActorSheet).limitedComponent;
 		} else {
-			root = ActorSheetComponent;
+			root = (new.target as unknown as typeof ActorSheet).rootComponent;
 			options.position ??= {};
 			const scale = Math.max((game.settings.get('core', 'uiConfig')?.fontScale ?? 5) / 5, 1);
 			options.position.width = ActorSheet.DEFAULT_OPTIONS.position.width * scale;
@@ -162,7 +169,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 		// Add spell book and container id to context
 		// @ts-expect-error
-		const target = event.target?.closest('.a5e-item') as HTMLElement;
+		const target = event.target?.closest('.a5e-item, [data-row]') as HTMLElement;
 		if (target) {
 			context.containerId = target.dataset?.containerId;
 			context.spellBookId =
@@ -339,7 +346,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		const quantity = await dialog.promise;
 		if (!quantity) return;
 
-		sourceActor.transferItemToActor(recipient, item, quantity, containerId, false, false);
+		await sourceActor.transferItemToActor(recipient, item, quantity, containerId, false, false);
 	}
 
 	/** Handle dropping of a spell item */
@@ -460,7 +467,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 
 		if (spellBookId) {
 			const spellBook = this.actor.spellBooks.get(spellBookId);
-			spellBook?.addSpell(item);
+			await spellBook?.addSpell(item);
 		} else {
 			ui.notifications.warn('No Spell Book selected.');
 		}
@@ -487,7 +494,7 @@ export default class ActorSheet extends SvelteApplicationMixin(
 		const source = items.get(item.id) as unknown as Item.Implementation;
 
 		// Confirm the drop target
-		const dropTarget = event.target.closest('[data-item-id]');
+		const dropTarget = event.target.closest('[data-item-id]:not([data-sub-row])');
 		if (!dropTarget) return;
 		const target = items.get(dropTarget.dataset.itemId) as unknown as Item.Implementation;
 		if (!target) return;
@@ -521,10 +528,17 @@ export default class ActorSheet extends SvelteApplicationMixin(
 			return;
 		}
 
+		// Blocks reordering by drop, as a sorted list isn't shown in the saved order.
+		if (dropTarget.closest('[data-sorted]')) return;
+
+		// Reorders rows only within their own group.
+		const group = dropTarget.closest('[data-sort-group]');
+		if (group && !group.querySelector(`[data-item-id="${source.id}"]`)) return;
+
 		// Identify sibling items based on adjacent HTML elements
 		// Note: Bypassing svelte css wrapper
 		const parent = dropTarget.closest('ul');
-		const children = parent.querySelectorAll(':scope > * > li');
+		const children = parent.querySelectorAll(':scope > li[data-row], :scope > * > li');
 
 		const siblings = [];
 		for (const element of children) {
@@ -661,4 +675,8 @@ interface SheetDropContext {
 	spellBookId?: string;
 	/** A container to place the item into. */
 	containerId?: string;
+	/** Favorites what was dropped on the new Character sheet's Core page. */
+	favorite?: boolean;
 }
+
+export type { SheetDropContext };

@@ -100,12 +100,16 @@ class ContainerManager extends Collection<ObjectA5E> {
 		return Object.entries(this.#item.system.items ?? {});
 	}
 
-	/** Gets the total weight of the container. Can be a promise if in pack  */
+	/** Gets the weight the contents add to the container's own, none if they are weightless. */
 	get weight(): number {
 		const hasWeightlessContents = this.#item.system?.capacity?.weightlessContents ?? false;
-		if (hasWeightlessContents) return this.#item.system.weight;
+		return hasWeightlessContents ? 0 : this.contentsWeight;
+	}
 
-		const contents = this.allItems as ObjectA5E[];
+	/** Gets the weight of everything inside, weightless or not. */
+	get contentsWeight(): number {
+		// Counts direct children only, as a container inside already counts what it holds.
+		const contents = this.items;
 
 		const includeCurrency =
 			this.#item.actor?.getFlag('a5e', 'trackCurrencyWeight') ??
@@ -116,13 +120,10 @@ class ContainerManager extends Collection<ObjectA5E> {
 		);
 
 		const itemWeight = contents.reduce((acc, i) => {
-			let weight = 0;
-
-			if (i.system?.objectType === 'container') {
-				weight = (i.containerItems!.weight as number) ?? 0;
-			} else {
-				weight = (i.system.quantity ?? 1) * (i.system.weight ?? 0);
-			}
+			const weight =
+				i.system?.objectType === 'container'
+					? i.weight
+					: (i.system.quantity ?? 1) * (i.system.weight ?? 0);
 
 			return acc + weight;
 		}, 0);
@@ -145,7 +146,7 @@ class ContainerManager extends Collection<ObjectA5E> {
 			data.value = this.bulkyCount;
 			data.unit = 'bulk';
 		} else if (type === 'weight') {
-			data.value = this.weight;
+			data.value = this.contentsWeight;
 			data.unit = 'lbs';
 		} else if (type === 'count') {
 			data.value = this.count;

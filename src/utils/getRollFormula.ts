@@ -1,4 +1,5 @@
-import { constructD20RollFormula } from '../dice/constructD20RollFormula.ts';
+import { constructD20RollFormula } from '#dice/constructD20RollFormula.ts';
+
 import { ModifierManager } from '../managers/ModifierManager.ts';
 
 export function getRollFormula(

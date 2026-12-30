@@ -126,7 +126,7 @@
           data-tooltip-direction="UP"
           onclick={() =>
             onUpdateInclusiveMode(
-              !filterSelections[filterKey].inclusiveMode,
+              !filterSelections[filterKey]?.inclusiveMode,
               filterKey,
             )}
         >
@@ -140,7 +140,7 @@
           data-tooltip-direction="UP"
           onclick={() =>
             onUpdateExclusiveMode(
-              !filterSelections[filterKey].exclusiveMode,
+              !filterSelections[filterKey]?.exclusiveMode,
               filterKey,
             )}
         >
