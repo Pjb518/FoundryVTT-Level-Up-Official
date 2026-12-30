@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { untrack } from "svelte";
+  import { tick, untrack } from "svelte";
   import { changeRank, getRanks, type Rank } from "#utils/followerRank.ts";
   import createItem from "#utils/createItem.ts";
   import { getUsesUpdates } from "#utils/restNpc.ts";
   import { getButtonAnchor, type Anchor } from "#utils/sheets/dom/popups.ts";
   import { isWritten } from "#utils/sheets/notes/getNotesPage.ts";
   import { command } from "#utils/sheets/rows/rowCommands.ts";
+  import { editDocumentImage } from "#utils/view/editDocumentImage.ts";
   import type { RowGroup } from "#utils/sheets/rows/getRowFunctions.ts";
   import {
     setSheetActor,
@@ -36,8 +37,45 @@
     return { name, img, target };
   }
 
-  function stopFollowing() {
-    return actor.update({ "system.follows": null });
+  /** Puts focus back after its control went away, as Tab can't leave the page's body. */
+  async function keepFocus(selector: string) {
+    await tick();
+    const { activeElement, body } = root!.ownerDocument;
+    if (activeElement === body) root!.querySelector<HTMLElement>(selector)?.focus();
+  }
+
+  async function stopFollowing() {
+    await actor.update({ "system.follows": null });
+    await keepFocus(".a5e-follower__menu");
+  }
+
+  function finishWriting(field: string) {
+    editing = null;
+    keepFocus(`[data-edit="${field}"]`);
+  }
+
+  function isPicture(event: Event): boolean {
+    return (
+      actor.isOwner &&
+      actor.isEditable &&
+      (event.target as HTMLElement).matches(".a5e-portrait__image")
+    );
+  }
+
+  /** Keeps viewers from rolling through links in texts, and changes a clicked picture. */
+  function onClickCapture(event: MouseEvent) {
+    if (isPicture(event)) return editDocumentImage(actor, { shiftKey: event.shiftKey });
+
+    const rolls = ".a5e-enricher, a.inline-roll";
+    if (actor.isOwner || !(event.target as HTMLElement).closest(rolls)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  /** Keeps a press on the picture from moving the window, which would end in a click. */
+  function onPointerDownCapture(event: PointerEvent) {
+    if (isPicture(event)) event.stopPropagation();
   }
 
   function getMenuGroups(): RowGroup[] {
@@ -86,6 +124,7 @@
   let { actor, sheet } = $props();
 
   let isChangingRank = false;
+  let root: HTMLElement | undefined = $state();
   let menu: Anchor | null = $state(null);
   /** Names the text being written, if any. */
   let editing: string | null = $state(null);
@@ -217,7 +256,13 @@
   {/if}
 {/snippet}
 
-<div class="a5e-follower">
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<div
+  bind:this={root}
+  class={["a5e-follower", { "a5e-follower--owned": actor.isOwner && actor.isEditable }]}
+  onclickcapture={onClickCapture}
+  onpointerdowncapture={onPointerDownCapture}
+>
   <SheetBoundary name={_loc("A5E.boundary.header")}>
     <CompactHeader {actor} {sheet} {tools}>{@render identity()}</CompactHeader>
   </SheetBoundary>
@@ -259,6 +304,7 @@
             {#if !isLocked && editing !== field}
               <button
                 type="button"
+                data-edit={field}
                 aria-label={_loc("A5E.follower.editText", { name })}
                 onclick={() => (editing = field)}
               >
@@ -277,7 +323,7 @@
               hint={_loc("A5E.follower.writeHint")}
               canChange={actor.isOwner && actor.isEditable}
               editing={editing === field}
-              onDone={() => (editing = null)}
+              onDone={() => finishWriting(field)}
             />
           </div>
         </section>
@@ -306,6 +352,10 @@
       min-height: 0;
       margin: 0;
     }
+  }
+
+  .a5e-follower--owned :global(.a5e-portrait__image) {
+    cursor: pointer;
   }
 
   .a5e-follower__body {
@@ -375,6 +425,27 @@
       border-radius: 50%;
       object-fit: cover;
     }
+  }
+
+  .a5e-follower .a5e-follower__followed {
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 1.6rem;
+    line-height: 1.2;
+    text-align: start;
+    overflow-wrap: anywhere;
+
+    & img {
+      flex: none;
+    }
+  }
+
+  .a5e-follower .a5e-follower__dot:focus-visible,
+  .a5e-follower .a5e-follower__followed:focus-visible,
+  .a5e-follower .a5e-follower__stop:focus-visible {
+    outline: 2px solid var(--a5e-color-frame-focus);
+    outline-offset: 1px;
   }
 
   .a5e-follower__features {

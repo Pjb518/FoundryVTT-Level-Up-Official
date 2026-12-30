@@ -28,7 +28,9 @@ function noteEditor(node: HTMLElement, options: NoteEditorOptions) {
 		done = true;
 
 		const value: string = element.value;
-		if (value !== opened) void actor.update({ [path]: isBlank(value) ? '' : value });
+		// Skips an actor deleted while its text was open.
+		if (value !== opened && fromUuidSync(actor.uuid))
+			void actor.update({ [path]: isBlank(value) ? '' : value });
 	}
 
 	function close() {

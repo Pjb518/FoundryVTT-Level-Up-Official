@@ -120,6 +120,30 @@
     ].filter(Boolean);
   }
 
+  function revealSecret(event: Event) {
+    const block = event.target as any;
+    if (block.tagName !== "SECRET-BLOCK") return;
+
+    // Keeps it from the sheet's own form.
+    event.stopPropagation();
+    if (!canChange) return;
+
+    const paths = [
+      "system.description",
+      "system.unidentifiedDescription",
+      ...Object.keys(item._source.system.actions ?? {}).map(
+        (id) => `system.actions.${id}.description`,
+      ),
+    ];
+
+    // Saves the one text holding the block, as toggling leaves the others as they are.
+    for (const path of paths) {
+      const stored = foundry.utils.getProperty(item._source, path) as string | undefined;
+      const next = stored && block.toggleRevealed(stored);
+      if (next !== stored) return void item.update({ [path]: next });
+    }
+  }
+
   async function getDescriptions() {
     const doc = item.reactive;
     const { system } = doc;
@@ -528,7 +552,7 @@
 
   {#if open}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div class="a5e-item-row__body" oncontextmenu={onRightClick}>
+    <div class="a5e-item-row__body" oncontextmenu={onRightClick} onchange={revealSecret}>
       {#if summary && Object.values(summary).some(Boolean)}
         <ItemSummary summaryData={summary} />
       {/if}

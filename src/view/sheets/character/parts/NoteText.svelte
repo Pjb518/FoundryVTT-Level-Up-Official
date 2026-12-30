@@ -115,6 +115,12 @@
     line-height: 1.5;
     overflow-wrap: anywhere;
 
+    /* Foundry's link color can't be read on the light page. */
+    & :global(a:not(.content-link, .inline-roll)) {
+      color: var(--a5e-color-brass);
+      text-decoration: underline;
+    }
+
     & :global(:is(h1, h2, h3, h4)) {
       margin-block: 0.5rem 0.25rem;
       border: 0;
