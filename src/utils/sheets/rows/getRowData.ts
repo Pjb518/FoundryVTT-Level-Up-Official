@@ -1,6 +1,7 @@
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { getActiveStance } from '#utils/activeStance.ts';
 import { isConcentratingOn } from '#utils/concentration.ts';
+import { canPayLegendary } from '#utils/legendaryActions.ts';
 import { getSpellState, type SpellState } from '#utils/sheets/lists/getSpellList.ts';
 import getActivationCostLabel from '#utils/summaries/getActivationCostLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
@@ -89,7 +90,7 @@ function getRowData(
 					? 'active'
 					: 'idle'
 				: '',
-		low: isManeuver && !canPayExertion(actor, item, actionId),
+		low: (isManeuver && !canPayExertion(actor, item, actionId)) || !canPayLegendary(actor, action),
 		bloodied: getBloodied(actor, item),
 		cost: getCost(item, listsActions ? null : action),
 		costLeft: spellCost?.left ?? '',

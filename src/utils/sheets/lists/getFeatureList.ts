@@ -4,6 +4,7 @@ import {
 	isUsableFeature,
 } from '#utils/sheets/rows/getFeatureDetails.ts';
 
+import { getStatBlockGroups, STAT_BLOCK_SECTIONS } from './getStatBlockGroups.ts';
 import {
 	getCostFilter,
 	getNameSorts,
@@ -34,8 +35,10 @@ const FEATURE_GROUPS = [
 /** Lists the groups whose item is their heading. */
 const HEADED_GROUPS = ['heritage', 'culture', 'background', 'destiny'];
 
-/** Sorts the actor's Features under the item or type they come from. */
+/** Sorts the actor's Features under the item or type they come from, or an NPC's by stat block. */
 function getFeatureGroups(actor: any): FeatureGroup[] {
+	if (actor.type === 'npc') return getNpcGroups(actor);
+
 	const items = [...actor.items].sort((a: any, b: any) => a.sort - b.sort);
 	const ofType = (type: string) => items.filter((item: any) => item.type === type);
 
@@ -140,6 +143,19 @@ function isOfKind(item: any, kind: string): boolean {
 // ----------------------------------------------
 // Helpers
 // ----------------------------------------------
+function getNpcGroups(actor: any): FeatureGroup[] {
+	const { groups, spellcasting } = getStatBlockGroups(actor);
+	// Keeps the Spellcasting Feature reachable while the Spells page doesn't list it.
+	const traits = [...groups.traits, ...spellcasting];
+
+	return STAT_BLOCK_SECTIONS.map((id) => ({
+		id,
+		type: id,
+		item: null,
+		features: (id === 'traits' ? traits : groups[id]).filter((item) => item.type === 'feature'),
+	}));
+}
+
 function getHead(actor: any, feature: any, type: string, classes: any[]): any {
 	if (HEADED_GROUPS.includes(type)) return findGrantingItem(actor, feature, [type]);
 	if (type !== 'class') return null;
