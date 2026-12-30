@@ -1697,6 +1697,13 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			await handleDocumentImportMigration(this);
 		}
 
+		// Refuses grants on an NPC, which has nowhere to apply them
+		const { grants } = this.system as { grants?: object };
+		if (this.parent?.type === 'npc' && Object.keys(grants ?? {}).length) {
+			ui.notifications.warn(_loc('A5E.npcGrantsWarning', { name: this.name }));
+			return false;
+		}
+
 		// oxlint-disable-next-line typescript/no-invalid-void-type -- This can be void
 		let create: boolean | void = true;
 
