@@ -4,7 +4,10 @@ import { RESOURCE_DATA_TYPES } from '#data/fields/ResourcesField.ts';
 import type { RollModeData } from '#data/fields/RollModeField.ts';
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import type { D20Roll } from '#dice/rolls/D20Roll.ts';
-import { automateHpConditions } from '#documents/activeEffect/utils/automateHpConditions.ts';
+import {
+	automateHpConditions,
+	replaceZeroHpCondition,
+} from '#documents/activeEffect/utils/automateHpConditions.ts';
 import { ActorGrantsManager } from '#managers/ActorGrantsManager.ts';
 import { BonusesManager } from '#managers/BonusesManager.ts';
 import { EffectTriggerManager } from '#managers/EffectTriggerManager.ts';
@@ -4356,18 +4359,8 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 		if (applyUnconscious) automateHpConditions(this, changed, userId, 'unconscious');
 
 		// Call Sub Methods
-		if (this.isChar()) this._onUpdateChar(changed, options, userId);
-		if (this.isNPC()) this._onUpdateNPC(changed, options, userId);
-	}
-
-	/** ---------------------------------- */
-	// On Update (Char)
-	/** ---------------------------------- */
-	_onUpdateChar(
-		this: Actor.OfType<'character'>,
-		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
-	) {
 		void endStanceAtZeroHp(this, changed, userId);
+		if (this.isNPC()) this._onUpdateNPC(changed, options, userId);
 	}
 
 	/** ---------------------------------- */
@@ -4375,8 +4368,14 @@ class ActorA5E<SubType extends Actor.SubType = Actor.SubType> extends Actor<SubT
 	/** ---------------------------------- */
 	_onUpdateNPC(
 		this: Actor.OfType<'npc'>,
-		...[_changed, _options, _userId]: Parameters<Actor['_onUpdate']>
-	) {}
+		...[changed, _options, userId]: Parameters<Actor['_onUpdate']>
+	) {
+		const applyUnconscious = game.settings.get('a5e', 'automateUnconsciousApplication') ?? true;
+		// Matches an unset flag too: the key is present, holding a deletion operator.
+		if (applyUnconscious && foundry.utils.hasProperty(changed, 'flags.a5e.deathSaves')) {
+			void replaceZeroHpCondition(this, userId);
+		}
+	}
 
 	/** ---------------------------------- */
 	// On Update (Party)

@@ -4,6 +4,7 @@ import { prepareArmorProficiencies } from '#utils/view/helpers/prepareArmorProfi
 import { prepareConditionImmunities } from '#utils/view/helpers/prepareConditionImmunities.ts';
 import { prepareConditionResistances } from '#utils/view/helpers/prepareConditionResistances.ts';
 import { prepareCreatureSize } from '#utils/view/helpers/prepareCreatureSize.ts';
+import { prepareCreatureTerrains } from '#utils/view/helpers/prepareCreatureTerrains.ts';
 import { prepareCreatureTypes } from '#utils/view/helpers/prepareCreatureTypes.ts';
 import { prepareDamageImmunities } from '#utils/view/helpers/prepareDamageImmunities.ts';
 import { prepareDamageResistances } from '#utils/view/helpers/prepareDamageResistances.ts';
@@ -325,6 +326,18 @@ function getTraitGroups(actor: any): TraitGroup[] {
 			dialogMethod: 'configureCreatureTypes',
 			propertyKey: 'system.details.creatureTypes',
 			pills: creatureTypePills(),
+		},
+		actor.type === 'npc' && {
+			id: 'terrain',
+			heading: 'A5E.details.creature.labels.terrain',
+			dialogMethod: 'configureCreatureTerrains',
+			propertyKey: 'system.details.terrain',
+			pills: listPills(
+				'system.details.terrain',
+				system.details.terrain,
+				prepareCreatureTerrains,
+				() => false,
+			),
 		},
 		traitGroup(
 			'alignment',

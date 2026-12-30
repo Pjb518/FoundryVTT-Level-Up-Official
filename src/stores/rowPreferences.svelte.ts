@@ -11,6 +11,11 @@ function showRowButtons(): boolean {
 	return game.settings.get('a5e', 'showRowButtons') as boolean;
 }
 
+function showTwoColumns(): boolean {
+	changes;
+	return game.settings.get('a5e', 'npcTwoColumns') as boolean;
+}
+
 /** Reads whether this player left a part of a sheet open. */
 function isRowOpen(key: string, fallback: boolean): boolean {
 	changes;
@@ -31,4 +36,4 @@ function setRowOpen(key: string, open: boolean): Promise<void> {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { isRowOpen, onRowPreferenceChange, setRowOpen, showRowButtons };
+export { isRowOpen, onRowPreferenceChange, setRowOpen, showRowButtons, showTwoColumns };

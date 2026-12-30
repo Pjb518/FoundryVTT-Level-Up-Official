@@ -17,6 +17,8 @@
     tools?: Snippet;
     /** Keeps rows from being dragged to reorder outside this group. */
     sortGroup?: boolean;
+    /** Holds whether the group is open until the player folds or opens it. */
+    startsOpen?: boolean;
     children: Snippet;
   };
 
@@ -29,10 +31,11 @@
     heading,
     tools,
     sortGroup = false,
+    startsOpen = true,
     children,
   }: Props = $props();
 
-  let open = $derived(forceOpen || isRowOpen(foldKey, true));
+  let open = $derived(forceOpen || isRowOpen(foldKey, startsOpen));
 </script>
 
 {#snippet fold()}

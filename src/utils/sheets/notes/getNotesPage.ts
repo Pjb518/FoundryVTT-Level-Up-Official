@@ -18,6 +18,21 @@ const NOTE_SECTIONS: NoteSection[] = [
 	{ id: 'gm', texts: ['gmNotes'] },
 ];
 
+const NPC_NOTE_SECTIONS: NoteSection[] = [
+	{ id: 'biography', texts: ['bio'] },
+	{ id: 'gm', texts: ['privateNotes'] },
+	{ id: 'notes', texts: ['notes'] },
+];
+
+/**
+ * Says whether a section is for GMs only.
+ *
+ * A Character's backstory isn't, unlike an NPC's biography.
+ */
+function isGmSection(id: string): boolean {
+	return id === 'gm' || id === 'biography';
+}
+
 /** Tells whether a text shows nothing, as the editor leaves behind empty paragraphs. */
 function isBlank(html: string): boolean {
 	if (/<(img|hr|table|iframe|video|audio)\b/i.test(html)) return false;
@@ -28,22 +43,23 @@ function isBlank(html: string): boolean {
 /**
  * Lists the sections to show, each with only the texts to show in it.
  *
- * Empty Personality boxes only show while editing. Viewers get nothing empty.
- * GM notes are listed for GMs only, which includes assistant GMs.
+ * Empty Personality boxes and NPC sections only show while editing. Viewers get nothing empty.
+ * GM sections are listed for GMs only, which includes assistant GMs.
  */
 function getNoteSections(
 	details: Record<string, unknown>,
-	{ editing, viewer, gm }: { editing: boolean; viewer: boolean; gm: boolean },
+	{ editing, viewer, gm, npc }: { editing: boolean; viewer: boolean; gm: boolean; npc: boolean },
 ): NoteSection[] {
 	const isWritten = (key: string) => {
 		const html = String(details[key] ?? '');
 		return !isBlank(viewer ? parseWithoutSecrets(html).innerHTML : html);
 	};
 
-	return NOTE_SECTIONS.flatMap<NoteSection>(({ id, texts }) => {
-		if (id === 'gm' && !gm) return [];
+	return (npc ? NPC_NOTE_SECTIONS : NOTE_SECTIONS).flatMap<NoteSection>(({ id, texts }) => {
+		if (isGmSection(id) && !gm) return [];
 
 		const written = texts.filter(isWritten);
+		if (npc) return editing || written.length ? [{ id, texts }] : [];
 
 		if (id === 'personality') {
 			const boxes = editing ? texts : written;
@@ -57,7 +73,9 @@ function getNoteSections(
 	});
 }
 
-function getTextName(field: NoteText): string {
+function getTextName(field: NoteText, npc: boolean): string {
+	if (field === 'privateNotes') return _loc('A5E.notesPage.texts.gmNotes');
+	if (field === 'bio' && npc) return _loc('A5E.notesPage.sections.biography');
 	if (field === 'notes') return _loc('A5E.tabs.notes');
 	if (field === 'appearance') return _loc('A5E.details.appearance');
 	if (field === 'bio') return _loc('A5E.details.backstory');
@@ -97,10 +115,19 @@ function parseWithoutSecrets(html: string): HTMLElement {
 // ----------------------------------------------
 // Types
 // ----------------------------------------------
-type NoteText = 'notes' | 'bonds' | 'ideals' | 'flaws' | 'goals' | 'appearance' | 'bio' | 'gmNotes';
+type NoteText =
+	| 'notes'
+	| 'bonds'
+	| 'ideals'
+	| 'flaws'
+	| 'goals'
+	| 'appearance'
+	| 'bio'
+	| 'gmNotes'
+	| 'privateNotes';
 
 interface NoteSection {
-	id: 'notes' | 'personality' | 'looks' | 'bio' | 'gm';
+	id: 'notes' | 'personality' | 'looks' | 'bio' | 'biography' | 'gm';
 	texts: NoteText[];
 }
 
@@ -114,6 +141,7 @@ export {
 	getNoteSections,
 	getTextName,
 	isBlank,
+	isGmSection,
 	parseWithoutSecrets,
 };
 export type { NoteSection, NoteText };

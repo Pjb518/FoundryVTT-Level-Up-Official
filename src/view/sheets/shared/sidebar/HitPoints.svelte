@@ -1,13 +1,17 @@
 <script lang="ts">
   import { saveInput } from "#utils/view/saveInput.ts";
+  import { diesAtZero } from "#utils/diesAtZero.ts";
   import computeTotalAvailableHitDice from "#utils/computeTotalAvailableHitDice.ts";
   import { parseNumberEntry } from "#utils/view/parseNumberEntry.ts";
+  import { rollHitPoints } from "#utils/rollHitPoints.ts";
 
   import DeathSaves from "./DeathSaves.svelte";
 
   type Props = {
     actor: any;
     isLocked: boolean;
+    /** Leaves out bonus hit points and Hit Dice, for Compact's header. */
+    compact?: boolean;
   };
 
   function updateCurrent(input: HTMLInputElement) {
@@ -35,17 +39,27 @@
     );
   }
 
-  let { actor, isLocked }: Props = $props();
+  async function rollNewHitPoints() {
+    const flavor = game.i18n.format("A5E.sidebar.hpRollFlavor", { name: actor.name });
+    await rollHitPoints(actor, { flavor, post: true, addsBonuses: true });
+  }
+
+  let { actor, isLocked, compact = false }: Props = $props();
 
   // Bonus hit points can be negative.
-  const extras = [
+  const allExtras = [
     { key: "temp", label: "A5E.sidebar.temp", min: 0 },
     { key: "bonus", label: "A5E.sidebar.bonus", min: undefined },
   ] as const;
 
+  let extras = $derived(compact ? allExtras.slice(0, 1) : allExtras);
   let hp = $derived(actor.reactive.system.attributes.hp);
   let fraction = $derived(hp.max > 0 ? Math.clamp(hp.value / hp.max, 0, 1) : 0);
   let barTotal = $derived(Math.max(hp.max + hp.temp, 1));
+
+  let isNpc = $derived(actor.type === "npc");
+  let isDeadly = $derived(diesAtZero(actor.reactive));
+  let formula = $derived(isNpc ? actor.reactive.hitPointFormula.replace("+ -", "- ") : "");
 
   let availableHitDice = $derived(computeTotalAvailableHitDice(actor.reactive));
   let totalHitDice = $derived(
@@ -82,12 +96,31 @@
   </div>
 
   {#if !isLocked}
+    {#if formula}
+      <div class="a5e-hp__formula">
+        <span>{formula}</span>
+        <button
+          type="button"
+          class="a5e-hp__roll"
+          aria-label={_loc("A5E.sidebar.rollHitPoints")}
+          data-tooltip={_loc("A5E.sidebar.rollHitPoints")}
+          onclick={rollNewHitPoints}
+        >
+          <i class="fa-solid fa-dice-d20" inert></i>
+        </button>
+      </div>
+    {/if}
+
     <button type="button" class="a5e-hp__config" onclick={() => actor.configureHealth()}>
       <i class="fa-solid fa-gear" inert></i>
       {_loc("A5E.hitPoints.configurationTooltip")}
     </button>
   {:else if hp.value <= 0}
-    <DeathSaves {actor} />
+    {#if isDeadly}
+      <strong class="a5e-hp__dead">{_loc("A5E.sidebar.dead")}</strong>
+    {:else}
+      <DeathSaves {actor} />
+    {/if}
   {:else}
     <div class="a5e-hp__extras">
       {#each extras as { key, label, min } (key)}
@@ -111,9 +144,11 @@
         </label>
       {/each}
 
-      <span data-tooltip={_loc("A5E.hitDice.remaining")}>
-        {_loc("A5E.sidebar.hitDice")} <b>{availableHitDice}</b> / {totalHitDice}
-      </span>
+      {#if !compact}
+        <span data-tooltip={_loc("A5E.hitDice.remaining")}>
+          {_loc("A5E.sidebar.hitDice")} <b>{availableHitDice}</b> / {totalHitDice}
+        </span>
+      {/if}
     </div>
   {/if}
 </div>
@@ -230,6 +265,47 @@
       outline: 2px solid var(--a5e-color-frame-focus);
       outline-offset: 1px;
     }
+  }
+
+  .a5e-hp__formula {
+    display: flex;
+    gap: 0.35rem;
+    justify-content: center;
+    align-items: center;
+    color: var(--a5e-color-frame-ink-strong);
+    font-size: var(--a5e-text-sm);
+  }
+
+  .a5e-hp__roll {
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--a5e-color-frame-edge);
+    border-radius: var(--a5e-radius-sm);
+    background: var(--a5e-color-frame-well);
+    color: var(--a5e-color-frame-ink);
+
+    &:hover {
+      background: var(--a5e-color-frame-tint);
+      color: var(--a5e-color-frame-ink-strong);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--a5e-color-frame-focus);
+      outline-offset: 1px;
+    }
+  }
+
+  .a5e-hp__dead {
+    color: var(--a5e-color-frame-ink-strong);
+    font-family: var(--a5e-font-family-display);
+    font-size: var(--a5e-text-xl);
+    text-align: center;
   }
 
   .a5e-hp__config {

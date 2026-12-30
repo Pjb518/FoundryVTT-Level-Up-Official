@@ -26,16 +26,16 @@
 
     const top = list.scrollTop + 8;
     jumpedTo = -10;
-    current = sections.findLast(({ id }) => (elements[id]?.offsetTop ?? 0) <= top)?.id ?? "sheet";
+    current = sections.findLast(({ id }) => (elements[id]?.offsetTop ?? 0) <= top)?.id ?? sections[0].id;
   }
 
   const actor: any = getSheetActor();
-  const sections = getSettingSections();
+  const sections = getSettingSections(actor);
   const elements: Partial<Record<Id, HTMLElement>> = $state({});
 
   let list: HTMLElement | undefined;
   let jumpedTo = -10;
-  let current: Id = $state("sheet");
+  let current: Id = $state(sections[0].id);
 </script>
 
 <div class="a5e-settings">

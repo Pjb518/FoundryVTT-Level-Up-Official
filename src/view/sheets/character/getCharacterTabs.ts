@@ -34,7 +34,10 @@ function getCharacterTabs(actor: any): Tab[] {
 			label: 'A5E.tabs.features',
 			icon: 'fa-solid fa-table-list',
 			component: FeaturesPage,
-			footerComponent: game.settings.get('a5e', 'showFavorPoints') ? FeaturesFooter : undefined,
+			footerComponent:
+				actor.type === 'character' && game.settings.get('a5e', 'showFavorPoints')
+					? FeaturesFooter
+					: undefined,
 		},
 		{
 			name: 'hacking',
@@ -65,6 +68,7 @@ function getCharacterTabs(actor: any): Tab[] {
 			label: 'A5E.interactions.tab',
 			icon: 'fa-solid fa-star-of-life',
 			component: InteractionsPage,
+			display: visible.interactions,
 		},
 		{
 			name: 'notes',

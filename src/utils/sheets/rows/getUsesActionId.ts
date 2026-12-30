@@ -5,7 +5,10 @@
  */
 function getUsesActionId(item: any, actionId: string | null): string | null {
 	if (actionId) return actionId;
-	if (item.system.uses?.max || item.actions?.count !== 1) return null;
+	const max = item.system.uses?.max;
+	// Reads an NPC's maximum of "0" as no uses of its own.
+	const hasOwn = !!max && !(item.actor?.type === 'npc' && String(max) === '0');
+	if (hasOwn || item.actions?.count !== 1) return null;
 
 	return item.actions.keys().next().value;
 }

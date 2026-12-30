@@ -2,7 +2,7 @@ import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svel
 
 function getItemName(itemType, subType) {
 	if (itemType === 'feature') {
-		return _loc(CONFIG.A5E.featureTypes[subType]);
+		return _loc(CONFIG.A5E.featureTypes[subType] ?? CONFIG.A5E.itemTypes.feature);
 	}
 
 	if (itemType === 'object') {
@@ -86,13 +86,14 @@ const itemMappings = {
 	spell: createSpell,
 };
 
-export default async function createItem(actor, itemType, subType?: any, system = {}) {
+export default async function createItem(actor, itemType, subType?: any, system = {}, flags = {}) {
 	const updateData = {
 		name: _loc('A5E.items.new', {
 			type: _loc(getItemName(itemType, subType)),
 		}),
 		type: itemType,
 		system: { ...itemMappings[itemType](subType, { actor }), ...system },
+		flags,
 	};
 
 	const documents = await actor.createEmbeddedDocuments('Item', [updateData]);

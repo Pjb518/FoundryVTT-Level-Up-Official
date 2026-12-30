@@ -3,8 +3,8 @@
  *
  * It is kept in the player's browser, so a view chosen by hand survives a reload.
  */
-function getSheetView(actorUuid: string): SheetView {
-	return load(actorUuid).view;
+function getSheetView(actorUuid: string, fallback: SheetView = 'regular'): SheetView {
+	return load(actorUuid, fallback).view;
 }
 
 function setSheetView(actorUuid: string, view: SheetView): void {
@@ -35,10 +35,10 @@ function getStorageKey(actorUuid: string): string {
 	return `a5e.sheetView.${game.user?.id}.${actorUuid}`;
 }
 
-function load(actorUuid: string): Stored {
+function load(actorUuid: string, view: SheetView = 'regular'): Stored {
 	if (views[actorUuid]) return views[actorUuid];
 
-	const fallback: Stored = { combatId: null, view: 'regular' };
+	const fallback: Stored = { combatId: null, view };
 
 	try {
 		const stored = JSON.parse(localStorage.getItem(getStorageKey(actorUuid)) ?? 'null');
@@ -59,7 +59,8 @@ const views: Record<string, Stored> = $state({});
 // ----------------------------------------------
 // Types
 // ----------------------------------------------
-type SheetView = 'regular' | 'combat';
+/** Names the views, where "regular" is also what NPCs show as Full. */
+type SheetView = 'regular' | 'combat' | 'compact';
 
 type Stored = { combatId: string | null; view: SheetView };
 

@@ -5,6 +5,12 @@
 
   type Props = {
     actor: any;
+    /** Shows only what is active, as small icons for Compact's header. */
+    activeOnly?: boolean;
+    /** Lists Active Effects to show after the icons. */
+    effects?: any[];
+    onOpenEffect?: (effect: any) => void;
+    onAdd?: () => void;
   };
 
   type Tile = (typeof tiles)[number];
@@ -59,6 +65,12 @@
     actor.toggleStatusEffect(tile.id, { active: !tile.active, overlay });
   }
 
+  /** Lowers a level, or removes a condition without levels. */
+  function lower(tile: Tile) {
+    if (tile.leveled) step(tile, -1);
+    else toggle(tile);
+  }
+
   function canStep(tile: Tile, delta: number) {
     const next = tile.level + delta;
     return !tile.lockReason && next >= 0 && next <= tile.max;
@@ -69,7 +81,13 @@
     actor.changeConditionLevel(tile.id, delta);
   }
 
-  let { actor }: Props = $props();
+  let {
+    actor,
+    activeOnly = false,
+    effects = [],
+    onOpenEffect,
+    onAdd,
+  }: Props = $props();
 
   const manager = game.a5e.ConditionManager;
   const definitions = getConditionTiles();
@@ -107,6 +125,7 @@
   });
 
   let isOwner = $derived(actor.reactive.isEditable);
+  let activeTiles = $derived(tiles.filter((tile) => tile.active));
 </script>
 
 {#snippet label(tile: Tile)}
@@ -118,73 +137,142 @@
   {/if}
 {/snippet}
 
-<ul class="a5e-conditions">
-  {#each tiles as tile (tile.id)}
-    <li
-      class={[
-        "a5e-condition",
-        {
-          "a5e-condition--active": tile.active,
-          "a5e-condition--locked": tile.lockReason,
-        },
-      ]}
-      data-condition-id={tile.id}
-      data-tooltip={tile.tooltip}
-      data-tooltip-direction="UP"
-    >
-      {#if tile.leveled || !isOwner}
-        <div class="a5e-condition__main">
-          {@render label(tile)}
-        </div>
-      {:else}
-        <button
-          type="button"
-          class="a5e-condition__main a5e-condition__button"
-          aria-label={tile.lockReason ? `${tile.name}. ${tile.lockReason}` : undefined}
-          aria-pressed={tile.active}
-          aria-disabled={!!tile.lockReason}
-          onclick={() => toggle(tile)}
-        >
-          {@render label(tile)}
-        </button>
-      {/if}
+{#snippet icon(tile: Tile)}
+  <img class="a5e-condition__img" src={tile.img} alt="" />
 
-      {#if tile.leveled}
-        <div class="a5e-condition__stepper">
+  {#if tile.leveled}
+    <b class="a5e-condition-icon__level">{tile.level}</b>
+  {/if}
+
+  {#if tile.lockReason}
+    <i class="fa-solid fa-lock a5e-condition-icon__lock" inert></i>
+  {/if}
+{/snippet}
+
+{#if activeOnly}
+  {#if activeTiles.length || effects.length}
+    <ul class="a5e-condition-icons" aria-label={_loc("A5E.effects.conditionsTab.conditions")}>
+      {#each activeTiles as tile (tile.id)}
+        {@const name = tile.leveled ? `${tile.name} ${tile.level}` : tile.name}
+
+        <li data-tooltip={tile.tooltip} data-tooltip-direction="UP">
           {#if isOwner}
-            {@const lower = _loc("A5E.effects.conditionsTab.lower", { condition: tile.name })}
-
             <button
               type="button"
-              class="a5e-condition__step a5e-bare-button"
-              aria-label={lower}
-              aria-disabled={!canStep(tile, -1)}
-              onclick={() => step(tile, -1)}
+              class={["a5e-condition-icon", { "a5e-condition-icon--locked": tile.lockReason }]}
+              aria-label={tile.lockReason ? `${name}. ${tile.lockReason}` : name}
+              aria-disabled={!!tile.lockReason}
+              onclick={() => lower(tile)}
             >
-              <i class="fa-solid fa-minus" inert></i>
+              {@render icon(tile)}
             </button>
+          {:else}
+            <span class="a5e-condition-icon" role="img" aria-label={name}>
+              {@render icon(tile)}
+            </span>
           {/if}
+        </li>
+      {/each}
 
-          <span class="a5e-condition__level">{tile.level}</span>
+      {#each effects as effect (effect.uuid)}
+        <li data-tooltip={foundry.utils.escapeHTML(effect.name)} data-tooltip-direction="UP">
+          <button
+            type="button"
+            class="a5e-condition-icon"
+            aria-label={effect.name}
+            onclick={() => onOpenEffect?.(effect)}
+          >
+            <img class="a5e-condition__img" src={effect.img} alt="" />
+          </button>
+        </li>
+      {/each}
 
-          {#if isOwner}
-            {@const raise = _loc("A5E.effects.conditionsTab.raise", { condition: tile.name })}
+      {#if isOwner && onAdd}
+        {@const add = _loc("A5E.effects.conditionsTab.add")}
 
-            <button
-              type="button"
-              class="a5e-condition__step a5e-bare-button"
-              aria-label={raise}
-              aria-disabled={!canStep(tile, 1)}
-              onclick={() => step(tile, 1)}
-            >
-              <i class="fa-solid fa-plus" inert></i>
-            </button>
-          {/if}
-        </div>
+        <li>
+          <button
+            type="button"
+            class="a5e-condition-icon a5e-condition-icon--add"
+            aria-label={add}
+            data-tooltip={add}
+            onclick={onAdd}
+          >
+            <i class="fa-solid fa-plus" inert></i>
+          </button>
+        </li>
       {/if}
-    </li>
-  {/each}
-</ul>
+    </ul>
+  {/if}
+{:else}
+  <ul class="a5e-conditions">
+    {#each tiles as tile (tile.id)}
+      <li
+        class={[
+          "a5e-condition",
+          {
+            "a5e-condition--active": tile.active,
+            "a5e-condition--locked": tile.lockReason,
+          },
+        ]}
+        data-condition-id={tile.id}
+        data-tooltip={tile.tooltip}
+        data-tooltip-direction="UP"
+      >
+        {#if tile.leveled || !isOwner}
+          <div class="a5e-condition__main">
+            {@render label(tile)}
+          </div>
+        {:else}
+          <button
+            type="button"
+            class="a5e-condition__main a5e-condition__button"
+            aria-label={tile.lockReason ? `${tile.name}. ${tile.lockReason}` : undefined}
+            aria-pressed={tile.active}
+            aria-disabled={!!tile.lockReason}
+            onclick={() => toggle(tile)}
+          >
+            {@render label(tile)}
+          </button>
+        {/if}
+
+        {#if tile.leveled}
+          <div class="a5e-condition__stepper">
+            {#if isOwner}
+              {@const lowerLabel = _loc("A5E.effects.conditionsTab.lower", { condition: tile.name })}
+
+              <button
+                type="button"
+                class="a5e-condition__step a5e-bare-button"
+                aria-label={lowerLabel}
+                aria-disabled={!canStep(tile, -1)}
+                onclick={() => step(tile, -1)}
+              >
+                <i class="fa-solid fa-minus" inert></i>
+              </button>
+            {/if}
+
+            <span class="a5e-condition__level">{tile.level}</span>
+
+            {#if isOwner}
+              {@const raise = _loc("A5E.effects.conditionsTab.raise", { condition: tile.name })}
+
+              <button
+                type="button"
+                class="a5e-condition__step a5e-bare-button"
+                aria-label={raise}
+                aria-disabled={!canStep(tile, 1)}
+                onclick={() => step(tile, 1)}
+              >
+                <i class="fa-solid fa-plus" inert></i>
+              </button>
+            {/if}
+          </div>
+        {/if}
+      </li>
+    {/each}
+  </ul>
+{/if}
 
 <style>
   .a5e-conditions {
@@ -329,6 +417,85 @@
     padding-inline-end: 0.5rem;
   }
 
+  /* Takes the colors of Compact's header, where these sit. */
+  .a5e-condition-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      margin: 0;
+    }
+  }
+
+  .a5e-condition-icon {
+    position: relative;
+    display: grid;
+    place-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--a5e-color-frame-edge);
+    border-radius: var(--a5e-radius-sm);
+    background: var(--a5e-color-frame-well);
+    color: var(--a5e-color-frame-ink-strong);
+
+    & i {
+      margin: 0;
+    }
+  }
+
+  button.a5e-condition-icon:hover {
+    border-color: var(--a5e-color-brass-ring);
+    background: var(--a5e-color-frame-tint);
+    color: var(--a5e-color-frame-ink-strong);
+  }
+
+  .a5e-condition-icon .a5e-condition__img {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .a5e-condition-icon--locked {
+    border-style: dashed;
+  }
+
+  button.a5e-condition-icon--locked {
+    cursor: not-allowed;
+  }
+
+  .a5e-condition-icon--add {
+    border-style: dashed;
+    color: var(--a5e-color-frame-brass);
+  }
+
+  .a5e-condition-icon__level,
+  .a5e-condition-icon__lock {
+    position: absolute;
+    bottom: -0.2rem;
+    min-width: 0.9rem;
+    border-radius: var(--a5e-radius-full);
+    background: var(--a5e-color-frame-badge);
+    color: var(--a5e-color-frame-ink-strong);
+    font-size: 0.6875rem;
+    line-height: 0.9rem;
+    text-align: center;
+  }
+
+  .a5e-condition-icon__level {
+    right: -0.2rem;
+  }
+
+  .a5e-condition-icon i.a5e-condition-icon__lock {
+    left: -0.2rem;
+    font-size: 0.5625rem;
+  }
+
   @container (max-width: 775px) {
     .a5e-condition__main {
       gap: 0.35rem;
@@ -336,7 +503,7 @@
       font-size: 0.8125rem;
     }
 
-    .a5e-condition__img {
+    .a5e-conditions .a5e-condition__img {
       width: 1.3rem;
       height: 1.3rem;
     }

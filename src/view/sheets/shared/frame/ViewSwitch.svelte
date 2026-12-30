@@ -5,14 +5,23 @@
   type Props = {
     view: SheetView;
     onViewChange: (view: SheetView) => void;
+    /** Offers an NPC's Compact and Full in place of a Character's two views. */
+    npc?: boolean;
   };
 
-  let { view, onViewChange }: Props = $props();
+  let { view, onViewChange, npc = false }: Props = $props();
 
-  const views = [
-    { key: "regular", label: "A5E.sheet.viewRegular", icon: "fa-user" },
-    { key: "combat", label: "A5E.sheet.viewCombat", icon: "fa-swords" },
-  ] as const;
+  let views = $derived<{ key: SheetView; label: string; icon: string }[]>(
+    npc
+      ? [
+          { key: "compact", label: "A5E.sheet.viewCompact", icon: "fa-compress" },
+          { key: "regular", label: "A5E.sheet.viewFull", icon: "fa-expand" },
+        ]
+      : [
+          { key: "regular", label: "A5E.sheet.viewRegular", icon: "fa-user" },
+          { key: "combat", label: "A5E.sheet.viewCombat", icon: "fa-swords" },
+        ],
+  );
 </script>
 
 <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset brings form styling -->
