@@ -67,6 +67,45 @@
   }
 }
 
+/* Floats the window's buttons over Compact's header, which stands in for the title bar. */
+.application.a5e-framed-sheet.a5e-sheet--compact:not(.minimized, .minimizing) {
+  min-width: 360px;
+  max-height: 85vh;
+
+  & .window-header {
+    position: absolute;
+    z-index: 2;
+    top: 0.3rem;
+    right: 0.35rem;
+    width: max-content;
+    height: 1.75rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+
+    & .window-title,
+    & .window-icon {
+      display: none;
+    }
+  }
+
+  & .window-content {
+    min-height: 0;
+    container-type: inline-size;
+  }
+
+  /* Gives more than three buttons a line of their own, so the name keeps its width. */
+  &:has(> .window-header > :nth-child(6)) {
+    & .a5e-compact-header {
+      padding-top: 2.25rem;
+    }
+
+    & .a5e-compact-header__controls {
+      display: none;
+    }
+  }
+}
+
 /* ----------------------------------
     Theme Settings: the gradient
     Lightness stops at 0.38, so brass text stays readable on any accent.
@@ -112,7 +151,7 @@
     Theme Settings: the background picture
     Multiplied in grey into the gradient, so it can only darken it.
 ------------------------------------ */
-[data-a5e-background] .application.a5e-framed-sheet :is(.a5e-frame__sidebar, .a5e-combat-header) {
+[data-a5e-background] .application.a5e-framed-sheet :is(.a5e-frame__sidebar, .a5e-combat-header, .a5e-compact-header) {
   position: relative;
   z-index: 1;
 

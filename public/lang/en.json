@@ -1211,6 +1211,7 @@
 			"immune": "{actor} is immune.",
 			"lower": "Lower {condition}",
 			"raise": "Raise {condition}",
+			"add": "Add a condition or effect",
 			"parts": "Part of the page",
 			"endConcentration": "On {spell}. Click to end it.",
 			"onSpell": "On {spell}."
@@ -2094,7 +2095,13 @@
 			"monster": "Monster Features",
 			"naturalWeapon": "Natural Weapons",
 			"other": "Other",
-			"paragon": "Paragon Gifts"
+			"paragon": "Paragon Gifts",
+			"traits": "Traits",
+			"actions": "Actions",
+			"bonusActions": "Bonus actions",
+			"reactions": "Reactions",
+			"legendaryActions": "Legendary actions",
+			"lairActions": "Lair actions"
 		},
 		"hasUses": "Has uses",
 		"kinds": {
@@ -2115,6 +2122,31 @@
 		"share": "Share {name}",
 		"spends": "Spends {value}",
 		"which": "Which features"
+	},
+	"A5E.compact": {
+		"toHit": "{value} to hit",
+		"saveDC": "{ability} save DC {dc}",
+		"exertion": "{value} Exertion",
+		"recharge": "Recharge {value}",
+		"costs": "Costs {value}",
+		"spells": "Spells",
+		"empty": "Nothing here yet. Add something in the Full view."
+	},
+	"A5E.section": {
+		"automatic": "Automatic ({name})",
+		"label": "Section",
+		"names": {
+			"actions": "Actions",
+			"basicManeuvers": "Basic maneuvers",
+			"bonusActions": "Bonus actions",
+			"lairActions": "Lair actions",
+			"legendaryActions": "Legendary actions",
+			"pool": "Pool of legendary actions",
+			"reactions": "Reactions",
+			"spellcasting": "Spells",
+			"traits": "Traits",
+			"unlisted": "Not listed"
+		}
 	},
 	"A5E.filterLabels": {
 		"activationCost": "Activation Cost",
@@ -2681,6 +2713,7 @@
 			"personality": "Personality",
 			"looks": "Details and Appearance",
 			"bio": "Backstory",
+			"biography": "Biography",
 			"gm": "GM notes"
 		},
 		"switches": {
@@ -2688,6 +2721,7 @@
 			"personality": "Personality",
 			"looks": "Details",
 			"bio": "Backstory",
+			"biography": "Biography",
 			"gm": "GM notes"
 		},
 		"texts": {
@@ -3193,6 +3227,8 @@
 	},
 	"A5E.settings": {
 		"hints": {
+			"npcSheetView": "The view an NPC's new sheet opens in until you switch it on that NPC.",
+			"npcTwoColumns": "A compact NPC sheet widened far enough shows its content in two columns.",
 			"switchViewsAutomatically": "The new Character sheet opens its combat view when your Character's combat starts, and returns when it ends.",
 			"showRowButtons": "Also shows what a row's menu offers as small buttons when the row is opened on the new Character sheet.",
 			"5eStyleDeathSaves": "When enabled, rolling a one on a Death Saving Throw incurs two failures. When disabled, the standard A5e rules are used (one failure and one point of Fatigue and Strife).",
@@ -3265,6 +3301,8 @@
 		},
 		"showRowButtons": "Buttons in opened rows",
 		"switchViewsAutomatically": "Switch views automatically",
+		"npcSheetView": "NPC sheets open in",
+		"npcTwoColumns": "Two columns in wide compact NPC sheets",
 		"navigation": {
 			"actor": "Actor",
 			"activeEffects": "Effects",
@@ -3402,6 +3440,18 @@
 	"A5E.ProficiencyJack": "Half proficiency (Jack of All Trades)",
 	"A5E.ProficiencyProficient": "Proficient",
 	"A5E.sidebar": {
+		"companion": "Companion",
+		"speed": "Speed",
+		"skills": "Skills",
+		"senses": "Senses",
+		"passivePerceptionValue": "passive Perception {value}",
+		"immune": "Immune",
+		"resists": "Resists",
+		"vulnerable": "Vulnerable",
+		"unaffected": "Unaffected",
+		"conditionResists": "Resists conditions",
+		"languages": "Languages",
+		"readNotes": "Read notes",
 		"ac": "AC",
 		"addInspiration": "Add inspiration",
 		"armorClass": "Armor Class",
@@ -3419,11 +3469,15 @@
 		"inspiration": "Insp.",
 		"level": "Level",
 		"name": "Name",
+		"cr": "CR",
+		"deadCannotRest": "{name} is dead and can't rest.",
+		"hpRollFlavor": "Rolling hit points for {name}.",
 		"passivePerception": "Passive Perception",
 		"proficiency": "Prof.",
 		"removeInspiration": "Remove inspiration",
 		"requiredXP": "Required XP",
 		"rest": "Rest",
+		"rollHitPoints": "Roll new hit points",
 		"stable": "Stable",
 		"temp": "Temp",
 		"traitFrom": "From {name}",
@@ -3443,7 +3497,11 @@
 		"viewOnlyHint": "You can look, but not roll or change anything",
 		"view": "Sheet view",
 		"viewRegular": "Regular",
-		"viewCombat": "Combat"
+		"viewCombat": "Combat",
+		"viewCompact": "Compact",
+		"viewFull": "Full",
+		"openFull": "Full view",
+		"tokenSheet": "This is one token's own sheet"
 	},
 	"A5E.themeSettings": {
 		"background": "Background",
@@ -3485,7 +3543,10 @@
 			"rolls": "Rolls",
 			"resting": "Resting",
 			"inventory": "Inventory",
-			"automation": "Automation"
+			"automation": "Automation",
+			"general": "General",
+			"spells": "Spells",
+			"npc": "NPC"
 		},
 		"sections": {
 			"sheet": "Sheet",
@@ -3493,7 +3554,10 @@
 			"rolls": "Rolls",
 			"resting": "Resting and spells",
 			"inventory": "Inventory",
-			"automation": "Automation"
+			"automation": "Automation",
+			"general": "General",
+			"spells": "Spells",
+			"npc": "NPC"
 		},
 		"reset": "{name}: back to the default",
 		"followWorld": "{name}: follow the world setting again",
@@ -3505,6 +3569,9 @@
 		"showHackingTab": "Always show the Hacking tab",
 		"recoverExertion": "Recover exertion on a rest",
 		"automateTokenSize": "Set the token size",
+		"rollHitPoints": "Roll HP when placed",
+		"deathSaves": "Death saves",
+		"showInteractionsTab": "Always show Interactions",
 		"hints": {
 			"showXP": "The line with experience points under the name.",
 			"passiveScores": "The second number beside each skill.",
@@ -3527,7 +3594,13 @@
 			"hitDice": "Sets their number and size from your classes.",
 			"spellResources": "Sets spell slots, points and the like from your classes.",
 			"macros": "Using an item also runs its macro, if it has one.",
-			"tokenSize": "The prototype token follows the character's size."
+			"tokenSize": "The prototype token follows the character's size.",
+			"tokenSizeNpc": "The prototype token follows the creature's size.",
+			"hideGenericResourcesNpc": "Takes away the ones you add yourself.",
+			"rollHitPoints": "Each token placed rolls its own hit points from the Hit Dice.",
+			"rollHitPointsOff": "Has no effect, as the world setting for rolling NPC hit points is off.",
+			"deathSaves": "At 0 HP the NPC falls unconscious and rolls death saves instead of dying.",
+			"interactionsTab": "It shows by itself with an interaction."
 		}
 	},
 	"A5E.sheetClasses": {
@@ -3535,6 +3608,7 @@
 		"characterOld": "A5e Character Sheet (Old)",
 		"item": "Default A5e Item Sheet",
 		"npc": "A5e NPC Sheet",
+		"npcOld": "A5e NPC Sheet (Old)",
 		"follower": "A5e Follower Sheet",
 		"vehicle": "A5e Vehicle Sheet"
 	},
@@ -4170,6 +4244,7 @@
 		"shown": "Items on the board",
 		"spent": "Spent"
 	},
+	"A5E.npcGrantsWarning": "{name} has grants, so it can't be added to an NPC.",
 	"A5E.validations": {
 		"warnings": {
 			"actionUses": "Insufficient action uses.",

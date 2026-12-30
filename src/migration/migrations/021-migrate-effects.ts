@@ -15,8 +15,9 @@ export class Migration021MigrateEffects extends MigrationBase {
 	static override version = 0.021;
 
 	override async updateEffect(source: any, _parent?: any): Promise<void> {
+		// Foundry 14 moves root changes to system.changes before migrations run
+		if (!source.changes?.length) return;
 		const changes = foundry.utils.duplicate(source.changes);
-		if (!changes) return;
 		const migratedChanges = [] as any[];
 
 		// Update change mode to type

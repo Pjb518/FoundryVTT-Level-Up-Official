@@ -44,6 +44,8 @@
     getLeadFact?: (item: any) => string;
     /** Starts the list of Actions folded, whatever the world setting says. */
     foldsActions?: boolean;
+    /** Lists these Actions under the row, open or not. */
+    listedActions?: string[];
   };
 
   function toggle() {
@@ -165,6 +167,7 @@
     hasFavoriteMark = page !== "core",
     getLeadFact,
     foldsActions = false,
+    listedActions,
   }: Props = $props();
 
   let actor: any = getSheetActor();
@@ -183,11 +186,14 @@
   let isCore = $derived(page === "core");
   // Leaves out cost and rarity on the turn board, whose columns say the cost.
   let isBoard = $derived(page === "board");
+  // Lists an NPC's Actions on opening the row, with the text of a stat block in its facts.
+  let isCompact = $derived(page === "compact");
   let data = $derived.by(() =>
     getRowData(actor.reactive, item.reactive, actionId, {
       omitDamage: isCore,
       omitRarity: isBoard,
       showDice: isCore || isBoard,
+      compact: isCompact,
     }),
   );
   let functions = $derived.by(() => {
@@ -223,6 +229,9 @@
   let actionsKey = $derived(getFoldKey(actor.uuid, page, item.id, "actions"));
   let actionsOpen = $derived(
     isRowOpen(actionsKey, !foldsActions && !game.settings.get("a5e", "collapseActionList")),
+  );
+  let underIds = $derived(
+    listedActions ?? ((isCompact ? open : actionsOpen) ? data.actionIds : []),
   );
   let contentsKey = $derived(getFoldKey(actor.uuid, page, item.id, "contents"));
   let forced = $derived(!!opensContents?.(item));
@@ -376,6 +385,10 @@
           {@render mark("fa-droplet", "a5e-item-row__droplet", hint)}
         {/if}
 
+        {#each data.marks as text (text)}
+          <span class="a5e-item-row__level">{text}</span>
+        {/each}
+
         {#if showQuantity}
           <span class="a5e-item-row__quantity">
             ×{#if canChange}<AmountInput
@@ -438,7 +451,7 @@
           <span class="a5e-item-row__tag">{_loc("A5E.rows.hidden")}</span>
         {/if}
 
-        {#if data.actionIds.length}
+        {#if data.actionIds.length && !isCompact}
           {@render fold(_loc("A5E.rows.actions", { name: data.name }), actionsOpen, actionsKey)}
         {/if}
 
@@ -448,7 +461,15 @@
       </div>
 
       {#if data.facts.length || data.capacity || data.ammo || leadFact}
-        <div class="a5e-item-row__facts">
+        <div
+          class={[
+            "a5e-item-row__facts",
+            {
+              "a5e-item-row__facts--prose": data.prose,
+              "a5e-item-row__facts--full": data.fullText,
+            },
+          ]}
+        >
           {#if data.ammo}
             {@const ammo = data.ammo}
             <select
@@ -601,9 +622,9 @@
     </div>
   {/if}
 
-  {#if data.actionIds.length && actionsOpen}
+  {#if underIds.length}
     <ul class="a5e-item-row__under">
-      {#each data.actionIds as id (id)}
+      {#each underIds as id (id)}
         <Self {item} {page} {columns} {hasStateColumn} {hasFavoriteMark} actionId={id} />
       {/each}
     </ul>

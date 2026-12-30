@@ -38,14 +38,21 @@
     getSpellState,
     getSpellTags,
     getSpellsInBook,
+    getSpellsInPart,
     getStateUpdate,
     isCastable,
     isReadySpell,
     type SpellGroup,
   } from "#utils/sheets/lists/getSpellList.ts";
+  import { getStatBlockGroups } from "#utils/sheets/lists/getStatBlockGroups.ts";
   import SpellBookStrip from "#view/sheets/character/parts/SpellBookStrip.svelte";
   import SpellSlots from "#view/sheets/character/parts/SpellSlots.svelte";
   import { getOpenSpellBook, getSpellBooks } from "#utils/sheets/lists/spellBooks.ts";
+
+  type Props = {
+    /** Draws only the levels and rows of this book, or "all" without one, for the compact view. */
+    book?: string;
+  };
 
   /** Gets the cost the open book's headings show for a level. "All" leaves it to the rows. */
   function getHeadingCost(level: number) {
@@ -158,6 +165,13 @@
     return getGroupFoldKey(actor.uuid, "spells", level);
   }
 
+  function getSpellcasting(): any[] {
+    if (actor.type !== "npc") return [];
+
+    for (const item of actor.reactive.items) item.reactive.system;
+    return getStatBlockGroups(actor.reactive).spellcasting;
+  }
+
   async function addSpell(level: string) {
     // Stops here, as a spell can't be made without a book.
     const spellBook =
@@ -172,6 +186,8 @@
     const lists = groups.map((group) => group.spells);
     await actor.updateEmbeddedDocuments("Item", getKeptOrder(lists, compare));
   }
+
+  let { book }: Props = $props();
 
   let actor: any = getSheetActor();
   let sheet: any = getSheetApp();
@@ -197,9 +213,9 @@
   let editing = $derived(canChange && !sheetIsLocked());
   let books = $derived(getSpellBooks(actor));
   let bookIds = $derived(books.map((book) => book.id));
-  let open = $derived(getOpenSpellBook(actor, books));
-  // Keeps search, filters and sorting apart for every book and "All".
-  let view = $derived(getListView(`${actor.uuid}|spells|${open}`));
+  let open = $derived(book ?? getOpenSpellBook(actor, books));
+  // Keeps search, filters and sorting apart for every book and "All", and away from Compact.
+  let view = $derived(getListView(`${actor.uuid}|${book ? "compact" : "spells"}|${open}`));
   let quick = $derived(view.quick ?? "all");
   let usesSlots = $derived(
     !books.length ||
@@ -207,7 +223,11 @@
   );
   let compare = $derived(getComparison(sorts.find((order) => order.id === view.sort)));
   let sorted = $derived(sorts.some((order) => order.id === view.sort && order.compare));
-  let listed = $derived(getSpellsInBook(getSpells(), bookIds, open));
+  let listed = $derived(
+    book
+      ? getSpellsInPart(getSpells(), books, book)
+      : getSpellsInBook(getSpells(), bookIds, open),
+  );
   let tags = $derived.by(getTags);
   let filterGroups = $derived(getOfferedFilters(filters, [...tags.values()], view.choices));
   let matcher = $derived(
@@ -220,6 +240,7 @@
     }),
   );
   let groups = $derived(getGroups(listed));
+  let spellcasting = $derived.by(getSpellcasting);
   let shown = $derived.by(getShownGroups);
   let hasUses = $derived(
     listed.some((item: any) => {
@@ -231,7 +252,7 @@
       );
     }),
   );
-  let leadFact = $derived(open === "all" ? getBookName : undefined);
+  let leadFact = $derived(!book && open === "all" ? getBookName : undefined);
 </script>
 
 {#snippet quickSwitch()}
@@ -243,24 +264,7 @@
   />
 {/snippet}
 
-{#snippet columns(item: any, actionId: string | null)}
-  {@const costs = getActionCosts(item.reactive, actionId)}
-  <span class="a5e-spells__time a5e-list-page__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
-    {#each costs.slice(0, 2) as cost (cost.short)}
-      <span>{cost.short}</span>
-    {/each}
-  </span>
-
-  {#if hasUses}
-    <span class="a5e-spells__uses">
-      {#if hasRowUses(item, actionId)}
-        <RowUses {item} {actionId} />
-      {:else}
-        {getRowCostText(item, actionId)}
-      {/if}
-    </span>
-  {/if}
-
+{#snippet ready(item: any, actionId: string | null)}
   <span class="a5e-spells__ready">
     {#if !actionId}
       {@const state = getSpellState(item.reactive)}
@@ -295,6 +299,51 @@
   </span>
 {/snippet}
 
+{#snippet columns(item: any, actionId: string | null)}
+  {@const costs = getActionCosts(item.reactive, actionId)}
+  <span class="a5e-spells__time a5e-list-page__cost" data-tooltip={costs.map((c) => c.long).join(", ") || undefined}>
+    {#each costs.slice(0, 2) as cost (cost.short)}
+      <span>{cost.short}</span>
+    {/each}
+  </span>
+
+  {#if hasUses}
+    {@render usesCell(item, actionId, true)}
+  {/if}
+
+  {@render ready(item, actionId)}
+{/snippet}
+
+{#snippet usesCell(item: any, actionId: string | null, showsUses: boolean)}
+  <span class="a5e-spells__uses">
+    {#if !hasRowUses(item, actionId)}
+      {getRowCostText(item, actionId)}
+    {:else if showsUses}
+      <RowUses {item} {actionId} />
+    {/if}
+  </span>
+{/snippet}
+
+{#snippet compactColumns(item: any, actionId: string | null)}
+  <!-- Leaves uses out for viewers, who only read. -->
+  {@render usesCell(item, actionId, actor.isOwner)}
+  {@render ready(item, actionId)}
+{/snippet}
+
+{#snippet levelTitle(level: number, name: string)}
+  <h3>{name}</h3>
+  {#if level && usesSlots}
+    {#if !book || actor.isOwner}
+      <SpellSlots {level} {name} {editing} />
+    {/if}
+  {:else}
+    {@const cost = getHeadingCost(level)}
+    {#if cost && cost.kind !== "slot"}
+      <span class="a5e-spells__cost">{getCostText(cost)}</span>
+    {/if}
+  {/if}
+{/snippet}
+
 {#snippet headings()}
   <span class="a5e-spells__time a5e-list-page__cost">{_loc("A5E.spellsPage.time")}</span>
   {#if hasUses}
@@ -303,77 +352,92 @@
   <span class="a5e-spells__ready"></span>
 {/snippet}
 
-<div class="a5e-spells a5e-list-page">
-  {#if books.length > 1 || editing}
-    <SpellBookStrip {books} {open} {editing} />
-  {/if}
+{#if book}
+  <div class="a5e-spells">
+    {#each shown as group (group.level)}
+      {@const name = getLevelName(group.level)}
 
-  <ListToolbar
-    {view}
-    searchLabel={_loc("A5E.spellsPage.search")}
-    {filterGroups}
-    {sorts}
-    {quickSwitch}
-    onKeepOrder={canChange ? keepOrder : undefined}
-    add={canChange
-      ? { label: _loc("A5E.spellsPage.add"), options: addOptions, onAdd: addSpell }
-      : undefined}
-    compendium="spell"
-  />
-
-  <div class="a5e-spells__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
-    {#if !groups.length}
-      <p class="a5e-spells__empty a5e-list-page__empty">
-        {_loc(canChange ? "A5E.spellsPage.empty" : "A5E.spellsPage.emptyView")}
-        {#if canChange}
-          <BrowseButton tab="spell" {view} {filterGroups} />
-        {/if}
-      </p>
-    {:else}
-      {#each shown as group (group.level)}
-        {@const name = getLevelName(group.level)}
-
-        {#snippet heading()}
-          <h3>{name}</h3>
-          {#if group.level && usesSlots}
-            <SpellSlots level={group.level} {name} {editing} />
-          {:else}
-            {@const cost = getHeadingCost(group.level)}
-            {#if cost && cost.kind !== "slot"}
-              <span class="a5e-spells__cost">{getCostText(cost)}</span>
-            {/if}
-          {/if}
-        {/snippet}
-
-        {#snippet tools()}
-          {#if editing}
-            {@const label = _loc("A5E.spellsPage.addTo", { name })}
-            <AddButton class="a5e-spells__add" {label} onclick={() => addSpell(String(group.level))} />
-          {/if}
-        {/snippet}
-
-        <ListSection
-          title={name}
-          count={group.items.length}
-          foldKey={getFoldKey(group.level)}
-          forceOpen={matcher.narrowed}
-          columns={headings}
-          {heading}
-          {tools}
-          sortGroup
-        >
-          {#each group.items as item (item.id)}
-            <ItemRow {item} page="spells" {columns} getLeadFact={leadFact} />
-          {/each}
-        </ListSection>
-      {:else}
-        <p class="a5e-spells__empty a5e-list-page__empty">
-          {_loc(matcher.narrowed ? "A5E.listTools.noMatch" : "A5E.spellsPage.nonePrepared")}
-        </p>
-      {/each}
-    {/if}
+      <div class="a5e-spells__level">{@render levelTitle(group.level, name)}</div>
+      <ul class="a5e-spells__part">
+        {#each group.items as item (item.id)}
+          <ItemRow {item} page="compact" columns={compactColumns} hasFavoriteMark={false} />
+        {/each}
+      </ul>
+    {/each}
   </div>
-</div>
+{:else}
+  <div class="a5e-spells a5e-list-page">
+    {#if books.length > 1 || editing}
+      <SpellBookStrip {books} {open} {editing} />
+    {/if}
+
+    <ListToolbar
+      {view}
+      searchLabel={_loc("A5E.spellsPage.search")}
+      {filterGroups}
+      {sorts}
+      {quickSwitch}
+      onKeepOrder={canChange ? keepOrder : undefined}
+      add={canChange
+        ? { label: _loc("A5E.spellsPage.add"), options: addOptions, onAdd: addSpell }
+        : undefined}
+      compendium="spell"
+    />
+
+    <div class="a5e-spells__list a5e-list-page__list" data-sorted={sorted ? "" : undefined}>
+      {#if spellcasting.length}
+        <ul class="a5e-spells__spellcasting">
+          {#each spellcasting as item (item.id)}
+            <ItemRow {item} page="features" />
+          {/each}
+        </ul>
+      {/if}
+
+      {#if !groups.length}
+        <p class="a5e-spells__empty a5e-list-page__empty">
+          {_loc(canChange ? "A5E.spellsPage.empty" : "A5E.spellsPage.emptyView")}
+          {#if canChange}
+            <BrowseButton tab="spell" {view} {filterGroups} />
+          {/if}
+        </p>
+      {:else}
+        {#each shown as group (group.level)}
+          {@const name = getLevelName(group.level)}
+
+          {#snippet heading()}
+            {@render levelTitle(group.level, name)}
+          {/snippet}
+
+          {#snippet tools()}
+            {#if editing}
+              {@const label = _loc("A5E.spellsPage.addTo", { name })}
+              <AddButton class="a5e-spells__add" {label} onclick={() => addSpell(String(group.level))} />
+            {/if}
+          {/snippet}
+
+          <ListSection
+            title={name}
+            count={group.items.length}
+            foldKey={getFoldKey(group.level)}
+            forceOpen={matcher.narrowed}
+            columns={headings}
+            {heading}
+            {tools}
+            sortGroup
+          >
+            {#each group.items as item (item.id)}
+              <ItemRow {item} page="spells" {columns} getLeadFact={leadFact} />
+            {/each}
+          </ListSection>
+        {:else}
+          <p class="a5e-spells__empty a5e-list-page__empty">
+            {_loc(matcher.narrowed ? "A5E.listTools.noMatch" : "A5E.spellsPage.nonePrepared")}
+          </p>
+        {/each}
+      {/if}
+    </div>
+  </div>
+{/if}
 
 <style>
   .a5e-spells__list {
@@ -388,8 +452,36 @@
     }
   }
 
+  .a5e-spells__level {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 1.5rem;
+    padding: 0.2rem 1.3rem 0 0.25rem;
+    border-bottom: 1px solid var(--a5e-color-edge);
+
+    & h3 {
+      margin: 0;
+      border: 0;
+      color: var(--a5e-color-brass);
+      font-size: var(--a5e-text-xs);
+      font-weight: var(--a5e-text-semibold);
+    }
+  }
+
+  .a5e-spells__spellcasting,
+  .a5e-spells__part {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .a5e-spells .a5e-spells__time {
     width: 4rem;
+  }
+
+  .a5e-spells__part .a5e-spells__uses {
+    width: auto;
   }
 
   .a5e-spells__uses {

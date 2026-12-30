@@ -34,6 +34,8 @@
         };
 
     if (!stored) return null;
+    // Hides the box of a maximum of 0, which many compendium NPCs store for no uses.
+    if (stored.max <= 0 && actor.type === "npc") return null;
 
     return { ...stored, per: uses.per };
   }

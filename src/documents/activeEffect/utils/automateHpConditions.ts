@@ -1,3 +1,5 @@
+import { diesAtZero } from '#utils/diesAtZero.ts';
+
 /** Toggles a condition that follows from the actor's hit points */
 async function automateHpConditions(
 	actor: any,
@@ -11,7 +13,7 @@ async function automateHpConditions(
 	// Guard for non hp changes
 	if (!changes?.system?.attributes?.hp) return;
 
-	const statusId = actor.type === 'npc' && conditionId === 'unconscious' ? 'dead' : conditionId;
+	const statusId = diesAtZero(actor) && conditionId === 'unconscious' ? 'dead' : conditionId;
 	if (!game.a5e.ConditionManager.get(statusId)) return;
 
 	const { value, max } = actor.system.attributes.hp;
@@ -31,6 +33,19 @@ async function automateHpConditions(
 	}
 }
 
+/** Swaps dead and unconscious when the death saves setting changes at 0 HP. */
+async function replaceZeroHpCondition(actor: any, userId: string): Promise<void> {
+	if (game.user?.id !== userId || actor.system.attributes.hp.value > 0) return;
+
+	const replaced = actor.flags?.a5e?.deathSaves ? 'dead' : 'unconscious';
+
+	if (actor.statuses.has(replaced)) {
+		await actor.toggleStatusEffect(replaced, { active: false, overlay: true });
+	}
+
+	await automateHpConditions(actor, { system: { attributes: { hp: {} } } }, userId, 'unconscious');
+}
+
 // ----------------------------------------------
 // Types
 // ----------------------------------------------
@@ -41,4 +56,4 @@ type HpConditionId = 'bloodied' | 'unconscious';
 // Exports
 // ----------------------------------------------
 
-export { automateHpConditions };
+export { automateHpConditions, replaceZeroHpCondition };

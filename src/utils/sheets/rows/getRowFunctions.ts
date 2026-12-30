@@ -1,4 +1,3 @@
-import { actorSheetTempSettings } from '#stores/ActorSheetTempSettingsStore.svelte.ts';
 import { pressedKeys } from '#stores/pressedKeysStore.svelte.ts';
 import { endConcentration, isConcentratingOn } from '#utils/concentration.ts';
 import { deleteWithConfirmation } from '#utils/deleteWithConfirmation.ts';
@@ -12,6 +11,11 @@ import {
 	SPELL_STATES,
 	type SpellState,
 } from '#utils/sheets/lists/getSpellList.ts';
+import {
+	getAutomaticSection,
+	STAT_BLOCK_SECTIONS,
+} from '#utils/sheets/lists/getStatBlockGroups.ts';
+import { openPage } from '#utils/sheets/openPage.ts';
 import { getKeyPressAsOptions } from '#utils/view/getKeyPressAsOptions.ts';
 
 import { getGoToTab } from './getInteractionDetails.ts';
@@ -108,6 +112,10 @@ function getItemFunctions(item: any, { editing, onSplit }: RowFunctionOptions): 
 	}
 
 	if (item.type === 'spell') groups.push(...getSpellFunctions(item));
+
+	if (item.actor.type === 'npc' && (item.type === 'feature' || (isObject && hasActions))) {
+		groups.push(getSectionFunctions(item));
+	}
 
 	if (editing) {
 		const commands = [configureCommand(() => item.configureItem())];
@@ -218,6 +226,42 @@ function getSpellFunctions(item: any): RowGroup[] {
 	}
 
 	return groups;
+}
+
+/** Offers the stat block group an NPC's item goes in, over the automatic one. */
+function getSectionFunctions(item: any): RowGroup {
+	const chosen: string = item.flags?.a5e?.section ?? '';
+	const sections = [...STAT_BLOCK_SECTIONS, ...(item.type === 'feature' ? ['pool'] : [])];
+	const name = (id: string) => _loc(`A5E.section.names.${id}`);
+	const automatic = name(getAutomaticSection(item) ?? 'unlisted');
+
+	return {
+		label: _loc('A5E.section.label'),
+		asList: true,
+		commands: ['', ...sections].map((id) => ({
+			id: `section-${id || 'automatic'}`,
+			icon: 'fa-solid fa-layer-group',
+			label: id ? name(id) : _loc('A5E.section.automatic', { name: automatic }),
+			checked: chosen === id,
+			run: () => setSection(item, id),
+		})),
+	};
+}
+
+function setSection(item: any, section: string) {
+	// Leaves one pool chosen by hand, as only the first would count.
+	const others =
+		section === 'pool'
+			? item.actor.items.filter((i: any) => i !== item && i.flags?.a5e?.section === 'pool')
+			: [];
+
+	return item.actor.updateEmbeddedDocuments(
+		'Item',
+		[item, ...others].map((i: any) => ({
+			_id: i.id,
+			'flags.a5e.section': i === item ? section : '',
+		})),
+	);
 }
 
 function getObjectStateFunctions(item: any): RowGroup[] {
@@ -369,7 +413,7 @@ function goToCommand(actor: any, tab: string): RowCommand {
 		icon: 'fa-solid fa-arrow-right',
 		label: _loc('A5E.interactionsPage.goTo', { tab: _loc(`A5E.tabs.${tab}`) }),
 		run: () => {
-			actorSheetTempSettings[actor.uuid].currentTab = tab;
+			openPage(actor, tab);
 		},
 	};
 }

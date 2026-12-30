@@ -17,7 +17,7 @@
 
     if (selectedTokens.length)
       selectedTokens.forEach((token) => token.actor.applyDamage(damage, damageType));
-    else if (character) character.applyDamage(damage, damageType);
+    else if (character) (character as Creature).applyDamage(damage, damageType);
     else ui.notifications.warn("No tokens selected");
   }
 
@@ -30,7 +30,7 @@
         token.actor.applyHealing(roll.total, healingType);
       });
     } else if (character) {
-      character.applyHealing(roll.total, healingType);
+      (character as Creature).applyHealing(roll.total, healingType);
     } else {
       ui.notifications.warn("No tokens selected");
     }

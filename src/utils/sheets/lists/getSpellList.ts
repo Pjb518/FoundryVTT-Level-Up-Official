@@ -52,6 +52,16 @@ function getSpellsInBook(spells: any[], bookIds: string[], open: string): any[] 
 	return spells.filter((spell) => getBookOfSpell(spell, bookIds) === open);
 }
 
+/** Gets a book's part of the compact view, where the default book takes the spells without one. */
+function getSpellsInPart(spells: any[], books: PartBook[], part: string): any[] {
+	if (!books.length) return spells;
+
+	const bookIds = books.map((book) => book.id);
+	const fallback = (books.find((book) => book.isDefault) ?? books[0]).id;
+
+	return spells.filter((spell) => (getBookOfSpell(spell, bookIds) ?? fallback) === part);
+}
+
 /** Gets the open tab, a book's id or "all". */
 function getOpenBook(bookIds: string[], { showAll, currentId, defaultId }: OpenBookState): string {
 	if (bookIds.length < 2) return bookIds[0] ?? 'all';
@@ -208,6 +218,11 @@ function getQuickestTime(spell: any): { rank: number; cost: number } {
 // ----------------------------------------------
 type SpellState = 'unprepared' | 'prepared' | 'always' | 'innate';
 
+interface PartBook {
+	id: string;
+	isDefault: boolean;
+}
+
 interface OpenBookState {
 	showAll?: boolean;
 	currentId?: string | null;
@@ -266,6 +281,7 @@ export {
 	getSpellState,
 	getSpellTags,
 	getSpellsInBook,
+	getSpellsInPart,
 	getStateUpdate,
 	isCastable,
 	isReadySpell,

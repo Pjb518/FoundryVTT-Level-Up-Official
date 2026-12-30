@@ -22,7 +22,10 @@
 
   const showText = game.settings.get("a5e", "showDescriptionOnLimitedPerms") ?? false;
 
-  let text: string = $derived(showText ? (actor.reactive.system.details.bio ?? "") : "");
+  // Leaves out an NPC's Biography, which is for GMs only.
+  let text: string = $derived(
+    showText && actor.type !== "npc" ? (actor.reactive.system.details.bio ?? "") : "",
+  );
 </script>
 
 <div class="a5e-limited">

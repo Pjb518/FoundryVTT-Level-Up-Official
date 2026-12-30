@@ -28,7 +28,7 @@
   <Badges {actor} {isLocked} />
 
   <div class="a5e-sidebar__actions">
-    <ViewSwitch {view} {onViewChange} />
+    <ViewSwitch {view} {onViewChange} npc={actor.type === "npc"} />
 
     {#if actor.isEditable}
       <RestButton {actor} />

@@ -16,6 +16,7 @@ import renderTokenHUDA5E from './hooks/renderTokenHUDA5E.ts';
 import setup from './hooks/setup.ts';
 import updateActor from './hooks/updateActor.ts';
 import { takeStance } from './utils/activeStance.ts';
+import { spendLegendaryActions } from './utils/legendaryActions.ts';
 import { markUsedAction } from './utils/spentMarks.ts';
 
 Hooks.once('init', init);
@@ -39,6 +40,7 @@ Hooks.on('createToken', createToken);
 
 Hooks.on('updateActor', updateActor);
 Hooks.on('a5e.itemActivate', markUsedAction);
+Hooks.on('a5e.itemActivate', spendLegendaryActions);
 Hooks.on('a5e.itemActivate', (item, options) => void takeStance(item, options));
 
 Hooks.on('renderAbstractSidebarTab', renderAbstractSideBarTab);

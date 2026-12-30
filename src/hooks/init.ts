@@ -209,6 +209,12 @@ export default function init() {
 
 	foundry.documents.collections.Actors.registerSheet('a5e', ActorSheetA5e, {
 		types: ['npc'],
+		makeDefault: false,
+		label: 'A5E.sheetClasses.npcOld',
+	});
+
+	foundry.documents.collections.Actors.registerSheet('a5e', CharacterSheetA5e, {
+		types: ['npc'],
 		makeDefault: true,
 		label: 'A5E.sheetClasses.npc',
 	});

@@ -1697,6 +1697,13 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			await handleDocumentImportMigration(this);
 		}
 
+		// Refuses grants on an NPC, which has nowhere to apply them
+		const { grants } = this.system as { grants?: object };
+		if (this.parent?.type === 'npc' && Object.keys(grants ?? {}).length) {
+			ui.notifications.warn(_loc('A5E.npcGrantsWarning', { name: this.name }));
+			return false;
+		}
+
 		// oxlint-disable-next-line typescript/no-invalid-void-type -- This can be void
 		let create: boolean | void = true;
 
@@ -1778,7 +1785,7 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			// Keep id of the original document
 			options.keepId = true;
 			// @ts-expect-error
-			if (!options.noGrant) return actor.grants.createInitialGrants(this, true);
+			if (!options.noGrant) return actor.grants?.createInitialGrants(this, true);
 		}
 	}
 
@@ -1801,7 +1808,8 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 
 		if (this.parent?.documentName === 'Actor') {
 			const actor = this.parent;
-			const { classes } = actor;
+			// Undefined on anything but a character
+			const classes = actor.classes ?? {};
 
 			if (!Object.keys(classes).length) {
 				await actor.update({ 'system.classes.startingClass': this.slug });
@@ -1954,7 +1962,11 @@ class ItemA5E<SubType extends Item.SubType = Item.SubType> extends Item<SubType>
 			foundry.utils.setProperty(data, 'system.hp.hitDiceUsed', Math.clamp(used, 0, max));
 		}
 
-		if (this.parent?.documentName === 'Actor' && keys.includes('system.classLevels')) {
+		if (
+			this.parent?.documentName === 'Actor' &&
+			this.parent.isChar() &&
+			keys.includes('system.classLevels')
+		) {
 			const actor = this.parent;
 			const currentLevel = this.system.classLevels;
 			const newLevel = foundry.utils.getProperty(data, 'system.classLevels');

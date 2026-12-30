@@ -20,6 +20,7 @@
 
     let skillListFlowDirectionChoices =
         settings.skillListFlowDirection.data.choices;
+    const npcSheetViewChoices = settings.npcSheetView.data.choices;
 
     // Stores
     let trackCurrency = $derived(settings.currencyWeight.value);
@@ -36,6 +37,12 @@
     let rightClickConfig = $derived(settings.itemRightClickConfigure.value);
     let showRowButtons = $derived(settings.showRowButtons.value);
     let switchViews = $derived(settings.switchViewsAutomatically.value);
+    let npcTwoColumns = $derived(settings.npcTwoColumns.value);
+    let npcSheetView = $derived(settings.npcSheetView.value);
+    let selectedNpcSheetView = $derived(
+        updates.get("npcSheetView") ?? npcSheetView ?? "compact",
+    );
+
     let reverseAlt = $derived(settings.reverseAltBehavior.value);
     let reverseInitAlt = $derived(
         settings.reverseInitiativeAltBehavior.value,
@@ -204,6 +211,26 @@
                     true}
                 onUpdateSelection={(detail) =>
                     updates.set("switchViewsAutomatically", detail)}
+            />
+        </FieldWrapper>
+
+        <RadioGroup
+            heading="A5E.settings.npcSheetView"
+            hint="A5E.settings.hints.npcSheetView"
+            options={Object.entries(npcSheetViewChoices)}
+            selected={selectedNpcSheetView}
+            onUpdateSelection={(detail) => {
+                updates.set("npcSheetView", detail);
+                selectedNpcSheetView = detail;
+            }}
+        />
+
+        <FieldWrapper hint="A5E.settings.hints.npcTwoColumns">
+            <Checkbox
+                label="A5E.settings.npcTwoColumns"
+                checked={updates.get("npcTwoColumns") ?? npcTwoColumns ?? true}
+                onUpdateSelection={(detail) =>
+                    updates.set("npcTwoColumns", detail)}
             />
         </FieldWrapper>
 

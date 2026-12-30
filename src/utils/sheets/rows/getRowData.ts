@@ -1,8 +1,17 @@
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
 import { getActiveStance } from '#utils/activeStance.ts';
+import { computeSaveDC } from '#utils/computeSaveDC.ts';
 import { isConcentratingOn } from '#utils/concentration.ts';
+import { canPayLegendary } from '#utils/legendaryActions.ts';
+import { getAttack } from '#utils/sheets/core/getFavoriteRolls.ts';
 import { getSpellState, type SpellState } from '#utils/sheets/lists/getSpellList.ts';
+import {
+	getLegendaryPool,
+	getListedSection,
+	isMultiattack,
+} from '#utils/sheets/lists/getStatBlockGroups.ts';
 import getActivationCostLabel from '#utils/summaries/getActivationCostLabel.ts';
+import getAreaLabel from '#utils/summaries/getAreaLabel.ts';
 import getRangeLabels from '#utils/summaries/getRangeLabels.ts';
 
 import { getDiceText } from './getDiceText.ts';
@@ -15,6 +24,7 @@ import {
 import { getActivityCosts, getCheckText } from './getInteractionDetails.ts';
 import {
 	canPayExertion,
+	getExertionSpends,
 	getManeuverOrigin,
 	getSaveFact,
 	getTraditionName,
@@ -27,7 +37,7 @@ function getRowData(
 	actor: any,
 	item: any,
 	actionId: string | null,
-	{ omitDamage = false, omitRarity = false, showDice = false } = {},
+	{ omitDamage = false, omitRarity = false, showDice = false, compact = false } = {},
 ): RowData {
 	const system = item.system;
 	const isObject = item.type === 'object';
@@ -63,13 +73,26 @@ function getRowData(
 	});
 
 	const concentrating = isConcentratingOn(actor, item, actionId);
+	// Includes every Action of a row that lists them.
+	const payable = action ? [action] : actions.map(([, a]) => a);
+	const unpaid = payable.length > 0 && !payable.some((a) => canPayLegendary(actor, a));
+
+	// Leaves a spell the facts it has on the Spells page.
+	const stat =
+		compact && !concealed && item.type !== 'spell'
+			? getCompactFacts(actor, item, actionId, action)
+			: null;
 
 	return {
 		name: actionId ? action.name : item.name,
 		img: (actionId ? action.img : null) ?? item.img ?? 'icons/svg/item-bag.svg',
 		rarity,
-		facts:
-			item.type === 'interaction'
+		prose: !!stat?.prose,
+		fullText: !!stat?.fullText,
+		marks: compact && !concealed ? getCompactMarks(item, actionId, action) : [],
+		facts: stat
+			? stat.facts
+			: item.type === 'interaction'
 				? getInteractionFacts(item, actionId ? action : null, omitDamage)
 				: isFeature
 					? getFeatureFacts(item, facts)
@@ -89,7 +112,7 @@ function getRowData(
 					? 'active'
 					: 'idle'
 				: '',
-		low: isManeuver && !canPayExertion(actor, item, actionId),
+		low: (isManeuver && !canPayExertion(actor, item, actionId)) || unpaid,
 		bloodied: getBloodied(actor, item),
 		cost: getCost(item, listsActions ? null : action),
 		costLeft: spellCost?.left ?? '',
@@ -176,6 +199,104 @@ function getFacts(actor: any, item: any, context: FactContext): string[] {
 	if (showDice && !actionId) facts.push(getDiceText(item));
 
 	return facts.filter(Boolean);
+}
+
+/**
+ * Gets the line of an NPC's compact row: the numbers of an Action, or else the start of the text.
+ *
+ * Multiattack and the pool of legendary actions show text whatever they roll.
+ */
+function getCompactFacts(actor: any, item: any, actionId: string | null, action: any) {
+	const { description } = item.system;
+	const text = (html: string, length?: number) => {
+		const excerpt = getExcerpt(html, item, length);
+		return { facts: excerpt ? [excerpt] : [], prose: true, fullText: false };
+	};
+
+	if (!actionId && isMultiattack(item)) return { ...text(description, Infinity), fullText: true };
+	if (!actionId && getLegendaryPool(actor)?.id === item.id) {
+		return { ...text((description ?? '').split('</p>')[0], Infinity), fullText: true };
+	}
+
+	// Shows the text of traits and of the Spellcasting Feature, whatever they roll.
+	const isTrait =
+		!actionId &&
+		item.type === 'feature' &&
+		['traits', 'spellcasting'].includes(getListedSection(item));
+	const numbers = action && !isTrait ? getActionNumbers(actor, item, action) : [];
+	const { type, reactionTrigger } = action?.activation ?? {};
+	const trigger = !actionId && type === 'reaction' ? (reactionTrigger ?? '') : '';
+	const exertion = item.type === 'maneuver' ? getExertionSpends(item, actionId) : [];
+
+	if (actionId && type) numbers.unshift(getActivationCostLabel(item, action) ?? '');
+	if (exertion.length) {
+		numbers.push(_loc('A5E.compact.exertion', { value: exertion.join(' / ') }));
+	}
+
+	const hasNumbers = numbers.length > (actionId && type ? 1 : 0);
+	if (!hasNumbers && !trigger) {
+		const own = text(actionId ? action.description : description);
+		return { ...own, facts: [...numbers, ...own.facts] };
+	}
+
+	return { facts: [trigger, ...numbers].filter(Boolean), prose: false, fullText: false };
+}
+
+/** Lists to hit, range, area, save and damage. */
+function getActionNumbers(actor: any, item: any, action: any): string[] {
+	const rollData = actor.getRollData(item);
+	const attack = getAttack(action.getRollsByType().attack?.[0], rollData);
+	const prompt = action.getPromptsByType().savingThrow?.[0];
+	const dc = prompt ? computeSaveDC(actor, item, prompt.saveDC) : null;
+	const ability = (CONFIG.A5E.abilityAbbreviations as Record<string, string>)[prompt?.ability];
+	const save =
+		dc && ability
+			? _loc('A5E.compact.saveDC', { ability: _loc(ability), dc: String(dc) })
+			: getSaveFact(action);
+
+	return [
+		attack ? _loc('A5E.compact.toHit', { value: attack }) : '',
+		getRangeLabels(action),
+		getAreaLabel(action),
+		save,
+		getDamageText(action, rollData) || getHealingText(action, rollData),
+	].filter(Boolean);
+}
+
+/** Gets the recharge range, and a legendary action's cost above 1. */
+function getCompactMarks(item: any, actionId: string | null, action: any): string[] {
+	const own = actionId ? null : item.system.uses;
+	const uses = own?.max && String(own.max) !== '0' ? own : action?.uses;
+	const { type, cost } = action?.activation ?? {};
+	const marks: string[] = !actionId && item.type === 'spell' ? getCastingTimes(item) : [];
+
+	if (uses?.per === 'recharge') {
+		const threshold = Number(uses.recharge?.threshold) || 6;
+		const value = threshold < 6 ? `${threshold}–6` : '6';
+		marks.push(_loc('A5E.compact.recharge', { value }));
+	}
+
+	// Leaves an Action's row to its activation label, which already says it.
+	if (!actionId && type === 'legendaryAction' && cost > 1) {
+		marks.push(_loc('A5E.compact.costs', { value: String(cost) }));
+	}
+
+	return marks;
+}
+
+/** Gets a spell's casting times, with the amount only where it isn't a part of a turn. */
+function getCastingTimes(item: any): string[] {
+	const times = [...(item.actions?.values() ?? [])].flatMap((action: any) => {
+		const type = action.activation?.type;
+		if (!type || type === 'none') return [];
+
+		const isLong = ['minute', 'hour', 'day', 'week'].includes(type);
+		const types = CONFIG.A5E.abilityActivationTypes as Record<string, string>;
+
+		return [isLong ? (getActivationCostLabel(item, action) ?? '') : _loc(types[type])];
+	});
+
+	return [...new Set(times)].slice(0, 2);
 }
 
 function getAttackFact(action: any): string {
@@ -304,6 +425,12 @@ interface RowData {
 	img: string;
 	rarity: string;
 	facts: string[];
+	/** Says the facts are the text's start, which an opened compact row leaves out. */
+	prose: boolean;
+	/** Shows a compact row's facts whole. */
+	fullText: boolean;
+	/** Holds short words beside a compact row's name. */
+	marks: string[];
 	/** Holds the level a Feature came at, where known. */
 	level: number | null;
 	/** Holds where a Feature or Maneuver came from and what it requires. */

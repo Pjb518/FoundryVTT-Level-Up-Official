@@ -1,4 +1,5 @@
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import { paidByPool } from '#utils/legendaryActions.ts';
 
 import type * as ConsumerData from '../dataModels/item/actions/ActionConsumersDataModel.ts';
 import type { A5EActionData } from '../dataModels/item/actions/ActionDataModel.ts';
@@ -78,6 +79,7 @@ class ResourceConsumptionManager {
 	#consumeItemUses({ quantity = 0 } = {}) {
 		const { value } = this.#item.system.uses;
 		if ((value !== 0 && !value) || !quantity || !this.#actor) return;
+		if (paidByPool(this.#item, this.#item.actions?.get(this.#actionId))) return;
 
 		const max = getDeterministicBonus(
 			this.#item.system.uses.max ?? value,

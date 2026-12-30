@@ -51,6 +51,14 @@
   {/if}
 {/snippet}
 
+{#snippet elite()}
+  <svg class="a5e-badge__shape" viewBox="0 0 48 54" aria-hidden="true">
+    <circle cx="24" cy="27" r="22.5" />
+  </svg>
+  <b class="a5e-badge__value"><i class="fa-solid fa-skull" inert></i></b>
+  <span class="a5e-badge__label">{_loc("A5E.details.creature.labels.elite")}</span>
+{/snippet}
+
 <div class="a5e-badges">
   {#if !isLocked}
     <button
@@ -102,6 +110,23 @@
         ? (value) => actor.update({ "system.attributes.inspiration": value > 0 })
         : undefined}
     />
+  {:else if actor.type === "npc"}
+    {#if !isLocked}
+      {@const pressed = actor.reactive.system.details.elite}
+
+      <button
+        type="button"
+        class="a5e-badge a5e-badge--elite"
+        aria-pressed={pressed}
+        onclick={() => actor.update({ "system.details.elite": !pressed })}
+      >
+        {@render elite()}
+      </button>
+    {:else if actor.reactive.system.details.elite}
+      <div class="a5e-badge a5e-badge--elite">
+        {@render elite()}
+      </div>
+    {/if}
   {/if}
 </div>
 
@@ -162,6 +187,14 @@
       outline: 2px solid var(--a5e-color-frame-focus);
       outline-offset: 1px;
     }
+  }
+
+  .a5e-badge--elite[aria-pressed="false"] {
+    opacity: 0.5;
+  }
+
+  button.a5e-badge--elite[aria-pressed="true"] .a5e-badge__shape {
+    fill: var(--a5e-color-frame-accent-deep);
   }
 
   .a5e-badge__value,
