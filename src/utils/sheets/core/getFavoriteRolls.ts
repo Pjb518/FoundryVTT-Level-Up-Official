@@ -66,4 +66,4 @@ interface FavoriteRolls {
 // ----------------------------------------------
 // Exports
 // ----------------------------------------------
-export { getFavoriteRolls };
+export { getAttack, getFavoriteRolls };
