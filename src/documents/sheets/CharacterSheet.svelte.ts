@@ -19,6 +19,9 @@ class CharacterSheet extends ActorSheet {
 		classes: ['actor', 'a5e-sheet', 'a5e-sheet--actor', 'a5e-framed-sheet'],
 	};
 
+	/** Holds the access the window was drawn for, to reopen it when that changes. */
+	readonly shownPermission: number = (this.actor as any).permission;
+
 	/** Holds the view an NPC's window is sized for, and stays unset for Characters. */
 	#npcView?: SheetView;
 

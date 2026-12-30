@@ -22,6 +22,17 @@
 
   type Match = FindEntry & { quote?: Quote };
 
+  type Props = {
+    /** Leaves the button out for a caller with its own, which calls `toggle`. */
+    hasButton?: boolean;
+    isOpen?: boolean;
+  };
+
+  export function toggle() {
+    if (isOpen) closePanel();
+    else openPanel();
+  }
+
   async function openPanel() {
     opener = document.activeElement as HTMLElement | null;
     query = "";
@@ -99,9 +110,14 @@
     openPanel();
   }
 
+  /** Says whether this is this sheet's button, which may be the caller's. */
+  function isButton(node: Node) {
+    return !!sheet.element?.contains(node) && !!(node as Element).closest?.(".a5e-find__open");
+  }
+
   function onPointerDown(event: PointerEvent) {
     const target = event.target as Node;
-    if (!isOpen || panel?.contains(target) || button?.contains(target)) return;
+    if (!isOpen || panel?.contains(target) || isButton(target)) return;
 
     isOpen = false;
   }
@@ -109,7 +125,7 @@
   /** Closes it when Tab leaves it, as Escape would then close the window. */
   function onFocusOut(event: FocusEvent) {
     const next = event.relatedTarget as Node | null;
-    if (next && !panel?.contains(next) && !button?.contains(next)) isOpen = false;
+    if (next && !panel?.contains(next) && !isButton(next)) isOpen = false;
   }
 
   /** Keeps these keys from Foundry, which would close the window on Escape. */
@@ -138,11 +154,10 @@
   const sheetIsLocked = getSheetIsLocked();
   const id = $props.id();
 
-  let button: HTMLElement | undefined = $state();
+  let { hasButton = true, isOpen = $bindable(false) }: Props = $props();
   let panel: HTMLElement | undefined = $state();
   let opener: HTMLElement | null = null;
 
-  let isOpen = $state(false);
   let query = $state("");
   let marked = $state(0);
   let texts: SearchableText[] = $state.raw([]);
@@ -154,19 +169,20 @@
 
 <svelte:window onkeydowncapture={onWindowKeyDown} onpointerdowncapture={onPointerDown} />
 
-<button
-  bind:this={button}
-  type="button"
-  class="a5e-find__open a5e-bare-button"
-  aria-label={_loc("A5E.find.button")}
-  aria-haspopup="dialog"
-  aria-expanded={isOpen}
-  data-tooltip={_loc("A5E.find.button")}
-  data-tooltip-direction="UP"
-  onclick={() => (isOpen ? closePanel() : openPanel())}
->
-  <i class="fa-solid fa-magnifying-glass" inert></i>
-</button>
+{#if hasButton}
+  <button
+    type="button"
+    class="a5e-find__open a5e-bare-button"
+    aria-label={_loc("A5E.find.button")}
+    aria-haspopup="dialog"
+    aria-expanded={isOpen}
+    data-tooltip={_loc("A5E.find.button")}
+    data-tooltip-direction="UP"
+    onclick={toggle}
+  >
+    <i class="fa-solid fa-magnifying-glass" inert></i>
+  </button>
+{/if}
 
 {#if isOpen}
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
