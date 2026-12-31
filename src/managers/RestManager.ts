@@ -1,4 +1,5 @@
 import { getDeterministicBonus } from '#dice/getDeterministicBonus.ts';
+import { diesAtZero } from '#utils/diesAtZero.ts';
 
 import { EffectTriggerManager } from './EffectTriggerManager.ts';
 
@@ -32,6 +33,7 @@ class RestManager {
 			haven: true,
 			ignoreObjectRecharge: false,
 			ignoreSupply: false,
+			restoreAll: false,
 			supplyAmount: 0,
 			restType: 'short',
 		};
@@ -208,7 +210,8 @@ class RestManager {
 
 	#restoreGenericResources() {
 		Object.entries(this.#actor.system.resources ?? {}).forEach(([slug, r]) => {
-			if (!this.restTypes.includes(r.per)) return;
+			const isRestored = this.#data.restoreAll && hasUses(r);
+			if (!isRestored && !this.restTypes.includes(r.per)) return;
 
 			// Don't reset item types
 			if (r.type === 'item') return;
@@ -233,7 +236,11 @@ class RestManager {
 	}
 
 	#restoreHitDice() {
-		const { updates, recovered, type } = this.#actor.HitDiceManager.getUpdateData();
+		const { HitDiceManager } = this.#actor;
+		const { updates, recovered, type } = HitDiceManager.getUpdateData({
+			upperLimit: this.#data.restoreAll ? HitDiceManager.max : 0,
+			restoreLargest: true,
+		});
 
 		if (type === 'actor') {
 			this.#updates.actor = foundry.utils.mergeObject(this.#updates.actor, updates);
@@ -286,10 +293,24 @@ class RestManager {
 				if (recovered) this.#summary.push(`Recovered ${recovered} level ${level} spell slots.`);
 			});
 		}
+
+		if (this.#data.restoreAll) {
+			const { current, max } = spellResources.artifactCharges as { current: number; max: number };
+			this.#updates.actor['system.spellResources.artifactCharges.current'] = max;
+
+			const recovered = (max ?? 0) - (current ?? 0);
+			if (recovered) this.#summary.push(`Recovered ${recovered} artifact charges.`);
+		}
 	}
 
 	async #restoreUses() {
-		const { ignoreObjectRecharge } = this.#data;
+		const { ignoreObjectRecharge, restoreAll } = this.#data;
+
+		if (restoreAll) {
+			this.#updates.items.push(...RestManager.getUsesUpdates(this.#actor));
+			return;
+		}
+
 		const items = Array.from(this.#actor.items);
 
 		items.forEach(async (item) => {
@@ -377,6 +398,53 @@ class RestManager {
 		});
 	}
 
+	/** Takes a long rest without asking, which leaves nothing used. */
+	static async restFully(actor: Creature) {
+		if (isDead(actor)) {
+			ui.notifications.warn(_loc('A5E.sidebar.deadCannotRest', { name: actor.name }));
+			return;
+		}
+
+		const manager = new RestManager(actor, {
+			consumeSupply: false,
+			haven: true,
+			ignoreObjectRecharge: false,
+			// Avoids the Fatigue that a rest without Supply adds.
+			ignoreSupply: true,
+			restoreAll: true,
+			supplyAmount: 0,
+			restType: 'long',
+		});
+		await manager.rest();
+	}
+
+	/**
+	 * Fills every item and Action use that has a maximum.
+	 *
+	 * Takes uses of every period, unless periods are given.
+	 */
+	static getUsesUpdates(actor: any, periods?: string[]): Record<string, unknown>[] {
+		return [...actor.items].flatMap((item: any) => {
+			const rollData = actor.getRollData(item);
+			const updates: Record<string, unknown> = {};
+
+			const fill = (path: string, uses: any) => {
+				if (!uses?.max || (periods && !periods.includes(uses.per))) return;
+
+				const value = getDeterministicBonus(uses.max, rollData);
+				if (value && value !== uses.value) updates[path] = value;
+			};
+
+			fill('system.uses.value', item.system.uses);
+
+			for (const [id, action] of item.actions?.entries() ?? []) {
+				fill(`system.actions.${id}.uses.value`, action.uses);
+			}
+
+			return foundry.utils.isEmpty(updates) ? [] : [{ _id: item.id, ...updates }];
+		});
+	}
+
 	// -----------------------------------------------------------
 	// Recovery Methods for smaller increments
 	// -----------------------------------------------------------
@@ -441,6 +509,19 @@ class RestManager {
 	}
 }
 
+function isDead(actor: any): boolean {
+	if (actor.statuses.has('dead')) return true;
+
+	const { hp, death } = actor.system.attributes;
+	return diesAtZero(actor) ? hp.value <= 0 : death.failure >= 3;
+}
+
+/** Says whether a resource is spent and refilled, unlike a counter or an item's uses. */
+function hasUses({ type, max, consumeType }: any): boolean {
+	if (type === 'uses') return !!max;
+	return type === 'dice' && (!!max || consumeType !== 'none');
+}
+
 declare namespace RestManager {
 	interface Data {
 		consumeSupply: boolean;
@@ -449,6 +530,7 @@ declare namespace RestManager {
 		supplyAmount: number;
 		restType: 'short' | 'long';
 		ignoreObjectRecharge: boolean;
+		restoreAll?: boolean;
 	}
 
 	interface RechargeData {

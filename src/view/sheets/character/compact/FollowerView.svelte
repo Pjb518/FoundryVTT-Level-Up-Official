@@ -1,8 +1,8 @@
 <script lang="ts">
   import { tick, untrack } from "svelte";
+  import { RestManager } from "#managers/RestManager.ts";
   import { changeRank, getRanks, type Rank } from "#utils/followerRank.ts";
   import createItem from "#utils/createItem.ts";
-  import { getUsesUpdates } from "#utils/restNpc.ts";
   import { getButtonAnchor, type Anchor } from "#utils/sheets/dom/popups.ts";
   import { isWritten } from "#utils/sheets/notes/getNotesPage.ts";
   import { command } from "#utils/sheets/rows/rowCommands.ts";
@@ -81,7 +81,7 @@
   function getMenuGroups(): RowGroup[] {
     // Reads each item, so a use spent while the menu is open counts.
     for (const item of actor.reactive.items) item.reactive.system;
-    const updates = getUsesUpdates(actor, DAILY);
+    const updates = RestManager.getUsesUpdates(actor, DAILY);
 
     const newDay = command("newDay", "fa-sun", _loc("A5E.follower.newDay"), () =>
       actor.updateEmbeddedDocuments("Item", updates),

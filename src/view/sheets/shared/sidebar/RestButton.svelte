@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { restNpc } from "#utils/restNpc.ts";
+  import { RestManager } from "#managers/RestManager.ts";
 
   type Props = {
     actor: any;
@@ -14,7 +14,7 @@
   class={["a5e-rest", { "a5e-rest--labelled": withLabel }]}
   aria-label={withLabel ? undefined : _loc("A5E.rest.title")}
   data-tooltip={_loc("A5E.rest.title")}
-  onclick={() => (actor.type === "npc" ? restNpc(actor) : actor.triggerRest())}
+  onclick={() => (actor.type === "npc" ? RestManager.restFully(actor) : actor.triggerRest())}
 >
   <i class="fa-solid fa-campfire" inert></i>
 
