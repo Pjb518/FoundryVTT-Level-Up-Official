@@ -38,12 +38,34 @@
     actor.update({ [`system.abilities.${abilityKey}.save.proficient`]: !proficient });
   }
 
+  /** Tab walks the edit controls across the cards a row at a time: gears, scores, then saves. */
+  function tabByRow(list: HTMLUListElement) {
+    function onKeydown(event: KeyboardEvent) {
+      if (event.key !== "Tab") return;
+
+      const controls = [".a5e-abilities__gear", ".a5e-abilities__field", "button.a5e-abilities__save"]
+        .flatMap((selector) => [...list.querySelectorAll<HTMLElement>(selector)]);
+      const index = controls.indexOf(event.target as HTMLElement);
+      const next = index < 0 ? undefined : controls[index + (event.shiftKey ? -1 : 1)];
+
+      // Past either end the browser's own order already leaves the list.
+      if (!next) return;
+
+      event.preventDefault();
+      next.focus();
+    }
+
+    list.addEventListener("keydown", onKeydown);
+    return () => list.removeEventListener("keydown", onKeydown);
+  }
+
   let { actor, isLocked, compact = false }: Props = $props();
 
   let abilities = $derived(getAbilityRows(actor.reactive));
 </script>
 
 <ul
+  {@attach isLocked ? undefined : tabByRow}
   class={[
     "a5e-abilities",
     {
