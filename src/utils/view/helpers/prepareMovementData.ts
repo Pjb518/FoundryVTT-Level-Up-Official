@@ -23,8 +23,8 @@ export function prepareMovementData(actor: any) {
 		const unitLabel = game.i18n.localize(CONFIG.A5E.distanceAbbreviations[movementData.unit]);
 
 		if (mode === 'fly' && hover) {
-			return `${modeLabel} - ${movementData.distance || 0} ${unitLabel} (${hoverText.toLocaleLowerCase()})`;
+			return `${modeLabel}: ${movementData.distance || 0} ${unitLabel} (${hoverText.toLocaleLowerCase()})`;
 		}
-		return `${modeLabel} - ${movementData.distance} ${unitLabel || 'ft.'}`;
+		return `${modeLabel}: ${movementData.distance} ${unitLabel || 'ft.'}`;
 	});
 }

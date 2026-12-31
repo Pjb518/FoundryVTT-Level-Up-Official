@@ -11,14 +11,14 @@ export function prepareSenses(data: any): string[] {
 		const unitLabel = game.i18n.localize(CONFIG.A5E.distanceAbbreviations[senseData.unit]);
 
 		if (sense === 'blindsight' && senseData.otherwiseBlind) {
-			return `${label} - ${senseData.distance} ${unitLabel || 'ft.'} (Blind Beyond)`;
+			return `${label}: ${senseData.distance} ${unitLabel || 'ft.'} (Blind Beyond)`;
 		}
 
 		if (senseData.unit === 'unlimited') {
 			const unlimitedLabel = game.i18n.localize(CONFIG.A5E.visionUnits.unlimited);
-			return `${label} - ${unlimitedLabel}`;
+			return `${label}: ${unlimitedLabel}`;
 		}
 
-		return `${label} - ${senseData.distance} ${unitLabel || 'ft.'}`;
+		return `${label}: ${senseData.distance} ${unitLabel || 'ft.'}`;
 	});
 }
