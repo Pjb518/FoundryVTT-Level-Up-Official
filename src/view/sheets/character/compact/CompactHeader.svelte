@@ -524,6 +524,11 @@
     column-gap: 0.25rem;
   }
 
+  /* Lines the names up with the other values, past the buttons' padding. */
+  .a5e-compact-header__info .a5e-compact-header__skills {
+    margin-left: -0.25rem;
+  }
+
   .a5e-compact-header__skill {
     display: inline-flex;
     gap: 0.2rem;
